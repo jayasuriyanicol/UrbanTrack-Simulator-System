@@ -5,13 +5,10 @@ Questo è il documento che riguarda le fasi del progetto che avviamo, in queste 
 
 La mia intenzione era quella di suddividere per prima cosa i ruoli:
 
-* 
-**NICOL** -> BackEnd 
+* **NICOL** -> BackEnd 
 
 
-* 
-**CRISTIANO** -> Frontend 
-
+* **CRISTIANO** -> Frontend 
 
 
 Naturalmente questo all'inizio, poi successivamente andremo a scambiarci e aiutarci in modalità remoto insieme tutto quanto. 
@@ -37,15 +34,13 @@ Quindi è possibile che finiremo tutto anche prima di settembre sia chiaro, ciò
 
 L'obiettivo di questa fase è stabilire le **fondamenta tecnologiche** e il "dialogo" tra i sistemi. 
 
-* 
-**Setup Infrastruttura (NICOL):** Creazione del file di coordinate reali (percorso del bus). Configurazione dell'ambiente **C++** con librerie `cpr/libcurl` per l'invio HTTP e `nlohmann/json` per l'impacchettamento dati. 
+* **Setup Infrastruttura (NICOL):** Creazione del file di coordinate reali (percorso del bus). Configurazione dell'ambiente **C++** con librerie `cpr/libcurl` per l'invio HTTP e `nlohmann/json` per l'impacchettamento dati. 
 
 
-* 
-**Setup Simulatore & Dataset (CRISTIANO):** Configurazione del database **SQL** (MySQL o PostgreSQL) per l'archiviazione di anagrafica bus, linee e storico movimenti. Nello stesso momento procederai anche con l'inizializzazione del backend **Java** con **Spring Boot** e **Spring Data JPA**, roba che alla fine abbiamo già fatto. 
+* **Setup Simulatore & Dataset (CRISTIANO):** Configurazione del database **SQL** (MySQL o PostgreSQL) per l'archiviazione di anagrafica bus, linee e storico movimenti. Nello stesso momento procederai anche con l'inizializzazione del backend **Java** con **Spring Boot** e **Spring Data JPA**, roba che alla fine abbiamo già fatto. 
 
 
-* Obiettivo | Milestone: Quello di giungere ad un primo invio di un pacchetto **JSON** dal simulatore C++ (cosa che con Java -> Java sappiamo fare ma non con C++ -> Java) al backend Java con salvataggio su DB. 
+* **Obiettivo | Milestone:** Quello di giungere ad un primo invio di un pacchetto **JSON** dal simulatore C++ (cosa che con Java -> Java sappiamo fare ma non con C++ -> Java) al backend Java con salvataggio su DB. 
 
 
 
@@ -55,16 +50,13 @@ L'obiettivo di questa fase è stabilire le **fondamenta tecnologiche** e il "dia
 
 In questa parte implementeremo la logica di **aggiornamento in tempo reale**, proprio il cuore di quello che rappresenta il progetto. 
 
-* 
-**Implementazione WebSocket (NICOL):** Configurazione di **Spring WebSocket (STOMP)** per creare un canale "push" verso il frontend, quindi creando un ponte tipo JDBC da C++ -> DB -> Java. 
+* **Implementazione WebSocket (NICOL):** Configurazione di **Spring WebSocket (STOMP)** per creare un canale "push" verso il frontend, quindi creando un ponte tipo JDBC da C++ -> DB -> Java. 
 
 
-* 
-**Integrazione Mappa Leaflet (CRISTIANO):** Siccome sei ferrato con lo sviluppo dell'interfaccia **React/JS** ho deciso di affidarti questa parte utilizzando e mettendoti alla prova con questa nuova: **Maps** o **Leaflet.js** per la mappa interattiva su cui poi dovremo far viaggiare in tempo reale l'icona del bus in tempo reale. 
+* **Integrazione Mappa Leaflet (CRISTIANO):** Siccome sei ferrato con lo sviluppo dell'interfaccia **React/JS** ho deciso di affidarti questa parte utilizzando e mettendoti alla prova con questa nuova: **Maps** o **Leaflet.js** per la mappa interattiva su cui poi dovremo far viaggiare in tempo reale l'icona del bus in tempo reale. 
 
 
-* 
-**Obiettivo:** Quello di avere un collegamento, come una sorta di botta e risposta, tra i dati inviati dal server Java e l'azione che sarà lo **spostamento fluido dell'icona del bus** sulla mappa tramite **SockJS/Stomp.js** (roba che è stata consigliata da Gemini).  Con la conclusione di questa fase saremo finalmente giunti alla realizzazione dello scheletro, così da poter procedere come ti avevo anticipato alla "vestitura" con la sorta di cappotto.
+* **Obiettivo:** Quello di avere un collegamento, come una sorta di botta e risposta, tra i dati inviati dal server Java e l'azione che sarà lo **spostamento fluido dell'icona del bus** sulla mappa tramite **SockJS/Stomp.js** (roba che è stata consigliata da Gemini).  Con la conclusione di questa fase saremo finalmente giunti alla realizzazione dello scheletro, così da poter procedere come ti avevo anticipato alla "vestitura" con la sorta di cappotto.
 
 
 
@@ -97,8 +89,7 @@ Nella parte pre-finale, tu procederai con l'abbellimento te che sei molto bravo 
 
 Fase finale del progetto, procederemo entrambi lavorando sulla **documentazione** da allegare al progetto e pubblicando su **GitHub** il nostro lavoro.
 
-* 
-**Chiusura Documentazione:** Stesura della documentazione e sull'utilizzo del programma in maniera professionale perché noi siamo gente seria non come Marcel, pubblicazione e presentazione del progetto dall'orale dell'esame finale **ITS** insieme alla roba dello stage che abbiamo fatto. 
+* **Chiusura Documentazione:** Stesura della documentazione e sull'utilizzo del programma in maniera professionale perché noi siamo gente seria non come Marcel, pubblicazione e presentazione del progetto dall'orale dell'esame finale **ITS** insieme alla roba dello stage che abbiamo fatto. 
 
 
 
