@@ -5,7 +5,7 @@ Questo è il documento che riguarda le fasi del progetto che avviamo, in queste 
 
 La mia intenzione era quella di suddividere per prima cosa i ruoli:
 
-* **NICOL** -> BackEnd 
+* **NICOL** -> Backend 
 
 
 * **CRISTIANO** -> Frontend 
