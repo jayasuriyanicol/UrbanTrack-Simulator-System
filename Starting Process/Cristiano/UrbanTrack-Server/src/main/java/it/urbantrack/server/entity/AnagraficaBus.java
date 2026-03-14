@@ -2,9 +2,7 @@ package it.urbantrack.server.entity;
 
 import it.urbantrack.server.domain.*;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 @Entity
 @Data
@@ -21,7 +19,7 @@ public class AnagraficaBus {
 	private IntGZ capienzaMassima;
 
 	@Enumerated(EnumType.STRING)
-	private statoMezzo stato;
+	private StatoMezzo stato;
 
 	@ManyToOne
 	@JoinColumn(name = "nomeDeposito")
