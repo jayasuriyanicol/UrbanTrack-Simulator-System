@@ -22,6 +22,6 @@ public class AnagraficaBus {
 	private StatoMezzo stato;
 
 	@ManyToOne
-	@JoinColumn(name = "nomeDeposito")
+	@JoinColumn(name = "depositoAppartenenza")
 	private Deposito depositoAppartenenza;
 }

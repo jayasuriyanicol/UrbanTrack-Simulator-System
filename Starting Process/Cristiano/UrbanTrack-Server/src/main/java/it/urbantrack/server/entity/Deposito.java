@@ -12,6 +12,6 @@ public class Deposito {
 	private String nomeDeposito;
 
 	@ManyToOne
-	@JoinColumn(name = "nomeComune")
+	@JoinColumn(name = "comuneAppartenenza")
 	private Comune comune;
 }
