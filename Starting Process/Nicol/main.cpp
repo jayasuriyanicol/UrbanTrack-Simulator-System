@@ -94,12 +94,15 @@ int main() {
                 double lat = std::stod(s_lat);
                 double lon = std::stod(s_lon);
 
-                // Creazione del pacchetto JSON [cite: 9]
                 json pacchetto;
-                pacchetto["idBus"] = idBus;
-                pacchetto["lat"] = lat;
-                pacchetto["lon"] = lon;
-                pacchetto["status"] = "IN SERVIZIO";
+
+
+                //Creazione del pacchetto JSON
+                pacchetto["idBus"] ={{"idBus",idBus}}; // *Relazione 1..1, non idLog ma idBus 
+                pacchetto["latitudine"] = lat;
+                pacchetto["longitudine"] = lon;
+                pacchetto["velocitaMezzo"] =  0.0; //* Associamo 0.0 km di valore default, per il bus in caso non venga specificato. 
+                pacchetto["statoMezzo"] = "CAPOLINEA"; //* Associamo "CAPOLINEA" come valore default, per il bus in caso non venga specificato. 
 
                 //DEBUG: Verifica funzionamento Simulazione GPS.
                 std::cout << "[Tempo Reale] Posizione Matricola Mezzo: '" << idBus << "' -> " << lat << ", " << lon << std::endl;
@@ -112,7 +115,7 @@ int main() {
                 std::this_thread::sleep_for(std::chrono::seconds(5));
 
             } catch (const std::exception& e) {
-                std::cerr << "Errore nel formato dati riga: " << riga << std::endl;
+                std::cerr << "ATTENZIONE ! Errore nel formato dati riga: " << riga << std::endl;
             }
         }
     }

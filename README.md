@@ -66,13 +66,10 @@ In questa parte implementeremo la logica di **aggiornamento in tempo reale**, pr
 
 Nella parte pre-finale, tu procederai con l'abbellimento te che sei molto bravo in questo, ed io mi concentrerò per vedere se ci sono bug o problemi nel backend. 
 
-* 
-**Gestione Errori & Logica (NICOL):** Debug dei processi e implementazione della logica per il calcolo dei ritardi o la gestione dei log storici.  **Entro in modalità Picchiami.**
+* **Gestione Errori & Logica (NICOL):** Debug dei processi e implementazione della logica per il calcolo dei ritardi o la gestione dei log storici.  **Entro in modalità Picchiami.**
 
 
-* 
-*Nota - Nicol:* Verifica dei permessi di rete (**CORS**) e della precisione delle coordinate per evitare rallentamenti. 
-
+> *Nota - Nicol:* Verifica dei permessi di rete (**CORS**) e della precisione delle coordinate per evitare rallentamenti. 
 
 
 
