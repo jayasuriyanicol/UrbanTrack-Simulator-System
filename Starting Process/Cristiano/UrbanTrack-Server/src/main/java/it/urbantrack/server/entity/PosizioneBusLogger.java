@@ -20,6 +20,9 @@ public class PosizioneBusLogger {
 	private LocalDateTime received;
 	private IntGEZ velocitaMezzo;
 
+	@Enumerated(EnumType.STRING)
+	private StatoServizio stato;
+
 	@OneToOne
 	@JoinColumn(name = "id_bus")
 	private AnagraficaBus idBus;
