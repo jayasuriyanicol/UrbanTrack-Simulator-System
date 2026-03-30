@@ -1,5 +1,6 @@
 package it.urbantrack.server.entity;
 
+import it.urbantrack.server.domain.IntGZ;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -25,5 +26,5 @@ public class PercorsoLinea {
     private Fermata idFermata;
 
     @Column(nullable = false)
-    private Integer ordine;
+    private IntGZ ordine;
 }
