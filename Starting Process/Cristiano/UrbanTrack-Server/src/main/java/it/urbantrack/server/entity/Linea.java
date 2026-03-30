@@ -20,9 +20,9 @@ public class Linea {
 	@JoinColumn(name = "partenza")
 	private Fermata partenza;
 
-	@ManyToMany
-	@JoinTable(name = "linea_fermate", joinColumns = @JoinColumn(name = "id_linea"), inverseJoinColumns = @JoinColumn(name = "id_fermata"))
-	private List<Fermata> percorsoFermate;
+	@OneToMany(mappedBy = "idLinea", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("ordine ASC")
+	private List<PercorsoLinea> percorsoTappe;
 
 	@ManyToOne
 	@JoinColumn(name = "arrivo")
