@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+import it.urbantrack.server.domain.*;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -17,6 +18,8 @@ public class Fermata {
 	private Integer idLinea;
 
 	private String nomeLinea;
+	private Latitudine latitudine;
+	private Longitudine longitudine;
 
 	@OneToMany(mappedBy = "partenza")
 	@ToString.Exclude
