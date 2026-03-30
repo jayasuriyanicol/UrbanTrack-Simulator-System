@@ -15,7 +15,7 @@ public class Fermata {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer idFermata;
 
-	private String nomeLinea;
+	private String nomeFermata;
 	private Latitudine latitudine;
 	private Longitudine longitudine;
 
