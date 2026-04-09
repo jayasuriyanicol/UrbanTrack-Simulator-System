@@ -2,9 +2,7 @@ package it.urbantrack.server.entity;
 
 import java.util.List;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
@@ -15,7 +13,7 @@ public class Comune {
 	@Id
 	private String nomeComune;
 
-	@OneToMany(mappedBy = "comune")
+	@OneToMany(mappedBy = "comune", cascade	= CascadeType.ALL, orphanRemoval = true)
 	@ToString.Exclude
 	@EqualsAndHashCode.Exclude
 	private List<Deposito> depositi;
