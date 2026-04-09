@@ -7,8 +7,9 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import it.urbantrack.server.entity.Comune;
+import it.urbantrack.server.entity.Deposito;
 
 public interface ComuneRepository extends JpaRepository<Comune, String> {
-	@Query(value = "SELECT dep FROM Comune AS com JOIN Deposito AS dep ON dep.comune_appartenenza = com.nome_comune AND dep.nome_deposito = :nomeDaRicercare")
-	Optional<Comune> findByNomeDeposito(@Param("nomeDaRicercare") String nomeDaRicercare);
+	@Query(value = "SELECT * FROM Deposito AS dep WHERE dep.nome_deposito = :nomeDaRicercare", nativeQuery = true)
+	Optional<Deposito> findByNomeDeposito(@Param("nomeDaRicercare") String nomeDaRicercare);
 }
