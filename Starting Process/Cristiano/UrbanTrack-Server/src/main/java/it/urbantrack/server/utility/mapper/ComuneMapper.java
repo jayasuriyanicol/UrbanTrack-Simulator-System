@@ -10,6 +10,6 @@ import it.urbantrack.server.entity.*;
 public interface ComuneMapper {
 	ComuneDTO toDTO(Comune comune);
 
-	@Mapping(target = "depositi", ignore = true)
+	@Mapping(target = "depositi", ignore = true) // TODO: implementare la possibilità di inserire un comune non vuoto
 	Comune toEntity(ComuneDTO comune);
 }
