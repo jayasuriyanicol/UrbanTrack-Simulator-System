@@ -1,7 +1,10 @@
 package it.urbantrack.server.entity;
 
+import java.util.List;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import lombok.*;
 
 @Entity
@@ -11,4 +14,7 @@ import lombok.*;
 public class Comune {
 	@Id
 	private String nomeComune;
+
+	@OneToMany(mappedBy = "comune")
+	private List<Deposito> depositi;
 }
