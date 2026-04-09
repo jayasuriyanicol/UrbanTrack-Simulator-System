@@ -1,6 +1,7 @@
 package it.urbantrack.server.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import it.urbantrack.server.dto.ComuneDTO;
 import it.urbantrack.server.entity.Comune;
@@ -8,7 +9,10 @@ import it.urbantrack.server.exception.EntityExistsException;
 import it.urbantrack.server.exception.NotFoundException;
 import it.urbantrack.server.repository.ComuneRepository;
 import it.urbantrack.server.utility.mapper.ComuneMapper;
+import jakarta.transaction.Transactional;
 
+@Service
+@Transactional
 public class ComuneServiceImpl implements ComuneService {
 	@Autowired
 	private ComuneRepository repoComuni;
