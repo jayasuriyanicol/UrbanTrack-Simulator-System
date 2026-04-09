@@ -17,5 +17,6 @@ public class Comune {
 
 	@OneToMany(mappedBy = "comune")
 	@ToString.Exclude
+	@EqualsAndHashCode.Exclude
 	private List<Deposito> depositi;
 }
