@@ -7,8 +7,7 @@ import it.urbantrack.server.dto.*;
 import it.urbantrack.server.entity.*;
 import it.urbantrack.server.exception.*;
 import it.urbantrack.server.repository.ComuneRepository;
-import it.urbantrack.server.utility.mapper.ComuneMapper;
-import it.urbantrack.server.utility.mapper.DepositoMapper;
+import it.urbantrack.server.utility.mapper.*;
 import jakarta.transaction.Transactional;
 
 @Service
