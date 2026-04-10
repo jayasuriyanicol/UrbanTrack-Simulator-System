@@ -1,7 +1,6 @@
 package it.urbantrack.server.service;
 
-import it.urbantrack.server.dto.ComuneDTO;
-import it.urbantrack.server.dto.DepositoDTO;
+import it.urbantrack.server.dto.*;
 
 public interface ComuneService {
 	public ComuneDTO registraComune(ComuneDTO comuneDaRegistrare);
@@ -10,7 +9,7 @@ public interface ComuneService {
 
 	public ComuneDTO cercaComune(String nomeComune);
 
-	public DepositoDTO registraDeposito(DepositoDTO nuovoDeposito);
+	public DepositoDTO registraDeposito(String nomeComune, DepositoNomeDTO nuovoDeposito);
 
 	public DepositoDTO eliminaDeposito(String nomeComune, String nomeDeposito);
 

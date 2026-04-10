@@ -22,7 +22,7 @@ public class DepositoController {
 
 	@PostMapping(consumes = json, produces = json)
 	@ResponseStatus(HttpStatus.CREATED)
-	public DepositoDTO registraDeposito(@PathVariable String nomeComune, @RequestBody DepositoDTO nuovoDeposito) {
-		return comuneService.registraDeposito(nuovoDeposito);
+	public DepositoDTO registraDeposito(@PathVariable String nomeComune, @RequestBody DepositoNomeDTO nuovoDeposito) {
+		return comuneService.registraDeposito(nomeComune, nuovoDeposito);
 	}
 }
