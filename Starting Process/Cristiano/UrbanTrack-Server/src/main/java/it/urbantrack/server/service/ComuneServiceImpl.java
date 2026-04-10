@@ -19,6 +19,8 @@ public class ComuneServiceImpl implements ComuneService {
 
 	@Autowired
 	private ComuneMapper mapperC;
+
+	@Autowired
 	private DepositoMapper mapperD;
 
 	private static final String err404 = "Non è stato possibile trovare un comune con nome %s";
