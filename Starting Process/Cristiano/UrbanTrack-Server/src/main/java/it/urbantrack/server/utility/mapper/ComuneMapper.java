@@ -1,7 +1,6 @@
 package it.urbantrack.server.utility.mapper;
 
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
+import org.mapstruct.*;
 
 import it.urbantrack.server.dto.*;
 import it.urbantrack.server.entity.*;
@@ -13,6 +12,12 @@ public interface ComuneMapper {
 	@Mapping(target = "depositi", ignore = true)
 	Comune toEntity(ComuneNomeDTO comune);
 
-	@Mapping(target = "depositi", ignore = true) // TODO: implementare la possibilità di inserire un comune non vuoto
 	Comune toEntity(ComuneDTO comune);
+
+	@AfterMapping
+	default void collegaDepositiComune(@MappingTarget Comune comune) {
+		if (comune.getDepositi() != null)
+			for (Deposito dep : comune.getDepositi())
+				dep.setComune(comune);
+	}
 }
