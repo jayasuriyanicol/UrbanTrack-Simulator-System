@@ -10,6 +10,7 @@ import lombok.*;
 @AllArgsConstructor
 public class AnagraficaBus {
 	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer idBus;
 
 	private IdentificatoreAziendale matricolaBus;
