@@ -89,7 +89,6 @@ public class ComuneServiceImpl implements ComuneService {
 
 	@Override
 	public DepositoDTO cercaDeposito(String nomeComune, String nomeDeposito) {
-		// TODO Auto-generated method stub
-		return null;
+		return mapperD.toDTO(findOrThrow(nomeComune, nomeDeposito));
 	}
 }

@@ -25,4 +25,9 @@ public class DepositoController {
 	public DepositoDTO eliminaDeposito(@PathVariable String nomeComune, @PathVariable String nomeDeposito) {
 		return comuneService.eliminaDeposito(nomeComune, nomeDeposito);
 	}
+
+	@GetMapping(path = "/{nomeDeposito}", produces = json)
+	public DepositoDTO cercaDeposito(@PathVariable String nomeComune, @PathVariable String nomeDeposito) {
+		return comuneService.cercaDeposito(nomeComune, nomeDeposito);
+	}
 }
