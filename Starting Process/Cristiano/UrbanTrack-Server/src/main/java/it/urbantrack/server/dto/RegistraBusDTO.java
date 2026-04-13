@@ -1,7 +1,6 @@
 package it.urbantrack.server.dto;
 
 import it.urbantrack.server.domain.*;
-import it.urbantrack.server.entity.Deposito;
 import lombok.*;
 
 @Data
@@ -16,5 +15,5 @@ public class RegistraBusDTO {
 
 	private StatoMezzo stato;
 
-	private Deposito depositoAppartenenza;
+	private DepositoDTO depositoAppartenenza;
 }
