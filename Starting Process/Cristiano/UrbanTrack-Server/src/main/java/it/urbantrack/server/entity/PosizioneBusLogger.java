@@ -13,7 +13,7 @@ import lombok.*;
 public class PosizioneBusLogger {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private int idLog;
+	private Integer idLog;
 
 	private Latitudine latitudine;
 	private Longitudine longitudine;
