@@ -22,12 +22,23 @@ public class ComuneServiceImpl implements ComuneService {
 	@Autowired
 	private DepositoMapper mapperD;
 
-	private static final String err404 = "Non è stato possibile trovare un comune con nome %s";
+	private static final String err404_comune = "Non è stato possibile trovare un comune con nome %s";
+	private static final String err404_deposito = "Non è stato possibile trovare un deposito chiamato %s del comune %s";
 	private static final String err409_comune = "Il comune %s è già presente";
 	private static final String err409_deposito = "Il deposito %s del comune %s esiste già";
 
 	private Comune findOrThrow(String nomeComune) {
-		return repoComuni.findById(nomeComune).orElseThrow(() -> new NotFoundException(String.format(err404, nomeComune)));
+		return repoComuni.findById(nomeComune).orElseThrow(() -> new NotFoundException(String.format(err404_comune, nomeComune)));
+	}
+
+	private Deposito findOrThrow(String nomeComune, String nomeDeposito) {
+		Comune comuneDeposito = findOrThrow(nomeComune);
+		Deposito entityDeposito = mapperD.toEntity(new DepositoNomeDTO(nomeDeposito), new ComuneNomeDTO(nomeComune));
+
+		if (!comuneDeposito.getDepositi().contains(entityDeposito))
+			throw new NotFoundException(String.format(err404_deposito, nomeDeposito, nomeComune));
+
+		return entityDeposito;
 	}
 
 	@Override
@@ -69,8 +80,11 @@ public class ComuneServiceImpl implements ComuneService {
 
 	@Override
 	public DepositoDTO eliminaDeposito(String nomeComune, String nomeDeposito) {
-		// TODO Auto-generated method stub
-		return null;
+		Deposito entityDeposito = findOrThrow(nomeComune, nomeDeposito);
+		Comune comuneDeposito = findOrThrow(nomeComune);
+
+		comuneDeposito.getDepositi().remove(entityDeposito);
+		return mapperD.toDTO(entityDeposito);
 	}
 
 	@Override
