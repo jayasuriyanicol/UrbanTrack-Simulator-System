@@ -10,7 +10,7 @@ import lombok.*;
 @AllArgsConstructor
 public class AnagraficaBus {
 	@Id
-	private int idBus;
+	private Integer idBus;
 
 	private IdentificatoreAziendale matricolaBus;
 	private String targa;
