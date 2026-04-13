@@ -6,7 +6,7 @@ import org.mapstruct.Mapping;
 import it.urbantrack.server.dto.*;
 import it.urbantrack.server.entity.*;
 
-@Mapper(uses = ComuneMapper.class)
+@Mapper
 public interface DepositoMapper {
 	DepositoDTO toDTO(Deposito entity);
 
