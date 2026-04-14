@@ -14,7 +14,10 @@ public class AnagraficaBus {
 	private Integer idBus;
 
 	private IdentificatoreAziendale matricolaBus;
+
+	@Column(unique = true)
 	private String targa;
+
 	private IntGZ annoImmatricolazione;
 	private String modello;
 	private IntGZ capienzaMassima;
