@@ -3,6 +3,8 @@ package it.urbantrack.server.domain;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
+import it.urbantrack.server.exception.DomainValidationException;
+
 /**
  * Rappresenta l'identificatore aziendale univoco del mezzo (Matricola).
  * <p>
@@ -16,8 +18,8 @@ public record IdentificatoreAziendale(String value) {
 	@JsonCreator
 	public IdentificatoreAziendale {
 		if (value == null || !value.matches("\\d{4}")) {
-			throw new IllegalArgumentException(
-					"L'identificatore aziendale deve essere composto da esattamente 4 cifre numeriche");
+			throw new DomainValidationException(
+					"error.validation.identificatore_aziendale");
 		}
 	}
 

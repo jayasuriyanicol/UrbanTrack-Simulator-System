@@ -19,6 +19,13 @@ public class GlobalExceptioHandler {
 	private MessageSource messageSource;
 
 	@ExceptionHandler
+	public ResponseEntity<ResponseError> handlerDomainValidation(DomainValidationException err) {
+		String response_msg = messageSource.getMessage(err.getMessage(), null, Locale.ITALIAN);
+
+		return new ResponseEntity<ResponseError>(new ResponseError(response_msg), HttpStatus.BAD_REQUEST);
+	}
+
+	@ExceptionHandler
 	public ResponseEntity<ResponseError> handlerNotFound(NotFoundException err) {
 		return new ResponseEntity<ResponseError>(new ResponseError(404, err.getMessage()), HttpStatus.NOT_FOUND);
 	}

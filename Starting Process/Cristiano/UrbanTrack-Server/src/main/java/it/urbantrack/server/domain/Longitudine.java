@@ -3,6 +3,8 @@ package it.urbantrack.server.domain;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
+import it.urbantrack.server.exception.DomainValidationException;
+
 /**
  * Rappresenta la coordinata geografica di longitudine.
  * <p>
@@ -15,7 +17,7 @@ public record Longitudine(Double value) {
 	@JsonCreator
 	public Longitudine {
 		if (value == null || value < -180.0 || value > 180.0) {
-			throw new IllegalArgumentException("Longitudine non valida: deve essere compresa tra -180 e 180");
+			throw new DomainValidationException("error.validation.longitudine");
 		}
 	}
 

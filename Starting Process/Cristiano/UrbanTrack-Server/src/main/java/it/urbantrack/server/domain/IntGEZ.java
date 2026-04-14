@@ -3,6 +3,8 @@ package it.urbantrack.server.domain;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
+import it.urbantrack.server.exception.DomainValidationException;
+
 /**
  * Intero maggiore o uguale a 0
  * <p>
@@ -17,7 +19,7 @@ public record IntGEZ(Integer value) {
 	@JsonCreator
 	public IntGEZ {
 		if (value == null || value < 0)
-			throw new IllegalArgumentException("Il valore deve essere maggiore o uguale a zero");
+			throw new DomainValidationException("error.validation.int_gez");
 	}
 
 	@JsonValue
