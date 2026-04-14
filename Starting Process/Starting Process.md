@@ -51,7 +51,7 @@ Un sistema reale separa i dati statici (i mezzi e le linee) dai dati dinamici (i
 
 Questa tabella contiene le informazioni fisse di ogni veicolo.
 
-- **idBus (PK)**: Numero univoco interno, tipologia INTEGER  
+- **idBus (PK)**: Numero univoco interno (**UNIQUE**), tipologia INTEGER  
 - **matricolaBus**: Codice identificativo aziendale (es. “9085”)  
 - **targa**: Identificativo legale del mezzo (es. “HA893RM”)  
 - **annoImmatricolazione**: (es. 2024)  
@@ -68,7 +68,7 @@ Questa tabella contiene le informazioni fisse di ogni veicolo.
 
 Per avere un sistema serio, i bus devono essere assegnati a un percorso specifico.
 
-- **idLinea (PK)**: Identificativo univoco  
+- **idLinea (PK)**: Identificativo univoco per la linea (**UNIQUE**)
 - **nomeLinea**: (es. “Roma Ponte Mammolo - Tivoli”)  
 - **capolineaPartenza / capolineaArrivo**  
 
@@ -76,7 +76,7 @@ Per avere un sistema serio, i bus devono essere assegnati a un percorso specific
 
 ### 3. Tabella Fermate
 
-- **idFermata (PK)**: Codice univoco (es. 14234)  
+- **idFermata (PK)**: Codice univoco per la fermata (es. 14234) (**UNIQUE**) 
 - **nomeFermata**: (es. “FIUMICINO | Via delle Attinie”)  
 - **latitudine / longitudine**  
 - **comuneAppartenenza**  
