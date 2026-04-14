@@ -27,5 +27,6 @@ public class AnagraficaBus {
 
 	@ManyToOne
 	@JoinColumn(name = "depositoAppartenenza")
+	@org.hibernate.annotations.OnDelete(action = org.hibernate.annotations.OnDeleteAction.CASCADE)
 	private Deposito depositoAppartenenza;
 }
