@@ -1,12 +1,15 @@
 package it.urbantrack.server.service;
 
 import java.util.Collection;
+import java.util.Locale;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Service;
 
 import it.urbantrack.server.dto.*;
 import it.urbantrack.server.entity.AnagraficaBus;
+import it.urbantrack.server.exception.ConflictException;
 import it.urbantrack.server.repository.AnagraficaBusRepository;
 import it.urbantrack.server.utility.EntityFinder;
 import it.urbantrack.server.utility.mapper.AnagraficaBusMapper;
@@ -24,9 +27,18 @@ public class AnagraficaBusServiceImpl implements AnagraficaBusService {
 	@Autowired
 	private AnagraficaBusMapper mapper;
 
+	@Autowired
+	private MessageSource messageSource;
+
 	@Override
 	public AnagraficaBusDTO registraBus(RegistraBusDTO nuovoBus) {
-		find.depositoOrThrow(nuovoBus.getDepositoAppartenenza().getComune().getNomeComune(), nuovoBus.getDepositoAppartenenza().getNomeDeposito());
+		find.depositoOrThrow(nuovoBus.getDepositoAppartenenza().getComune().getNomeComune(),
+				nuovoBus.getDepositoAppartenenza().getNomeDeposito());
+
+		if (repoBus.existsByTarga(nuovoBus.getTarga()))
+			throw new ConflictException(messageSource.getMessage("error.bus.conflict_targa",
+					new Object[] { nuovoBus.getTarga() }, Locale.ITALIAN));
+
 		AnagraficaBus saved = repoBus.save(mapper.toEntity(nuovoBus));
 
 		return mapper.toDTO(saved);
@@ -41,7 +53,8 @@ public class AnagraficaBusServiceImpl implements AnagraficaBusService {
 	public Collection<AnagraficaBusDTO> cercaBusDelDeposito(String nomeDeposito) {
 		if (nomeDeposito == null)
 			return mapper.toDTO(repoBus.findAll());
-		return mapper.toDTO(repoBus.findAll().stream().filter(((bus) -> bus.getDepositoAppartenenza().getNomeDeposito().equals(nomeDeposito))).toList());
+		return mapper.toDTO(repoBus.findAll().stream()
+				.filter(((bus) -> bus.getDepositoAppartenenza().getNomeDeposito().equals(nomeDeposito))).toList());
 	}
 
 	@Override
