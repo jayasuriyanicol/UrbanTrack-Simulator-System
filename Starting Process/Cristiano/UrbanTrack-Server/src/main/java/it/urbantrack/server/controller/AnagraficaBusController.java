@@ -1,5 +1,7 @@
 package it.urbantrack.server.controller;
 
+import java.util.Collection;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,4 +20,19 @@ public class AnagraficaBusController {
 	public AnagraficaBusDTO registraBus(@RequestBody RegistraBusDTO nuovoBus) {
 		return busService.registraBus(nuovoBus);
 	}
+
+	@GetMapping(path = "/{idBus}", produces = json)
+	public AnagraficaBusDTO cercaBus(@PathVariable Integer idBus) {
+		return busService.cercaBus(idBus);
+	}
+
+	@GetMapping(produces = json)
+    public Collection<AnagraficaBusDTO> cercaBusDelDeposito(@RequestParam(required = false) String nomeDeposito) {
+        return busService.cercaBusDelDeposito(nomeDeposito);
+    }
+
+    @DeleteMapping(path = "/{idBus}", produces = json)
+    public AnagraficaBusDTO eliminaBus(@PathVariable Integer idBus) {
+        return busService.eliminaBus(idBus);
+    }
 }
