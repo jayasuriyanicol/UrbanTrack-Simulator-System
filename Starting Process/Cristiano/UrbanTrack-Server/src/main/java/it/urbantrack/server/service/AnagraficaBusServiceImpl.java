@@ -51,5 +51,4 @@ public class AnagraficaBusServiceImpl implements AnagraficaBusService {
 		repoBus.deleteById(idBus);
 		return deleted;
 	}
-
 }
