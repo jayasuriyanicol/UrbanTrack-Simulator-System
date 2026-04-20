@@ -25,6 +25,9 @@ public class EntityFinder {
 	private ComuneRepository repoComuni;
 
 	@Autowired
+	private PosizioneBusLoggerRepository repoLogger;
+
+	@Autowired
 	private DepositoMapper mapperD;
 
 	public AnagraficaBus busOrThrow(Integer idBus) {
@@ -45,5 +48,12 @@ public class EntityFinder {
 			throw new NotFoundException(messageSource.getMessage("error.deposito.not_found", new Object[] { nomeDeposito, nomeComune }, Locale.ITALIAN));
 
 		return entityDeposito;
+	}
+
+	public PosizioneBusLogger posizioneOrThrow(Integer idBus) {
+		busOrThrow(idBus);
+
+		return repoLogger.findByBus_IdBus(idBus).orElseThrow(() -> new NotFoundException(
+				messageSource.getMessage("error.posizione.not_found", new Object[] { idBus }, Locale.ITALIAN)));
 	}
 }
