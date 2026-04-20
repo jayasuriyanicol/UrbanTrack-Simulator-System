@@ -1,5 +1,6 @@
 package it.urbantrack.server.service;
 
+import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.Locale;
 
@@ -7,10 +8,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Service;
 
+import it.urbantrack.server.domain.Latitudine;
+import it.urbantrack.server.domain.Longitudine;
 import it.urbantrack.server.dto.*;
 import it.urbantrack.server.entity.AnagraficaBus;
+import it.urbantrack.server.entity.PosizioneBusLogger;
 import it.urbantrack.server.exception.ConflictException;
 import it.urbantrack.server.repository.AnagraficaBusRepository;
+import it.urbantrack.server.repository.PosizioneBusLoggerRepository;
 import it.urbantrack.server.utility.EntityFinder;
 import it.urbantrack.server.utility.mapper.AnagraficaBusMapper;
 import jakarta.transaction.Transactional;
@@ -23,6 +28,9 @@ public class AnagraficaBusServiceImpl implements AnagraficaBusService {
 
 	@Autowired
 	private AnagraficaBusRepository repoBus;
+
+	@Autowired
+	private PosizioneBusLoggerRepository repoLogger;
 
 	@Autowired
 	private AnagraficaBusMapper mapper;
@@ -40,6 +48,14 @@ public class AnagraficaBusServiceImpl implements AnagraficaBusService {
 					new Object[] { nuovoBus.getTarga() }, Locale.ITALIAN));
 
 		AnagraficaBus saved = repoBus.save(mapper.toEntity(nuovoBus));
+
+		PosizioneBusLogger posizioneIniziale = new PosizioneBusLogger();
+		posizioneIniziale.setIdBus(saved);
+		posizioneIniziale.setLatitudine(new Latitudine(0.0));
+		posizioneIniziale.setLongitudine(new Longitudine(0.0));
+		posizioneIniziale.setReceived(LocalDateTime.now());
+
+		repoLogger.save(posizioneIniziale);
 
 		return mapper.toDTO(saved);
 	}
