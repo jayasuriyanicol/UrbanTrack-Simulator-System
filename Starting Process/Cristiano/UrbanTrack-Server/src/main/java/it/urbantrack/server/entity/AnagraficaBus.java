@@ -10,10 +10,14 @@ import lombok.*;
 @AllArgsConstructor
 public class AnagraficaBus {
 	@Id
-	private int idBus;
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Integer idBus;
 
 	private IdentificatoreAziendale matricolaBus;
+
+	@Column(unique = true)
 	private String targa;
+
 	private IntGZ annoImmatricolazione;
 	private String modello;
 	private IntGZ capienzaMassima;
@@ -23,5 +27,6 @@ public class AnagraficaBus {
 
 	@ManyToOne
 	@JoinColumn(name = "depositoAppartenenza")
+	@org.hibernate.annotations.OnDelete(action = org.hibernate.annotations.OnDeleteAction.CASCADE)
 	private Deposito depositoAppartenenza;
 }
