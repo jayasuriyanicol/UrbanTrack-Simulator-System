@@ -24,7 +24,7 @@ public class AnagraficaBusController {
 	}
 
 	@GetMapping(path = "/{idBus}", produces = json)
-	public AnagraficaBusDTO cercaBus(@PathVariable Integer idBus) {
+	public DettagliBusDTO cercaBus(@PathVariable Integer idBus) {
 		return busService.cercaBus(idBus);
 	}
 

@@ -50,7 +50,7 @@ public class AnagraficaBusServiceImpl implements AnagraficaBusService {
 		AnagraficaBus saved = repoBus.save(mapper.toEntity(nuovoBus));
 
 		PosizioneBusLogger posizioneIniziale = new PosizioneBusLogger();
-		posizioneIniziale.setIdBus(saved);
+		posizioneIniziale.setBus(saved);
 		posizioneIniziale.setLatitudine(new Latitudine(0.0));
 		posizioneIniziale.setLongitudine(new Longitudine(0.0));
 		posizioneIniziale.setReceived(LocalDateTime.now());
@@ -61,8 +61,11 @@ public class AnagraficaBusServiceImpl implements AnagraficaBusService {
 	}
 
 	@Override
-	public AnagraficaBusDTO cercaBus(Integer idBus) {
-		return mapper.toDTO(find.busOrThrow(idBus));
+	public DettagliBusDTO cercaBus(Integer idBus) {
+		return mapper.toDettagliDTO(
+				find.busOrThrow(idBus),
+				find.posizioneOrThrow(idBus)
+			);
 	}
 
 	@Override

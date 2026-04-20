@@ -7,7 +7,7 @@ import it.urbantrack.server.dto.*;
 public interface AnagraficaBusService {
 	public AnagraficaBusDTO registraBus(RegistraBusDTO nuovoBus);
 
-	public AnagraficaBusDTO cercaBus(Integer idBus);
+	public DettagliBusDTO cercaBus(Integer idBus);
 
 	public Collection<AnagraficaBusDTO> cercaBusDelDeposito(String nomeDeposito);
 
