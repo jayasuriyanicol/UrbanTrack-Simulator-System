@@ -1,6 +1,6 @@
 package it.urbantrack.server.service;
 
-import java.util.List;
+import java.util.Collection;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -34,20 +34,22 @@ public class AnagraficaBusServiceImpl implements AnagraficaBusService {
 
 	@Override
 	public AnagraficaBusDTO cercaBus(Integer idBus) {
-		// TODO Auto-generated method stub
-		return null;
+		return mapper.toDTO(find.busOrThrow(idBus));
 	}
 
 	@Override
-	public List<AnagraficaBusDTO> cercaBusDelDeposito(String nomeDeposito) {
-		// TODO Auto-generated method stub
-		return null;
+	public Collection<AnagraficaBusDTO> cercaBusDelDeposito(String nomeDeposito) {
+		if (nomeDeposito == null)
+			return mapper.toDTO(repoBus.findAll());
+		return mapper.toDTO(repoBus.findAll().stream().filter(((bus) -> bus.getDepositoAppartenenza().getNomeDeposito().equals(nomeDeposito))).toList());
 	}
 
 	@Override
 	public AnagraficaBusDTO eliminaBus(Integer idBus) {
-		// TODO Auto-generated method stub
-		return null;
+		AnagraficaBusDTO deleted = mapper.toDTO(find.busOrThrow(idBus));
+
+		repoBus.deleteById(idBus);
+		return deleted;
 	}
 
 }
