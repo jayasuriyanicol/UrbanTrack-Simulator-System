@@ -25,5 +25,5 @@ public class PosizioneBusLogger {
 
 	@OneToOne
 	@JoinColumn(name = "id_bus")
-	private AnagraficaBus idBus;
+	private AnagraficaBus bus;
 }
