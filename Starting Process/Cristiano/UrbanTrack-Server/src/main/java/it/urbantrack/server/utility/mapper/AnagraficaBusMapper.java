@@ -20,4 +20,7 @@ public interface AnagraficaBusMapper {
 	AnagraficaBusDTO toDTO(AnagraficaBus entity);
 
 	Collection<AnagraficaBusDTO> toDTO(Collection<AnagraficaBus> entities);
+
+	@Mapping(target = "stato", source = "bus.stato")
+	DettagliBusDTO toDettagliDTO(AnagraficaBus bus, PosizioneBusLogger posizione);
 }
