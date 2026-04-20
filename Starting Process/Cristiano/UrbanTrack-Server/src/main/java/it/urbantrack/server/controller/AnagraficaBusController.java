@@ -3,6 +3,7 @@ package it.urbantrack.server.controller;
 import java.util.Collection;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import it.urbantrack.server.dto.*;
@@ -17,6 +18,7 @@ public class AnagraficaBusController {
 	private AnagraficaBusService busService;
 
 	@PostMapping(consumes = json, produces = json)
+	@ResponseStatus(HttpStatus.CREATED)
 	public AnagraficaBusDTO registraBus(@RequestBody RegistraBusDTO nuovoBus) {
 		return busService.registraBus(nuovoBus);
 	}
