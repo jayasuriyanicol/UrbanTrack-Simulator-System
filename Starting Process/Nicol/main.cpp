@@ -98,27 +98,63 @@ int main() {
                 double lat = std::stod(s_lat);
                 double lon = std::stod(s_lon);
 
+                    // *Formato generato by AI per avere un timestamp leggibile come LocalDateTime.
+                    auto ora = std::chrono::system_clock::now();
+                    std::time_t ora_c = std::chrono::system_clock::to_time_t(ora);
+                    char buffer[20];
+                    std::strftime(buffer, sizeof(buffer), "%Y-%m-%dT%H:%M:%S", std::localtime(&ora_c));
+                
+
+                
                 json pacchetto;
                 pacchetto["latitudine"] = lat;
                 pacchetto["longitudine"] = lon;
                 pacchetto["velocitaMezzo"] =  0; //* Associamo 0 km di valore default, per il bus in caso non venga specificato. 
                 pacchetto["stato"] = "CAPOLINEA"; //* Associamo "CAPOLINEA" come valore default, per il bus in caso non venga specificato. 
-                pacchetto["received"] = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now()); //* Timestamp di ricezione del pacchetto, convertito in formato leggibile.  
+                pacchetto["received"] = std::string(buffer); //* Timestamp di ricezione del pacchetto, convertito in formato leggibile.  
+                /*cpr::Verbose{true};*/  // *1 Per vedere in tempo reale la richiesta HTTP inviata al backend, con header, body e risposta. 
                
                 //DEBUG: Verifica funzionamento Simulazione GPS.
                 std::cout << "[Tempo Reale] Posizione Matricola Mezzo: '" << idBus << "' -> " << lat << ", " << lon << std::endl;
 
                 
-                // Invio dati al backend JAVA tramite PUT, nel formato richiesto dalla controller 
+                // *2 Invio dati al backend JAVA tramite PUT, nel formato richiesto dalla controller 
                 
                 cpr::Response r = cpr::Put
                                   (cpr::Url{BASE_URL}, 
                                    cpr::Header{{"Content-Type", "application/json"}},
                                    cpr::Body{pacchetto.dump()});
+                
+
+
+
+                // TODO: Nel caso in cui si voglia un formato JSON nel terminale come TEST, rimuovere la parte segnata con '1' e '2' sopra e decommentare questa parte sotto:
+
+                /*
+                        
+                        std::string json_invio = pacchetto.dump();
+
+                        
+                        std::cout << "\n>>> [HTTP PUT] Invio a: " << BASE_URL << std::endl;
+                        std::cout << ">>> [BODY]: " << json_invio << std::endl;
+
+                        cpr::Response r = cpr::Put(
+                            cpr::Url{BASE_URL}, 
+                            cpr::Header{{"Content-Type", "application/json"}},
+                            cpr::Body{json_invio}
+                        );
+
+                       
+                        std::cout << "<<< [HTTP STATUS]: " << r.status_code << std::endl;
+                        std::cout << "<<< [SERVER DATA]: " << r.text << "\n" << std::endl;
+                   
+                
+                
+                */
 
                 
                 // ? Gestione risposte HTTP da parte della CONTROLLER nel server BACKEND.
-                                   
+
                 if (r.status_code == 200 || r.status_code == 201) {
                     std::cout << "  >> [SUCCESSO] Il Bus " << idBus << " è stato aggiornato correttamente!" << std::endl;
                 } else {
