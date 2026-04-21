@@ -62,7 +62,10 @@ int main() {
 
     //Associazione Id e percorso 'BASE_URL' backend per invio dei dati GPS.
     int idBus = 1;
-    std::string BASE_URL = "http://localhost:8080/update-position"; 
+
+
+    // * Endpoint per invio dati GPS, con idBus dinamico.
+    std::string BASE_URL = "http://localhost:8080/api/bus/" + std::to_string(idBus) + "/posizione"; 
 
 
     // ! In questo caso ci sono due modalità di creazione del percorso: 
@@ -95,20 +98,22 @@ int main() {
                 double lon = std::stod(s_lon);
 
                 json pacchetto;
-
-
-                //Creazione del pacchetto JSON
-                pacchetto["idBus"] ={{"idBus",idBus}}; // *Relazione 1..1, non idLog ma idBus 
                 pacchetto["latitudine"] = lat;
                 pacchetto["longitudine"] = lon;
-                pacchetto["velocitaMezzo"] =  0.0; //* Associamo 0.0 km di valore default, per il bus in caso non venga specificato. 
-                pacchetto["statoMezzo"] = "CAPOLINEA"; //* Associamo "CAPOLINEA" come valore default, per il bus in caso non venga specificato. 
-
+                pacchetto["velocitaMezzo"] =  0; //* Associamo 0 km di valore default, per il bus in caso non venga specificato. 
+                pacchetto["stato"] = "CAPOLINEA"; //* Associamo "CAPOLINEA" come valore default, per il bus in caso non venga specificato. 
+                pacchetto["received"] = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now()); //* Timestamp di ricezione del pacchetto, convertito in formato leggibile.  
+               
                 //DEBUG: Verifica funzionamento Simulazione GPS.
                 std::cout << "[Tempo Reale] Posizione Matricola Mezzo: '" << idBus << "' -> " << lat << ", " << lon << std::endl;
 
-
-                //TODO : 1. Invio dei dati al backend JAVA tramite POST HTTP, con l'utilizzo della libreria CPR.
+                
+                // Invio dati al backend JAVA tramite PUT, nel formato richiesto dalla controller 
+                
+                cpr::Response r = cpr::Put
+                                  (cpr::Url{BASE_URL}, 
+                                   cpr::Header{{"Content-Type", "application/json"}},
+                                   cpr::Body{pacchetto.dump()});
 
 
                 //Timing '.sleep()',  passato da 3 secondi a 5 secondi per essere un pò più realistici.
