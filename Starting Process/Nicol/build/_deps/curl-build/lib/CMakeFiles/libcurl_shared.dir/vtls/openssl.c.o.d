@@ -1,9 +1,9 @@
 _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/vtls/openssl.c.o: \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/vtls/openssl.c \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/vtls/openssl.c \
  /usr/include/stdc-predef.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/curl_setup.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-build/lib/curl_config.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/system.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/curl_setup.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-build/lib/curl_config.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/system.h \
  /usr/include/x86_64-linux-gnu/sys/types.h /usr/include/features.h \
  /usr/include/features-time64.h \
  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
@@ -68,7 +68,7 @@ _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/vtls/openssl.c.o: \
  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
  /usr/include/x86_64-linux-gnu/bits/stdio.h \
  /usr/include/x86_64-linux-gnu/bits/stdio2.h /usr/include/assert.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/curl_setup_once.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/curl_setup_once.h \
  /usr/include/stdlib.h /usr/include/x86_64-linux-gnu/bits/waitflags.h \
  /usr/include/x86_64-linux-gnu/bits/waitstatus.h /usr/include/alloca.h \
  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
@@ -97,9 +97,9 @@ _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/vtls/openssl.c.o: \
  /usr/include/x86_64-linux-gnu/bits/getopt_core.h \
  /usr/include/x86_64-linux-gnu/bits/unistd.h \
  /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/functypes.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/curl_setup.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/curl_ctype.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/functypes.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/curl_setup.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/curl_ctype.h \
  /usr/lib/gcc/x86_64-linux-gnu/11/include/limits.h \
  /usr/lib/gcc/x86_64-linux-gnu/11/include/syslimits.h \
  /usr/include/limits.h /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
@@ -108,70 +108,70 @@ _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/vtls/openssl.c.o: \
  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h \
  /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/urldata.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/cookie.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/curl.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/curlver.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/system.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/easy.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/multi.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/curl.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/urlapi.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/options.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/header.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/websockets.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/typecheck-gcc.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/psl.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/formdata.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/urldata.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/cookie.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/curl.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/curlver.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/system.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/easy.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/multi.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/curl.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/urlapi.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/options.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/header.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/websockets.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/typecheck-gcc.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/psl.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/formdata.h \
  /usr/include/netinet/in.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
  /usr/include/x86_64-linux-gnu/bits/in.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/timeval.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/timediff.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/http_chunks.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/hostip.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/hash.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/llist.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/curl_addrinfo.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/timeval.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/timediff.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/http_chunks.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/hostip.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/hash.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/llist.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/curl_addrinfo.h \
  /usr/include/netdb.h /usr/include/rpc/netdb.h \
  /usr/include/x86_64-linux-gnu/bits/netdb.h /usr/include/arpa/inet.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/asyn.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/asyn.h \
  /usr/include/setjmp.h /usr/include/x86_64-linux-gnu/bits/setjmp.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct___jmp_buf_tag.h \
  /usr/include/x86_64-linux-gnu/bits/setjmp2.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/splay.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/dynbuf.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/dynhds.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/mime.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/imap.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/pingpong.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/curl_sasl.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/bufref.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/pop3.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/smtp.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/ftp.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/file.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/vssh/ssh.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/http.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/bufq.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/ws.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/rtsp.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/smb.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/mqtt.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/ftplistparser.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/multihandle.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/conncache.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/socketpair.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/c-hyper.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/cf-socket.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/nonblock.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/sockaddr.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/sendf.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/curl_trc.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/formdata.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/url.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/inet_pton.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/vtls/openssl.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/splay.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/dynbuf.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/dynhds.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/mime.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/imap.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/pingpong.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/curl_sasl.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/bufref.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/pop3.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/smtp.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/ftp.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/file.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/vssh/ssh.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/http.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/bufq.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/ws.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/rtsp.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/smb.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/mqtt.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/ftplistparser.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/multihandle.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/conncache.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/socketpair.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/c-hyper.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/cf-socket.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/nonblock.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/sockaddr.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/sendf.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/curl_trc.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/formdata.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/url.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/inet_pton.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/vtls/openssl.h \
  /usr/include/openssl/ssl.h /usr/include/openssl/macros.h \
  /usr/include/x86_64-linux-gnu/openssl/opensslconf.h \
  /usr/include/x86_64-linux-gnu/openssl/configuration.h \
@@ -214,38 +214,38 @@ _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/vtls/openssl.c.o: \
  /usr/include/openssl/prov_ssl.h /usr/include/openssl/ssl2.h \
  /usr/include/openssl/ssl3.h /usr/include/openssl/tls1.h \
  /usr/include/openssl/dtls1.h /usr/include/openssl/srtp.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/connect.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/slist.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/select.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/connect.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/slist.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/select.h \
  /usr/include/poll.h /usr/include/x86_64-linux-gnu/sys/poll.h \
  /usr/include/x86_64-linux-gnu/bits/poll.h \
  /usr/include/x86_64-linux-gnu/bits/poll2.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/vtls/vtls.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/vtls/vtls_int.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/cfilters.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/vtls/gtls.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/vtls/wolfssl.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/vtls/schannel.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/vtls/sectransp.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/vtls/mbedtls.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/vtls/bearssl.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/vtls/rustls.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/vauth/vauth.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/bufref.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/vtls/keylog.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/strcase.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/vtls/hostcheck.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/multiif.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/strerror.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/urldata.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/curl_printf.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/mprintf.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/vtls/vtls.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/vtls/vtls_int.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/cfilters.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/vtls/gtls.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/vtls/wolfssl.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/vtls/schannel.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/vtls/sectransp.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/vtls/mbedtls.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/vtls/bearssl.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/vtls/rustls.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/vauth/vauth.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/bufref.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/vtls/keylog.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/strcase.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/vtls/hostcheck.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/multiif.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/strerror.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/urldata.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/curl_printf.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/mprintf.h \
  /usr/include/openssl/rand.h /usr/include/openssl/randerr.h \
  /usr/include/openssl/err.h /usr/include/openssl/md5.h \
  /usr/include/openssl/pkcs12.h /usr/include/openssl/pkcs12err.h \
  /usr/include/openssl/engine.h /usr/include/openssl/ui.h \
  /usr/include/openssl/uierr.h /usr/include/openssl/engineerr.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/warnless.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/curl_memory.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/lib/memdebug.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/warnless.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/curl_memory.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/memdebug.h \
  /usr/include/openssl/core_names.h

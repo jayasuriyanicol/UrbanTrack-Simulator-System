@@ -21,8 +21,8 @@
 # SPDX-License-Identifier: curl
 #
 ###########################################################################
-if(NOT EXISTS "/home/its/Scrivania/UrbanTrack/build/_deps/curl-build/install_manifest.txt")
-  message(FATAL_ERROR "Cannot find install manifest: /home/its/Scrivania/UrbanTrack/build/_deps/curl-build/install_manifest.txt")
+if(NOT EXISTS "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-build/install_manifest.txt")
+  message(FATAL_ERROR "Cannot find install manifest: /home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-build/install_manifest.txt")
 endif()
 
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -30,7 +30,7 @@ if(NOT DEFINED CMAKE_INSTALL_PREFIX)
 endif()
 message(${CMAKE_INSTALL_PREFIX})
 
-file(READ "/home/its/Scrivania/UrbanTrack/build/_deps/curl-build/install_manifest.txt" files)
+file(READ "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-build/install_manifest.txt" files)
 string(REGEX REPLACE "\n" ";" files "${files}")
 foreach(file ${files})
   message(STATUS "Uninstalling $ENV{DESTDIR}${file}")

@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.11) ì
+cmake_minimum_required(VERSION 3.11) 
 project(UrbanTrackSim)
 
 set(CMAKE_CXX_STANDARD 17)
