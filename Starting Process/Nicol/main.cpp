@@ -116,14 +116,25 @@ int main() {
                                    cpr::Header{{"Content-Type", "application/json"}},
                                    cpr::Body{pacchetto.dump()});
 
+                
+                // ? Gestione risposte HTTP da parte della CONTROLLER nel server BACKEND.
+                                   
+                if (r.status_code == 200 || r.status_code == 201) {
+                    std::cout << "  >> [SUCCESSO] Il Bus " << idBus << " è stato aggiornato correttamente!" << std::endl;
+                } else {
+
+                    // Se r.status_code è 0, il server è spento.
+                    std::cerr << "  >> [ERRORE] Status: " << r.status_code << " | Msg: " << r.text << std::endl;
+                }
 
                 //Timing '.sleep()',  passato da 3 secondi a 5 secondi per essere un pò più realistici.
                 std::this_thread::sleep_for(std::chrono::seconds(5));
-                
 
             } catch (const std::exception& e) {
-                std::cerr << "ATTENZIONE ! Errore nel formato dati riga: " << riga << std::endl;
+                std::cerr << "ATTENZIONE ! Errore nel formato dati riga: " << riga << " | " << e.what() << std::endl;
             }
+        } else {
+            std::cerr << "ATTENZIONE ! Errore nel parsing della riga: " << riga << std::endl;
         }
     }
 
