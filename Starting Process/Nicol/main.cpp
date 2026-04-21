@@ -93,6 +93,7 @@ int main() {
 
         //Parsing della riga del file 'percorsoPMaRebibbia.txt' per estarre lat e lon, dato che sono dati separati dalla ','
         if (std::getline(ss, s_lat, ',') && std::getline(ss, s_lon)) {
+
             try {
                 double lat = std::stod(s_lat);
                 double lon = std::stod(s_lon);
@@ -118,6 +119,7 @@ int main() {
 
                 //Timing '.sleep()',  passato da 3 secondi a 5 secondi per essere un pò più realistici.
                 std::this_thread::sleep_for(std::chrono::seconds(5));
+                
 
             } catch (const std::exception& e) {
                 std::cerr << "ATTENZIONE ! Errore nel formato dati riga: " << riga << std::endl;
