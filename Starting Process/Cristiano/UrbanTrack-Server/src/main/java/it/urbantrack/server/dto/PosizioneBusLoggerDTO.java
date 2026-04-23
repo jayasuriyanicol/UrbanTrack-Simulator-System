@@ -14,5 +14,5 @@ public class PosizioneBusLoggerDTO extends PosizioneDTO {
 	private LocalDateTime received;
 	private RealGEZ velocitaMezzo;
 
-	private StatoServizio stato;
+	private StatoServizio statoServizio;
 }

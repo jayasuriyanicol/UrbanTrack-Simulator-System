@@ -21,7 +21,7 @@ public class PosizioneBusLogger {
 	private RealGEZ velocitaMezzo;
 
 	@Enumerated(EnumType.STRING)
-	private StatoServizio stato;
+	private StatoServizio statoServizio;
 
 	@OneToOne
 	@JoinColumn(name = "id_bus")
@@ -33,7 +33,7 @@ public class PosizioneBusLogger {
 		loggerIniziale.setBus(busCollegato);
 		loggerIniziale.setLatitudine(new Latitudine(0.0));
 		loggerIniziale.setVelocitaMezzo(new RealGEZ(0.0));
-		loggerIniziale.setStato(StatoServizio.FUORI_SERVIZIO);
+		loggerIniziale.setStatoServizio(StatoServizio.FUORI_SERVIZIO);
 		loggerIniziale.setLongitudine(new Longitudine(0.0));
 		loggerIniziale.setReceived(LocalDateTime.now());
 
