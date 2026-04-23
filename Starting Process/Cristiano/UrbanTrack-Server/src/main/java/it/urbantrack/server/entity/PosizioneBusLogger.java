@@ -18,7 +18,7 @@ public class PosizioneBusLogger {
 	private Latitudine latitudine;
 	private Longitudine longitudine;
 	private LocalDateTime received;
-	private IntGEZ velocitaMezzo;
+	private RealGEZ velocitaMezzo;
 
 	@Enumerated(EnumType.STRING)
 	private StatoServizio stato;
