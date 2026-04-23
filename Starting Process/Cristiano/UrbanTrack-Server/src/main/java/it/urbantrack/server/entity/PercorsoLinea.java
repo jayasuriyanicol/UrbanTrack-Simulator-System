@@ -19,11 +19,11 @@ public class PercorsoLinea {
 
     @ManyToOne
     @JoinColumn(name = "id_linea")
-    private Linea idLinea;
+    private Linea linea;
 
     @ManyToOne
     @JoinColumn(name = "id_fermata")
-    private Fermata idFermata;
+    private Fermata fermata;
 
     @Column(nullable = false)
     private IntGZ ordine;
