@@ -1,0 +1,66 @@
+package it.urbantrack.server.service;
+
+import java.util.Collection;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import it.urbantrack.server.dto.FermataDTO;
+import it.urbantrack.server.dto.RegistraFermataDTO;
+import it.urbantrack.server.entity.Comune;
+import it.urbantrack.server.entity.Fermata;
+import it.urbantrack.server.repository.FermataRepository;
+import it.urbantrack.server.utility.EntityFinder;
+import it.urbantrack.server.utility.mapper.FermataMapper;
+import jakarta.transaction.Transactional;
+
+@Service
+@Transactional
+public class FermataServiceImpl implements FermataService {
+	@Autowired
+	FermataRepository repoFermata;
+
+	@Autowired
+	EntityFinder find;
+
+	@Autowired
+	FermataMapper mapper;
+
+	@Override
+	public FermataDTO registraFermata(RegistraFermataDTO fermataDaRegistrare) {
+		Comune comuneTrovato = find.comuneOrThrow(fermataDaRegistrare.getComuneAppartenenza());
+
+		Fermata toSave = mapper.toEntity(fermataDaRegistrare);
+
+		toSave.setComuneAppartenenza(comuneTrovato);
+
+		Fermata saved = repoFermata.save(toSave);
+
+		return mapper.toDTO(saved);
+	}
+
+	@Override
+	public FermataDTO eliminaFermata(Integer idFermata) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public FermataDTO cercaFermata(Integer idFermata) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Collection<FermataDTO> tutteLeFermate() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Collection<FermataDTO> tutteLeFermateDelComune(String nomeComune) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}
