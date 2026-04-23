@@ -22,6 +22,11 @@ public class LineaController {
 		return lineaService.registraLinea(nuovaLinea);
 	}
 
+	@DeleteMapping(path = "/{idLinea}", produces = json)
+	public LineaDTO eliminaLinea(@PathVariable Integer idLinea) {
+		return lineaService.eliminaLinea(idLinea);
+	}
+
 	@GetMapping(path = "/{idLinea}", produces = json)
 	public LineaDTO cercaLinea(@PathVariable Integer idLinea) {
 		return lineaService.cercaLinea(idLinea);
