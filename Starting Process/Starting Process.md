@@ -213,8 +213,8 @@ Simulatore del sistema (livello basso):
 [
   {
     "idBus": 1,
-    "lat": 41.9558,
-    "lon": 12.7592,
+    "latitudine": 41.9558,
+    "longitudine": 12.7592,
     "received": "2026-03-08T19:15:30Z",
     "velocitaMezzo": 54.5,
     "statoMezzo": "TRAGITTO"
