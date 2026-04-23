@@ -19,7 +19,7 @@ public class Fermata {
 	private Latitudine latitudine;
 	private Longitudine longitudine;
 
-	@OneToMany(mappedBy = "idFermata")
+	@OneToMany(mappedBy = "fermata")
 	private List<PercorsoLinea> lineePercorrenti;
 
 	@ManyToOne

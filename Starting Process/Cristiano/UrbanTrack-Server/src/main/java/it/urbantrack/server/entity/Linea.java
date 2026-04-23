@@ -16,7 +16,7 @@ public class Linea {
 
 	private String codiceLinea;
 
-	@OneToMany(mappedBy = "idLinea", cascade = CascadeType.ALL, orphanRemoval = true)
+	@OneToMany(mappedBy = "linea", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("ordine ASC")
 	private List<PercorsoLinea> percorso;
 }
