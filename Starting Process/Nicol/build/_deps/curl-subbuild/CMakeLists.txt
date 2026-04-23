@@ -14,8 +14,8 @@ project(curl-populate NONE)
 include(ExternalProject)
 ExternalProject_Add(curl-populate
                      "UPDATE_DISCONNECTED" "False" "URL" "https://github.com/curl/curl/releases/download/curl-8_4_0/curl-8.4.0.tar.xz" "URL_HASH" "SHA256=16c62a9c4af0f703d28bda6d7bbf37ba47055ad3414d70dec63e2e6336f2a82d"
-                    SOURCE_DIR          "/home/its/Scrivania/UrbanTrack/build/_deps/curl-src"
-                    BINARY_DIR          "/home/its/Scrivania/UrbanTrack/build/_deps/curl-build"
+                    SOURCE_DIR          "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-src"
+                    BINARY_DIR          "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-build"
                     CONFIGURE_COMMAND   ""
                     BUILD_COMMAND       ""
                     INSTALL_COMMAND     ""

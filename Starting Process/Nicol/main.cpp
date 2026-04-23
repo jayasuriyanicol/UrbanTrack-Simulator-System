@@ -33,8 +33,9 @@
 #include <fstream>
 #include <string>
 
-//Libreria Vector per gestire array in questo caso per i dati Long/Lat.
+//Libreria Vector per gestire array in questo caso per i dati Long/Lat e route per gestire il percorso.
 #include <vector>
+#include "route.hpp"
 
 //Libreria PARSING che permette di convertire le stringhe da "41.890,12.500" ad esempio due variabiili double.
 #include <sstream>
@@ -62,7 +63,10 @@ int main() {
 
     //Associazione Id e percorso 'BASE_URL' backend per invio dei dati GPS.
     int idBus = 1;
-    std::string BASE_URL = "http://localhost:8080/update-position"; 
+
+
+    // * Endpoint per invio dati GPS, con idBus dinamico.
+    std::string BASE_URL = "http://localhost:8080/api/bus/" + std::to_string(idBus) + "/posizione"; 
 
 
     // ! In questo caso ci sono due modalità di creazione del percorso: 
@@ -72,52 +76,92 @@ int main() {
     // ? *  Per far seguire la mappa devi prenderti un file da Google Maps, molto complesso ma che proveremo a fare.
 
    
-    // * Punto 2 : accediamo al file per leggere le coordinate GPS che in questo caso legge ogni 5 sec.
-    std::ifstream file("data/percorsoPMaRebibbia.txt");
-    if (!file.is_open()) {
+    // * Punto 2 : richiamiamo la classe route per leggere dal file le coordinate GPS che in questo caso legge ogni 5 sec.
+    
+    route percorso;
+    if (!percorso.caricaPercorso("data/percorsoPMaRebibbia.txt")) {
         std::cerr << "ATTENZIONE ! Errore non è possibile trovare data/percorsoPMaRebibbia.txt!" << std::endl;
         return 1;
     }
 
+    // * Ciclo per ogni punto del percorso, con sleep di 5 secondi per simulare l'invio dei dati GPS in tempo reale.
+    for (size_t i = 0; i < percorso.totalePunti(); ++i) {
 
-    //Creiamo una variabile riga e ciclo while, dato che dovrà leggere ogni singola riga del file.
-    std::string riga;
-
-    while (std::getline(file, riga)) {
-        std::stringstream ss(riga);
-        std::string s_lat, s_lon;
+        // ? otteniamo le coordinate del percorso, lo stato (CAPOLINEA o TRAGITTO) e una velocità randomica tra 25 e 40 km/h per simulare il bus in movimento.
+        coordinate c = percorso.getPunto(i);
+        std::string stato = percorso.determinaStato(i);
+        int velocita = (stato == "CAPOLINEA") ? 0 : 25 + (std::rand() % 15);
 
 
-        //Parsing della riga del file 'percorsoPMaRebibbia.txt' per estarre lat e lon, dato che sono dati separati dalla ','
-        if (std::getline(ss, s_lat, ',') && std::getline(ss, s_lon)) {
-            try {
-                double lat = std::stod(s_lat);
-                double lon = std::stod(s_lon);
+                    // *Formato generato by AI per avere un timestamp leggibile come LocalDateTime.
+                    auto ora = std::chrono::system_clock::now();
+                    std::time_t ora_c = std::chrono::system_clock::to_time_t(ora);
+                    char buffer[20];
+                    std::strftime(buffer, sizeof(buffer), "%Y-%m-%dT%H:%M:%S", std::localtime(&ora_c));
+                
 
+                
                 json pacchetto;
-
-
-                //Creazione del pacchetto JSON
-                pacchetto["idBus"] ={{"idBus",idBus}}; // *Relazione 1..1, non idLog ma idBus 
-                pacchetto["latitudine"] = lat;
-                pacchetto["longitudine"] = lon;
-                pacchetto["velocitaMezzo"] =  0.0; //* Associamo 0.0 km di valore default, per il bus in caso non venga specificato. 
-                pacchetto["statoMezzo"] = "CAPOLINEA"; //* Associamo "CAPOLINEA" come valore default, per il bus in caso non venga specificato. 
-
+                pacchetto["latitudine"] = c.lat;
+                pacchetto["longitudine"] = c.lon;
+                pacchetto["velocitaMezzo"] =  25 + (std::rand() % 15); //* Associamo 0 km di valore default, per il bus in caso non venga specificato. 
+                pacchetto["stato"] = stato; //* Stato del bus, stato dinamico gestito da route.hpp.
+                pacchetto["received"] = std::string(buffer); //* Timestamp di ricezione del pacchetto, convertito in formato leggibile.  
+                /*cpr::Verbose{true};*/  // *1 Per vedere in tempo reale la richiesta HTTP inviata al backend, con header, body e risposta. 
+               
                 //DEBUG: Verifica funzionamento Simulazione GPS.
-                std::cout << "[Tempo Reale] Posizione Matricola Mezzo: '" << idBus << "' -> " << lat << ", " << lon << std::endl;
+                std::cout << "[Tempo Reale] Posizione Matricola Mezzo: '" << idBus << "' -> " << c.lat << ", " << c.lon << std::endl;
+
+                
+                // *2 Invio dati al backend JAVA tramite PUT, nel formato richiesto dalla controller 
+        
+                
+                // * Dati NO FORMATO JSON 
+                /*
+                           cpr::Response r = cpr::Put
+                                  (cpr::Url{BASE_URL}, 
+                                   cpr::Header{{"Content-Type", "application/json"}},
+                                   cpr::Body{pacchetto.dump()});
+                
+                */
 
 
-                //TODO : 1. Invio dei dati al backend JAVA tramite POST HTTP, con l'utilizzo della libreria CPR.
+    
+                
+                        std::string json_invio = pacchetto.dump();
 
+                        
+                        std::cout << "\n>>> [HTTP PUT] Invio a: " << BASE_URL << std::endl;
+                        std::cout << ">>> [BODY]: " << json_invio << std::endl;
+
+                        cpr::Response r = cpr::Put(
+                            cpr::Url{BASE_URL}, 
+                            cpr::Header{{"Content-Type", "application/json"}},
+                            cpr::Body{json_invio}
+                        );
+
+                       
+                        std::cout << "<<< [HTTP STATUS]: " << r.status_code << std::endl;
+                        std::cout << "<<< [SERVER DATA]: " << r.text << "\n" << std::endl;
+                   
+                
+                
+                
+                
+                // ? Gestione risposte HTTP da parte della CONTROLLER nel server BACKEND.
+
+                if (r.status_code == 200 || r.status_code == 201) {
+                    std::cout << "  >> [SUCCESSO] Il Bus " << idBus << " è stato aggiornato correttamente!" << std::endl;
+                } else {
+
+                    // Se r.status_code è 0, il server è spento.
+                    std::cerr << "  >> [ERRORE] Status: " << r.status_code << " | Msg: " << r.text << std::endl;
+                }
 
                 //Timing '.sleep()',  passato da 3 secondi a 5 secondi per essere un pò più realistici.
                 std::this_thread::sleep_for(std::chrono::seconds(5));
 
-            } catch (const std::exception& e) {
-                std::cerr << "ATTENZIONE ! Errore nel formato dati riga: " << riga << std::endl;
-            }
-        }
+          
     }
 
     std::cout << "\n\nBUS Arrivato ad : ROMA | Rebibbia (MB)\n\n--- Programma Terminato ---" << std::endl;

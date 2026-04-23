@@ -1,10 +1,10 @@
 _deps/cpr-build/cpr/CMakeFiles/cpr.dir/cprtypes.cpp.o: \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/cpr/cprtypes.cpp \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/cpr/cprtypes.cpp \
  /usr/include/stdc-predef.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/cprtypes.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/curl.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/curlver.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/system.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/cprtypes.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/curl.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/curlver.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/system.h \
  /usr/include/x86_64-linux-gnu/sys/types.h /usr/include/features.h \
  /usr/include/features-time64.h \
  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
@@ -86,14 +86,14 @@ _deps/cpr-build/cpr/CMakeFiles/cpr.dir/cprtypes.cpp.o: \
  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
  /usr/include/x86_64-linux-gnu/sys/time.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/easy.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/multi.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/curl.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/urlapi.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/options.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/header.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/websockets.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/system.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/easy.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/multi.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/curl.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/urlapi.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/options.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/header.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/websockets.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/system.h \
  /usr/include/c++/11/initializer_list \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \

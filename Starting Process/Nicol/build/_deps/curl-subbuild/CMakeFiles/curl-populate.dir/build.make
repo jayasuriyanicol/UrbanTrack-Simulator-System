@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild
+CMAKE_SOURCE_DIR = "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild"
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild
+CMAKE_BINARY_DIR = "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild"
 
 # Utility rule file for curl-populate.
 
@@ -77,60 +77,60 @@ CMakeFiles/curl-populate-complete: curl-populate-prefix/src/curl-populate-stamp/
 CMakeFiles/curl-populate-complete: curl-populate-prefix/src/curl-populate-stamp/curl-populate-build
 CMakeFiles/curl-populate-complete: curl-populate-prefix/src/curl-populate-stamp/curl-populate-install
 CMakeFiles/curl-populate-complete: curl-populate-prefix/src/curl-populate-stamp/curl-populate-test
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Completed 'curl-populate'"
-	/usr/bin/cmake -E make_directory /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/CMakeFiles
-	/usr/bin/cmake -E touch /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/CMakeFiles/curl-populate-complete
-	/usr/bin/cmake -E touch /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/curl-populate-done
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Completed 'curl-populate'"
+	/usr/bin/cmake -E make_directory "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/CMakeFiles"
+	/usr/bin/cmake -E touch "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/CMakeFiles/curl-populate-complete"
+	/usr/bin/cmake -E touch "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/curl-populate-done"
 
 curl-populate-prefix/src/curl-populate-stamp/curl-populate-build: curl-populate-prefix/src/curl-populate-stamp/curl-populate-configure
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "No build step for 'curl-populate'"
-	cd /home/its/Scrivania/UrbanTrack/build/_deps/curl-build && /usr/bin/cmake -E echo_append
-	cd /home/its/Scrivania/UrbanTrack/build/_deps/curl-build && /usr/bin/cmake -E touch /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/curl-populate-build
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "No build step for 'curl-populate'"
+	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-build" && /usr/bin/cmake -E echo_append
+	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-build" && /usr/bin/cmake -E touch "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/curl-populate-build"
 
 curl-populate-prefix/src/curl-populate-stamp/curl-populate-configure: curl-populate-prefix/tmp/curl-populate-cfgcmd.txt
 curl-populate-prefix/src/curl-populate-stamp/curl-populate-configure: curl-populate-prefix/src/curl-populate-stamp/curl-populate-patch
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "No configure step for 'curl-populate'"
-	cd /home/its/Scrivania/UrbanTrack/build/_deps/curl-build && /usr/bin/cmake -E echo_append
-	cd /home/its/Scrivania/UrbanTrack/build/_deps/curl-build && /usr/bin/cmake -E touch /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/curl-populate-configure
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "No configure step for 'curl-populate'"
+	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-build" && /usr/bin/cmake -E echo_append
+	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-build" && /usr/bin/cmake -E touch "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/curl-populate-configure"
 
 curl-populate-prefix/src/curl-populate-stamp/curl-populate-download: curl-populate-prefix/src/curl-populate-stamp/curl-populate-urlinfo.txt
 curl-populate-prefix/src/curl-populate-stamp/curl-populate-download: curl-populate-prefix/src/curl-populate-stamp/curl-populate-mkdir
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Performing download step (download, verify and extract) for 'curl-populate'"
-	cd /home/its/Scrivania/UrbanTrack/build/_deps && /usr/bin/cmake -P /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/download-curl-populate.cmake
-	cd /home/its/Scrivania/UrbanTrack/build/_deps && /usr/bin/cmake -P /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/verify-curl-populate.cmake
-	cd /home/its/Scrivania/UrbanTrack/build/_deps && /usr/bin/cmake -P /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/extract-curl-populate.cmake
-	cd /home/its/Scrivania/UrbanTrack/build/_deps && /usr/bin/cmake -E touch /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/curl-populate-download
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Performing download step (download, verify and extract) for 'curl-populate'"
+	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps" && /usr/bin/cmake -P "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/download-curl-populate.cmake"
+	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps" && /usr/bin/cmake -P "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/verify-curl-populate.cmake"
+	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps" && /usr/bin/cmake -P "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/extract-curl-populate.cmake"
+	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps" && /usr/bin/cmake -E touch "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/curl-populate-download"
 
 curl-populate-prefix/src/curl-populate-stamp/curl-populate-install: curl-populate-prefix/src/curl-populate-stamp/curl-populate-build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "No install step for 'curl-populate'"
-	cd /home/its/Scrivania/UrbanTrack/build/_deps/curl-build && /usr/bin/cmake -E echo_append
-	cd /home/its/Scrivania/UrbanTrack/build/_deps/curl-build && /usr/bin/cmake -E touch /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/curl-populate-install
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "No install step for 'curl-populate'"
+	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-build" && /usr/bin/cmake -E echo_append
+	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-build" && /usr/bin/cmake -E touch "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/curl-populate-install"
 
 curl-populate-prefix/src/curl-populate-stamp/curl-populate-mkdir:
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Creating directories for 'curl-populate'"
-	/usr/bin/cmake -E make_directory /home/its/Scrivania/UrbanTrack/build/_deps/curl-src
-	/usr/bin/cmake -E make_directory /home/its/Scrivania/UrbanTrack/build/_deps/curl-build
-	/usr/bin/cmake -E make_directory /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix
-	/usr/bin/cmake -E make_directory /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/tmp
-	/usr/bin/cmake -E make_directory /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp
-	/usr/bin/cmake -E make_directory /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src
-	/usr/bin/cmake -E make_directory /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp
-	/usr/bin/cmake -E touch /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/curl-populate-mkdir
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Creating directories for 'curl-populate'"
+	/usr/bin/cmake -E make_directory "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-src"
+	/usr/bin/cmake -E make_directory "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-build"
+	/usr/bin/cmake -E make_directory "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix"
+	/usr/bin/cmake -E make_directory "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/tmp"
+	/usr/bin/cmake -E make_directory "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp"
+	/usr/bin/cmake -E make_directory "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src"
+	/usr/bin/cmake -E make_directory "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp"
+	/usr/bin/cmake -E touch "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/curl-populate-mkdir"
 
 curl-populate-prefix/src/curl-populate-stamp/curl-populate-patch: curl-populate-prefix/src/curl-populate-stamp/curl-populate-update
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "No patch step for 'curl-populate'"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "No patch step for 'curl-populate'"
 	/usr/bin/cmake -E echo_append
-	/usr/bin/cmake -E touch /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/curl-populate-patch
+	/usr/bin/cmake -E touch "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/curl-populate-patch"
 
 curl-populate-prefix/src/curl-populate-stamp/curl-populate-test: curl-populate-prefix/src/curl-populate-stamp/curl-populate-install
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "No test step for 'curl-populate'"
-	cd /home/its/Scrivania/UrbanTrack/build/_deps/curl-build && /usr/bin/cmake -E echo_append
-	cd /home/its/Scrivania/UrbanTrack/build/_deps/curl-build && /usr/bin/cmake -E touch /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/curl-populate-test
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "No test step for 'curl-populate'"
+	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-build" && /usr/bin/cmake -E echo_append
+	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-build" && /usr/bin/cmake -E touch "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/curl-populate-test"
 
 curl-populate-prefix/src/curl-populate-stamp/curl-populate-update: curl-populate-prefix/src/curl-populate-stamp/curl-populate-download
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "No update step for 'curl-populate'"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "No update step for 'curl-populate'"
 	/usr/bin/cmake -E echo_append
-	/usr/bin/cmake -E touch /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/curl-populate-update
+	/usr/bin/cmake -E touch "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-populate-stamp/curl-populate-update"
 
 curl-populate: CMakeFiles/curl-populate
 curl-populate: CMakeFiles/curl-populate-complete
@@ -154,6 +154,6 @@ CMakeFiles/curl-populate.dir/clean:
 .PHONY : CMakeFiles/curl-populate.dir/clean
 
 CMakeFiles/curl-populate.dir/depend:
-	cd /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/CMakeFiles/curl-populate.dir/DependInfo.cmake --color=$(COLOR)
+	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild" "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild" "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild" "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild" "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/CMakeFiles/curl-populate.dir/DependInfo.cmake" --color=$(COLOR)
 .PHONY : CMakeFiles/curl-populate.dir/depend
 

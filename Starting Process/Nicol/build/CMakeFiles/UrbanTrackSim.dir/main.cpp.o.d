@@ -1,6 +1,6 @@
 CMakeFiles/UrbanTrackSim.dir/main.cpp.o: \
- /home/its/Scrivania/UrbanTrack/main.cpp /usr/include/stdc-predef.h \
- /usr/include/c++/11/iostream \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/main.cpp \
+ /usr/include/stdc-predef.h /usr/include/c++/11/iostream \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \
  /usr/include/features.h /usr/include/features-time64.h \
@@ -158,14 +158,15 @@ CMakeFiles/UrbanTrackSim.dir/main.cpp.o: \
  /usr/include/c++/11/bits/stl_uninitialized.h \
  /usr/include/c++/11/bits/stl_vector.h \
  /usr/include/c++/11/bits/stl_bvector.h \
- /usr/include/c++/11/bits/vector.tcc /usr/include/c++/11/sstream \
- /usr/include/c++/11/bits/sstream.tcc /usr/include/c++/11/chrono \
- /usr/include/c++/11/ratio /usr/include/c++/11/limits \
- /usr/include/c++/11/ctime /usr/include/c++/11/bits/parse_numbers.h \
- /usr/include/c++/11/thread /usr/include/c++/11/bits/std_thread.h \
- /usr/include/c++/11/tuple /usr/include/c++/11/utility \
- /usr/include/c++/11/bits/stl_relops.h /usr/include/c++/11/array \
- /usr/include/c++/11/bits/uses_allocator.h \
+ /usr/include/c++/11/bits/vector.tcc \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/route.hpp \
+ /usr/include/c++/11/sstream /usr/include/c++/11/bits/sstream.tcc \
+ /usr/include/c++/11/chrono /usr/include/c++/11/ratio \
+ /usr/include/c++/11/limits /usr/include/c++/11/ctime \
+ /usr/include/c++/11/bits/parse_numbers.h /usr/include/c++/11/thread \
+ /usr/include/c++/11/bits/std_thread.h /usr/include/c++/11/tuple \
+ /usr/include/c++/11/utility /usr/include/c++/11/bits/stl_relops.h \
+ /usr/include/c++/11/array /usr/include/c++/11/bits/uses_allocator.h \
  /usr/include/c++/11/bits/invoke.h /usr/include/c++/11/bits/refwrap.h \
  /usr/include/c++/11/bits/unique_ptr.h \
  /usr/include/c++/11/bits/this_thread_sleep.h \
@@ -288,22 +289,22 @@ CMakeFiles/UrbanTrackSim.dir/main.cpp.o: \
  /usr/include/nlohmann/ordered_map.hpp \
  /usr/include/nlohmann/detail/macro_unscope.hpp \
  /usr/include/nlohmann/thirdparty/hedley/hedley_undef.hpp \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/cpr.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/api.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/cpr.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/api.h \
  /usr/include/c++/11/future /usr/include/c++/11/mutex \
  /usr/include/c++/11/bits/std_mutex.h \
  /usr/include/c++/11/bits/unique_lock.h \
  /usr/include/c++/11/condition_variable /usr/include/c++/11/atomic \
  /usr/include/c++/11/bits/atomic_futex.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/async.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/async_wrapper.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/response.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/cert_info.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/cookies.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/curlholder.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/curl.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/curlver.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/system.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/async.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/async_wrapper.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/response.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/cert_info.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/cookies.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/curlholder.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/curl.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/curlver.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/system.h \
  /usr/include/x86_64-linux-gnu/sys/socket.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_iovec.h \
  /usr/include/x86_64-linux-gnu/bits/socket.h \
@@ -330,67 +331,67 @@ CMakeFiles/UrbanTrackSim.dir/main.cpp.o: \
  /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
  /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
  /usr/include/x86_64-linux-gnu/sys/time.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/easy.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/multi.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/curl.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/urlapi.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/options.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/header.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/websockets.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/cprtypes.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/system.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/error.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/ssl_options.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/filesystem.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/util.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/callback.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/cprtypes.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/easy.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/multi.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/curl.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/urlapi.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/options.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/header.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/websockets.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/cprtypes.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/system.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/error.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/ssl_options.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/filesystem.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/util.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/callback.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/cprtypes.h \
  /usr/include/c++/11/optional \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/singleton.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/threadpool.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/singleton.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/threadpool.h \
  /usr/include/c++/11/list /usr/include/c++/11/bits/stl_list.h \
  /usr/include/c++/11/bits/list.tcc /usr/include/c++/11/queue \
  /usr/include/c++/11/deque /usr/include/c++/11/bits/stl_deque.h \
  /usr/include/c++/11/bits/deque.tcc /usr/include/c++/11/bits/stl_queue.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/async_wrapper.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/auth.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/bearer.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/curl-src/include/curl/curlver.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/multipart.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/buffer.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/file.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/multiperform.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/curlmultiholder.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/session.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/accept_encoding.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/async_wrapper.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/auth.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/bearer.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/curlver.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/multipart.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/buffer.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/file.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/multiperform.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/curlmultiholder.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/session.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/accept_encoding.h \
  /usr/include/c++/11/unordered_set \
  /usr/include/c++/11/bits/unordered_set.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/body.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/buffer.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/file.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/connect_timeout.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/timeout.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/http_version.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/interface.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/limit_rate.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/local_port.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/local_port_range.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/low_speed.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/parameters.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/curl_container.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/payload.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/proxies.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/proxyauth.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/range.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/redirect.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/reserve_size.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/resolve.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/body.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/buffer.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/file.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/connect_timeout.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/timeout.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/http_version.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/interface.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/limit_rate.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/local_port.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/local_port_range.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/low_speed.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/parameters.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/curl_container.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/payload.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/proxies.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/proxyauth.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/range.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/redirect.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/reserve_size.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/resolve.h \
  /usr/include/c++/11/set /usr/include/c++/11/bits/stl_set.h \
  /usr/include/c++/11/bits/stl_multiset.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/unix_socket.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/user_agent.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/verbose.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-build/cpr_generated_includes/cpr/cprver.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/interceptor.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/ssl_ctx.h \
- /home/its/Scrivania/UrbanTrack/build/_deps/cpr-src/include/cpr/status_codes.h
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/unix_socket.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/user_agent.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/verbose.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-build/cpr_generated_includes/cpr/cprver.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/interceptor.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/ssl_ctx.h \
+ /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/status_codes.h

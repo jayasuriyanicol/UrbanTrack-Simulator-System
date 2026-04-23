@@ -22,14 +22,14 @@ function(check_file_hash has_hash hash_is_good)
   set("${has_hash}" TRUE PARENT_SCOPE)
 
   message(STATUS "verifying file...
-       file='/home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz'")
+       file='/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz'")
 
-  file("SHA256" "/home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz" actual_value)
+  file("SHA256" "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz" actual_value)
 
   if(NOT "${actual_value}" STREQUAL "16c62a9c4af0f703d28bda6d7bbf37ba47055ad3414d70dec63e2e6336f2a82d")
     set("${hash_is_good}" FALSE PARENT_SCOPE)
     message(STATUS "SHA256 hash of
-    /home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz
+    /home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz
   does not match expected value
     expected: '16c62a9c4af0f703d28bda6d7bbf37ba47055ad3414d70dec63e2e6336f2a82d'
       actual: '${actual_value}'")
@@ -71,7 +71,7 @@ function(sleep_before_download attempt)
   execute_process(COMMAND "${CMAKE_COMMAND}" -E sleep "${sleep_seconds}")
 endfunction()
 
-if("/home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz" STREQUAL "")
+if("/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz" STREQUAL "")
   message(FATAL_ERROR "LOCAL can't be empty")
 endif()
 
@@ -79,32 +79,32 @@ if("https://github.com/curl/curl/releases/download/curl-8_4_0/curl-8.4.0.tar.xz"
   message(FATAL_ERROR "REMOTE can't be empty")
 endif()
 
-if(EXISTS "/home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz")
+if(EXISTS "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz")
   check_file_hash(has_hash hash_is_good)
   if(has_hash)
     if(hash_is_good)
       message(STATUS "File already exists and hash match (skip download):
-  file='/home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz'
+  file='/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz'
   SHA256='16c62a9c4af0f703d28bda6d7bbf37ba47055ad3414d70dec63e2e6336f2a82d'"
       )
       return()
     else()
       message(STATUS "File already exists but hash mismatch. Removing...")
-      file(REMOVE "/home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz")
+      file(REMOVE "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz")
     endif()
   else()
     message(STATUS "File already exists but no hash specified (use URL_HASH):
-  file='/home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz'
+  file='/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz'
 Old file will be removed and new file downloaded from URL."
     )
-    file(REMOVE "/home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz")
+    file(REMOVE "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz")
   endif()
 endif()
 
 set(retry_number 5)
 
 message(STATUS "Downloading...
-   dst='/home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz'
+   dst='/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz'
    timeout='none'
    inactivity timeout='none'"
 )
@@ -126,7 +126,7 @@ foreach(i RANGE ${retry_number})
 
       file(
         DOWNLOAD
-        "${url}" "/home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz"
+        "${url}" "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz"
         SHOW_PROGRESS
         # no TIMEOUT
         # no INACTIVITY_TIMEOUT
@@ -143,7 +143,7 @@ foreach(i RANGE ${retry_number})
         check_file_hash(has_hash hash_is_good)
         if(has_hash AND NOT hash_is_good)
           message(STATUS "Hash mismatch, removing...")
-          file(REMOVE "/home/its/Scrivania/UrbanTrack/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz")
+          file(REMOVE "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz")
         else()
           message(STATUS "Downloading... done")
           return()

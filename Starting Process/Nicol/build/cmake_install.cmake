@@ -1,4 +1,4 @@
-# Install script for directory: /home/its/Scrivania/UrbanTrack
+# Install script for directory: /home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -44,7 +44,7 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for each subdirectory.
-  include("/home/its/Scrivania/UrbanTrack/build/_deps/cpr-build/cmake_install.cmake")
+  include("/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/cpr-build/cmake_install.cmake")
 
 endif()
 
@@ -56,5 +56,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/home/its/Scrivania/UrbanTrack/build/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
