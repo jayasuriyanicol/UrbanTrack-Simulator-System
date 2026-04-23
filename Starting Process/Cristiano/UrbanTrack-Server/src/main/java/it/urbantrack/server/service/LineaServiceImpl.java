@@ -1,0 +1,65 @@
+package it.urbantrack.server.service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import it.urbantrack.server.domain.IntGZ;
+import it.urbantrack.server.dto.LineaDTO;
+import it.urbantrack.server.dto.RegistraLineaDTO;
+import it.urbantrack.server.entity.Fermata;
+import it.urbantrack.server.entity.Linea;
+import it.urbantrack.server.entity.PercorsoLinea;
+import it.urbantrack.server.repository.LineaRepository;
+import it.urbantrack.server.utility.EntityFinder;
+import it.urbantrack.server.utility.mapper.LineaMapper;
+import jakarta.transaction.Transactional;
+
+@Service
+@Transactional
+public class LineaServiceImpl implements LineaService {
+	@Autowired
+	LineaRepository repoLinea;
+
+	@Autowired
+	EntityFinder find;
+
+	@Autowired
+	LineaMapper mapper;
+
+	@Override
+	public LineaDTO registraLinea(RegistraLineaDTO nuovaLinea) {
+		Linea toSave = new Linea(null, nuovaLinea.getCodiceLinea(), new ArrayList<PercorsoLinea>());
+
+		List<Integer> ids = nuovaLinea.getIdFermate();
+
+		for (Integer i = 0; i < ids.size(); i++) {
+			Fermata fermataLinea = find.fermataOrThrow(ids.get(i));
+
+			PercorsoLinea tappa = new PercorsoLinea();
+			tappa.setLinea(toSave);
+			tappa.setFermata(fermataLinea);
+			tappa.setOrdine(new IntGZ(i + 1));
+
+			toSave.getPercorso().add(tappa);
+		}
+
+		Linea saved = repoLinea.save(toSave);
+		return mapper.toDTO(saved);
+	}
+
+	@Override
+	public LineaDTO eliminaLinea(Integer idLinea) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public LineaDTO cercaLinea(Integer idLinea) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+		
+}

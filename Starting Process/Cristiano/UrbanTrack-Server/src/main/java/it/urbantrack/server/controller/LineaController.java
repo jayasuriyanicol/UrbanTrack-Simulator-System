@@ -1,0 +1,24 @@
+package it.urbantrack.server.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import it.urbantrack.server.dto.LineaDTO;
+import it.urbantrack.server.dto.RegistraLineaDTO;
+import it.urbantrack.server.service.LineaService;
+
+@RestController
+@RequestMapping(path = "/api/linee")
+public class LineaController {
+	private static final String json = "application/json";
+
+	@Autowired
+	private LineaService lineaService;
+
+	@PostMapping(consumes = json, produces = json)
+	@ResponseStatus(HttpStatus.CREATED)
+	public LineaDTO registraLinea(@RequestBody RegistraLineaDTO nuovaLinea) {
+		return lineaService.registraLinea(nuovaLinea);
+	}
+}
