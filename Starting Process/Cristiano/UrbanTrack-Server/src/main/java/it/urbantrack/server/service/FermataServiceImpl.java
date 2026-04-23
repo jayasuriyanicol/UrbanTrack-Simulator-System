@@ -1,14 +1,17 @@
 package it.urbantrack.server.service;
 
 import java.util.Collection;
+import java.util.Locale;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Service;
 
 import it.urbantrack.server.dto.FermataDTO;
 import it.urbantrack.server.dto.RegistraFermataDTO;
 import it.urbantrack.server.entity.Comune;
 import it.urbantrack.server.entity.Fermata;
+import it.urbantrack.server.exception.ConflictException;
 import it.urbantrack.server.repository.FermataRepository;
 import it.urbantrack.server.utility.EntityFinder;
 import it.urbantrack.server.utility.mapper.FermataMapper;
@@ -26,6 +29,9 @@ public class FermataServiceImpl implements FermataService {
 	@Autowired
 	FermataMapper mapper;
 
+	@Autowired
+	MessageSource messageSource;
+
 	@Override
 	public FermataDTO registraFermata(RegistraFermataDTO fermataDaRegistrare) {
 		Comune comuneTrovato = find.comuneOrThrow(fermataDaRegistrare.getComuneAppartenenza());
@@ -41,8 +47,16 @@ public class FermataServiceImpl implements FermataService {
 
 	@Override
 	public FermataDTO eliminaFermata(Integer idFermata) {
-		// TODO Eliminazione...
-		return null;
+		Fermata found = find.fermataOrThrow(idFermata);
+
+		if (found.getLineePercorrenti().size() > 0)
+			throw new ConflictException(messageSource.getMessage("error.fermata.cannot_be_deleted",
+					new Object[] { found.getNomeFermata() }, Locale.ITALIAN));
+
+		FermataDTO deleted = mapper.toDTO(found);
+		repoFermata.deleteById(idFermata);
+
+		return deleted;
 	}
 
 	@Override
@@ -57,7 +71,8 @@ public class FermataServiceImpl implements FermataService {
 
 	@Override
 	public Collection<FermataDTO> tutteLeFermateDelComune(String nomeComune) {
-		return tutteLeFermate().stream().filter((fermata) -> (fermata.getComuneAppartenenza().equals(nomeComune))).toList();
+		return tutteLeFermate().stream().filter((fermata) -> (fermata.getComuneAppartenenza().equals(nomeComune)))
+				.toList();
 	}
 
 }
