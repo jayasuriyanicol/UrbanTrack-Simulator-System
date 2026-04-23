@@ -8,9 +8,9 @@ import it.urbantrack.server.dto.RegistraFermataDTO;
 public interface FermataService {
 	public FermataDTO registraFermata(RegistraFermataDTO fermataDaRegistrare);
 
-	public FermataDTO eliminaFermata(String nomeComune, Integer idFermata);
+	public FermataDTO eliminaFermata(Integer idFermata);
 
-	public FermataDTO cercaFermata(String nomeComune, Integer idFermata);
+	public FermataDTO cercaFermata(Integer idFermata);
 
 	public Collection<FermataDTO> tutteLeFermate();
 
