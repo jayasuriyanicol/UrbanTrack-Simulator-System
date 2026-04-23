@@ -11,8 +11,10 @@ import it.urbantrack.server.entity.*;
 @Mapper
 public interface AnagraficaBusMapper {
 	@Mapping(target = "idBus", ignore = true)
+	@Mapping(target = "posizioneLogger", ignore = true)
 	AnagraficaBus toEntity(RegistraBusDTO dto);
 
+	@Mapping(target = "posizioneLogger", ignore = true)
 	AnagraficaBus toEntity(AnagraficaBusDTO dto);
 
 	Collection<AnagraficaBus> toEntity(Collection<AnagraficaBusDTO> dtos);

@@ -29,4 +29,9 @@ public class AnagraficaBus {
 	@JoinColumn(name = "depositoAppartenenza")
 	@org.hibernate.annotations.OnDelete(action = org.hibernate.annotations.OnDeleteAction.CASCADE)
 	private Deposito depositoAppartenenza;
+
+	@OneToOne(mappedBy = "bus", cascade = CascadeType.REMOVE, orphanRemoval = true)
+	@ToString.Exclude
+	@EqualsAndHashCode.Exclude
+	private PosizioneBusLogger posizioneLogger;
 }
