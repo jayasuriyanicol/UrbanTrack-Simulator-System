@@ -21,4 +21,7 @@ public class Fermata {
 
 	@OneToMany(mappedBy = "idFermata")
 	private List<PercorsoLinea> lineePercorrenti;
+
+	@ManyToOne
+	private Comune comuneAppartenenza;
 }
