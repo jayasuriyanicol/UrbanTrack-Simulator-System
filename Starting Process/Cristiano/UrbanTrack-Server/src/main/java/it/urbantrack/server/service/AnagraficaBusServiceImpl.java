@@ -9,7 +9,6 @@ import org.springframework.stereotype.Service;
 
 import it.urbantrack.server.dto.*;
 import it.urbantrack.server.entity.AnagraficaBus;
-import it.urbantrack.server.entity.PosizioneBusLogger;
 import it.urbantrack.server.exception.ConflictException;
 import it.urbantrack.server.repository.AnagraficaBusRepository;
 import it.urbantrack.server.utility.EntityFinder;
@@ -41,11 +40,6 @@ public class AnagraficaBusServiceImpl implements AnagraficaBusService {
 					new Object[] { nuovoBus.getTarga() }, Locale.ITALIAN));
 
 		AnagraficaBus saved = repoBus.save(mapper.toEntity(nuovoBus));
-
-		PosizioneBusLogger posizioneIniziale = PosizioneBusLogger.createDefault(saved);
-
-		saved.setPosizioneLogger(posizioneIniziale);
-
 
 		return mapper.toDTO(saved);
 	}

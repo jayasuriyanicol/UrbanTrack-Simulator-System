@@ -2,8 +2,7 @@ package it.urbantrack.server.utility.mapper;
 
 import java.util.Collection;
 
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
+import org.mapstruct.*;
 
 import it.urbantrack.server.dto.*;
 import it.urbantrack.server.entity.*;
@@ -25,4 +24,10 @@ public interface AnagraficaBusMapper {
 
 	@Mapping(target = "stato", source = "bus.stato")
 	DettagliBusDTO toDettagliDTO(AnagraficaBus bus, PosizioneBusLogger posizione);
+
+	@AfterMapping
+	default void creaLoggerDefault(RegistraBusDTO dto, @MappingTarget AnagraficaBus busCollegato) {
+	    PosizioneBusLogger loggerIniziale = PosizioneBusLogger.createDefault(busCollegato);
+	    busCollegato.setPosizioneLogger(loggerIniziale);
+	}
 }
