@@ -11,4 +11,6 @@ import lombok.*;
 @EqualsAndHashCode(callSuper = true)
 public class ComuneDTO extends ComuneNomeDTO {
 	private List<DepositoNomeDTO> depositi;
+
+	private List<FermataDTO> fermate;
 }
