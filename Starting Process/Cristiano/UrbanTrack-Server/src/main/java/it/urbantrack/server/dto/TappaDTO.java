@@ -1,11 +1,12 @@
 package it.urbantrack.server.dto;
 
+import it.urbantrack.server.domain.IntGZ;
 import lombok.*;
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 public class TappaDTO {
-	private Integer ordine;
+	private IntGZ ordine;
 	private FermataDTO fermata;
 }
