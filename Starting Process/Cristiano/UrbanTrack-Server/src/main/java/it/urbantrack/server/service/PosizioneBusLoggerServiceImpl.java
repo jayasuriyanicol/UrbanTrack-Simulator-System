@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import it.urbantrack.server.dto.PosizioneBusLoggerDTO;
+import it.urbantrack.server.dto.PosizioneDTO;
 import it.urbantrack.server.entity.PosizioneBusLogger;
 import it.urbantrack.server.repository.PosizioneBusLoggerRepository;
 import it.urbantrack.server.utility.EntityFinder;
@@ -37,20 +38,22 @@ public class PosizioneBusLoggerServiceImpl implements PosizioneBusLoggerService 
 	}
 
 	@Override
-	public PosizioneBusLoggerDTO aggiornaPosizione(Integer idBus, Double latitudine, Double longitudine) {
-		// TODO Auto-generated method stub
-		return null;
+	public PosizioneBusLoggerDTO aggiornaPosizione(Integer idBus, PosizioneDTO nuovaPosizione) {
+		PosizioneBusLogger trovata = find.posizioneOrThrow(idBus);
+
+		trovata.setLatitudine(nuovaPosizione.getLatitudine());
+		trovata.setLongitudine(nuovaPosizione.getLongitudine());
+
+		return mapper.toDTO(trovata);
 	}
 
 	@Override
 	public PosizioneBusLoggerDTO cercaPosizioneAttuale(Integer idBus) {
-		// TODO Auto-generated method stub
-		return null;
+		return mapper.toDTO(find.posizioneOrThrow(idBus));
 	}
 
 	@Override
 	public Collection<PosizioneBusLoggerDTO> cercaTutteLePosizioni() {
-		// TODO Auto-generated method stub
-		return null;
+		return mapper.toDTO(repoLogger.findAll());
 	}
 }
