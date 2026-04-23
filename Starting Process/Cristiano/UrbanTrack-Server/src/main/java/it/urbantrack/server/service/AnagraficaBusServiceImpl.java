@@ -12,7 +12,6 @@ import it.urbantrack.server.entity.AnagraficaBus;
 import it.urbantrack.server.entity.PosizioneBusLogger;
 import it.urbantrack.server.exception.ConflictException;
 import it.urbantrack.server.repository.AnagraficaBusRepository;
-import it.urbantrack.server.repository.PosizioneBusLoggerRepository;
 import it.urbantrack.server.utility.EntityFinder;
 import it.urbantrack.server.utility.mapper.AnagraficaBusMapper;
 import jakarta.transaction.Transactional;
