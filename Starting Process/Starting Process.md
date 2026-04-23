@@ -217,15 +217,15 @@ Simulatore del sistema (livello basso):
     "longitudine": 12.7592,
     "received": "2026-03-08T19:15:30Z",
     "velocitaMezzo": 54.5,
-    "statoMezzo": "TRAGITTO"
+    "statoServizio": "TRAGITTO"
   },
   {
     "idBus": 2,
-    "lat": 41.1233,
-    "lon": 10.202,
+    "latitudine": 41.1233,
+    "longitudine": 10.202,
     "received": "2026-03-12T16:49:22Z",
     "velocitaMezzo": 0.0,
-    "statoMezzo": "CAPOLINEA"
+    "statoServizio": "CAPOLINEA"
   }
 ]
 ```
