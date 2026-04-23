@@ -10,6 +10,8 @@ import org.springframework.stereotype.Service;
 
 import it.urbantrack.server.domain.Latitudine;
 import it.urbantrack.server.domain.Longitudine;
+import it.urbantrack.server.domain.RealGEZ;
+import it.urbantrack.server.domain.StatoServizio;
 import it.urbantrack.server.dto.*;
 import it.urbantrack.server.entity.AnagraficaBus;
 import it.urbantrack.server.entity.PosizioneBusLogger;
@@ -52,6 +54,8 @@ public class AnagraficaBusServiceImpl implements AnagraficaBusService {
 		PosizioneBusLogger posizioneIniziale = new PosizioneBusLogger();
 		posizioneIniziale.setBus(saved);
 		posizioneIniziale.setLatitudine(new Latitudine(0.0));
+		posizioneIniziale.setVelocitaMezzo(new RealGEZ(0.0));
+		posizioneIniziale.setStato(StatoServizio.FUORI_SERVIZIO);
 		posizioneIniziale.setLongitudine(new Longitudine(0.0));
 		posizioneIniziale.setReceived(LocalDateTime.now());
 
