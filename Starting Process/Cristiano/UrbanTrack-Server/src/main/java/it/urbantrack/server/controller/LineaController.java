@@ -21,4 +21,9 @@ public class LineaController {
 	public LineaDTO registraLinea(@RequestBody RegistraLineaDTO nuovaLinea) {
 		return lineaService.registraLinea(nuovaLinea);
 	}
+
+	@GetMapping(path = "/{idLinea}", produces = json)
+	public LineaDTO cercaLinea(@PathVariable Integer idLinea) {
+		return lineaService.cercaLinea(idLinea);
+	}
 }

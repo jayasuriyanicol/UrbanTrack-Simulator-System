@@ -58,8 +58,7 @@ public class LineaServiceImpl implements LineaService {
 
 	@Override
 	public LineaDTO cercaLinea(Integer idLinea) {
-		// TODO Auto-generated method stub
-		return null;
+		return mapper.toDTO(find.lineaOrThrow(idLinea));
 	}
 		
 }
