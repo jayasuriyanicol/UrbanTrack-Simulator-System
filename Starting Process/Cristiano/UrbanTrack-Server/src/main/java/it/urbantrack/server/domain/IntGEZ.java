@@ -12,7 +12,7 @@ import it.urbantrack.server.exception.DomainValidationException;
  * 0.
  * </p>
  * 
- * @throws IllegalArgumentException se il valore è nullo o < 0
+ * @throws DomainValidationException se il valore è nullo o < 0
  **/
 
 public record IntGEZ(Integer value) {

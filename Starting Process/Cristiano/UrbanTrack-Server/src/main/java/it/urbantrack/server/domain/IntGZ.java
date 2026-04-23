@@ -8,7 +8,7 @@ import it.urbantrack.server.exception.DomainValidationException;
 /**
  * Intero strettamente maggiore di 0
  * <p>Tipo di dato usato per tipi interi che hanno un dominio maggiore di 0.</p>
- * @throws IllegalArgumentException se il valore è nullo o <=  0
+ * @throws DomainValidationException se il valore è nullo o <=  0
 	**/
 
 public record IntGZ(Integer value) {

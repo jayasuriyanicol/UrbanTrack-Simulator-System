@@ -11,7 +11,7 @@ import it.urbantrack.server.exception.DomainValidationException;
  * Valida che il valore sia compreso nell'intervallo tra -180.0 e 180.0.
  * </p>
  * @param value Il valore decimale della latitudine
- * @throws IllegalArgumentException se il valore è nullo o fuori dal range [-180, 180]
+ * @throws DomainValidationException se il valore è nullo o fuori dal range [-180, 180]
  */
 public record Longitudine(Double value) {
 	@JsonCreator

@@ -12,7 +12,7 @@ import it.urbantrack.server.exception.DomainValidationException;
  * Esempio valido: "9085", "1234".
  * </p>
  * @param value La stringa di 4 cifre che identifica il bus
- * @throws IllegalArgumentException se il valore è nullo o non ha 4 cifre-
+ * @throws DomainValidationException se il valore è nullo o non ha 4 cifre-
  */
 public record IdentificatoreAziendale(String value) {
 	@JsonCreator
