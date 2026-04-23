@@ -1,9 +1,12 @@
 package it.urbantrack.server.controller;
 
+import java.util.Collection;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import it.urbantrack.server.dto.PosizioneBusLoggerDTO;
+import it.urbantrack.server.dto.PosizioneDTO;
 import it.urbantrack.server.service.PosizioneBusLoggerService;
 
 @RestController
@@ -15,7 +18,22 @@ public class PosizioneBusLoggerController {
 	PosizioneBusLoggerService posizioneService;
 
 	@PutMapping(path = "{idBus}/posizione", consumes = json, produces = json)
-	public PosizioneBusLoggerDTO aggiornaPosizione(@PathVariable Integer idBus, @RequestBody PosizioneBusLoggerDTO nuovaPosizione) {
-		return posizioneService.aggiornaLogger(idBus, nuovaPosizione);
+	public PosizioneBusLoggerDTO aggiornaLogger(@PathVariable Integer idBus, @RequestBody PosizioneBusLoggerDTO nuovoLogger) {
+		return posizioneService.aggiornaLogger(idBus, nuovoLogger);
+	}
+
+	@PatchMapping(path = "{idBus}/posizione", produces = json)
+	public PosizioneBusLoggerDTO aggiornaPosizione(@PathVariable Integer idBus, @RequestBody PosizioneDTO nuovaPosizione) {
+		return posizioneService.aggiornaPosizione(idBus, nuovaPosizione);
+	}
+
+	@GetMapping(path = "{idBus}/posizione", produces = json)
+	public PosizioneBusLoggerDTO cercaPosizione(@PathVariable Integer idBus) {
+		return posizioneService.cercaPosizioneAttuale(idBus);
+	}
+
+	@GetMapping(path = "/posizioni", produces = json)
+	public Collection<PosizioneBusLoggerDTO> cercaTutteLePosizioni() {
+		return posizioneService.cercaTutteLePosizioni();
 	}
 }
