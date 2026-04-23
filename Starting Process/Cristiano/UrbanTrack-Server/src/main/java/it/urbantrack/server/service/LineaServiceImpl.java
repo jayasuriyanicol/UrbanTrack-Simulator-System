@@ -53,8 +53,11 @@ public class LineaServiceImpl implements LineaService {
 
 	@Override
 	public LineaDTO eliminaLinea(Integer idLinea) {
-		// TODO Auto-generated method stub
-		return null;
+		LineaDTO found = mapper.toDTO(find.lineaOrThrow(idLinea));
+
+		repoLinea.deleteById(idLinea);
+
+		return found;
 	}
 
 	@Override
