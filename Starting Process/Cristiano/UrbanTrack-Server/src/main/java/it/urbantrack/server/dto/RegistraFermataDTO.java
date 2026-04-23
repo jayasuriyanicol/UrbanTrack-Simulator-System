@@ -11,5 +11,5 @@ public class RegistraFermataDTO {
 	private String nomeFermata;
 	private Latitudine latitudine;
 	private Longitudine longitudine;
-	private ComuneNomeDTO comuneAppartenenza;
+	private String comuneAppartenenza;
 }
