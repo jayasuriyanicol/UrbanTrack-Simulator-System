@@ -16,15 +16,7 @@ public class Linea {
 
 	private String codiceLinea;
 
-	@ManyToOne
-	@JoinColumn(name = "partenza")
-	private Fermata partenza;
-
 	@OneToMany(mappedBy = "idLinea", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("ordine ASC")
 	private List<PercorsoLinea> percorsoTappe;
-
-	@ManyToOne
-	@JoinColumn(name = "arrivo")
-	private Fermata arrivo;
 }
