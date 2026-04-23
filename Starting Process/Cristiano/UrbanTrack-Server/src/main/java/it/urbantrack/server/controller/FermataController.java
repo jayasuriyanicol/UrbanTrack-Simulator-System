@@ -1,5 +1,7 @@
 package it.urbantrack.server.controller;
 
+import java.util.Collection;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -20,5 +22,18 @@ public class FermataController {
 	@ResponseStatus(HttpStatus.CREATED)
 	public FermataDTO registraFermata(@RequestBody RegistraFermataDTO nuovaFermata) {
 		return fermataService.registraFermata(nuovaFermata);
+	}
+
+	@GetMapping(produces = json)
+	public Collection<FermataDTO> getFermate(@RequestParam(required = false) String comune) {
+		if (comune != null)
+			return fermataService.tutteLeFermateDelComune(comune);
+
+		return fermataService.tutteLeFermate();
+	}
+
+	@GetMapping(path = "/{idFermata}", produces = json)
+	public FermataDTO cercaFermata(@PathVariable Integer idFermata) {
+		return fermataService.cercaFermata(idFermata);
 	}
 }

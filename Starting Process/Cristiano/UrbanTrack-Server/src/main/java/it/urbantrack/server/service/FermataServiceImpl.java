@@ -41,26 +41,23 @@ public class FermataServiceImpl implements FermataService {
 
 	@Override
 	public FermataDTO eliminaFermata(Integer idFermata) {
-		// TODO Auto-generated method stub
+		// TODO Eliminazione...
 		return null;
 	}
 
 	@Override
 	public FermataDTO cercaFermata(Integer idFermata) {
-		// TODO Auto-generated method stub
-		return null;
+		return mapper.toDTO(find.fermataOrThrow(idFermata));
 	}
 
 	@Override
 	public Collection<FermataDTO> tutteLeFermate() {
-		// TODO Auto-generated method stub
-		return null;
+		return mapper.toDTO(repoFermata.findAll());
 	}
 
 	@Override
 	public Collection<FermataDTO> tutteLeFermateDelComune(String nomeComune) {
-		// TODO Auto-generated method stub
-		return null;
+		return tutteLeFermate().stream().filter((fermata) -> (fermata.getComuneAppartenenza().equals(nomeComune))).toList();
 	}
 
 }
