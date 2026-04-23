@@ -10,6 +10,7 @@ public interface ComuneMapper {
 	ComuneDTO toDTO(Comune comune);
 
 	@Mapping(target = "depositi", ignore = true)
+	@Mapping(target = "fermate", ignore = true)
 	Comune toEntity(ComuneNomeDTO comune);
 
 	Comune toEntity(ComuneDTO comune);
