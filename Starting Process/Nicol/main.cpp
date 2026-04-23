@@ -158,8 +158,9 @@ int main() {
                     std::cerr << "  >> [ERRORE] Status: " << r.status_code << " | Msg: " << r.text << std::endl;
                 }
 
-                //Timing '.sleep()',  passato da 3 secondi a 5 secondi per essere un pò più realistici.
-                std::this_thread::sleep_for(std::chrono::seconds(5));
+                // ? Timing '.sleep()',  passato da 3 secondi a 5 secondi per essere un pò più realistici.
+                // ? Impostiamo 30 secondi di default come simulazione reale.
+                std::this_thread::sleep_for(std::chrono::seconds(30));
 
           
     }
