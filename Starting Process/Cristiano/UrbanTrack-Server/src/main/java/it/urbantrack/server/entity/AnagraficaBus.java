@@ -30,7 +30,7 @@ public class AnagraficaBus {
 	@org.hibernate.annotations.OnDelete(action = org.hibernate.annotations.OnDeleteAction.CASCADE)
 	private Deposito depositoAppartenenza;
 
-	@OneToOne(mappedBy = "bus", cascade = CascadeType.REMOVE, orphanRemoval = true)
+	@OneToOne(mappedBy = "bus", cascade = CascadeType.ALL, orphanRemoval = true)
 	@ToString.Exclude
 	@EqualsAndHashCode.Exclude
 	private PosizioneBusLogger posizioneLogger;

@@ -48,8 +48,6 @@ public class AnagraficaBusServiceImpl implements AnagraficaBusService {
 
 		PosizioneBusLogger posizioneIniziale = PosizioneBusLogger.createDefault(saved);
 
-		repoLogger.save(posizioneIniziale);
-
 		return mapper.toDTO(saved);
 	}
 
