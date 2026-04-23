@@ -8,7 +8,7 @@ import it.urbantrack.server.dto.*;
 import it.urbantrack.server.service.ComuneService;
 
 @RestController
-@RequestMapping(path = "/api/comuni/{nomeComune}")
+@RequestMapping(path = "/api/comuni/{nomeComune}/depositi")
 public class DepositoController {
 	private static final String json = "application/json";
 
