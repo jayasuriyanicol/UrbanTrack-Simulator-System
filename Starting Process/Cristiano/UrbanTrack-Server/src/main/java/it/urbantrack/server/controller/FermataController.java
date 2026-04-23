@@ -24,6 +24,11 @@ public class FermataController {
 		return fermataService.registraFermata(nuovaFermata);
 	}
 
+	@DeleteMapping(path = "/{idFermata}", produces = json)
+    public FermataDTO eliminaFermata(@PathVariable Integer idFermata) {
+        return fermataService.eliminaFermata(idFermata);
+    }
+
 	@GetMapping(produces = json)
 	public Collection<FermataDTO> getFermate(@RequestParam(required = false) String comune) {
 		if (comune != null)
