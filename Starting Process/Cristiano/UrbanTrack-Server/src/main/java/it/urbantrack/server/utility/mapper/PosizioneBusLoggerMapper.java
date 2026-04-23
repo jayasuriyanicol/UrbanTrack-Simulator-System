@@ -1,5 +1,7 @@
 package it.urbantrack.server.utility.mapper;
 
+import java.util.Collection;
+
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
@@ -14,6 +16,8 @@ public interface PosizioneBusLoggerMapper {
 	public PosizioneBusLogger toEntity(PosizioneBusLoggerDTO dto);
 
 	public PosizioneBusLoggerDTO toDTO(PosizioneBusLogger entity);
+
+	public Collection<PosizioneBusLoggerDTO> toDTO(Collection<PosizioneBusLogger> entities);
 
 	@Mapping(target = "bus", ignore = true)
 	@Mapping(target = "idLog", ignore = true)
