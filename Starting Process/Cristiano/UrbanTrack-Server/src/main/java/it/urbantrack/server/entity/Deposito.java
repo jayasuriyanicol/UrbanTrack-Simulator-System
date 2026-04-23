@@ -13,5 +13,6 @@ public class Deposito {
 
 	@ManyToOne
 	@JoinColumn(name = "comuneAppartenenza")
+	@EqualsAndHashCode.Exclude
 	private Comune comune;
 }
