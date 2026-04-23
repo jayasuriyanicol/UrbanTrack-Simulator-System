@@ -5,6 +5,7 @@ import java.util.Collection;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import it.urbantrack.server.dto.MonitoraggioBusDTO;
 import it.urbantrack.server.dto.PosizioneBusLoggerDTO;
 import it.urbantrack.server.dto.PosizioneDTO;
 import it.urbantrack.server.service.PosizioneBusLoggerService;
@@ -33,7 +34,7 @@ public class PosizioneBusLoggerController {
 	}
 
 	@GetMapping(path = "/posizioni", produces = json)
-	public Collection<PosizioneBusLoggerDTO> cercaTutteLePosizioni() {
+	public Collection<MonitoraggioBusDTO> cercaTutteLePosizioni() {
 		return posizioneService.cercaTutteLePosizioni();
 	}
 }
