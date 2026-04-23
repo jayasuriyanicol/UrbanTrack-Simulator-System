@@ -5,7 +5,7 @@ import org.mapstruct.*;
 import it.urbantrack.server.dto.*;
 import it.urbantrack.server.entity.*;
 
-@Mapper
+@Mapper(uses = FermataMapper.class)
 public interface ComuneMapper {
 	ComuneDTO toDTO(Comune comune);
 
