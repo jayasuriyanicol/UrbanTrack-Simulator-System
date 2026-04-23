@@ -27,9 +27,6 @@ public class AnagraficaBusServiceImpl implements AnagraficaBusService {
 	private AnagraficaBusRepository repoBus;
 
 	@Autowired
-	private PosizioneBusLoggerRepository repoLogger;
-
-	@Autowired
 	private AnagraficaBusMapper mapper;
 
 	@Autowired
@@ -47,6 +44,9 @@ public class AnagraficaBusServiceImpl implements AnagraficaBusService {
 		AnagraficaBus saved = repoBus.save(mapper.toEntity(nuovoBus));
 
 		PosizioneBusLogger posizioneIniziale = PosizioneBusLogger.createDefault(saved);
+
+		saved.setPosizioneLogger(posizioneIniziale);
+
 
 		return mapper.toDTO(saved);
 	}
