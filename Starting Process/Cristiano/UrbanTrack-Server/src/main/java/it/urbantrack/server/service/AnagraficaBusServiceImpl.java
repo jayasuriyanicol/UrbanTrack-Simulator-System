@@ -1,6 +1,5 @@
 package it.urbantrack.server.service;
 
-import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.Locale;
 
@@ -8,10 +7,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Service;
 
-import it.urbantrack.server.domain.Latitudine;
-import it.urbantrack.server.domain.Longitudine;
-import it.urbantrack.server.domain.RealGEZ;
-import it.urbantrack.server.domain.StatoServizio;
 import it.urbantrack.server.dto.*;
 import it.urbantrack.server.entity.AnagraficaBus;
 import it.urbantrack.server.entity.PosizioneBusLogger;
