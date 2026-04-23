@@ -67,4 +67,9 @@ public class AnagraficaBusServiceImpl implements AnagraficaBusService {
 		repoBus.deleteById(idBus);
 		return deleted;
 	}
+
+	@Override
+	public Collection<MonitoraggioBusDTO> cercaTutteLePosizioni() {
+		return mapper.toMonitoraggioDTO(repoBus.findAll());
+	}
 }

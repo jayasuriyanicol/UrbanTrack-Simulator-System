@@ -37,4 +37,9 @@ public class AnagraficaBusController {
     public AnagraficaBusDTO eliminaBus(@PathVariable Integer idBus) {
         return busService.eliminaBus(idBus);
     }
+
+    @GetMapping(path = "/posizioni", produces = json)
+	public Collection<MonitoraggioBusDTO> cercaTutteLePosizioni() {
+		return busService.cercaTutteLePosizioni();
+	}
 }
