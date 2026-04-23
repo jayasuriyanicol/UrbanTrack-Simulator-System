@@ -51,13 +51,7 @@ public class AnagraficaBusServiceImpl implements AnagraficaBusService {
 
 		AnagraficaBus saved = repoBus.save(mapper.toEntity(nuovoBus));
 
-		PosizioneBusLogger posizioneIniziale = new PosizioneBusLogger();
-		posizioneIniziale.setBus(saved);
-		posizioneIniziale.setLatitudine(new Latitudine(0.0));
-		posizioneIniziale.setVelocitaMezzo(new RealGEZ(0.0));
-		posizioneIniziale.setStato(StatoServizio.FUORI_SERVIZIO);
-		posizioneIniziale.setLongitudine(new Longitudine(0.0));
-		posizioneIniziale.setReceived(LocalDateTime.now());
+		PosizioneBusLogger posizioneIniziale = PosizioneBusLogger.createDefault(saved);
 
 		repoLogger.save(posizioneIniziale);
 

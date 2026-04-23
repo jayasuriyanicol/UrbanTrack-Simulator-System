@@ -26,4 +26,17 @@ public class PosizioneBusLogger {
 	@OneToOne
 	@JoinColumn(name = "id_bus")
 	private AnagraficaBus bus;
+
+	public static PosizioneBusLogger createDefault(AnagraficaBus busCollegato) {
+		PosizioneBusLogger loggerIniziale = new PosizioneBusLogger();
+
+		loggerIniziale.setBus(busCollegato);
+		loggerIniziale.setLatitudine(new Latitudine(0.0));
+		loggerIniziale.setVelocitaMezzo(new RealGEZ(0.0));
+		loggerIniziale.setStato(StatoServizio.FUORI_SERVIZIO);
+		loggerIniziale.setLongitudine(new Longitudine(0.0));
+		loggerIniziale.setReceived(LocalDateTime.now());
+
+		return loggerIniziale;
+	}
 }
