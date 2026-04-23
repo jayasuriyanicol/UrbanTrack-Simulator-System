@@ -1,5 +1,7 @@
 package it.urbantrack.server.controller;
 
+import java.util.Collection;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -30,5 +32,10 @@ public class LineaController {
 	@GetMapping(path = "/{idLinea}", produces = json)
 	public LineaDTO cercaLinea(@PathVariable Integer idLinea) {
 		return lineaService.cercaLinea(idLinea);
+	}
+
+	@GetMapping(produces = json)
+	public Collection<LineaDTO> tutteLeLinee() {
+		return lineaService.tutteLeLinee();
 	}
 }

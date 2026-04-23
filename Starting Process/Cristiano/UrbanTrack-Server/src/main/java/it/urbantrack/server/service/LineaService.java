@@ -1,5 +1,7 @@
 package it.urbantrack.server.service;
 
+import java.util.Collection;
+
 import org.springframework.stereotype.Service;
 
 import it.urbantrack.server.dto.LineaDTO;
@@ -14,4 +16,6 @@ public interface LineaService {
 	public LineaDTO eliminaLinea(Integer idLinea);
 
 	public LineaDTO cercaLinea(Integer idLinea);
+
+	Collection<LineaDTO> tutteLeLinee();
 }

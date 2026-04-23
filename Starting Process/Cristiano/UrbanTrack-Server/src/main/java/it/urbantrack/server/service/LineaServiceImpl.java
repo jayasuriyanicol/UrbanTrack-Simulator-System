@@ -1,6 +1,7 @@
 package it.urbantrack.server.service;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -60,5 +61,9 @@ public class LineaServiceImpl implements LineaService {
 	public LineaDTO cercaLinea(Integer idLinea) {
 		return mapper.toDTO(find.lineaOrThrow(idLinea));
 	}
-		
+
+	@Override
+	public Collection<LineaDTO> tutteLeLinee() {
+		return mapper.toDTO(repoLinea.findAll());
+	}
 }
