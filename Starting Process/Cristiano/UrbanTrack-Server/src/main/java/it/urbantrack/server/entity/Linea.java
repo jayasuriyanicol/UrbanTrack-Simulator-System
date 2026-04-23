@@ -18,5 +18,5 @@ public class Linea {
 
 	@OneToMany(mappedBy = "idLinea", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("ordine ASC")
-	private List<PercorsoLinea> percorsoTappe;
+	private List<PercorsoLinea> percorso;
 }
