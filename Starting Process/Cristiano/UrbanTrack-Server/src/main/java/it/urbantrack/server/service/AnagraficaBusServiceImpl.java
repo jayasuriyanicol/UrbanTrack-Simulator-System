@@ -32,7 +32,7 @@ public class AnagraficaBusServiceImpl implements AnagraficaBusService {
 
 	@Override
 	public AnagraficaBusDTO registraBus(RegistraBusDTO nuovoBus) {
-		find.depositoOrThrow(nuovoBus.getDepositoAppartenenza().getComune().getNomeComune(),
+		find.depositoOrThrow(nuovoBus.getDepositoAppartenenza().getComune(),
 				nuovoBus.getDepositoAppartenenza().getNomeDeposito());
 
 		if (repoBus.existsByTarga(nuovoBus.getTarga()))

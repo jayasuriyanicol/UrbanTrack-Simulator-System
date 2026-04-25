@@ -15,6 +15,22 @@ public interface ComuneMapper {
 
 	Comune toEntity(ComuneDTO comune);
 
+	default String depositoToString(Deposito deposito) {
+		if (deposito == null)
+			return null;
+		return  deposito.getNomeDeposito();
+	}
+
+	default Deposito stringToDeposito(String nomeDeposito) {
+		if (nomeDeposito == null)
+			return null;
+
+		Deposito deposito = new Deposito();
+		deposito.setNomeDeposito(nomeDeposito);
+
+		return deposito;
+	}
+
 	@AfterMapping
 	default void collegaDepositiComune(@MappingTarget Comune comune) {
 		if (comune.getDepositi() != null)

@@ -7,10 +7,10 @@ import lombok.*;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@ToString(callSuper = true)
-@EqualsAndHashCode(callSuper = true)
-public class ComuneDTO extends ComuneNomeDTO {
-	private List<DepositoNomeDTO> depositi;
+public class ComuneDTO {
+	private String nomeComune;
+
+	private List<String> depositi;
 
 	private List<FermataDTO> fermate;
 }
