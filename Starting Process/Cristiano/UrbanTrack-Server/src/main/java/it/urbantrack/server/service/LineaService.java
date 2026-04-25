@@ -1,6 +1,7 @@
 package it.urbantrack.server.service;
 
 import java.util.Collection;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 
@@ -18,4 +19,8 @@ public interface LineaService {
 	public LineaDTO cercaLinea(Integer idLinea);
 
 	Collection<LineaDTO> tutteLeLinee();
+
+	public LineaDTO aggiungiFermataAllaFine(Integer idLinea, Integer idFermataDaAggiungere);
+
+	public  LineaDTO cambiaPercorsoFermate(Integer idLinea, List<Integer> idFermate);
 }

@@ -1,6 +1,7 @@
 package it.urbantrack.server.controller;
 
 import java.util.Collection;
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -37,5 +38,16 @@ public class LineaController {
 	@GetMapping(produces = json)
 	public Collection<LineaDTO> tutteLeLinee() {
 		return lineaService.tutteLeLinee();
+	}
+
+	@PostMapping(path = "/{idLinea}/fermate/{idFermata}", produces = json)
+	@ResponseStatus(HttpStatus.CREATED)
+	public LineaDTO aggiungiFermata(@PathVariable Integer idLinea, @PathVariable Integer idFermata) {
+		return lineaService.aggiungiFermataAllaFine(idLinea, idFermata);
+	}
+
+	@PutMapping(path = "/{idLinea}/fermate", consumes = json, produces = json)
+	public LineaDTO cambiaPercorsoFermate(@PathVariable Integer idLinea, @RequestBody List<Integer> idsFermate) {
+		return lineaService.cambiaPercorsoFermate(idLinea, idsFermate);
 	}
 }

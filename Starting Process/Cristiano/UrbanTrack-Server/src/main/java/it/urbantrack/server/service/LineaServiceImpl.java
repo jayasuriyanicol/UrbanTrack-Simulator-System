@@ -69,4 +69,41 @@ public class LineaServiceImpl implements LineaService {
 	public Collection<LineaDTO> tutteLeLinee() {
 		return mapper.toDTO(repoLinea.findAll());
 	}
+
+	@Override
+	public LineaDTO aggiungiFermataAllaFine(Integer idLinea, Integer idFermataDaAggiungere) {
+		Linea foundLinea = find.lineaOrThrow(idLinea);
+		Fermata nuovaFermataLinea = find.fermataOrThrow(idFermataDaAggiungere);
+
+		PercorsoLinea tappa = new PercorsoLinea();
+		tappa.setLinea(foundLinea);
+		tappa.setFermata(nuovaFermataLinea);
+		int nextOrdine = foundLinea.getPercorso().stream().mapToInt(p -> p.getOrdine().value()).max().orElse(0) + 1;
+		tappa.setOrdine(new IntGZ(nextOrdine));
+
+		foundLinea.getPercorso().add(tappa);
+
+		return mapper.toDTO(foundLinea);
+	}
+
+	@Override
+	public LineaDTO cambiaPercorsoFermate(Integer idLinea, List<Integer> idFermate) {
+		Linea found = find.lineaOrThrow(idLinea);
+		found.getPercorso().clear();
+
+		repoLinea.flush();
+
+		for (Integer i = 0; i < idFermate.size(); i++) {
+			Fermata fermataLinea = find.fermataOrThrow(idFermate.get(i));
+
+			PercorsoLinea tappa = new PercorsoLinea();
+			tappa.setLinea(found);
+			tappa.setFermata(fermataLinea);
+			tappa.setOrdine(new IntGZ(i + 1));
+
+			found.getPercorso().add(tappa);
+		}
+
+		return mapper.toDTO(found);
+	}
 }
