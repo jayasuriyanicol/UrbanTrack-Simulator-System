@@ -13,6 +13,7 @@
 #include <string>
 #include <fstream>
 #include <sstream>
+#include <cstdlib>
 
 // * defining as we do in the file the lat and lon.
 struct coordinate {
@@ -28,7 +29,7 @@ class route {
 // * this is our indice, that read the coordinates file.
 private:
     std::vector<coordinate> punti;
-
+    std::vector<double> velocitaMezzo;
 public:
 
     // * the 'punti' (indice) upload the the coordinates, creating a vector riga.
@@ -44,7 +45,30 @@ public:
                 punti.push_back({std::stod(s_lat), std::stod(s_lon)});
             }
         }
+
+        file.close();
+
+        configuraVelocita();
+
         return !punti.empty();
+    }
+   
+
+    // * Configuration of speed for each point of the given lat lon, to a loyal simulation.
+    void configuraVelocita() {
+        velocitaMezzo.clear();
+        for (size_t i = 0; i < punti.size(); ++i) {
+            double v;
+            if (i == 0) v = 2.5;                              // 1. Partenza da corsia   
+            else if (i == 1) v = 15.7 + (std::rand() % 6);    // 2. Curva (15-20 km/h)
+            else if (i == 2 || i == 4) v = 0.0;               // 3. Semafori (Fermo)
+            else if (i == 3) v = 65.9 + (std::rand() % 6);    // 4. Rettilineo Tiburtina (65-70 km/h)    
+            else if (i == 5) v = 10.3;                        // 5. Curva pericolosa terminal (10 km/h) 
+            else if (i == 6) v = std::rand() % 4;             // 6. Fermata Cotral (0-3 km/h)
+            else v = 30.2; // Velocita Default 
+
+            velocitaMezzo.push_back(v);
+        }
     }
 
     // * to know how many points we have in the route (used to determinate CAPOLINEA and TRAGITTO)
@@ -59,6 +83,12 @@ public:
     std::string determinaStato(size_t i) const {
         if (i == 0 || i == punti.size() - 1) return "CAPOLINEA";
         return "TRAGITTO";
+    }
+
+    // * getter method to recall it in the main.cpp
+    int getVelocita(size_t i) const { 
+        if (i < velocitaMezzo.size()) return velocitaMezzo[i];
+        return 0;
     }
 };
 

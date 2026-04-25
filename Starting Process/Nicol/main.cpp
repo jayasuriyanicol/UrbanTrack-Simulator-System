@@ -90,7 +90,8 @@ int main() {
         // ? otteniamo le coordinate del percorso, lo stato (CAPOLINEA o TRAGITTO) e una velocità randomica tra 25 e 40 km/h per simulare il bus in movimento.
         coordinate c = percorso.getPunto(i);
         std::string stato = percorso.determinaStato(i);
-        int velocita = (stato == "CAPOLINEA") ? 0 : 25 + (std::rand() % 15);
+        int velocita = percorso.getVelocita(i);
+
 
 
                     // *Formato generato by AI per avere un timestamp leggibile come LocalDateTime.
@@ -104,7 +105,7 @@ int main() {
                 json pacchetto;
                 pacchetto["latitudine"] = c.lat;
                 pacchetto["longitudine"] = c.lon;
-                pacchetto["velocitaMezzo"] =  25 + (std::rand() % 15); //* Associamo 0 km di valore default, per il bus in caso non venga specificato. 
+                pacchetto["velocitaMezzo"] =  velocita + (std::rand() % 15); //* Associamo 0 km di valore default, per il bus in caso non venga specificato. 
                 pacchetto["stato"] = stato; //* Stato del bus, stato dinamico gestito da route.hpp.
                 pacchetto["received"] = std::string(buffer); //* Timestamp di ricezione del pacchetto, convertito in formato leggibile.  
                 /*cpr::Verbose{true};*/  // *1 Per vedere in tempo reale la richiesta HTTP inviata al backend, con header, body e risposta. 
@@ -158,8 +159,9 @@ int main() {
                     std::cerr << "  >> [ERRORE] Status: " << r.status_code << " | Msg: " << r.text << std::endl;
                 }
 
-                //Timing '.sleep()',  passato da 3 secondi a 5 secondi per essere un pò più realistici.
-                std::this_thread::sleep_for(std::chrono::seconds(5));
+                // ? Timing '.sleep()',  passato da 3 secondi a 5 secondi per essere un pò più realistici.
+                // ? Impostiamo 30 secondi di default come simulazione reale.
+                std::this_thread::sleep_for(std::chrono::seconds(30));
 
           
     }
