@@ -9,7 +9,7 @@ public interface ComuneService {
 
 	public ComuneDTO cercaComune(String nomeComune);
 
-	public DepositoDTO registraDeposito(String nomeComune, DepositoNomeDTO nuovoDeposito);
+	public DepositoDTO registraDeposito(DepositoDTO nuovoDeposito);
 
 	public DepositoDTO eliminaDeposito(String nomeComune, String nomeDeposito);
 

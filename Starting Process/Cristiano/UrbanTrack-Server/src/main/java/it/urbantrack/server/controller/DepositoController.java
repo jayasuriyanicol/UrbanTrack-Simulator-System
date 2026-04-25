@@ -17,8 +17,8 @@ public class DepositoController {
 
 	@PostMapping(consumes = json, produces = json)
 	@ResponseStatus(HttpStatus.CREATED)
-	public DepositoDTO registraDeposito(@PathVariable String nomeComune, @RequestBody DepositoNomeDTO nuovoDeposito) {
-		return comuneService.registraDeposito(nomeComune, nuovoDeposito);
+	public DepositoDTO registraDeposito(@PathVariable String nomeComune, @RequestBody DepositoDTO nuovoDeposito) { // TODO nomeComune non servirebbe -> cambiare path
+		return comuneService.registraDeposito(nuovoDeposito);
 	}
 
 	@DeleteMapping(path = "/{nomeDeposito}", produces = json)

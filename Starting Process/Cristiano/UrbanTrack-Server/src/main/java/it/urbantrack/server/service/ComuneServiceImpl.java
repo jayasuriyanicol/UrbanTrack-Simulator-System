@@ -59,9 +59,10 @@ public class ComuneServiceImpl implements ComuneService {
 	}
 
 	@Override
-	public DepositoDTO registraDeposito(String nomeComune, DepositoNomeDTO nuovoDeposito) {
-		Comune comuneDeposito = find.comuneOrThrow(nomeComune);
-		Deposito entityDeposito = mapperD.toEntity(nuovoDeposito, new ComuneNomeDTO(nomeComune)); // TODO rifare
+	public DepositoDTO registraDeposito(DepositoDTO nuovoDeposito) {
+		Comune comuneDeposito = find.comuneOrThrow(nuovoDeposito.getComune());
+		Deposito entityDeposito = mapperD.toEntity(nuovoDeposito);
+		entityDeposito.setComune(comuneDeposito);
 
 		if (comuneDeposito.getDepositi().contains(entityDeposito))
 			throw new EntityExistsException(messageSource.getMessage("error.deposito.conflict",
