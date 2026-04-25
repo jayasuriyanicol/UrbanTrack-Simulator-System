@@ -6,12 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Component;
 
-import it.urbantrack.server.dto.ComuneNomeDTO;
-import it.urbantrack.server.dto.DepositoNomeDTO;
 import it.urbantrack.server.entity.*;
 import it.urbantrack.server.exception.NotFoundException;
 import it.urbantrack.server.repository.*;
-import it.urbantrack.server.utility.mapper.*;
 
 @Component
 public class EntityFinder {
@@ -33,9 +30,6 @@ public class EntityFinder {
 	@Autowired
 	private LineaRepository repoLinea;
 
-	@Autowired
-	private DepositoMapper mapperD;
-
 	public AnagraficaBus busOrThrow(Integer idBus) {
 		return repoBus.findById(idBus).orElseThrow(() -> new NotFoundException(
 				messageSource.getMessage("error.bus.not_found", new Object[] { idBus }, Locale.ITALIAN)));
@@ -48,12 +42,11 @@ public class EntityFinder {
 
 	public Deposito depositoOrThrow(String nomeComune, String nomeDeposito) {
 		Comune comuneDeposito = comuneOrThrow(nomeComune);
-		Deposito entityDeposito = mapperD.toEntity(new DepositoNomeDTO(nomeDeposito), new ComuneNomeDTO(nomeComune));
 
-		if (!comuneDeposito.getDepositi().contains(entityDeposito))
-			throw new NotFoundException(messageSource.getMessage("error.deposito.not_found", new Object[] { nomeDeposito, nomeComune }, Locale.ITALIAN));
-
-		return entityDeposito;
+		return comuneDeposito.getDepositi().stream().filter(dep -> dep.getNomeDeposito().equals(nomeDeposito))
+				.findFirst()
+				.orElseThrow(() -> new NotFoundException(messageSource.getMessage("error.deposito.not_found",
+						new Object[] { nomeDeposito, nomeComune }, Locale.ITALIAN)));
 	}
 
 	public PosizioneBusLogger posizioneOrThrow(Integer idBus) {
