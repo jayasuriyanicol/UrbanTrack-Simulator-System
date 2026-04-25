@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import it.urbantrack.server.dto.*;
 import it.urbantrack.server.entity.AnagraficaBus;
+import it.urbantrack.server.entity.Deposito;
 import it.urbantrack.server.exception.ConflictException;
 import it.urbantrack.server.repository.AnagraficaBusRepository;
 import it.urbantrack.server.utility.EntityFinder;
@@ -32,14 +33,17 @@ public class AnagraficaBusServiceImpl implements AnagraficaBusService {
 
 	@Override
 	public AnagraficaBusDTO registraBus(RegistraBusDTO nuovoBus) {
-		find.depositoOrThrow(nuovoBus.getDepositoAppartenenza().getComune(),
+		Deposito depositoBus = find.depositoOrThrow(nuovoBus.getDepositoAppartenenza().getComune(),
 				nuovoBus.getDepositoAppartenenza().getNomeDeposito());
 
 		if (repoBus.existsByTarga(nuovoBus.getTarga()))
 			throw new ConflictException(messageSource.getMessage("error.bus.conflict_targa",
 					new Object[] { nuovoBus.getTarga() }, Locale.ITALIAN));
 
-		AnagraficaBus saved = repoBus.save(mapper.toEntity(nuovoBus));
+		AnagraficaBus toSave = mapper.toEntity(nuovoBus);
+		toSave.setDepositoAppartenenza(depositoBus);
+
+		AnagraficaBus saved = repoBus.save(toSave);
 
 		return mapper.toDTO(saved);
 	}

@@ -59,8 +59,8 @@ public class ComuneServiceImpl implements ComuneService {
 	}
 
 	@Override
-	public DepositoDTO registraDeposito(DepositoDTO nuovoDeposito) {
-		Comune comuneDeposito = find.comuneOrThrow(nuovoDeposito.getComune());
+	public DepositoDTO registraDeposito(String nomeComune, DepositoDTO nuovoDeposito) {
+		Comune comuneDeposito = find.comuneOrThrow(nomeComune);
 		Deposito entityDeposito = mapperD.toEntity(nuovoDeposito);
 		entityDeposito.setComune(comuneDeposito);
 

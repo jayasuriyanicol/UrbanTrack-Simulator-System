@@ -7,6 +7,7 @@ import lombok.*;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@IdClass(DepositoId.class)
 public class Deposito {
 	@Id
 	private String nomeDeposito;
@@ -14,5 +15,6 @@ public class Deposito {
 	@ManyToOne
 	@JoinColumn(name = "comuneAppartenenza")
 	@EqualsAndHashCode.Exclude
+	@Id
 	private Comune comune;
 }
