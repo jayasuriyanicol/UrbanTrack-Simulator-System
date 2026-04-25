@@ -15,8 +15,4 @@ public interface DepositoMapper {
 	@Mapping(target = "comune.depositi", ignore = true)
 	@Mapping(target = "comune.fermate", ignore = true)
 	Deposito toEntity(DepositoDTO dto);
-
-	@Mapping(target = "nomeDeposito", source = "depDto.nomeDeposito") // TODO eliminare
-	@Mapping(target = "comune.nomeComune", source = "comDto.nomeComune")
-	Deposito toEntity(DepositoNomeDTO depDto, ComuneNomeDTO comDto);
 }
