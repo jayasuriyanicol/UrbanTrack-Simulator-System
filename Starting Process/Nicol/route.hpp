@@ -52,20 +52,20 @@ public:
 
         return !punti.empty();
     }
-   
 
-    // * Configuration of speed for each point of the given lat lon, to a loyal simulation.
     void configuraVelocita() {
         velocitaMezzo.clear();
         for (size_t i = 0; i < punti.size(); ++i) {
             double v;
-            if (i == 0) v = 2.5;                              // 1. Partenza da corsia   
-            else if (i == 1) v = 15.7 + (std::rand() % 6);    // 2. Curva (15-20 km/h)
-            else if (i == 2 || i == 4) v = 0.0;               // 3. Semafori (Fermo)
-            else if (i == 3) v = 65.9 + (std::rand() % 6);    // 4. Rettilineo Tiburtina (65-70 km/h)    
-            else if (i == 5) v = 10.3;                        // 5. Curva pericolosa terminal (10 km/h) 
-            else if (i == 6) v = std::rand() % 4;             // 6. Fermata Cotral (0-3 km/h)
-            else v = 30.2; // Velocita Default 
+            
+            // ! Logica adattata ai 7 punti reali sulla Tiburtina
+            if (i == 0) v = 0.0;                               // 1. Partenza (Fermo al Capolinea)   
+            else if (i == 1) v = 12.0 + (std::rand() % 5);     // 2. Curva rampa (12-17 km/h)
+            else if (i == 2 || i == 4) v = 0.0;                // 3. & 5. Semafori (Fermo a 0 km/h)
+            else if (i == 3) v = 62.0 + (std::rand() % 9);     // 4. Rettilineo Tiburtina (62-71 km/h)    
+            else if (i == 5) v = 10.0;                         // 6. Curva pericolosa Rebibbia (10 km/h) 
+            else if (i == 6) v = 1.0 + (std::rand() % 3);      // 7. Arrivo Terminal/Cotral (1-4 km/h)
+            else v = 30.0; // Velocita Default 
 
             velocitaMezzo.push_back(v);
         }
@@ -85,10 +85,10 @@ public:
         return "TRAGITTO";
     }
 
-    // * getter method to recall it in the main.cpp
-    int getVelocita(size_t i) const { 
+    // * Getter della velocità specifica per il punto i
+    double getVelocita(size_t i) const { 
         if (i < velocitaMezzo.size()) return velocitaMezzo[i];
-        return 0;
+        return 0.0;
     }
 };
 
