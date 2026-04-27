@@ -161,7 +161,7 @@ int main() {
 
                 // ? Timing '.sleep()',  passato da 3 secondi a 5 secondi per essere un pò più realistici.
                 // ? Impostiamo 30 secondi di default come simulazione reale.
-                std::this_thread::sleep_for(std::chrono::seconds(30));
+                std::this_thread::sleep_for(std::chrono::seconds(10));
 
           
     }
