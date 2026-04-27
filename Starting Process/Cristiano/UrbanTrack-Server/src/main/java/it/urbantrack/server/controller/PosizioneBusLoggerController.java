@@ -9,6 +9,8 @@ import it.urbantrack.server.service.PosizioneBusLoggerService;
 
 @RestController
 @RequestMapping("/api/bus/{idBus}/posizione")
+@CrossOrigin(origins = "*")
+
 public class PosizioneBusLoggerController {
 	private static final String json = "application/json";
 
