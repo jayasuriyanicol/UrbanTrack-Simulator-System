@@ -1,11 +1,15 @@
 # 🛠️ Setup e Configurazione Simulatore
 
-> Ultimo aggiornamento DEMO: **Lunedì 27 Aprile ore 17:07**
+> Ultimo aggiornamento DEMO: **Lunedì 27 Aprile ore 20:43**
 
 
 Qui è presente la teoria per la configurazione dell'ambiente di sviluppo e la gestione del ciclo di build del simulatore **UrbanTrack**.
 
 ---
+
+> **ATTENZIONE !**  Ricordati sempre di lanciare il simulatore dal cd corretto, ovvero da dove lo hai installato, sennò darà problemi lanicando i comandi di build e run del simulatore !
+
+
 ## 📋 1. Dipendenze di Sistema
 Esegui i seguenti comandi da terminale per installare i compilatori e le librerie necessarie:
 
