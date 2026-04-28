@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild"
+CMAKE_SOURCE_DIR = "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild"
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild"
+CMAKE_BINARY_DIR = "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild"
 
 # Utility rule file for zlib-populate.
 
@@ -77,63 +77,63 @@ CMakeFiles/zlib-populate-complete: zlib-populate-prefix/src/zlib-populate-stamp/
 CMakeFiles/zlib-populate-complete: zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-build
 CMakeFiles/zlib-populate-complete: zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-install
 CMakeFiles/zlib-populate-complete: zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-test
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Completed 'zlib-populate'"
-	/usr/bin/cmake -E make_directory "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/CMakeFiles"
-	/usr/bin/cmake -E touch "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/CMakeFiles/zlib-populate-complete"
-	/usr/bin/cmake -E touch "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-done"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Completed 'zlib-populate'"
+	/usr/bin/cmake -E make_directory "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/CMakeFiles"
+	/usr/bin/cmake -E touch "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/CMakeFiles/zlib-populate-complete"
+	/usr/bin/cmake -E touch "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-done"
 
 zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-update:
 .PHONY : zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-update
 
 zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-build: zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-configure
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "No build step for 'zlib-populate'"
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-build" && /usr/bin/cmake -E echo_append
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-build" && /usr/bin/cmake -E touch "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-build"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "No build step for 'zlib-populate'"
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-build" && /usr/bin/cmake -E echo_append
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-build" && /usr/bin/cmake -E touch "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-build"
 
 zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-configure: zlib-populate-prefix/tmp/zlib-populate-cfgcmd.txt
 zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-configure: zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-patch
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "No configure step for 'zlib-populate'"
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-build" && /usr/bin/cmake -E echo_append
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-build" && /usr/bin/cmake -E touch "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-configure"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "No configure step for 'zlib-populate'"
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-build" && /usr/bin/cmake -E echo_append
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-build" && /usr/bin/cmake -E touch "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-configure"
 
 zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-download: zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-gitinfo.txt
 zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-download: zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-mkdir
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Performing download step (git clone) for 'zlib-populate'"
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps" && /usr/bin/cmake -P "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/zlib-populate-prefix/tmp/zlib-populate-gitclone.cmake"
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps" && /usr/bin/cmake -E touch "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-download"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Performing download step (git clone) for 'zlib-populate'"
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps" && /usr/bin/cmake -P "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/zlib-populate-prefix/tmp/zlib-populate-gitclone.cmake"
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps" && /usr/bin/cmake -E touch "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-download"
 
 zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-install: zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "No install step for 'zlib-populate'"
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-build" && /usr/bin/cmake -E echo_append
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-build" && /usr/bin/cmake -E touch "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-install"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "No install step for 'zlib-populate'"
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-build" && /usr/bin/cmake -E echo_append
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-build" && /usr/bin/cmake -E touch "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-install"
 
 zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-mkdir:
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Creating directories for 'zlib-populate'"
-	/usr/bin/cmake -E make_directory "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-src"
-	/usr/bin/cmake -E make_directory "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-build"
-	/usr/bin/cmake -E make_directory "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/zlib-populate-prefix"
-	/usr/bin/cmake -E make_directory "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/zlib-populate-prefix/tmp"
-	/usr/bin/cmake -E make_directory "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/zlib-populate-prefix/src/zlib-populate-stamp"
-	/usr/bin/cmake -E make_directory "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/zlib-populate-prefix/src"
-	/usr/bin/cmake -E make_directory "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/zlib-populate-prefix/src/zlib-populate-stamp"
-	/usr/bin/cmake -E touch "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-mkdir"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Creating directories for 'zlib-populate'"
+	/usr/bin/cmake -E make_directory "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-src"
+	/usr/bin/cmake -E make_directory "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-build"
+	/usr/bin/cmake -E make_directory "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/zlib-populate-prefix"
+	/usr/bin/cmake -E make_directory "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/zlib-populate-prefix/tmp"
+	/usr/bin/cmake -E make_directory "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/zlib-populate-prefix/src/zlib-populate-stamp"
+	/usr/bin/cmake -E make_directory "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/zlib-populate-prefix/src"
+	/usr/bin/cmake -E make_directory "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/zlib-populate-prefix/src/zlib-populate-stamp"
+	/usr/bin/cmake -E touch "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-mkdir"
 
 zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-patch: zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-update
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "No patch step for 'zlib-populate'"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "No patch step for 'zlib-populate'"
 	/usr/bin/cmake -E echo_append
-	/usr/bin/cmake -E touch "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-patch"
+	/usr/bin/cmake -E touch "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-patch"
 
 zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-update:
 .PHONY : zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-update
 
 zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-test: zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-install
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "No test step for 'zlib-populate'"
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-build" && /usr/bin/cmake -E echo_append
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-build" && /usr/bin/cmake -E touch "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-test"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "No test step for 'zlib-populate'"
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-build" && /usr/bin/cmake -E echo_append
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-build" && /usr/bin/cmake -E touch "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-test"
 
 zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-update: zlib-populate-prefix/src/zlib-populate-stamp/zlib-populate-download
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Performing update step for 'zlib-populate'"
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-src" && /usr/bin/cmake -P "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/zlib-populate-prefix/tmp/zlib-populate-gitupdate.cmake"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir="/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Performing update step for 'zlib-populate'"
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-src" && /usr/bin/cmake -P "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/zlib-populate-prefix/tmp/zlib-populate-gitupdate.cmake"
 
 zlib-populate: CMakeFiles/zlib-populate
 zlib-populate: CMakeFiles/zlib-populate-complete
@@ -157,6 +157,6 @@ CMakeFiles/zlib-populate.dir/clean:
 .PHONY : CMakeFiles/zlib-populate.dir/clean
 
 CMakeFiles/zlib-populate.dir/depend:
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild" "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild" "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild" "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild" "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/zlib-subbuild/CMakeFiles/zlib-populate.dir/DependInfo.cmake" --color=$(COLOR)
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild" "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild" "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild" "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild" "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/zlib-subbuild/CMakeFiles/zlib-populate.dir/DependInfo.cmake" --color=$(COLOR)
 .PHONY : CMakeFiles/zlib-populate.dir/depend
 

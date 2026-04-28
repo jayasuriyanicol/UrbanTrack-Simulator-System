@@ -1,7 +1,7 @@
 # Make file names absolute:
 #
-get_filename_component(filename "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz" ABSOLUTE)
-get_filename_component(directory "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-src" ABSOLUTE)
+get_filename_component(filename "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-subbuild/curl-populate-prefix/src/curl-8.4.0.tar.xz" ABSOLUTE)
+get_filename_component(directory "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src" ABSOLUTE)
 
 message(STATUS "extracting...
      src='${filename}'

@@ -1,4 +1,4 @@
-# Install script for directory: /home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-src/lib
+# Install script for directory: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/lib
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -55,8 +55,8 @@ if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_
     endif()
   endforeach()
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE SHARED_LIBRARY FILES
-    "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-build/lib/libcurl.so.4.8.0"
-    "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-build/lib/libcurl.so.4"
+    "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-build/lib/libcurl.so.4.8.0"
+    "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-build/lib/libcurl.so.4"
     )
   foreach(file
       "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/libcurl.so.4.8.0"
@@ -78,7 +78,7 @@ if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_
          FILE "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/libcurl.so"
          RPATH "")
   endif()
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE SHARED_LIBRARY FILES "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-build/lib/libcurl.so")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE SHARED_LIBRARY FILES "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-build/lib/libcurl.so")
   if(EXISTS "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/libcurl.so" AND
      NOT IS_SYMLINK "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/libcurl.so")
     if(CMAKE_INSTALL_DO_STRIP)

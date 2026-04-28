@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol"
+CMAKE_SOURCE_DIR = "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo"
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build"
+CMAKE_BINARY_DIR = "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build"
 
 # Utility rule file for curl_uninstall.
 
@@ -67,7 +67,7 @@ include _deps/curl-build/CMakeFiles/curl_uninstall.dir/compiler_depend.make
 include _deps/curl-build/CMakeFiles/curl_uninstall.dir/progress.make
 
 _deps/curl-build/CMakeFiles/curl_uninstall:
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-build" && /usr/bin/cmake -P /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-build/CMake/cmake_uninstall.cmake
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-build" && /usr/bin/cmake -P /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-build/CMake/cmake_uninstall.cmake
 
 curl_uninstall: _deps/curl-build/CMakeFiles/curl_uninstall
 curl_uninstall: _deps/curl-build/CMakeFiles/curl_uninstall.dir/build.make
@@ -78,10 +78,10 @@ _deps/curl-build/CMakeFiles/curl_uninstall.dir/build: curl_uninstall
 .PHONY : _deps/curl-build/CMakeFiles/curl_uninstall.dir/build
 
 _deps/curl-build/CMakeFiles/curl_uninstall.dir/clean:
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-build" && $(CMAKE_COMMAND) -P CMakeFiles/curl_uninstall.dir/cmake_clean.cmake
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-build" && $(CMAKE_COMMAND) -P CMakeFiles/curl_uninstall.dir/cmake_clean.cmake
 .PHONY : _deps/curl-build/CMakeFiles/curl_uninstall.dir/clean
 
 _deps/curl-build/CMakeFiles/curl_uninstall.dir/depend:
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol" "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-src" "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build" "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-build" "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-build/CMakeFiles/curl_uninstall.dir/DependInfo.cmake" --color=$(COLOR)
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo" "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src" "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build" "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-build" "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-build/CMakeFiles/curl_uninstall.dir/DependInfo.cmake" --color=$(COLOR)
 .PHONY : _deps/curl-build/CMakeFiles/curl_uninstall.dir/depend
 

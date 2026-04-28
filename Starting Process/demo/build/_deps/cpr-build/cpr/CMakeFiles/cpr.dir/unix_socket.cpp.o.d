@@ -1,7 +1,7 @@
 _deps/cpr-build/cpr/CMakeFiles/cpr.dir/unix_socket.cpp.o: \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/cpr/unix_socket.cpp \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/cpr-src/cpr/unix_socket.cpp \
  /usr/include/stdc-predef.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/unix_socket.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/cpr-src/include/cpr/unix_socket.h \
  /usr/include/c++/11/string \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \

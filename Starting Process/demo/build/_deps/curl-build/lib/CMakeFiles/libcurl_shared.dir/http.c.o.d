@@ -1,9 +1,9 @@
 _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/http.c.o: \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/http.c \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/http.c \
  /usr/include/stdc-predef.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/curl_setup.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-build/lib/curl_config.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/system.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/curl_setup.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-build/lib/curl_config.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/include/curl/system.h \
  /usr/include/x86_64-linux-gnu/sys/types.h /usr/include/features.h \
  /usr/include/features-time64.h \
  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
@@ -68,7 +68,7 @@ _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/http.c.o: \
  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
  /usr/include/x86_64-linux-gnu/bits/stdio.h \
  /usr/include/x86_64-linux-gnu/bits/stdio2.h /usr/include/assert.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/curl_setup_once.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/curl_setup_once.h \
  /usr/include/stdlib.h /usr/include/x86_64-linux-gnu/bits/waitflags.h \
  /usr/include/x86_64-linux-gnu/bits/waitstatus.h /usr/include/alloca.h \
  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
@@ -97,8 +97,8 @@ _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/http.c.o: \
  /usr/include/x86_64-linux-gnu/bits/getopt_core.h \
  /usr/include/x86_64-linux-gnu/bits/unistd.h \
  /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/functypes.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/curl_ctype.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/functypes.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/curl_ctype.h \
  /usr/include/netinet/in.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
  /usr/include/x86_64-linux-gnu/bits/in.h /usr/include/netdb.h \
@@ -144,94 +144,94 @@ _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/http.c.o: \
  /usr/include/x86_64-linux-gnu/bits/param.h /usr/include/linux/param.h \
  /usr/include/x86_64-linux-gnu/asm/param.h \
  /usr/include/asm-generic/param.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/urldata.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/cookie.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/curl.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/curlver.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/system.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/easy.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/multi.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/curl.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/urlapi.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/options.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/header.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/websockets.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/typecheck-gcc.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/psl.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/formdata.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/timeval.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/timediff.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/http_chunks.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/hostip.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/hash.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/llist.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/curl_addrinfo.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/asyn.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/urldata.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/cookie.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/include/curl/curl.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/include/curl/curlver.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/include/curl/system.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/include/curl/easy.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/include/curl/multi.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/include/curl/curl.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/include/curl/urlapi.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/include/curl/options.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/include/curl/header.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/include/curl/websockets.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/include/curl/typecheck-gcc.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/psl.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/formdata.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/timeval.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/timediff.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/http_chunks.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/hostip.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/hash.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/llist.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/curl_addrinfo.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/asyn.h \
  /usr/include/setjmp.h /usr/include/x86_64-linux-gnu/bits/setjmp.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct___jmp_buf_tag.h \
  /usr/include/x86_64-linux-gnu/bits/setjmp2.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/splay.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/dynbuf.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/dynhds.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/mime.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/imap.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/pingpong.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/curl_sasl.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/bufref.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/pop3.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/smtp.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/ftp.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/file.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/vssh/ssh.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/curl_setup.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/http.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/bufq.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/ws.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/rtsp.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/smb.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/mqtt.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/ftplistparser.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/multihandle.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/conncache.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/socketpair.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/c-hyper.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/cf-socket.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/nonblock.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/sockaddr.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/transfer.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/sendf.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/curl_trc.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/progress.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/curl_base64.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/vauth/vauth.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/bufref.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/vtls/vtls.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/vquic/vquic.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/http_digest.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/http_ntlm.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/curl_ntlm_wb.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/http_negotiate.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/http_aws_sigv4.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/url.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/share.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/select.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/splay.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/dynbuf.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/dynhds.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/mime.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/imap.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/pingpong.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/curl_sasl.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/bufref.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/pop3.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/smtp.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/ftp.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/file.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/vssh/ssh.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/curl_setup.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/http.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/bufq.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/ws.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/rtsp.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/smb.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/mqtt.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/ftplistparser.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/multihandle.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/conncache.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/socketpair.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/c-hyper.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/cf-socket.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/nonblock.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/sockaddr.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/transfer.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/sendf.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/curl_trc.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/progress.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/curl_base64.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/vauth/vauth.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/bufref.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/vtls/vtls.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/vquic/vquic.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/http_digest.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/http_ntlm.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/curl_ntlm_wb.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/http_negotiate.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/http_aws_sigv4.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/url.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/share.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/select.h \
  /usr/include/poll.h /usr/include/x86_64-linux-gnu/sys/poll.h \
  /usr/include/x86_64-linux-gnu/bits/poll.h \
  /usr/include/x86_64-linux-gnu/bits/poll2.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/parsedate.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/strtoofft.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/multiif.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/strcase.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/content_encoding.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/http_proxy.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/warnless.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/http2.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/cfilters.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/connect.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/strdup.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/altsvc.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/hsts.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/curl_printf.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/mprintf.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/curl_memory.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/lib/memdebug.h
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/parsedate.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/strtoofft.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/multiif.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/strcase.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/content_encoding.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/http_proxy.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/warnless.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/http2.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/cfilters.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/connect.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/strdup.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/altsvc.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/hsts.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/curl_printf.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/include/curl/mprintf.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/curl_memory.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/lib/memdebug.h

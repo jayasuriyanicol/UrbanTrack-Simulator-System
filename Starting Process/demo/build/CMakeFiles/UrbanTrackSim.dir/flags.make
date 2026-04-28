@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = -DJSON_DIAGNOSTICS=0 -DJSON_USE_IMPLICIT_CONVERSIONS=1
 
-CXX_INCLUDES = -I"/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/cpr-src/include" -I"/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/cpr-build/cpr_generated_includes" -I"/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-src/include"
+CXX_INCLUDES = -I"/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/cpr-src/include" -I"/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/cpr-build/cpr_generated_includes" -I"/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/include"
 
 CXX_FLAGS = -O3 -DNDEBUG
 

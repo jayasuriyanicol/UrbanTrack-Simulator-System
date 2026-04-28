@@ -57,10 +57,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol"
+CMAKE_SOURCE_DIR = "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo"
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build"
+CMAKE_BINARY_DIR = "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build"
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -132,14 +132,14 @@ install/strip/fast: preinstall/fast
 
 # The main all target
 all: cmake_check_build_system
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build" && $(CMAKE_COMMAND) -E cmake_progress_start "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/CMakeFiles" "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/curl-build//CMakeFiles/progress.marks"
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/curl-build/all
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/CMakeFiles" 0
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build" && $(CMAKE_COMMAND) -E cmake_progress_start "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles" "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-build//CMakeFiles/progress.marks"
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/curl-build/all
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles" 0
 .PHONY : all
 
 # The main clean target
 clean:
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/curl-build/clean
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/curl-build/clean
 .PHONY : clean
 
 # The main clean target
@@ -148,22 +148,22 @@ clean/fast: clean
 
 # Prepare targets for installation.
 preinstall: all
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/curl-build/preinstall
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/curl-build/preinstall
 .PHONY : preinstall
 
 # Prepare targets for installation.
 preinstall/fast:
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/curl-build/preinstall
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/curl-build/preinstall
 .PHONY : preinstall/fast
 
 # clear depends
 depend:
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build" && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build" && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
 # Convenience name for target.
 _deps/curl-build/CMakeFiles/curl_uninstall.dir/rule:
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/curl-build/CMakeFiles/curl_uninstall.dir/rule
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build" && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/curl-build/CMakeFiles/curl_uninstall.dir/rule
 .PHONY : _deps/curl-build/CMakeFiles/curl_uninstall.dir/rule
 
 # Convenience name for target.
@@ -172,7 +172,7 @@ curl_uninstall: _deps/curl-build/CMakeFiles/curl_uninstall.dir/rule
 
 # fast build rule for target.
 curl_uninstall/fast:
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build" && $(MAKE) $(MAKESILENT) -f _deps/curl-build/CMakeFiles/curl_uninstall.dir/build.make _deps/curl-build/CMakeFiles/curl_uninstall.dir/build
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build" && $(MAKE) $(MAKESILENT) -f _deps/curl-build/CMakeFiles/curl_uninstall.dir/build.make _deps/curl-build/CMakeFiles/curl_uninstall.dir/build
 .PHONY : curl_uninstall/fast
 
 # Help Target
@@ -199,6 +199,6 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	cd "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build" && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
+	cd "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build" && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

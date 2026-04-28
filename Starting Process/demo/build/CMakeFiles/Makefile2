@@ -54,10 +54,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol"
+CMAKE_SOURCE_DIR = "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo"
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build"
+CMAKE_BINARY_DIR = "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build"
 
 #=============================================================================
 # Directory level rules for the build root directory
@@ -185,14 +185,14 @@ CMakeFiles/UrbanTrackSim.dir/all: _deps/cpr-build/cpr/CMakeFiles/cpr.dir/all
 CMakeFiles/UrbanTrackSim.dir/all: _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/UrbanTrackSim.dir/build.make CMakeFiles/UrbanTrackSim.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/UrbanTrackSim.dir/build.make CMakeFiles/UrbanTrackSim.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/CMakeFiles" --progress-num= "Built target UrbanTrackSim"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles" --progress-num= "Built target UrbanTrackSim"
 .PHONY : CMakeFiles/UrbanTrackSim.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/UrbanTrackSim.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/CMakeFiles" 49
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles" 49
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/UrbanTrackSim.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/CMakeFiles" 0
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles" 0
 .PHONY : CMakeFiles/UrbanTrackSim.dir/rule
 
 # Convenience name for target.
@@ -211,14 +211,14 @@ CMakeFiles/UrbanTrackSim.dir/clean:
 _deps/zlib-build/CMakeFiles/zlib.dir/all:
 	$(MAKE) $(MAKESILENT) -f _deps/zlib-build/CMakeFiles/zlib.dir/build.make _deps/zlib-build/CMakeFiles/zlib.dir/depend
 	$(MAKE) $(MAKESILENT) -f _deps/zlib-build/CMakeFiles/zlib.dir/build.make _deps/zlib-build/CMakeFiles/zlib.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/CMakeFiles" --progress-num=92,93,94,95,96,97,98,99,100 "Built target zlib"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles" --progress-num=92,93,94,95,96,97,98,99,100 "Built target zlib"
 .PHONY : _deps/zlib-build/CMakeFiles/zlib.dir/all
 
 # Build rule for subdir invocation for target.
 _deps/zlib-build/CMakeFiles/zlib.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/CMakeFiles" 9
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles" 9
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/zlib-build/CMakeFiles/zlib.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/CMakeFiles" 0
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles" 0
 .PHONY : _deps/zlib-build/CMakeFiles/zlib.dir/rule
 
 # Convenience name for target.
@@ -237,14 +237,14 @@ _deps/zlib-build/CMakeFiles/zlib.dir/clean:
 _deps/curl-build/CMakeFiles/curl_uninstall.dir/all:
 	$(MAKE) $(MAKESILENT) -f _deps/curl-build/CMakeFiles/curl_uninstall.dir/build.make _deps/curl-build/CMakeFiles/curl_uninstall.dir/depend
 	$(MAKE) $(MAKESILENT) -f _deps/curl-build/CMakeFiles/curl_uninstall.dir/build.make _deps/curl-build/CMakeFiles/curl_uninstall.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/CMakeFiles" --progress-num= "Built target curl_uninstall"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles" --progress-num= "Built target curl_uninstall"
 .PHONY : _deps/curl-build/CMakeFiles/curl_uninstall.dir/all
 
 # Build rule for subdir invocation for target.
 _deps/curl-build/CMakeFiles/curl_uninstall.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/CMakeFiles" 0
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles" 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/curl-build/CMakeFiles/curl_uninstall.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/CMakeFiles" 0
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles" 0
 .PHONY : _deps/curl-build/CMakeFiles/curl_uninstall.dir/rule
 
 # Convenience name for target.
@@ -263,14 +263,14 @@ _deps/curl-build/CMakeFiles/curl_uninstall.dir/clean:
 _deps/curl-build/lib/CMakeFiles/curlu.dir/all:
 	$(MAKE) $(MAKESILENT) -f _deps/curl-build/lib/CMakeFiles/curlu.dir/build.make _deps/curl-build/lib/CMakeFiles/curlu.dir/depend
 	$(MAKE) $(MAKESILENT) -f _deps/curl-build/lib/CMakeFiles/curlu.dir/build.make _deps/curl-build/lib/CMakeFiles/curlu.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/CMakeFiles" --progress-num=8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49 "Built target curlu"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles" --progress-num=8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49 "Built target curlu"
 .PHONY : _deps/curl-build/lib/CMakeFiles/curlu.dir/all
 
 # Build rule for subdir invocation for target.
 _deps/curl-build/lib/CMakeFiles/curlu.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/CMakeFiles" 42
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles" 42
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/curl-build/lib/CMakeFiles/curlu.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/CMakeFiles" 0
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles" 0
 .PHONY : _deps/curl-build/lib/CMakeFiles/curlu.dir/rule
 
 # Convenience name for target.
@@ -289,14 +289,14 @@ _deps/curl-build/lib/CMakeFiles/curlu.dir/clean:
 _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/all:
 	$(MAKE) $(MAKESILENT) -f _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/build.make _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/depend
 	$(MAKE) $(MAKESILENT) -f _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/build.make _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/CMakeFiles" --progress-num=50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91 "Built target libcurl_shared"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles" --progress-num=50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91 "Built target libcurl_shared"
 .PHONY : _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/all
 
 # Build rule for subdir invocation for target.
 _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/CMakeFiles" 42
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles" 42
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/CMakeFiles" 0
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles" 0
 .PHONY : _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/rule
 
 # Convenience name for target.
@@ -315,14 +315,14 @@ _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/clean:
 _deps/cpr-build/cpr/CMakeFiles/cpr.dir/all: _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/all
 	$(MAKE) $(MAKESILENT) -f _deps/cpr-build/cpr/CMakeFiles/cpr.dir/build.make _deps/cpr-build/cpr/CMakeFiles/cpr.dir/depend
 	$(MAKE) $(MAKESILENT) -f _deps/cpr-build/cpr/CMakeFiles/cpr.dir/build.make _deps/cpr-build/cpr/CMakeFiles/cpr.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/CMakeFiles" --progress-num=1,2,3,4,5,6,7 "Built target cpr"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir="/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles" --progress-num=1,2,3,4,5,6,7 "Built target cpr"
 .PHONY : _deps/cpr-build/cpr/CMakeFiles/cpr.dir/all
 
 # Build rule for subdir invocation for target.
 _deps/cpr-build/cpr/CMakeFiles/cpr.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/CMakeFiles" 49
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles" 49
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 _deps/cpr-build/cpr/CMakeFiles/cpr.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/CMakeFiles" 0
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles" 0
 .PHONY : _deps/cpr-build/cpr/CMakeFiles/cpr.dir/rule
 
 # Convenience name for target.

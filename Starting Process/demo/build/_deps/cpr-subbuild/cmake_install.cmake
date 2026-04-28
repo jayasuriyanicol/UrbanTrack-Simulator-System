@@ -1,4 +1,4 @@
-# Install script for directory: /home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/cpr-subbuild
+# Install script for directory: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/cpr-subbuild
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -45,5 +45,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build/_deps/cpr-subbuild/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/cpr-subbuild/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")

@@ -1,8 +1,8 @@
 _deps/cpr-build/cpr/CMakeFiles/cpr.dir/accept_encoding.cpp.o: \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/cpr/accept_encoding.cpp \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/cpr-src/cpr/accept_encoding.cpp \
  /usr/include/stdc-predef.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/cpr-src/include/cpr/accept_encoding.h \
- /home/its/Scrivania/Progetti\ /UrbanTrack/Starting\ Process/Nicol/build/_deps/curl-src/include/curl/curlver.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/cpr-src/include/cpr/accept_encoding.h \
+ /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting\ Process/demo/build/_deps/curl-src/include/curl/curlver.h \
  /usr/include/c++/11/initializer_list \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \
