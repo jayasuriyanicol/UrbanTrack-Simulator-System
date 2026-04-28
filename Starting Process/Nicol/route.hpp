@@ -30,6 +30,10 @@ class route {
 private:
     std::vector<coordinate> punti;
     std::vector<double> velocitaMezzo;
+    std::vector<int> idFermate;
+
+
+// * public function for the main.cpp, to manage the route, the velocity and the stops. 
 public:
 
     // * the 'punti' (indice) upload the the coordinates, creating a vector riga.
@@ -49,10 +53,24 @@ public:
         file.close();
 
         configuraVelocita();
+        configuraFermate();
 
         return !punti.empty();
     }
 
+
+    // * Here we have the configuration of the stops, we have 3 stops in the route, the first and the last are the capolinea, and the second is an intermediate stop.
+    void configuraFermate() {
+        idFermate.resize(punti.size(), 0); 
+        
+        
+        idFermate[0] = 001; // Capolinea Ponte Mammolo (MB)
+        idFermate[4] = 002; // Fermata Intermedia Tiburtina - Tevere
+        idFermate[6] = 003; // Capolinea Rebibbia
+    }
+
+
+    
     void configuraVelocita() {
         velocitaMezzo.clear();
         for (size_t i = 0; i < punti.size(); ++i) {
@@ -62,9 +80,11 @@ public:
             if (i == 0) v = 0.0;                               // 1. Partenza (Fermo al Capolinea)   
             else if (i == 1) v = 12.0 + (std::rand() % 5);     // 2. Curva rampa (12-17 km/h)
             else if (i == 2 || i == 4) v = 0.0;                // 3. & 5. Semafori (Fermo a 0 km/h)
-            else if (i == 3) v = 62.0 + (std::rand() % 9);     // 4. Rettilineo Tiburtina (62-71 km/h)    
-            else if (i == 5) v = 10.0;                         // 6. Curva pericolosa Rebibbia (10 km/h) 
-            else if (i == 6) v = 1.0 + (std::rand() % 3);      // 7. Arrivo Terminal/Cotral (1-4 km/h)
+            else if (i == 3) v = 12.0 + (std::rand() % 9);      // 4. Rettilineo Tiburtina    
+            else if (i == 4) v = 1.0;                          // 5. Fermata Intermedia Tiburtina - Tevere (1 km/h, quasi fermo)
+            else if (i == 5) v = 1.0;                          // 6. Semaforo dopo fermata (1 km/h, quasi fermo)
+            else if (i == 6) v = 10.0 + (std::rand() % 3);     // 7. Curva pericolosa Rebibbia (10 km/h) 
+            else if (i== 7) v = 0.0;                           // 8. Arrivo Terminal/Cotral (1-4 km/h)
             else v = 30.0; // Velocita Default 
 
             velocitaMezzo.push_back(v);
@@ -77,6 +97,19 @@ public:
     // * normal getter of the point 
     coordinate getPunto(size_t i) const { return punti[i]; }
 
+
+    int getIdFermata(size_t i) const {
+        if (i < idFermate.size()) return idFermate[i];
+        return 0;
+    }
+
+
+    // * Getter della velocità specifica per il punto i
+    double getVelocita(size_t i) const { 
+        if (i < velocitaMezzo.size()) return velocitaMezzo[i];
+        return 0.0;
+    }
+
     // ! This is the core of the stato, here we manage if the stato is CAPOLINEA or TRAGITTO 
     // ! if the point is the first or the last of the route, we have CAPOLINEA, 
     // ! else we have TRAGITTO.
@@ -85,11 +118,6 @@ public:
         return "TRAGITTO";
     }
 
-    // * Getter della velocità specifica per il punto i
-    double getVelocita(size_t i) const { 
-        if (i < velocitaMezzo.size()) return velocitaMezzo[i];
-        return 0.0;
-    }
 };
 
 // ? Here we have the end of the 'ifndef' that we have created at the beginning.
