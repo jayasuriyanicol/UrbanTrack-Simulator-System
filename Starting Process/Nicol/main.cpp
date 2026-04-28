@@ -105,11 +105,24 @@ int main() {
                 json pacchetto;
                 pacchetto["latitudine"] = c.lat;
                 pacchetto["longitudine"] = c.lon;
-                pacchetto["velocitaMezzo"] =  velocita + (std::rand() % 15); //* Associamo 0 km di valore default, per il bus in caso non venga specificato. 
-                pacchetto["stato"] = stato; //* Stato del bus, stato dinamico gestito da route.hpp.
+                pacchetto["velocitaMezzo"] =  velocita; //* Velocità del bus, gestita da route.hpp.
+                pacchetto["statoServizio"] = stato; //* Stato del bus, stato dinamico gestito da route.hpp.
                 pacchetto["received"] = std::string(buffer); //* Timestamp di ricezione del pacchetto, convertito in formato leggibile.  
                 /*cpr::Verbose{true};*/  // *1 Per vedere in tempo reale la richiesta HTTP inviata al backend, con header, body e risposta. 
                
+                int idFermata = percorso.getIdFermata(i);
+
+                std::cout << "[DEBUG] Punto " << i << " | ID Fermata rilevato: " << idFermata << std::endl;
+
+                if (idFermata != 0) {
+                    pacchetto["id_fermata"] = idFermata; // * Se idFermata è diverso da 0, lo aggiungiamo al pacchetto JSON.
+                }
+                else{
+                    pacchetto["id_fermata"] = nullptr; // * Se idFermata è uguale a 0, lo aggiungiamo al pacchetto JSON.
+                }
+
+
+
                 //DEBUG: Verifica funzionamento Simulazione GPS.
                 std::cout << "[Tempo Reale] Posizione Matricola Mezzo: '" << idBus << "' -> " << c.lat << ", " << c.lon << std::endl;
 
@@ -161,7 +174,7 @@ int main() {
 
                 // ? Timing '.sleep()',  passato da 3 secondi a 5 secondi per essere un pò più realistici.
                 // ? Impostiamo 30 secondi di default come simulazione reale.
-                std::this_thread::sleep_for(std::chrono::seconds(10));
+                std::this_thread::sleep_for(std::chrono::seconds(5));
 
           
     }
