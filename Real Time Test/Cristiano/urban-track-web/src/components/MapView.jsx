@@ -1,0 +1,33 @@
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import { useEffect } from 'react';
+import 'leaflet/dist/leaflet.css';
+import { MAP_TILE_URL, MAP_DEFAULT_CENTER, MAP_DEFAULT_ZOOM } from '../constants/appConstants';
+import { useTranslation } from 'react-i18next';
+
+const MapView = ({ buses }) => {
+    const { t } = useTranslation();
+
+    if (!Array.isArray(buses)) {
+        return <p>{t('loading_map')}</p>;
+    }
+
+    return (
+        <MapContainer center={MAP_DEFAULT_CENTER} zoom={MAP_DEFAULT_ZOOM} style={{ height: "99vh", width: "99vw" }}>
+            <TileLayer url={MAP_TILE_URL} />
+
+            {buses.filter(bus => bus.latitudine !== undefined && bus.longitudine !== undefined)
+                .map((bus) => (
+                    <Marker key={bus.idBus} position={[bus.latitudine, bus.longitudine]}>
+                        <Popup>
+                            <strong>{t('bus_id')} {bus.idBus}</strong><br />
+                            {t('bus_state')}: {bus.stato}<br />
+                            {t('speed')}: {bus.velocitaMezzo} km/h
+                        </Popup>
+                    </Marker>
+                ))
+            }
+        </MapContainer>
+    );
+};
+
+export default MapView;

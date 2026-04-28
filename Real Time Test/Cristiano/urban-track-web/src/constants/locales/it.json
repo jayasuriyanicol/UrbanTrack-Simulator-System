@@ -1,0 +1,20 @@
+{
+    "bus_state" : "Stato bus",
+    "bus_states" : {
+        "SERVIZIO" : "In servizio",
+        "MANUTENZIONE" : "In manutenzione",
+        "FUORI_SERVIZIO" : "Fuori servizio"
+    },
+    "service_status" : "Stato servizio",
+    "service_satus_values" : {
+        "TRAGITTO" : "In tragitto",
+        "FUORI_SERVIZIO" : "Fuori servizio",
+        "CAPOLINEA" : "In capolinea",
+        "NON_DISPONIBILE" : "Non disponibile"
+    },
+    "speed" : "Velocità",
+    "latitude" : "Latitudine",
+    "longitude" : "Longitudine",
+    "bus_id" : "ID bus",
+    "loading_map" : "Caricamento mappa..."
+}
