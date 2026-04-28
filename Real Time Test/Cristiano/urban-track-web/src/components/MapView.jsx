@@ -1,5 +1,4 @@
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
-import { useEffect } from 'react';
 import 'leaflet/dist/leaflet.css';
 import { MAP_TILE_URL, MAP_DEFAULT_CENTER, MAP_DEFAULT_ZOOM } from '../constants/appConstants';
 import { useTranslation } from 'react-i18next';
