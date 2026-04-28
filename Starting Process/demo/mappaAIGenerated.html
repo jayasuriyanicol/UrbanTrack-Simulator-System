@@ -15,84 +15,106 @@
 </head>
 <body>
     <div class="header-overlay">
-        <h2>🚚 UrbanTrack Live: Bus #1</h2>
-        <p id="status-text">In attesa di dati...</p>
+        <h2>🚌 UrbanTrack Live: Linea ROMA Ponte Mammolo (MB)- Marco Simone (Via Tacito)</h2>
+        <p id="status-text">In attesa di dati dal simulatore C++...</p>
     </div>
     
     <div id="map"></div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
-        // 1. Inizializzazione Mappa
-        const map = L.map('map').setView([41.9220, 12.5680], 15);
+        // 1. Inizializzazione Mappa (Centrata su Settecamini per vedere tutto il percorso)
+        const map = L.map('map').setView([41.9450, 12.6100], 13);
         L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
             attribution: '&copy; CARTO'
         }).addTo(map);
 
-        // 2. Definizione Icone
+        // 2. Icone
         const busIcon = L.icon({
             iconUrl: 'https://cdn-icons-png.flaticon.com/512/3448/3448339.png',
             iconSize: [45, 45], iconAnchor: [22, 22]
         });
 
         const stopIcon = L.icon({
-            iconUrl: 'https://cdn-icons-png.flaticon.com/512/3448/3448623.png', // Icona fermata blu
-            iconSize: [30, 30], iconAnchor: [15, 15]
+            iconUrl: 'https://cdn-icons-png.flaticon.com/512/3448/3448623.png',
+            iconSize: [25, 25], iconAnchor: [12, 12]
         });
 
-        // 3. Posizionamento Fermate Statiche (Ponte Mammolo, Tevere, Rebibbia)
+     
         const fermate = [
             { id: 1, nome: "ROMA | Ponte Mammolo (MB)", coords: [41.920528, 12.564444] },
-            { id: 2, nome: "ROMA | Via Tiburtina - Ponte Tevere", coords: [41.923472,12.568667] },
-            { id: 3, nome: "ROMA | Rebibbia (MB)", coords: [41.925278, 12.573306] }
+            { id: 2, nome: "ROMA | Via Tiburtina - Ponte Aniene", coords: [41.923472, 12.568667] },
+            { id: 3, nome: "ROMA | Rebibbia (MB)", coords: [41.925278,12.573306] },
+            { id: 4, nome: "ROMA | Via Tiburtina Via Nasini  ", coords: [41.929426, 12.577351] },
+            { id: 5, nome: "ROMA | Via Tiburtina Via Tor Cervara ", coords: [41.932608, 12.587160] },
+            { id: 6, nome: "ROMA | Via Tiburtina Via Tivoli", coords: [41.932787, 12.592482] },
+            { id: 7, nome: "ROMA | Via Tiburtina Via Pesenti ", coords: [41.932799, 12.597835] },
+            { id: 8, nome: "ROMA | Via Tiburtina Via Castel Madama ", coords: [41.933914, 12.605154] },
+            { id: 9, nome: "ROMA | Via Tiburtina Via Sambuci ", coords: [41.935561, 12.611827] },
+            { id: 10, nome: "ROMA | Via Tiburtina (Settecamini) ", coords: [41.937823, 12.623098] },
+            { id: 11, nome: "ROMA | Casal Bianco via Trevi nel Lazio", coords: [41.941512, 12.628432] },
+            { id: 12, nome: "GUIDONIA | Collina del Sole ", coords: [41.955670, 12.662269] },
+            { id: 13, nome: "GUIDONIA | Via M.Simone Via Valle dell'Aniene" , coords: [41.951968, 12.652164] },
+            { id: 14, nome: "GUIDONIA | Via M.Simone Valle dell'Aniene", coords: [41.953786, 12.645108] },
+            { id: 15, nome: "GUIDONIA | Via Palombarese Via Simone ", coords: [41.956083, 12.643412] },
+            { id: 16, nome: "GUIDONIA | Parco Azzurro", coords: [41.957433, 12.633956] },
+            { id: 17, nome: "GUIDONIA | Via Palombarese (KM 15) ", coords: [41.960809, 12.624584] },
+            { id: 18, nome: "GUIDONIA | Via Palombarese Via Ginestre", coords: [41.967231, 12.630251] },
+            { id: 19, nome: "GUIDONIA | Via Palombarese (KM 18)", coords: [41.969803, 12.634256] },
+            { id: 20, nome: "GUIDONIA | Via Palombarese Via Ginestre ", coords: [41.971997, 12.638949] },
+            { id: 21, nome: "GUIDONIA | Marco Simone Via Tacito ", coords: [41.971418, 12.643262] }
         ];
 
+        // Disegno delle fermate sulla mappa
         fermate.forEach(f => {
             L.marker(f.coords, {icon: stopIcon})
              .addTo(map)
-             .bindPopup(`<b class="stop-label">Fermata: ${f.nome}</b>`);
+             .bindPopup(`<b class="stop-label">${f.nome}</b>`);
         });
 
         // 4. Marker del Bus
-        let busMarker = L.marker([41.9205, 12.5644], {icon: busIcon}).addTo(map);
+        let busMarker = L.marker([41.920528, 12.564444], {icon: busIcon}).addTo(map);
 
         async function updatePosition() {
             try {
                 const response = await fetch('http://localhost:8080/api/bus/1/posizione');
-                if (!response.ok) throw new Error("Server non raggiungibile");
+                if (!response.ok) throw new Error("Backend Offline");
                 
                 const data = await response.json();
                 const newLatLng = [data.latitudine, data.longitudine];
                 
-                // Cerchiamo il nome della fermata se id_fermata non è null
+                // Logica riconoscimento fermata per il popup
                 let infoFermata = "";
-                if (data.id_fermata) {
+                if (data.id_fermata && data.id_fermata !== 0) {
                     const fVal = fermate.find(f => f.id === data.id_fermata);
-                    infoFermata = fVal ? `<br><b style="color: #e67e22;">🚏 Presso: ${fVal.nome}</b>` : "";
+                    infoFermata = fVal ? `<br><b style="color: #e67e22;">🚏 In fermata a: ${fVal.nome}</b>` : "";
                 }
 
                 busMarker.setLatLng(newLatLng);
+                
+                // Opzionale: centra la mappa sul bus mentre si muove
+                // map.panTo(newLatLng); 
+
                 busMarker.bindPopup(`
-                    <div style="line-height: 1.5;">
-                        <b style="color: #2c3e50; font-size: 1.1em;">Bus Matricola 1</b><br>
+                    <div style="line-height: 1.5; min-width: 150px;">
+                        <b style="color: #2c3e50; font-size: 1.1em;">Bus Matricola #1</b><br>
                         <hr>
                         <b>📍 Stato:</b> ${data.statoServizio}<br>
-                        <b>⚡ Velocità:</b> ${data.velocitaMezzo} km/h
+                        <b>⚡ Velocità:</b> <span style="color: ${data.velocitaMezzo > 0 ? 'green' : 'red'};">${data.velocitaMezzo} km/h</span>
                         ${infoFermata}
-                        <br><small>🕒 ${data.received}</small>
+                        <br><small style="color: #95a5a6;">🕒 ${data.received.split('T')[1].split('.')[0]}</small>
                     </div>
                 `).openPopup();
 
-                document.getElementById('status-text').innerText = 
-                    `Ultimo segnale: ${data.received.split('T')[1].split('.')[0]} | Vel: ${data.velocitaMezzo} km/h`;
+                document.getElementById('status-text').innerHTML = 
+                    `<b>Velocità:</b> ${data.velocitaMezzo} km/h | <b>Ultimo Update:</b> ${data.received.split('T')[1].split('.')[0]}`;
 
             } catch (err) {
-                document.getElementById('status-text').innerText = "🔴 Errore connessione backend";
-                console.error(err);
+                document.getElementById('status-text').innerText = "🔴 Connessione al server Java persa...";
             }
         }
 
-        setInterval(updatePosition, 3000);
+        setInterval(updatePosition, 1000); // Aggiornamento ogni secondo per massima fluidità
     </script>
 </body>
 </html>
