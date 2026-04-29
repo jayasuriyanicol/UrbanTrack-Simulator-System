@@ -59,7 +59,7 @@ using json = nlohmann::json;
 
 int main() {
 
-    std::cout << "--- Avvio PROGRAMMA GPS LOGGER ---\n\nCAPOLINEA PARTENZA: ROMA | Ponte Mammolo (MB)\nCAPOLINEA ARRIVO: ROMA | Rebibbia (MB)\n\nBUS Partito da : ROMA | Ponte Mammolo (MB)\n\n" << std::endl;
+    std::cout << "--- Avvio PROGRAMMA GPS LOGGER ---\n\nCAPOLINEA PARTENZA: ROMA | Ponte Mammolo (MB)\nCAPOLINEA ARRIVO: GUIDONIA | Marco Simone (Via Tacito)\n\nBUS Partito da : ROMA | Ponte Mammolo (MB)\n\n" << std::endl;
 
     //Associazione Id e percorso 'BASE_URL' backend per invio dei dati GPS.
     int idBus = 1;
@@ -72,15 +72,15 @@ int main() {
     // ! In questo caso ci sono due modalità di creazione del percorso: 
     // ! 1. Crei in maniera manuale un file 'percorso.txt' che nel tempo incrementa le posizioni in maniera randomica.
     // ! 2. Sennò tramite dei dati forniti direttamente da Google Maps o come ho fatto io con Gemini* su percorsi già esistenti.
-    // ? *  Ho chiesto di generarmi il percorso da ROMA| Ponte Mammolo (MB) a ROMA| Rebibbia (MB), su punti che non seguono ahimè la mappa con uno sleep di 5 secondi.
+    // ? *  Ho chiesto di generarmi il percorso da ROMA| Ponte Mammolo (MB) a GUIDONIA| Marco Simone (Via Tacito), su punti che non seguono ahimè la mappa con uno sleep di 5 secondi.
     // ? *  Per far seguire la mappa devi prenderti un file da Google Maps, molto complesso ma che proveremo a fare.
 
    
     // * Punto 2 : richiamiamo la classe route per leggere dal file le coordinate GPS che in questo caso legge ogni 5 sec.
     
     route percorso;
-    if (!percorso.caricaPercorso("data/percorsoPMaRebibbia.txt")) {
-        std::cerr << "ATTENZIONE ! Errore non è possibile trovare data/percorsoPMaRebibbia.txt!" << std::endl;
+    if (!percorso.caricaPercorso("data/percorsoPMaMarcoSimone.txt")) {
+        std::cerr << "ATTENZIONE ! Errore non è possibile trovare data/percorsoPMaMarcoSimone.txt!" << std::endl;
         return 1;
     }
 
@@ -105,11 +105,24 @@ int main() {
                 json pacchetto;
                 pacchetto["latitudine"] = c.lat;
                 pacchetto["longitudine"] = c.lon;
-                pacchetto["velocitaMezzo"] =  velocita + (std::rand() % 15); //* Associamo 0 km di valore default, per il bus in caso non venga specificato. 
-                pacchetto["stato"] = stato; //* Stato del bus, stato dinamico gestito da route.hpp.
+                pacchetto["velocitaMezzo"] =  velocita; //* Velocità del bus, gestita da route.hpp.
+                pacchetto["statoServizio"] = stato; //* Stato del bus, stato dinamico gestito da route.hpp.
                 pacchetto["received"] = std::string(buffer); //* Timestamp di ricezione del pacchetto, convertito in formato leggibile.  
                 /*cpr::Verbose{true};*/  // *1 Per vedere in tempo reale la richiesta HTTP inviata al backend, con header, body e risposta. 
                
+                int idFermata = percorso.getIdFermata(i);
+
+                std::cout << "[DEBUG] Punto " << i << " | ID Fermata rilevato: " << idFermata << std::endl;
+
+                if (idFermata != 0) {
+                    pacchetto["id_fermata"] = idFermata; // * Se idFermata è diverso da 0, lo aggiungiamo al pacchetto JSON.
+                }
+                else{
+                    pacchetto["id_fermata"] = nullptr; // * Se idFermata è uguale a 0, lo aggiungiamo al pacchetto JSON.
+                }
+
+
+
                 //DEBUG: Verifica funzionamento Simulazione GPS.
                 std::cout << "[Tempo Reale] Posizione Matricola Mezzo: '" << idBus << "' -> " << c.lat << ", " << c.lon << std::endl;
 
@@ -161,11 +174,11 @@ int main() {
 
                 // ? Timing '.sleep()',  passato da 3 secondi a 5 secondi per essere un pò più realistici.
                 // ? Impostiamo 30 secondi di default come simulazione reale.
-                std::this_thread::sleep_for(std::chrono::seconds(10));
+                std::this_thread::sleep_for(std::chrono::seconds(5));
 
           
     }
 
-    std::cout << "\n\nBUS Arrivato ad : ROMA | Rebibbia (MB)\n\n--- Programma Terminato ---" << std::endl;
+    std::cout << "\n\nBUS Arrivato ad : GUIDONIA | Via Marco Simone Via Tacito \n\n--- Programma Terminato ---" << std::endl;
     return 0;
 }
