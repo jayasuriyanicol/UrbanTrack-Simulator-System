@@ -15,7 +15,7 @@ FetchContent_MakeAvailable(cpr)
 #Carico la libreria nlohmann_json dato che viene richiesta nello scambio di dati CPR.
 find_package(nlohmann_json REQUIRED)
 
-add_executable(UrbanTrackSim main.cpp route.hpp)
+add_executable(UrbanTrackSim mainMarcoSimone.cpp route.hpp)
 
 #Collegamento della libreria con il target ovvero il file
 target_link_libraries(UrbanTrackSim PRIVATE 
