@@ -1,6 +1,8 @@
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import { MAP_TILE_URL, MAP_DEFAULT_CENTER, MAP_DEFAULT_ZOOM, BUS_ICON } from '../constants/appConstants';
+import * as LDM from "react-leaflet-drift-marker";
+const DriftMarker = LDM.default?.default || LDM.default || LDM;
+import { MAP_TILE_URL, MAP_DEFAULT_CENTER, MAP_DEFAULT_ZOOM, BUS_ICON, DRIFT_INTERVAL_MS } from '../constants/appConstants';
 import { useTranslation } from 'react-i18next';
 
 const MapView = ({ buses }) => {
@@ -16,17 +18,18 @@ const MapView = ({ buses }) => {
 
             {buses.filter(bus => bus.latitudine !== undefined && bus.longitudine !== undefined)
                 .map((bus) => (
-                    <Marker
+                    <DriftMarker
                         key={bus.idBus}
                         position={[bus.latitudine, bus.longitudine]}
                         icon={BUS_ICON}
+                        duration={DRIFT_INTERVAL_MS}
                     >
                         <Popup>
                             <strong>{t('bus_id')} {bus.idBus}</strong><br />
                             {t('bus_state')}: {bus.stato}<br />
                             {t('speed')}: {bus.velocitaMezzo} km/h
                         </Popup>
-                    </Marker>
+                    </DriftMarker>
                 ))
             }
         </MapContainer>
