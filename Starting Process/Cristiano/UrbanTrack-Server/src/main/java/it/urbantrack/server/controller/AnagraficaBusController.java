@@ -11,6 +11,7 @@ import it.urbantrack.server.service.AnagraficaBusService;
 
 @RestController
 @RequestMapping("/api/bus")
+@CrossOrigin(origins = "*")
 public class AnagraficaBusController {
 	private static final String json = "application/json";
 
