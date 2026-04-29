@@ -1,3 +1,5 @@
+import L from 'leaflet';
+
 // API
 export const API_BASE_URL = "http://localhost:8080/api";
 export const API_BUS_URL = API_BASE_URL + "/bus";
@@ -7,6 +9,12 @@ export const API_BUS_POSITIONS_URL = API_BUS_URL + "/posizioni";
 export const MAP_TILE_URL = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
 export const MAP_DEFAULT_CENTER = [41.9028, 12.4964];
 export const MAP_DEFAULT_ZOOM = 13;
+export const BUS_MARKER_ICON_URL = "/assets/bus-marker-icon.png"; // TODO add credits for icon
+export const BUS_ICON = new L.Icon({
+  iconUrl: BUS_MARKER_ICON_URL,
+  iconSize: [32, 32],
+  iconAnchor: [16, 16],
+});
 
 // Temporary
 export const REFRESH_INTERVAL_MS = 2500;

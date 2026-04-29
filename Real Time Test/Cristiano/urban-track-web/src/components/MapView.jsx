@@ -1,6 +1,6 @@
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import { MAP_TILE_URL, MAP_DEFAULT_CENTER, MAP_DEFAULT_ZOOM } from '../constants/appConstants';
+import { MAP_TILE_URL, MAP_DEFAULT_CENTER, MAP_DEFAULT_ZOOM, BUS_ICON } from '../constants/appConstants';
 import { useTranslation } from 'react-i18next';
 
 const MapView = ({ buses }) => {
@@ -16,7 +16,11 @@ const MapView = ({ buses }) => {
 
             {buses.filter(bus => bus.latitudine !== undefined && bus.longitudine !== undefined)
                 .map((bus) => (
-                    <Marker key={bus.idBus} position={[bus.latitudine, bus.longitudine]}>
+                    <Marker
+                        key={bus.idBus}
+                        position={[bus.latitudine, bus.longitudine]}
+                        icon={BUS_ICON}
+                    >
                         <Popup>
                             <strong>{t('bus_id')} {bus.idBus}</strong><br />
                             {t('bus_state')}: {bus.stato}<br />
