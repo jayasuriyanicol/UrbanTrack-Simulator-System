@@ -3,6 +3,7 @@
 build/
 bin/
 obj/
+a
 
 # --- CMake generati (nel caso qualcuno lanci cmake senza -B build) ---
 CMakeCache.txt
