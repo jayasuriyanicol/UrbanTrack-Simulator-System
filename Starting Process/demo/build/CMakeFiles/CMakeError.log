@@ -1,52 +1,52 @@
 Determining if the include file sys/sdt.h exists failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_6a16a/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_6a16a.dir/build.make CMakeFiles/cmTC_6a16a.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_41737/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_41737.dir/build.make CMakeFiles/cmTC_41737.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_6a16a.dir/CheckIncludeFile.c.o
-/usr/bin/cc   -Wall -Wno-implicit-fallthrough  -std=c99 -o CMakeFiles/cmTC_6a16a.dir/CheckIncludeFile.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckIncludeFile.c"
+Building C object CMakeFiles/cmTC_41737.dir/CheckIncludeFile.c.o
+/usr/bin/cc   -Wall -Wno-implicit-fallthrough  -std=c99 -o CMakeFiles/cmTC_41737.dir/CheckIncludeFile.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckIncludeFile.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckIncludeFile.c:1:10: fatal error: sys/sdt.h: No such file or directory
     1 | #include <sys/sdt.h>
       |          ^~~~~~~~~~~
 compilation terminated.
-gmake[1]: *** [CMakeFiles/cmTC_6a16a.dir/build.make:78: CMakeFiles/cmTC_6a16a.dir/CheckIncludeFile.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_41737.dir/build.make:78: CMakeFiles/cmTC_41737.dir/CheckIncludeFile.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_6a16a/fast] Error 2
+gmake: *** [Makefile:127: cmTC_41737/fast] Error 2
 
 
 
 Determining if the function connect exists in the socket; failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_487a4/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_487a4.dir/build.make CMakeFiles/cmTC_487a4.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_49b98/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_49b98.dir/build.make CMakeFiles/cmTC_49b98.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_487a4.dir/CheckFunctionExists.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DCHECK_FUNCTION_EXISTS=connect -o CMakeFiles/cmTC_487a4.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
-Linking C executable cmTC_487a4
-/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_487a4.dir/link.txt --verbose=1
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DCHECK_FUNCTION_EXISTS=connect CMakeFiles/cmTC_487a4.dir/CheckFunctionExists.c.o -o cmTC_487a4  -lsocket 
+Building C object CMakeFiles/cmTC_49b98.dir/CheckFunctionExists.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DCHECK_FUNCTION_EXISTS=connect -o CMakeFiles/cmTC_49b98.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
+Linking C executable cmTC_49b98
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_49b98.dir/link.txt --verbose=1
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DCHECK_FUNCTION_EXISTS=connect CMakeFiles/cmTC_49b98.dir/CheckFunctionExists.c.o -o cmTC_49b98  -lsocket 
 /usr/bin/ld: cannot find -lsocket: No such file or directory
 collect2: error: ld returned 1 exit status
-gmake[1]: *** [CMakeFiles/cmTC_487a4.dir/build.make:99: cmTC_487a4] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_49b98.dir/build.make:99: cmTC_49b98] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_487a4/fast] Error 2
+gmake: *** [Makefile:127: cmTC_49b98/fast] Error 2
 
 
 
 Determining if the OPENSSL_IS_BORINGSSL exist failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_60e11/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_60e11.dir/build.make CMakeFiles/cmTC_60e11.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_b4a1c/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_b4a1c.dir/build.make CMakeFiles/cmTC_b4a1c.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_60e11.dir/CheckSymbolExists.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_60e11.dir/CheckSymbolExists.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c"
+Building C object CMakeFiles/cmTC_b4a1c.dir/CheckSymbolExists.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_b4a1c.dir/CheckSymbolExists.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:2:10: fatal error: openssl/base.h: No such file or directory
     2 | #include <openssl/base.h>
       |          ^~~~~~~~~~~~~~~~
 compilation terminated.
-gmake[1]: *** [CMakeFiles/cmTC_60e11.dir/build.make:78: CMakeFiles/cmTC_60e11.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_b4a1c.dir/build.make:78: CMakeFiles/cmTC_b4a1c.dir/CheckSymbolExists.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_60e11/fast] Error 2
+gmake: *** [Makefile:127: cmTC_b4a1c/fast] Error 2
 
 
 File /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
@@ -66,17 +66,17 @@ int main(int argc, char** argv)
 Determining if the OPENSSL_IS_AWSLC exist failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_3e34d/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_3e34d.dir/build.make CMakeFiles/cmTC_3e34d.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_49e58/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_49e58.dir/build.make CMakeFiles/cmTC_49e58.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_3e34d.dir/CheckSymbolExists.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_3e34d.dir/CheckSymbolExists.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c"
+Building C object CMakeFiles/cmTC_49e58.dir/CheckSymbolExists.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_49e58.dir/CheckSymbolExists.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:2:10: fatal error: openssl/base.h: No such file or directory
     2 | #include <openssl/base.h>
       |          ^~~~~~~~~~~~~~~~
 compilation terminated.
-gmake[1]: *** [CMakeFiles/cmTC_3e34d.dir/build.make:78: CMakeFiles/cmTC_3e34d.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_49e58.dir/build.make:78: CMakeFiles/cmTC_49e58.dir/CheckSymbolExists.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_3e34d/fast] Error 2
+gmake: *** [Makefile:127: cmTC_49e58/fast] Error 2
 
 
 File /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
@@ -96,35 +96,35 @@ int main(int argc, char** argv)
 Determining if the function idn2_lookup_ul exists in the idn2;OpenSSL::SSL;OpenSSL::Crypto;ZLIB::ZLIB failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_2c055/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_2c055.dir/build.make CMakeFiles/cmTC_2c055.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_8c9a4/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_8c9a4.dir/build.make CMakeFiles/cmTC_8c9a4.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_2c055.dir/CheckFunctionExists.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DCHECK_FUNCTION_EXISTS=idn2_lookup_ul -o CMakeFiles/cmTC_2c055.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
-Linking C executable cmTC_2c055
-/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_2c055.dir/link.txt --verbose=1
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DCHECK_FUNCTION_EXISTS=idn2_lookup_ul CMakeFiles/cmTC_2c055.dir/CheckFunctionExists.c.o -o cmTC_2c055  -lidn2 /usr/lib/x86_64-linux-gnu/libssl.so /usr/lib/x86_64-linux-gnu/libcrypto.so /usr/lib/x86_64-linux-gnu/libz.so 
+Building C object CMakeFiles/cmTC_8c9a4.dir/CheckFunctionExists.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DCHECK_FUNCTION_EXISTS=idn2_lookup_ul -o CMakeFiles/cmTC_8c9a4.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
+Linking C executable cmTC_8c9a4
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_8c9a4.dir/link.txt --verbose=1
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DCHECK_FUNCTION_EXISTS=idn2_lookup_ul CMakeFiles/cmTC_8c9a4.dir/CheckFunctionExists.c.o -o cmTC_8c9a4  -lidn2 /usr/lib/x86_64-linux-gnu/libssl.so /usr/lib/x86_64-linux-gnu/libcrypto.so /usr/lib/x86_64-linux-gnu/libz.so 
 /usr/bin/ld: cannot find -lidn2: No such file or directory
 collect2: error: ld returned 1 exit status
-gmake[1]: *** [CMakeFiles/cmTC_2c055.dir/build.make:102: cmTC_2c055] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_8c9a4.dir/build.make:102: cmTC_8c9a4] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_2c055/fast] Error 2
+gmake: *** [Makefile:127: cmTC_8c9a4/fast] Error 2
 
 
 
 Determining if files inttypes.h;sys/filio.h exist failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_2475c/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_2475c.dir/build.make CMakeFiles/cmTC_2475c.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_bc4f3/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_bc4f3.dir/build.make CMakeFiles/cmTC_bc4f3.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_2475c.dir/HAVE_SYS_FILIO_H.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_2475c.dir/HAVE_SYS_FILIO_H.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckIncludeFiles/HAVE_SYS_FILIO_H.c"
+Building C object CMakeFiles/cmTC_bc4f3.dir/HAVE_SYS_FILIO_H.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_bc4f3.dir/HAVE_SYS_FILIO_H.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckIncludeFiles/HAVE_SYS_FILIO_H.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckIncludeFiles/HAVE_SYS_FILIO_H.c:3:10: fatal error: sys/filio.h: No such file or directory
     3 | #include <sys/filio.h>
       |          ^~~~~~~~~~~~~
 compilation terminated.
-gmake[1]: *** [CMakeFiles/cmTC_2475c.dir/build.make:78: CMakeFiles/cmTC_2475c.dir/HAVE_SYS_FILIO_H.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_bc4f3.dir/build.make:78: CMakeFiles/cmTC_bc4f3.dir/HAVE_SYS_FILIO_H.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_2475c/fast] Error 2
+gmake: *** [Makefile:127: cmTC_bc4f3/fast] Error 2
 
 
 Source:
@@ -138,17 +138,17 @@ int main(void){return 0;}
 Determining if files inttypes.h;sys/wait.h;sys/ioctl.h;sys/param.h;sys/poll.h;sys/resource.h;sys/select.h;sys/socket.h;sys/sockio.h exist failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_7070f/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_7070f.dir/build.make CMakeFiles/cmTC_7070f.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_2d2be/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_2d2be.dir/build.make CMakeFiles/cmTC_2d2be.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_7070f.dir/HAVE_SYS_SOCKIO_H.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_7070f.dir/HAVE_SYS_SOCKIO_H.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckIncludeFiles/HAVE_SYS_SOCKIO_H.c"
+Building C object CMakeFiles/cmTC_2d2be.dir/HAVE_SYS_SOCKIO_H.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_2d2be.dir/HAVE_SYS_SOCKIO_H.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckIncludeFiles/HAVE_SYS_SOCKIO_H.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckIncludeFiles/HAVE_SYS_SOCKIO_H.c:10:10: fatal error: sys/sockio.h: No such file or directory
    10 | #include <sys/sockio.h>
       |          ^~~~~~~~~~~~~~
 compilation terminated.
-gmake[1]: *** [CMakeFiles/cmTC_7070f.dir/build.make:78: CMakeFiles/cmTC_7070f.dir/HAVE_SYS_SOCKIO_H.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_2d2be.dir/build.make:78: CMakeFiles/cmTC_2d2be.dir/HAVE_SYS_SOCKIO_H.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_7070f/fast] Error 2
+gmake: *** [Makefile:127: cmTC_2d2be/fast] Error 2
 
 
 Source:
@@ -169,17 +169,17 @@ int main(void){return 0;}
 Determining if files inttypes.h;sys/wait.h;sys/ioctl.h;sys/param.h;sys/poll.h;sys/resource.h;sys/select.h;sys/socket.h;sys/stat.h;sys/time.h;sys/types.h;sys/un.h;sys/utime.h exist failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_3273f/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_3273f.dir/build.make CMakeFiles/cmTC_3273f.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_a5b62/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_a5b62.dir/build.make CMakeFiles/cmTC_a5b62.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_3273f.dir/HAVE_SYS_UTIME_H.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_3273f.dir/HAVE_SYS_UTIME_H.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckIncludeFiles/HAVE_SYS_UTIME_H.c"
+Building C object CMakeFiles/cmTC_a5b62.dir/HAVE_SYS_UTIME_H.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_a5b62.dir/HAVE_SYS_UTIME_H.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckIncludeFiles/HAVE_SYS_UTIME_H.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckIncludeFiles/HAVE_SYS_UTIME_H.c:14:10: fatal error: sys/utime.h: No such file or directory
    14 | #include <sys/utime.h>
       |          ^~~~~~~~~~~~~
 compilation terminated.
-gmake[1]: *** [CMakeFiles/cmTC_3273f.dir/build.make:78: CMakeFiles/cmTC_3273f.dir/HAVE_SYS_UTIME_H.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_a5b62.dir/build.make:78: CMakeFiles/cmTC_a5b62.dir/HAVE_SYS_UTIME_H.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_3273f/fast] Error 2
+gmake: *** [Makefile:127: cmTC_a5b62/fast] Error 2
 
 
 Source:
@@ -204,17 +204,17 @@ int main(void){return 0;}
 Determining if files inttypes.h;sys/wait.h;sys/ioctl.h;sys/param.h;sys/poll.h;sys/resource.h;sys/select.h;sys/socket.h;sys/stat.h;sys/time.h;sys/types.h;sys/un.h;sys/xattr.h;arpa/inet.h;fcntl.h;idn2.h exist failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_840c1/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_840c1.dir/build.make CMakeFiles/cmTC_840c1.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_f16a8/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_f16a8.dir/build.make CMakeFiles/cmTC_f16a8.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_840c1.dir/HAVE_IDN2_H.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_840c1.dir/HAVE_IDN2_H.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckIncludeFiles/HAVE_IDN2_H.c"
+Building C object CMakeFiles/cmTC_f16a8.dir/HAVE_IDN2_H.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_f16a8.dir/HAVE_IDN2_H.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckIncludeFiles/HAVE_IDN2_H.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckIncludeFiles/HAVE_IDN2_H.c:17:10: fatal error: idn2.h: No such file or directory
    17 | #include <idn2.h>
       |          ^~~~~~~~
 compilation terminated.
-gmake[1]: *** [CMakeFiles/cmTC_840c1.dir/build.make:78: CMakeFiles/cmTC_840c1.dir/HAVE_IDN2_H.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_f16a8.dir/build.make:78: CMakeFiles/cmTC_f16a8.dir/HAVE_IDN2_H.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_840c1/fast] Error 2
+gmake: *** [Makefile:127: cmTC_f16a8/fast] Error 2
 
 
 Source:
@@ -242,17 +242,17 @@ int main(void){return 0;}
 Determining if files inttypes.h;sys/wait.h;sys/ioctl.h;sys/param.h;sys/poll.h;sys/resource.h;sys/select.h;sys/socket.h;sys/stat.h;sys/time.h;sys/types.h;sys/un.h;sys/xattr.h;arpa/inet.h;fcntl.h;ifaddrs.h;io.h exist failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_a6685/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_a6685.dir/build.make CMakeFiles/cmTC_a6685.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_ef698/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_ef698.dir/build.make CMakeFiles/cmTC_ef698.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_a6685.dir/HAVE_IO_H.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_a6685.dir/HAVE_IO_H.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckIncludeFiles/HAVE_IO_H.c"
+Building C object CMakeFiles/cmTC_ef698.dir/HAVE_IO_H.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_ef698.dir/HAVE_IO_H.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckIncludeFiles/HAVE_IO_H.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckIncludeFiles/HAVE_IO_H.c:18:10: fatal error: io.h: No such file or directory
    18 | #include <io.h>
       |          ^~~~~~
 compilation terminated.
-gmake[1]: *** [CMakeFiles/cmTC_a6685.dir/build.make:78: CMakeFiles/cmTC_a6685.dir/HAVE_IO_H.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_ef698.dir/build.make:78: CMakeFiles/cmTC_ef698.dir/HAVE_IO_H.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_a6685/fast] Error 2
+gmake: *** [Makefile:127: cmTC_ef698/fast] Error 2
 
 
 Source:
@@ -281,17 +281,17 @@ int main(void){return 0;}
 Determining if files inttypes.h;sys/wait.h;sys/ioctl.h;sys/param.h;sys/poll.h;sys/resource.h;sys/select.h;sys/socket.h;sys/stat.h;sys/time.h;sys/types.h;sys/un.h;sys/xattr.h;arpa/inet.h;fcntl.h;ifaddrs.h;libgen.h;locale.h;net/if.h;netdb.h;netinet/in.h;netinet/tcp.h;netinet/udp.h;poll.h;pwd.h;stdatomic.h;stdbool.h;stdint.h;strings.h;stropts.h exist failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_c71ae/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_c71ae.dir/build.make CMakeFiles/cmTC_c71ae.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_b9df4/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_b9df4.dir/build.make CMakeFiles/cmTC_b9df4.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_c71ae.dir/HAVE_STROPTS_H.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_c71ae.dir/HAVE_STROPTS_H.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckIncludeFiles/HAVE_STROPTS_H.c"
+Building C object CMakeFiles/cmTC_b9df4.dir/HAVE_STROPTS_H.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_b9df4.dir/HAVE_STROPTS_H.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckIncludeFiles/HAVE_STROPTS_H.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckIncludeFiles/HAVE_STROPTS_H.c:31:10: fatal error: stropts.h: No such file or directory
    31 | #include <stropts.h>
       |          ^~~~~~~~~~~
 compilation terminated.
-gmake[1]: *** [CMakeFiles/cmTC_c71ae.dir/build.make:78: CMakeFiles/cmTC_c71ae.dir/HAVE_STROPTS_H.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_b9df4.dir/build.make:78: CMakeFiles/cmTC_b9df4.dir/HAVE_STROPTS_H.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_c71ae/fast] Error 2
+gmake: *** [Makefile:127: cmTC_b9df4/fast] Error 2
 
 
 Source:
@@ -333,19 +333,19 @@ int main(void){return 0;}
 Determining size of __int64 failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_bcfdf/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_bcfdf.dir/build.make CMakeFiles/cmTC_bcfdf.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_80ebb/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_80ebb.dir/build.make CMakeFiles/cmTC_80ebb.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_bcfdf.dir/SIZEOF___INT64.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_bcfdf.dir/SIZEOF___INT64.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckTypeSize/SIZEOF___INT64.c"
+Building C object CMakeFiles/cmTC_80ebb.dir/SIZEOF___INT64.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_80ebb.dir/SIZEOF___INT64.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckTypeSize/SIZEOF___INT64.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckTypeSize/SIZEOF___INT64.c:27:22: error: ‘__int64’ undeclared here (not in a function); did you mean ‘__int64_t’?
    27 | #define SIZE (sizeof(__int64))
       |                      ^~~~~~~
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckTypeSize/SIZEOF___INT64.c:29:12: note: in expansion of macro ‘SIZE’
    29 |   ('0' + ((SIZE / 10000)%10)),
       |            ^~~~
-gmake[1]: *** [CMakeFiles/cmTC_bcfdf.dir/build.make:78: CMakeFiles/cmTC_bcfdf.dir/SIZEOF___INT64.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_80ebb.dir/build.make:78: CMakeFiles/cmTC_80ebb.dir/SIZEOF___INT64.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_bcfdf/fast] Error 2
+gmake: *** [Makefile:127: cmTC_80ebb/fast] Error 2
 
 
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckTypeSize/SIZEOF___INT64.c:
@@ -404,10 +404,10 @@ int main(int argc, char *argv[])
 Determining if the stricmp exist failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_1d918/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_1d918.dir/build.make CMakeFiles/cmTC_1d918.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_5880e/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_5880e.dir/build.make CMakeFiles/cmTC_5880e.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_1d918.dir/CheckSymbolExists.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_1d918.dir/CheckSymbolExists.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c"
+Building C object CMakeFiles/cmTC_5880e.dir/CheckSymbolExists.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_5880e.dir/CheckSymbolExists.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c: In function ‘main’:
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:41:19: error: ‘stricmp’ undeclared (first use in this function); did you mean ‘strncmp’?
    41 |   return ((int*)(&stricmp))[argc];
@@ -417,9 +417,9 @@ Building C object CMakeFiles/cmTC_1d918.dir/CheckSymbolExists.c.o
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:37:14: warning: parameter ‘argc’ set but not used [-Wunused-but-set-parameter]
    37 | int main(int argc, char** argv)
       |          ~~~~^~~~
-gmake[1]: *** [CMakeFiles/cmTC_1d918.dir/build.make:78: CMakeFiles/cmTC_1d918.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_5880e.dir/build.make:78: CMakeFiles/cmTC_5880e.dir/CheckSymbolExists.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_1d918/fast] Error 2
+gmake: *** [Makefile:127: cmTC_5880e/fast] Error 2
 
 
 File /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
@@ -472,10 +472,10 @@ int main(int argc, char** argv)
 Determining if the strcmpi exist failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_65dc4/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_65dc4.dir/build.make CMakeFiles/cmTC_65dc4.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_03656/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_03656.dir/build.make CMakeFiles/cmTC_03656.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_65dc4.dir/CheckSymbolExists.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_65dc4.dir/CheckSymbolExists.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c"
+Building C object CMakeFiles/cmTC_03656.dir/CheckSymbolExists.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_03656.dir/CheckSymbolExists.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c: In function ‘main’:
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:41:19: error: ‘strcmpi’ undeclared (first use in this function); did you mean ‘strcmp’?
    41 |   return ((int*)(&strcmpi))[argc];
@@ -485,9 +485,9 @@ Building C object CMakeFiles/cmTC_65dc4.dir/CheckSymbolExists.c.o
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:37:14: warning: parameter ‘argc’ set but not used [-Wunused-but-set-parameter]
    37 | int main(int argc, char** argv)
       |          ~~~~^~~~
-gmake[1]: *** [CMakeFiles/cmTC_65dc4.dir/build.make:78: CMakeFiles/cmTC_65dc4.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_03656.dir/build.make:78: CMakeFiles/cmTC_03656.dir/CheckSymbolExists.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_65dc4/fast] Error 2
+gmake: *** [Makefile:127: cmTC_03656/fast] Error 2
 
 
 File /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
@@ -540,10 +540,10 @@ int main(int argc, char** argv)
 Determining if the memrchr exist failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_f2a86/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_f2a86.dir/build.make CMakeFiles/cmTC_f2a86.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_7cb2a/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_7cb2a.dir/build.make CMakeFiles/cmTC_7cb2a.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_f2a86.dir/CheckSymbolExists.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_f2a86.dir/CheckSymbolExists.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c"
+Building C object CMakeFiles/cmTC_7cb2a.dir/CheckSymbolExists.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_7cb2a.dir/CheckSymbolExists.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c: In function ‘main’:
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:41:19: error: ‘memrchr’ undeclared (first use in this function); did you mean ‘memchr’?
    41 |   return ((int*)(&memrchr))[argc];
@@ -553,9 +553,9 @@ Building C object CMakeFiles/cmTC_f2a86.dir/CheckSymbolExists.c.o
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:37:14: warning: parameter ‘argc’ set but not used [-Wunused-but-set-parameter]
    37 | int main(int argc, char** argv)
       |          ~~~~^~~~
-gmake[1]: *** [CMakeFiles/cmTC_f2a86.dir/build.make:78: CMakeFiles/cmTC_f2a86.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_7cb2a.dir/build.make:78: CMakeFiles/cmTC_7cb2a.dir/CheckSymbolExists.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_f2a86/fast] Error 2
+gmake: *** [Makefile:127: cmTC_7cb2a/fast] Error 2
 
 
 File /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
@@ -608,10 +608,10 @@ int main(int argc, char** argv)
 Determining if the arc4random exist failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_6f80d/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_6f80d.dir/build.make CMakeFiles/cmTC_6f80d.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_04651/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_04651.dir/build.make CMakeFiles/cmTC_04651.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_6f80d.dir/CheckSymbolExists.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_6f80d.dir/CheckSymbolExists.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c"
+Building C object CMakeFiles/cmTC_04651.dir/CheckSymbolExists.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_04651.dir/CheckSymbolExists.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c: In function ‘main’:
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:41:19: error: ‘arc4random’ undeclared (first use in this function); did you mean ‘srandom’?
    41 |   return ((int*)(&arc4random))[argc];
@@ -621,9 +621,9 @@ Building C object CMakeFiles/cmTC_6f80d.dir/CheckSymbolExists.c.o
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:37:14: warning: parameter ‘argc’ set but not used [-Wunused-but-set-parameter]
    37 | int main(int argc, char** argv)
       |          ~~~~^~~~
-gmake[1]: *** [CMakeFiles/cmTC_6f80d.dir/build.make:78: CMakeFiles/cmTC_6f80d.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_04651.dir/build.make:78: CMakeFiles/cmTC_04651.dir/CheckSymbolExists.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_6f80d/fast] Error 2
+gmake: *** [Makefile:127: cmTC_04651/fast] Error 2
 
 
 File /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
@@ -676,10 +676,10 @@ int main(int argc, char** argv)
 Determining if the closesocket exist failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_13dd4/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_13dd4.dir/build.make CMakeFiles/cmTC_13dd4.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_66783/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_66783.dir/build.make CMakeFiles/cmTC_66783.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_13dd4.dir/CheckSymbolExists.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_13dd4.dir/CheckSymbolExists.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c"
+Building C object CMakeFiles/cmTC_66783.dir/CheckSymbolExists.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_66783.dir/CheckSymbolExists.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c: In function ‘main’:
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:40:19: error: ‘closesocket’ undeclared (first use in this function)
    40 |   return ((int*)(&closesocket))[argc];
@@ -688,9 +688,9 @@ Building C object CMakeFiles/cmTC_13dd4.dir/CheckSymbolExists.c.o
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:36:14: warning: parameter ‘argc’ set but not used [-Wunused-but-set-parameter]
    36 | int main(int argc, char** argv)
       |          ~~~~^~~~
-gmake[1]: *** [CMakeFiles/cmTC_13dd4.dir/build.make:78: CMakeFiles/cmTC_13dd4.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_66783.dir/build.make:78: CMakeFiles/cmTC_66783.dir/CheckSymbolExists.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_13dd4/fast] Error 2
+gmake: *** [Makefile:127: cmTC_66783/fast] Error 2
 
 
 File /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
@@ -742,10 +742,10 @@ int main(int argc, char** argv)
 Determining if the getpass_r exist failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_94356/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_94356.dir/build.make CMakeFiles/cmTC_94356.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_47b7e/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_47b7e.dir/build.make CMakeFiles/cmTC_47b7e.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_94356.dir/CheckSymbolExists.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_94356.dir/CheckSymbolExists.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c"
+Building C object CMakeFiles/cmTC_47b7e.dir/CheckSymbolExists.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_47b7e.dir/CheckSymbolExists.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c: In function ‘main’:
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:40:19: error: ‘getpass_r’ undeclared (first use in this function); did you mean ‘getpass’?
    40 |   return ((int*)(&getpass_r))[argc];
@@ -755,9 +755,9 @@ Building C object CMakeFiles/cmTC_94356.dir/CheckSymbolExists.c.o
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:36:14: warning: parameter ‘argc’ set but not used [-Wunused-but-set-parameter]
    36 | int main(int argc, char** argv)
       |          ~~~~^~~~
-gmake[1]: *** [CMakeFiles/cmTC_94356.dir/build.make:78: CMakeFiles/cmTC_94356.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_47b7e.dir/build.make:78: CMakeFiles/cmTC_47b7e.dir/CheckSymbolExists.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_94356/fast] Error 2
+gmake: *** [Makefile:127: cmTC_47b7e/fast] Error 2
 
 
 File /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
@@ -809,10 +809,10 @@ int main(int argc, char** argv)
 Determining if the _fseeki64 exist failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_4036a/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_4036a.dir/build.make CMakeFiles/cmTC_4036a.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_e7096/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_e7096.dir/build.make CMakeFiles/cmTC_e7096.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_4036a.dir/CheckSymbolExists.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_4036a.dir/CheckSymbolExists.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c"
+Building C object CMakeFiles/cmTC_e7096.dir/CheckSymbolExists.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_e7096.dir/CheckSymbolExists.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c: In function ‘main’:
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:41:19: error: ‘_fseeki64’ undeclared (first use in this function)
    41 |   return ((int*)(&_fseeki64))[argc];
@@ -821,9 +821,9 @@ Building C object CMakeFiles/cmTC_4036a.dir/CheckSymbolExists.c.o
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:37:14: warning: parameter ‘argc’ set but not used [-Wunused-but-set-parameter]
    37 | int main(int argc, char** argv)
       |          ~~~~^~~~
-gmake[1]: *** [CMakeFiles/cmTC_4036a.dir/build.make:78: CMakeFiles/cmTC_4036a.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_e7096.dir/build.make:78: CMakeFiles/cmTC_e7096.dir/CheckSymbolExists.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_4036a/fast] Error 2
+gmake: *** [Makefile:127: cmTC_e7096/fast] Error 2
 
 
 File /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
@@ -876,10 +876,10 @@ int main(int argc, char** argv)
 Determining if the setmode exist failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_78e59/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_78e59.dir/build.make CMakeFiles/cmTC_78e59.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_67634/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_67634.dir/build.make CMakeFiles/cmTC_67634.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_78e59.dir/CheckSymbolExists.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_78e59.dir/CheckSymbolExists.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c"
+Building C object CMakeFiles/cmTC_67634.dir/CheckSymbolExists.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_67634.dir/CheckSymbolExists.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c: In function ‘main’:
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:40:19: error: ‘setmode’ undeclared (first use in this function)
    40 |   return ((int*)(&setmode))[argc];
@@ -888,9 +888,9 @@ Building C object CMakeFiles/cmTC_78e59.dir/CheckSymbolExists.c.o
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:36:14: warning: parameter ‘argc’ set but not used [-Wunused-but-set-parameter]
    36 | int main(int argc, char** argv)
       |          ~~~~^~~~
-gmake[1]: *** [CMakeFiles/cmTC_78e59.dir/build.make:78: CMakeFiles/cmTC_78e59.dir/CheckSymbolExists.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_67634.dir/build.make:78: CMakeFiles/cmTC_67634.dir/CheckSymbolExists.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_78e59/fast] Error 2
+gmake: *** [Makefile:127: cmTC_67634/fast] Error 2
 
 
 File /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
@@ -942,29 +942,29 @@ int main(int argc, char** argv)
 Determining if the function mach_absolute_time exists failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_24659/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_24659.dir/build.make CMakeFiles/cmTC_24659.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_1da1f/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_1da1f.dir/build.make CMakeFiles/cmTC_1da1f.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_24659.dir/CheckFunctionExists.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DCHECK_FUNCTION_EXISTS=mach_absolute_time -o CMakeFiles/cmTC_24659.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
-Linking C executable cmTC_24659
-/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_24659.dir/link.txt --verbose=1
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DCHECK_FUNCTION_EXISTS=mach_absolute_time CMakeFiles/cmTC_24659.dir/CheckFunctionExists.c.o -o cmTC_24659 
-/usr/bin/ld: CMakeFiles/cmTC_24659.dir/CheckFunctionExists.c.o: in function `main':
+Building C object CMakeFiles/cmTC_1da1f.dir/CheckFunctionExists.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DCHECK_FUNCTION_EXISTS=mach_absolute_time -o CMakeFiles/cmTC_1da1f.dir/CheckFunctionExists.c.o -c /usr/share/cmake-3.22/Modules/CheckFunctionExists.c
+Linking C executable cmTC_1da1f
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_1da1f.dir/link.txt --verbose=1
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DCHECK_FUNCTION_EXISTS=mach_absolute_time CMakeFiles/cmTC_1da1f.dir/CheckFunctionExists.c.o -o cmTC_1da1f 
+/usr/bin/ld: CMakeFiles/cmTC_1da1f.dir/CheckFunctionExists.c.o: in function `main':
 CheckFunctionExists.c:(.text+0x14): undefined reference to `mach_absolute_time'
 collect2: error: ld returned 1 exit status
-gmake[1]: *** [CMakeFiles/cmTC_24659.dir/build.make:99: cmTC_24659] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_1da1f.dir/build.make:99: cmTC_1da1f] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_24659/fast] Error 2
+gmake: *** [Makefile:127: cmTC_1da1f/fast] Error 2
 
 
 
 Performing Curl Test HAVE_FSETXATTR_6 failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_de1dc/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_de1dc.dir/build.make CMakeFiles/cmTC_de1dc.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_50e34/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_50e34.dir/build.make CMakeFiles/cmTC_50e34.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_de1dc.dir/CurlTests.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_FSETXATTR_6  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_de1dc.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
+Building C object CMakeFiles/cmTC_50e34.dir/CurlTests.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_FSETXATTR_6  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_50e34.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c:405:1: warning: function declaration isn’t a prototype [-Wstrict-prototypes]
   405 | main() {
       | ^~~~
@@ -976,25 +976,25 @@ In file included from /home/its/vscode_projects/UrbanTrack-Simulator-System/Star
 /usr/include/x86_64-linux-gnu/sys/xattr.h:54:12: note: declared here
    54 | extern int fsetxattr (int __fd, const char *__name, const void *__value,
       |            ^~~~~~~~~
-gmake[1]: *** [CMakeFiles/cmTC_de1dc.dir/build.make:78: CMakeFiles/cmTC_de1dc.dir/CurlTests.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_50e34.dir/build.make:78: CMakeFiles/cmTC_50e34.dir/CurlTests.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_de1dc/fast] Error 2
+gmake: *** [Makefile:127: cmTC_50e34/fast] Error 2
 
 
 Determining size of ADDRESS_FAMILY failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_98cae/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_98cae.dir/build.make CMakeFiles/cmTC_98cae.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_87177/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_87177.dir/build.make CMakeFiles/cmTC_87177.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_98cae.dir/SIZEOF_ADDRESS_FAMILY.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_98cae.dir/SIZEOF_ADDRESS_FAMILY.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckTypeSize/SIZEOF_ADDRESS_FAMILY.c"
+Building C object CMakeFiles/cmTC_87177.dir/SIZEOF_ADDRESS_FAMILY.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable  -o CMakeFiles/cmTC_87177.dir/SIZEOF_ADDRESS_FAMILY.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckTypeSize/SIZEOF_ADDRESS_FAMILY.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckTypeSize/SIZEOF_ADDRESS_FAMILY.c:4:10: fatal error: ws2def.h: No such file or directory
     4 | #include "ws2def.h"
       |          ^~~~~~~~~~
 compilation terminated.
-gmake[1]: *** [CMakeFiles/cmTC_98cae.dir/build.make:78: CMakeFiles/cmTC_98cae.dir/SIZEOF_ADDRESS_FAMILY.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_87177.dir/build.make:78: CMakeFiles/cmTC_87177.dir/SIZEOF_ADDRESS_FAMILY.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_98cae/fast] Error 2
+gmake: *** [Makefile:127: cmTC_87177/fast] Error 2
 
 
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CheckTypeSize/SIZEOF_ADDRESS_FAMILY.c:
@@ -1054,10 +1054,10 @@ int main(int argc, char *argv[])
 Performing Curl Test HAVE_IOCTLSOCKET failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_42688/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_42688.dir/build.make CMakeFiles/cmTC_42688.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_51671/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_51671.dir/build.make CMakeFiles/cmTC_51671.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_42688.dir/CurlTests.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_IOCTLSOCKET  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_42688.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
+Building C object CMakeFiles/cmTC_51671.dir/CurlTests.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_IOCTLSOCKET  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_51671.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c:199:1: warning: function declaration isn’t a prototype [-Wstrict-prototypes]
   199 | main ()
       | ^~~~
@@ -1070,18 +1070,18 @@ Building C object CMakeFiles/cmTC_42688.dir/CurlTests.c.o
   204 |  unsigned long flags = ioctlsocket(socket, FIONBIO, &flags);
       |                                            ^~~~~~~
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c:204:44: note: each undeclared identifier is reported only once for each function it appears in
-gmake[1]: *** [CMakeFiles/cmTC_42688.dir/build.make:78: CMakeFiles/cmTC_42688.dir/CurlTests.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_51671.dir/build.make:78: CMakeFiles/cmTC_51671.dir/CurlTests.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_42688/fast] Error 2
+gmake: *** [Makefile:127: cmTC_51671/fast] Error 2
 
 
 Performing Curl Test HAVE_IOCTLSOCKET_CAMEL failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_0d71b/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_0d71b.dir/build.make CMakeFiles/cmTC_0d71b.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_b8aff/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_b8aff.dir/build.make CMakeFiles/cmTC_b8aff.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_0d71b.dir/CurlTests.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_IOCTLSOCKET_CAMEL  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_0d71b.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
+Building C object CMakeFiles/cmTC_b8aff.dir/CurlTests.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_IOCTLSOCKET_CAMEL  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_b8aff.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c:224:1: warning: function declaration isn’t a prototype [-Wstrict-prototypes]
   224 | main ()
       | ^~~~
@@ -1090,24 +1090,24 @@ Building C object CMakeFiles/cmTC_0d71b.dir/CurlTests.c.o
   228 |     if(0 != IoctlSocket(0, 0, 0))
       |             ^~~~~~~~~~~
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c:228:13: warning: nested extern declaration of ‘IoctlSocket’ [-Wnested-externs]
-Linking C executable cmTC_0d71b
-/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_0d71b.dir/link.txt --verbose=1
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_IOCTLSOCKET_CAMEL  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H CMakeFiles/cmTC_0d71b.dir/CurlTests.c.o -o cmTC_0d71b 
-/usr/bin/ld: CMakeFiles/cmTC_0d71b.dir/CurlTests.c.o: in function `main':
+Linking C executable cmTC_b8aff
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_b8aff.dir/link.txt --verbose=1
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_IOCTLSOCKET_CAMEL  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H CMakeFiles/cmTC_b8aff.dir/CurlTests.c.o -o cmTC_b8aff 
+/usr/bin/ld: CMakeFiles/cmTC_b8aff.dir/CurlTests.c.o: in function `main':
 CurlTests.c:(.text+0x1d): undefined reference to `IoctlSocket'
 collect2: error: ld returned 1 exit status
-gmake[1]: *** [CMakeFiles/cmTC_0d71b.dir/build.make:99: cmTC_0d71b] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_b8aff.dir/build.make:99: cmTC_b8aff] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_0d71b/fast] Error 2
+gmake: *** [Makefile:127: cmTC_b8aff/fast] Error 2
 
 
 Performing Curl Test HAVE_IOCTLSOCKET_CAMEL_FIONBIO failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_f29d8/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_f29d8.dir/build.make CMakeFiles/cmTC_f29d8.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_e7e0c/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_e7e0c.dir/build.make CMakeFiles/cmTC_e7e0c.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_f29d8.dir/CurlTests.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_IOCTLSOCKET_CAMEL_FIONBIO  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_f29d8.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
+Building C object CMakeFiles/cmTC_e7e0c.dir/CurlTests.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_IOCTLSOCKET_CAMEL_FIONBIO  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_e7e0c.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c:247:1: warning: function declaration isn’t a prototype [-Wstrict-prototypes]
   247 | main ()
       | ^~~~
@@ -1120,18 +1120,18 @@ Building C object CMakeFiles/cmTC_f29d8.dir/CurlTests.c.o
   252 |         if(0 != IoctlSocket(0, FIONBIO, &flags))
       |                                ^~~~~~~
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c:252:32: note: each undeclared identifier is reported only once for each function it appears in
-gmake[1]: *** [CMakeFiles/cmTC_f29d8.dir/build.make:78: CMakeFiles/cmTC_f29d8.dir/CurlTests.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_e7e0c.dir/build.make:78: CMakeFiles/cmTC_e7e0c.dir/CurlTests.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_f29d8/fast] Error 2
+gmake: *** [Makefile:127: cmTC_e7e0c/fast] Error 2
 
 
 Performing Curl Test HAVE_IOCTLSOCKET_FIONBIO failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_6c3c3/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_6c3c3.dir/build.make CMakeFiles/cmTC_6c3c3.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_18cc7/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_18cc7.dir/build.make CMakeFiles/cmTC_18cc7.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_6c3c3.dir/CurlTests.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_IOCTLSOCKET_FIONBIO  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_6c3c3.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
+Building C object CMakeFiles/cmTC_18cc7.dir/CurlTests.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_IOCTLSOCKET_FIONBIO  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_18cc7.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c:271:1: warning: function declaration isn’t a prototype [-Wstrict-prototypes]
   271 | main ()
       | ^~~~
@@ -1144,18 +1144,18 @@ Building C object CMakeFiles/cmTC_6c3c3.dir/CurlTests.c.o
   275 |         if(0 != ioctlsocket(0, FIONBIO, &flags))
       |                                ^~~~~~~
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c:275:32: note: each undeclared identifier is reported only once for each function it appears in
-gmake[1]: *** [CMakeFiles/cmTC_6c3c3.dir/build.make:78: CMakeFiles/cmTC_6c3c3.dir/CurlTests.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_18cc7.dir/build.make:78: CMakeFiles/cmTC_18cc7.dir/CurlTests.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_6c3c3/fast] Error 2
+gmake: *** [Makefile:127: cmTC_18cc7/fast] Error 2
 
 
 Performing Curl Test HAVE_SETSOCKOPT_SO_NONBLOCK failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_299cd/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_299cd.dir/build.make CMakeFiles/cmTC_299cd.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_2ead0/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_2ead0.dir/build.make CMakeFiles/cmTC_2ead0.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_299cd.dir/CurlTests.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_SETSOCKOPT_SO_NONBLOCK  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_299cd.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
+Building C object CMakeFiles/cmTC_2ead0.dir/CurlTests.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_SETSOCKOPT_SO_NONBLOCK  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_2ead0.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c:365:1: warning: function declaration isn’t a prototype [-Wstrict-prototypes]
   365 | main ()
       | ^~~~
@@ -1165,37 +1165,37 @@ Building C object CMakeFiles/cmTC_299cd.dir/CurlTests.c.o
       |                                           ^~~~~~~~~~~
       |                                           SOCK_NONBLOCK
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c:367:43: note: each undeclared identifier is reported only once for each function it appears in
-gmake[1]: *** [CMakeFiles/cmTC_299cd.dir/build.make:78: CMakeFiles/cmTC_299cd.dir/CurlTests.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_2ead0.dir/build.make:78: CMakeFiles/cmTC_2ead0.dir/CurlTests.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_299cd/fast] Error 2
+gmake: *** [Makefile:127: cmTC_2ead0/fast] Error 2
 
 
 Performing Curl Test HAVE_O_NONBLOCK failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_289ce/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_289ce.dir/build.make CMakeFiles/cmTC_289ce.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_2465d/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_2465d.dir/build.make CMakeFiles/cmTC_2465d.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_289ce.dir/CurlTests.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_O_NONBLOCK  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_289ce.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
+Building C object CMakeFiles/cmTC_2465d.dir/CurlTests.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_O_NONBLOCK  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_2465d.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c:516: warning: ISO C forbids an empty translation unit [-Wpedantic]
-Linking C executable cmTC_289ce
-/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_289ce.dir/link.txt --verbose=1
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_O_NONBLOCK  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H CMakeFiles/cmTC_289ce.dir/CurlTests.c.o -o cmTC_289ce 
+Linking C executable cmTC_2465d
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_2465d.dir/link.txt --verbose=1
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_O_NONBLOCK  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H CMakeFiles/cmTC_2465d.dir/CurlTests.c.o -o cmTC_2465d 
 /usr/bin/ld: /usr/lib/gcc/x86_64-linux-gnu/11/../../../x86_64-linux-gnu/Scrt1.o: in function `_start':
 (.text+0x1b): undefined reference to `main'
 collect2: error: ld returned 1 exit status
-gmake[1]: *** [CMakeFiles/cmTC_289ce.dir/build.make:99: cmTC_289ce] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_2465d.dir/build.make:99: cmTC_2465d] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_289ce/fast] Error 2
+gmake: *** [Makefile:127: cmTC_2465d/fast] Error 2
 
 
 Performing Curl Test HAVE_GETHOSTBYNAME_R_3 failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_70f27/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_70f27.dir/build.make CMakeFiles/cmTC_70f27.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_aeca4/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_aeca4.dir/build.make CMakeFiles/cmTC_aeca4.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_70f27.dir/CurlTests.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_GETHOSTBYNAME_R_3  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_70f27.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
+Building C object CMakeFiles/cmTC_aeca4.dir/CurlTests.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_GETHOSTBYNAME_R_3  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_aeca4.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c: In function ‘main’:
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c:75:19: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
    75 |   char *address = "example.com";
@@ -1213,18 +1213,18 @@ In file included from /home/its/vscode_projects/UrbanTrack-Simulator-System/Star
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c:82:23: warning: unused variable ‘hdata’ [-Wunused-variable]
    82 |   struct hostent_data hdata;
       |                       ^~~~~
-gmake[1]: *** [CMakeFiles/cmTC_70f27.dir/build.make:78: CMakeFiles/cmTC_70f27.dir/CurlTests.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_aeca4.dir/build.make:78: CMakeFiles/cmTC_aeca4.dir/CurlTests.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_70f27/fast] Error 2
+gmake: *** [Makefile:127: cmTC_aeca4/fast] Error 2
 
 
 Performing Curl Test HAVE_GETHOSTBYNAME_R_5 failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_c962d/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_c962d.dir/build.make CMakeFiles/cmTC_c962d.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_bfccd/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_bfccd.dir/build.make CMakeFiles/cmTC_bfccd.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_c962d.dir/CurlTests.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_GETHOSTBYNAME_R_5  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_c962d.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
+Building C object CMakeFiles/cmTC_bfccd.dir/CurlTests.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_GETHOSTBYNAME_R_5  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_bfccd.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c: In function ‘main’:
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c:75:19: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
    75 |   char *address = "example.com";
@@ -1245,18 +1245,18 @@ In file included from /home/its/vscode_projects/UrbanTrack-Simulator-System/Star
 /usr/include/netdb.h:177:12: note: declared here
   177 | extern int gethostbyname_r (const char *__restrict __name,
       |            ^~~~~~~~~~~~~~~
-gmake[1]: *** [CMakeFiles/cmTC_c962d.dir/build.make:78: CMakeFiles/cmTC_c962d.dir/CurlTests.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_bfccd.dir/build.make:78: CMakeFiles/cmTC_bfccd.dir/CurlTests.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_c962d/fast] Error 2
+gmake: *** [Makefile:127: cmTC_bfccd/fast] Error 2
 
 
 Performing Curl Test HAVE_GETHOSTBYNAME_R_3_REENTRANT failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_3c2ff/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_3c2ff.dir/build.make CMakeFiles/cmTC_3c2ff.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_baacd/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_baacd.dir/build.make CMakeFiles/cmTC_baacd.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_3c2ff.dir/CurlTests.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_GETHOSTBYNAME_R_3_REENTRANT  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_3c2ff.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
+Building C object CMakeFiles/cmTC_baacd.dir/CurlTests.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_GETHOSTBYNAME_R_3_REENTRANT  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_baacd.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c: In function ‘main’:
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c:75:19: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
    75 |   char *address = "example.com";
@@ -1274,18 +1274,18 @@ In file included from /home/its/vscode_projects/UrbanTrack-Simulator-System/Star
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c:82:23: warning: unused variable ‘hdata’ [-Wunused-variable]
    82 |   struct hostent_data hdata;
       |                       ^~~~~
-gmake[1]: *** [CMakeFiles/cmTC_3c2ff.dir/build.make:78: CMakeFiles/cmTC_3c2ff.dir/CurlTests.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_baacd.dir/build.make:78: CMakeFiles/cmTC_baacd.dir/CurlTests.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_3c2ff/fast] Error 2
+gmake: *** [Makefile:127: cmTC_baacd/fast] Error 2
 
 
 Performing Curl Test HAVE_GETHOSTBYNAME_R_5_REENTRANT failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_9a7fa/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_9a7fa.dir/build.make CMakeFiles/cmTC_9a7fa.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_723f4/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_723f4.dir/build.make CMakeFiles/cmTC_723f4.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_9a7fa.dir/CurlTests.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_GETHOSTBYNAME_R_5_REENTRANT  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_9a7fa.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
+Building C object CMakeFiles/cmTC_723f4.dir/CurlTests.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_GETHOSTBYNAME_R_5_REENTRANT  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_723f4.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c: In function ‘main’:
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c:75:19: warning: initialization discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
    75 |   char *address = "example.com";
@@ -1306,18 +1306,18 @@ In file included from /home/its/vscode_projects/UrbanTrack-Simulator-System/Star
 /usr/include/netdb.h:177:12: note: declared here
   177 | extern int gethostbyname_r (const char *__restrict __name,
       |            ^~~~~~~~~~~~~~~
-gmake[1]: *** [CMakeFiles/cmTC_9a7fa.dir/build.make:78: CMakeFiles/cmTC_9a7fa.dir/CurlTests.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_723f4.dir/build.make:78: CMakeFiles/cmTC_723f4.dir/CurlTests.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_9a7fa/fast] Error 2
+gmake: *** [Makefile:127: cmTC_723f4/fast] Error 2
 
 
 Performing Curl Test HAVE_GLIBC_STRERROR_R failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_70cfa/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_70cfa.dir/build.make CMakeFiles/cmTC_70cfa.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_8c1c7/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_8c1c7.dir/build.make CMakeFiles/cmTC_8c1c7.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_70cfa.dir/CurlTests.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_GLIBC_STRERROR_R  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_70cfa.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
+Building C object CMakeFiles/cmTC_8c1c7.dir/CurlTests.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_GLIBC_STRERROR_R  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_8c1c7.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c:377:6: warning: no previous prototype for ‘check’ [-Wmissing-prototypes]
   377 | void check(char c) {}
       |      ^~~~~
@@ -1333,18 +1333,18 @@ Building C object CMakeFiles/cmTC_70cfa.dir/CurlTests.c.o
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c:383:51: error: subscripted value is neither array nor pointer nor vector
   383 |   check(strerror_r(EACCES, buffer, sizeof(buffer))[0]);
       |                                                   ^
-gmake[1]: *** [CMakeFiles/cmTC_70cfa.dir/build.make:78: CMakeFiles/cmTC_70cfa.dir/CurlTests.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_8c1c7.dir/build.make:78: CMakeFiles/cmTC_8c1c7.dir/CurlTests.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_70cfa/fast] Error 2
+gmake: *** [Makefile:127: cmTC_8c1c7/fast] Error 2
 
 
 Performing Curl Test HAVE_BUILTIN_AVAILABLE failed with the following output:
 Change Dir: /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_5de53/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_5de53.dir/build.make CMakeFiles/cmTC_5de53.dir/build
+Run Build Command(s):/usr/bin/gmake -f Makefile cmTC_c122a/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_c122a.dir/build.make CMakeFiles/cmTC_c122a.dir/build
 gmake[1]: Entering directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-Building C object CMakeFiles/cmTC_5de53.dir/CurlTests.c.o
-/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_BUILTIN_AVAILABLE  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_5de53.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
+Building C object CMakeFiles/cmTC_c122a.dir/CurlTests.c.o
+/usr/bin/cc   -W -Wall -pedantic -Wbad-function-cast -Wconversion -Winline -Wmissing-declarations -Wmissing-prototypes -Wnested-externs -Wno-long-long -Wno-multichar -Wpointer-arith -Wshadow -Wsign-compare -Wundef -Wunused -Wwrite-strings -Wcast-align -Wdeclaration-after-statement -Wempty-body -Wendif-labels -Wfloat-equal -Wignored-qualifiers -Wno-format-nonliteral -Wno-sign-conversion -Wno-system-headers -Wstrict-prototypes -Wtype-limits -Wvla -Wmissing-parameter-type -Wold-style-declaration -Wstrict-aliasing=3 -Wformat=2 -Warray-bounds=2 -ftree-vrp -Wduplicated-cond -Wnull-dereference -fdelete-null-pointer-checks -Wshift-negative-value -Wshift-overflow=2 -Walloc-zero -Wduplicated-branches -Wformat-overflow=2 -Wformat-truncation=1 -Wrestrict -Warith-conversion -Wdouble-promotion -Wenum-conversion -Wunused-const-variable -DHAVE_BUILTIN_AVAILABLE  -DHAVE_INTTYPES_H -DHAVE_SYS_WAIT_H -DHAVE_SYS_IOCTL_H -DHAVE_SYS_PARAM_H -DHAVE_SYS_POLL_H -DHAVE_SYS_RESOURCE_H -DHAVE_SYS_SELECT_H -DHAVE_SYS_SOCKET_H -DHAVE_SYS_STAT_H -DHAVE_SYS_TIME_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_UN_H -DHAVE_SYS_XATTR_H -DHAVE_ARPA_INET_H -DHAVE_FCNTL_H -DHAVE_IFADDRS_H -DHAVE_LIBGEN_H -DHAVE_LOCALE_H -DHAVE_NET_IF_H -DHAVE_NETDB_H -DHAVE_NETINET_IN_H -DHAVE_NETINET_TCP_H -DHAVE_NETINET_UDP_H -DHAVE_POLL_H -DHAVE_PWD_H -DHAVE_STDATOMIC_H -DHAVE_STDBOOL_H -DHAVE_STDINT_H -DHAVE_STRINGS_H -DHAVE_TERMIO_H -DHAVE_TERMIOS_H -DHAVE_UNISTD_H -DHAVE_UTIME_H -o CMakeFiles/cmTC_c122a.dir/CurlTests.c.o -c "/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c"
 /home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/_deps/curl-src/CMake/CurlTests.c:429:1: warning: function declaration isn’t a prototype [-Wstrict-prototypes]
   429 | main() {
       | ^~~~
@@ -1362,8 +1362,8 @@ Building C object CMakeFiles/cmTC_5de53.dir/CurlTests.c.o
   430 |   if(__builtin_available(macOS 10.12, *)) {}
       |                         ~     ^~~~~~
       |                               )
-gmake[1]: *** [CMakeFiles/cmTC_5de53.dir/build.make:78: CMakeFiles/cmTC_5de53.dir/CurlTests.c.o] Error 1
+gmake[1]: *** [CMakeFiles/cmTC_c122a.dir/build.make:78: CMakeFiles/cmTC_c122a.dir/CurlTests.c.o] Error 1
 gmake[1]: Leaving directory '/home/its/vscode_projects/UrbanTrack-Simulator-System/Starting Process/demo/build/CMakeFiles/CMakeTmp'
-gmake: *** [Makefile:127: cmTC_5de53/fast] Error 2
+gmake: *** [Makefile:127: cmTC_c122a/fast] Error 2
 
 
