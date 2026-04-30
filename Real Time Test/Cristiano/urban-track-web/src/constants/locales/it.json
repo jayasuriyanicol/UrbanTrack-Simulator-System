@@ -18,5 +18,6 @@
     "latitude" : "Latitudine",
     "longitude" : "Longitudine",
     "bus_id" : "ID bus",
-    "loading_map" : "Caricamento mappa..."
+    "loading_map" : "Caricamento mappa...",
+    "loading_fleet" : "Caricamento bus..."
 }
