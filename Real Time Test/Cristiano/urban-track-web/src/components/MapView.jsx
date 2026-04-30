@@ -16,18 +16,18 @@ const MapView = ({ buses }) => {
         <MapContainer center={MAP_DEFAULT_CENTER} zoom={MAP_DEFAULT_ZOOM} style={{ height: "99vh", width: "99vw" }}>
             <TileLayer url={MAP_TILE_URL} />
 
-            {buses.filter(bus => bus.latitudine !== undefined && bus.longitudine !== undefined)
+            {buses.filter(bus => bus.posizione.latitudine !== undefined && bus.posizione.longitudine !== undefined)
                 .map((bus) => (
                     <DriftMarker
                         key={bus.idBus}
-                        position={[bus.latitudine, bus.longitudine]}
+                        position={[bus.posizione.latitudine, bus.posizione.longitudine]}
                         icon={BUS_ICON}
                         duration={DRIFT_INTERVAL_MS}
                     >
                         <Popup>
                             <strong>{t('bus_id')} {bus.idBus}</strong><br />
                             {t('bus_state')}: {bus.stato}<br />
-                            {t('speed')}: {bus.velocitaMezzo} km/h
+                            {t('speed')}: {bus.posizione.velocitaMezzo} km/h
                         </Popup>
                     </DriftMarker>
                 ))
