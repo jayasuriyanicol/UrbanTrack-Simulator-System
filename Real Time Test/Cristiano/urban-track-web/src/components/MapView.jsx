@@ -5,10 +5,10 @@ const DriftMarker = LDM.default?.default || LDM.default || LDM;
 import { MAP_TILE_URL, MAP_DEFAULT_CENTER, MAP_DEFAULT_ZOOM, BUS_ICON, DRIFT_INTERVAL_MS } from '../constants/appConstants';
 import { useTranslation } from 'react-i18next';
 
-const MapView = ({ buses }) => {
+const MapView = ({ buses, loading }) => {
     const { t } = useTranslation();
 
-    if (!Array.isArray(buses)) {
+    if (loading) {
         return <p>{t('loading_map')}</p>;
     }
 

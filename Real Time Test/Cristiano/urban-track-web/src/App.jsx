@@ -2,6 +2,7 @@ import { usePollingDettagliBus } from './hooks/usePollingDettagliBus';
 import { REFRESH_INTERVAL_MS } from './constants/appConstants';
 import { AppLayout } from './layouts/AppLayout';
 import MapView from './components/MapView';
+import BusList from './components/BusList';
 import { MantineProvider } from '@mantine/core';
 import '@mantine/core/styles.css';
 
@@ -12,8 +13,11 @@ function App() {
     <MantineProvider defaultColorScheme="light">
       <AppLayout
         busCount={buses.length}
+        navbarContent={
+          <BusList buses={buses} loading={loading} />
+        }
         mainContent={
-          <MapView buses={buses} />
+          <MapView buses={buses} loading={loading} />
         }
       />
     </MantineProvider>
