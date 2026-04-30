@@ -57,10 +57,10 @@ public class AnagraficaBusServiceImpl implements AnagraficaBusService {
 	}
 
 	@Override
-	public Collection<AnagraficaBusDTO> cercaBusDelDeposito(String nomeDeposito) {
+	public Collection<DettagliBusDTO> cercaBusDelDeposito(String nomeDeposito) {
 		if (nomeDeposito == null)
-			return mapper.toDTO(repoBus.findAll());
-		return mapper.toDTO(repoBus.findAll().stream()
+			return mapper.toDettagliDTO(repoBus.findAll());
+		return mapper.toDettagliDTO(repoBus.findAll().stream()
 				.filter(((bus) -> bus.getDepositoAppartenenza().getNomeDeposito().equals(nomeDeposito))).toList());
 	}
 

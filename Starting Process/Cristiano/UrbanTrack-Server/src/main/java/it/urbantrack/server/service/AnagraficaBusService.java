@@ -9,7 +9,7 @@ public interface AnagraficaBusService {
 
 	public DettagliBusDTO cercaBus(Integer idBus);
 
-	public Collection<AnagraficaBusDTO> cercaBusDelDeposito(String nomeDeposito);
+	public Collection<DettagliBusDTO> cercaBusDelDeposito(String nomeDeposito);
 
 	public AnagraficaBusDTO eliminaBus(Integer idBus);
 

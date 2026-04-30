@@ -30,7 +30,7 @@ public class AnagraficaBusController {
 	}
 
 	@GetMapping(produces = json)
-    public Collection<AnagraficaBusDTO> cercaBusDelDeposito(@RequestParam(required = false) String nomeDeposito) {
+    public Collection<DettagliBusDTO> cercaBusDelDeposito(@RequestParam(required = false) String nomeDeposito) {
         return busService.cercaBusDelDeposito(nomeDeposito);
     }
 
