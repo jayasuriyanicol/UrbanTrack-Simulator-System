@@ -1,28 +1,39 @@
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import { MapContainer, TileLayer, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import * as LDM from "react-leaflet-drift-marker";
 const DriftMarker = LDM.default?.default || LDM.default || LDM;
 import { MAP_TILE_URL, MAP_DEFAULT_CENTER, MAP_DEFAULT_ZOOM, BUS_ICON, DRIFT_INTERVAL_MS } from '../constants/appConstants';
 import { useTranslation } from 'react-i18next';
+import MapController from './MapController';
 
-const MapView = ({ buses, loading }) => {
+const MapView = ({ buses, loading, selectedBusId, changeSelectedBus }) => {
     const { t } = useTranslation();
 
     if (loading) {
         return <p>{t('loading_map')}</p>;
     }
 
+    const visibleBuses = selectedBusId 
+        ? buses.filter(bus => bus.idBus === selectedBusId) 
+        : buses;
+    const selectedBus = buses.find(bus => bus.idBus === selectedBusId);
+
     return (
         <MapContainer center={MAP_DEFAULT_CENTER} zoom={MAP_DEFAULT_ZOOM} style={{ height: "99vh", width: "99vw" }}>
             <TileLayer url={MAP_TILE_URL} />
 
-            {buses.filter(bus => bus.posizione.latitudine !== undefined && bus.posizione.longitudine !== undefined)
+            <MapController selectedBus={selectedBus} />
+
+            {visibleBuses.filter(bus => bus.posizione.latitudine !== undefined && bus.posizione.longitudine !== undefined)
                 .map((bus) => (
                     <DriftMarker
                         key={bus.idBus}
                         position={[bus.posizione.latitudine, bus.posizione.longitudine]}
                         icon={BUS_ICON}
                         duration={DRIFT_INTERVAL_MS}
+                        eventHandlers={{
+                            click: () => changeSelectedBus(bus),
+                        }}
                     >
                         <Popup>
                             <strong>{t('bus_id')} {bus.idBus}</strong><br />

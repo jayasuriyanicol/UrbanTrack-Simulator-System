@@ -19,7 +19,7 @@ function App() {
           <BusList buses={buses} loading={loading} selectedBusId={selectedBusId} changeSelectedBus={changeSelectedBus} />
         }
         mainContent={
-          <MapView buses={buses} loading={loading} />
+          <MapView buses={buses} loading={loading} selectedBusId={selectedBusId} changeSelectedBus={changeSelectedBus} />
         }
       />
     </MantineProvider>
