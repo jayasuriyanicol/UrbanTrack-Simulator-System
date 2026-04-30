@@ -471,8 +471,7 @@ CMakeFiles/UrbanTrackSim.dir/main.cpp.o: ../main.cpp \
   /usr/include/nlohmann/detail/conversions/to_chars.hpp \
   /usr/include/nlohmann/ordered_map.hpp \
   /usr/include/nlohmann/detail/macro_unscope.hpp \
-  /usr/include/nlohmann/thirdparty/hedley/hedley_undef.hpp \
-  ../physics.hpp
+  /usr/include/nlohmann/thirdparty/hedley/hedley_undef.hpp
 
 
 /usr/include/nlohmann/thirdparty/hedley/hedley_undef.hpp:
@@ -1102,8 +1101,6 @@ _deps/curl-src/include/curl/curl.h:
 /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h:
 
 /usr/include/c++/11/typeinfo:
-
-../physics.hpp:
 
 /usr/include/x86_64-linux-gnu/c++/11/bits/gthr.h:
 
