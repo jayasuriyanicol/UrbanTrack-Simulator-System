@@ -1,4 +1,4 @@
-import { AppShell, Burger, Group, Title, Text } from '@mantine/core';
+import { AppShell, Burger, Group, Title, Drawer, ScrollArea } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 
 export function AppLayout({ navbarContent, mainContent, busCount }) {
@@ -8,11 +8,6 @@ export function AppLayout({ navbarContent, mainContent, busCount }) {
         <AppShell
             header={{ height: 60 }}
             zIndex={1000}
-            navbar={{
-                width: 300,
-                breakpoint: 'sm',
-                collapsed: { mobile: !opened, desktop: !opened },
-            }}
         >
             <AppShell.Header>
                 <Group h="100%" px="md" justify="space-between">
@@ -23,10 +18,17 @@ export function AppLayout({ navbarContent, mainContent, busCount }) {
                 </Group>
             </AppShell.Header>
 
-            <AppShell.Navbar p="md">
-                <Text fw={700} mb="xs">Monitoraggio Mezzi</Text>
+            <Drawer
+                opened={opened}
+                onClose={(toggle)}
+                title="Monitoraggio Mezzi"
+                size="300px"
+                padding="md"
+                zIndex={1001}
+                scrollAreaComponent={ScrollArea.Autosize}
+            >
                 {navbarContent}
-            </AppShell.Navbar>
+            </Drawer>
 
             <AppShell.Main h="100vh">
                 {mainContent}
