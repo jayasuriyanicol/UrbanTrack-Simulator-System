@@ -16,7 +16,7 @@ function App() {
       <AppLayout
         busCount={buses.length}
         navbarContent={
-          <BusList buses={buses} loading={loading} />
+          <BusList buses={buses} loading={loading} selectedBusId={selectedBusId} changeSelectedBus={changeSelectedBus} />
         }
         mainContent={
           <MapView buses={buses} loading={loading} />

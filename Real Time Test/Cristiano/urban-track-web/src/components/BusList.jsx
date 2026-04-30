@@ -1,13 +1,13 @@
 import { NavLink, Badge, Text } from '@mantine/core';
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useTranslation } from 'react-i18next';
 
-const BusList = ({ buses, loading }) => {
+const BusList = ({ buses, loading, selectedBusId, changeSelectedBus }) => {
     if (loading) {
         return <p>{t('loading_fleet')}</p>;
     }
 
-    if (buses.lenght === 0) {
+    if (buses.length === 0) {
         return <Text c="dimmed" size="sm" ta="center" mt="xl">{t('no_buses')}</Text>;
     }
 
@@ -31,6 +31,8 @@ const BusList = ({ buses, loading }) => {
                             </Badge>
                         }
                         style={{ borderRadius: '8px', border: '1px solid #e0e0e0' }}
+                        active={selectedBusId === bus.idBus}
+                        onClick={() => changeSelectedBus(bus)}
                     >
                     </NavLink>
                 ))
