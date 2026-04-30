@@ -17,5 +17,8 @@ export const BUS_ICON = new L.Icon({
 });
 export const DRIFT_INTERVAL_MS = 2500; // Should match the refresh interval of polling to ensure smooth animation
 
+// Layout
+export const LAYOUT_DRAWER_SIZE = "300px";
+
 // Temporary
 export const REFRESH_INTERVAL_MS = 2500;

@@ -1,4 +1,6 @@
 {
+    "app-title" : "UrbanTrack",
+    "drawer-title" : "Monitoraggio Mezzi",
     "bus_state" : "Stato bus",
     "bus_states" : {
         "SERVIZIO" : "In servizio",

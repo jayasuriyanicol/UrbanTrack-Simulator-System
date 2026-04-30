@@ -1,8 +1,11 @@
 import { AppShell, Burger, Group, Title, Drawer, ScrollArea } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
+import { useTranslation } from 'react-i18next';
+import { LAYOUT_DRAWER_SIZE } from '../constants/appConstants';
 
 export function AppLayout({ navbarContent, mainContent, busCount }) {
     const [opened, { toggle, close }] = useDisclosure();
+    const { t } = useTranslation();
 
     return (
         <AppShell
@@ -13,7 +16,7 @@ export function AppLayout({ navbarContent, mainContent, busCount }) {
                 <Group h="100%" px="md" justify="space-between">
                     <Group>
                         <Burger opened={opened} onClick={toggle} size="sm" />
-                        <Title order={3} c="blue">UrbanTrack</Title>
+                        <Title order={3} c="blue">{t('app-title')}</Title>
                     </Group>
                 </Group>
             </AppShell.Header>
@@ -21,8 +24,8 @@ export function AppLayout({ navbarContent, mainContent, busCount }) {
             <Drawer
                 opened={opened}
                 onClose={(close)}
-                title="Monitoraggio Mezzi"
-                size="300px"
+                title={t('drawer-title')}
+                size={LAYOUT_DRAWER_SIZE}
                 padding="md"
                 zIndex={1001}
                 scrollAreaComponent={ScrollArea.Autosize}
