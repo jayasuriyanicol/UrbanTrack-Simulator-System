@@ -1,7 +1,5 @@
 
 # 2. REAL-TIME TEST (Maggio - Giugno)
-
-Questa è la seconda fase del progetto, che richiederà però ancora qualche set-up dal primo (**STARTING PROCESS**), quasi concluso.
  
 Il **REAL-TIME TEST** reppresenterà il "sistema nervoso" di **UrbanTrack**. L'obiettivo è trasformare il sistema da quello che abbiamo visto in precendenza come backend, la creazione di un ponte con lo scheletro del frontend.
 
