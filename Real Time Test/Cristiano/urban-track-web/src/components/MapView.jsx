@@ -19,7 +19,7 @@ const MapView = ({ buses, loading, selectedBusId, changeSelectedBus }) => {
     const selectedBus = buses.find(bus => bus.idBus === selectedBusId);
 
     return (
-        <MapContainer center={MAP_DEFAULT_CENTER} zoom={MAP_DEFAULT_ZOOM} style={{ height: "99vh", width: "99vw" }}>
+        <MapContainer center={MAP_DEFAULT_CENTER} zoom={MAP_DEFAULT_ZOOM} style={{ height: "100%", width: "100%" }}>
             <TileLayer url={MAP_TILE_URL} attribution={MAP_TILE_ATTRIBUTION}/>
 
             <MapController selectedBus={selectedBus} />
