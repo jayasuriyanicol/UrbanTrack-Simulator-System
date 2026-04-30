@@ -30,6 +30,12 @@ public interface AnagraficaBusMapper {
 	@Mapping(target = "stato", source = "bus.stato")
 	DettagliBusDTO toDettagliDTO(AnagraficaBus bus, PosizioneBusLogger posizione);
 
+	@Mapping(target = "posizione", source = "bus.posizioneLogger")
+	@Mapping(target = "stato", source = "bus.stato")
+	DettagliBusDTO toDettagliDTO(AnagraficaBus bus);
+
+    Collection<DettagliBusDTO> toDettagliDTO(Collection<AnagraficaBus> entities);
+
 	@AfterMapping
 	default void creaLoggerDefault(RegistraBusDTO dto, @MappingTarget AnagraficaBus busCollegato) {
 	    PosizioneBusLogger loggerIniziale = PosizioneBusLogger.createDefault(busCollegato);
