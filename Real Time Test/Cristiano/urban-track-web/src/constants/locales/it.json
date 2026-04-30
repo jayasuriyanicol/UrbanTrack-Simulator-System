@@ -1,12 +1,15 @@
 {
     "app-title" : "UrbanTrack",
     "drawer-title" : "Monitoraggio Mezzi",
+    "bus" : "Bus",
     "bus_state" : "Stato bus",
     "bus_states" : {
         "SERVIZIO" : "In servizio",
         "MANUTENZIONE" : "In manutenzione",
         "FUORI_SERVIZIO" : "Fuori servizio"
     },
+    "bus_matricula" : "Matricola",
+    "bus_model" : "Modello",
     "service_status" : "Stato servizio",
     "service_satus_values" : {
         "TRAGITTO" : "In tragitto",
@@ -15,6 +18,7 @@
         "NON_DISPONIBILE" : "Non disponibile"
     },
     "speed" : "Velocità",
+    "no_buses" : "Nessun bus disponibile",
     "latitude" : "Latitudine",
     "longitude" : "Longitudine",
     "bus_id" : "ID bus",
