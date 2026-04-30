@@ -1,19 +1,22 @@
-import { useState, useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
 import { usePollingDettagliBus } from './hooks/usePollingDettagliBus';
 import { REFRESH_INTERVAL_MS } from './constants/appConstants';
+import { AppLayout } from './layouts/AppLayout';
 import MapView from './components/MapView';
-import './i18n';
+import { MantineProvider } from '@mantine/core';
+import '@mantine/core/styles.css';
 
 function App() {
-  const { t } = useTranslation();
-
-  const { buses } = usePollingDettagliBus(REFRESH_INTERVAL_MS);
+  const { buses, loading } = usePollingDettagliBus(REFRESH_INTERVAL_MS);
 
   return (
-    <div className="app-container">
-      <MapView buses={buses} />
-    </div>
+    <MantineProvider defaultColorScheme="light">
+      <AppLayout
+        busCount={buses.length}
+        mainContent={
+          <MapView buses={buses} />
+        }
+      />
+    </MantineProvider>
   );
 }
 
