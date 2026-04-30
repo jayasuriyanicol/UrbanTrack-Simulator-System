@@ -13,6 +13,13 @@ import org.springframework.web.socket.config.annotation.EnableWebSocketMessageBr
 import org.springframework.web.socket.config.annotation.StompEndpointRegistry;
 import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerConfigurer;
 
+
+
+
+// ! This configuration establishes a real-time STOMP 'Radio Bridge': 
+// ! it defines the entrance gate for clients (/api/bus) and the broadcasting frequency (/info) 
+// ! used to push bus positions directly to the map without polling the database.
+
 @Configuration
 @EnableWebSocketMessageBroker
 
@@ -25,8 +32,14 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     @Override
     public void configureMessageBroker(MessageBrokerRegistry configurazione) {
         
-        configurazione.enableSimpleBroker( "/topic");
-        // Prefisso per i messaggi inviati dal frontend al backend (se necessario)
+        // ? OUTBOUND: Prefix for messages from Backend to Frontend (/info/posizioneBus)
+        // ? The frontend must SUBSCRIBE to these topics to receive real-time updates.
+
+        configurazione.enableSimpleBroker( "/info");
+        
+        // ? INBOUND: Prefix for messages from Frontend to Backend (/app/request-data)
+        // ? Use this if the client needs to trigger specific @MessageMapping methods in Controllers.
+
         configurazione.setApplicationDestinationPrefixes("/app");
     }
 
@@ -35,9 +48,12 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
         
-        registry.addEndpoint("/ws-urban-track")
+        // ? CONNECTION POINT: The physical URL where the client establishes the initial handshake.
+       //  ? Includes CORS policy for Vite (port 5173) and SockJS fallback for connection stability.
 
-                .setAllowedOrigins("http://localhost:8080/api/bus")
+        registry.addEndpoint("/api/bus")
+
+                .setAllowedOrigins("http://localhost:5173")
 
                 // ? SockJS
                 .withSockJS(); 
