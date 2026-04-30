@@ -1,25 +1,14 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { fetchBusPositions } from './services/Polling';
+import { usePollingDettagliBus } from './hooks/usePollingDettagliBus';
 import { REFRESH_INTERVAL_MS } from './constants/appConstants';
 import MapView from './components/MapView';
 import './i18n';
 
 function App() {
   const { t } = useTranslation();
-  const [buses, setBuses] = useState([]);
 
-  useEffect(() => {
-    const updateFleet = async () => {
-      const data = await fetchBusPositions();
-      setBuses(data);
-    };
-    updateFleet();
-
-    const interval = setInterval(updateFleet, REFRESH_INTERVAL_MS);
-
-    return () => clearInterval(interval);
-  }, []);
+  const { buses } = usePollingDettagliBus(REFRESH_INTERVAL_MS);
 
   return (
     <div className="app-container">
