@@ -2,7 +2,7 @@ import { AppShell, Burger, Group, Title, Drawer, ScrollArea } from '@mantine/cor
 import { useDisclosure } from '@mantine/hooks';
 
 export function AppLayout({ navbarContent, mainContent, busCount }) {
-    const [opened, { toggle }] = useDisclosure();
+    const [opened, { toggle, close }] = useDisclosure();
 
     return (
         <AppShell
@@ -20,7 +20,7 @@ export function AppLayout({ navbarContent, mainContent, busCount }) {
 
             <Drawer
                 opened={opened}
-                onClose={(toggle)}
+                onClose={(close)}
                 title="Monitoraggio Mezzi"
                 size="300px"
                 padding="md"
