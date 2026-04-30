@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@mantine/core": "^9.1.1",
+    "@mantine/hooks": "^9.1.1",
     "axios": "^1.15.2",
     "i18next": "^26.0.8",
     "leaflet": "^1.9.4",
