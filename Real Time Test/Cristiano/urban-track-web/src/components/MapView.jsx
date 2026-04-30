@@ -2,7 +2,7 @@ import { MapContainer, TileLayer, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import * as LDM from "react-leaflet-drift-marker";
 const DriftMarker = LDM.default?.default || LDM.default || LDM;
-import { MAP_TILE_URL, MAP_DEFAULT_CENTER, MAP_DEFAULT_ZOOM, BUS_ICON, DRIFT_INTERVAL_MS } from '../constants/appConstants';
+import { MAP_TILE_URL, MAP_TILE_ATTRIBUTION, MAP_DEFAULT_CENTER, MAP_DEFAULT_ZOOM, BUS_ICON, DRIFT_INTERVAL_MS } from '../constants/appConstants';
 import { useTranslation } from 'react-i18next';
 import MapController from './MapController';
 
@@ -20,7 +20,7 @@ const MapView = ({ buses, loading, selectedBusId, changeSelectedBus }) => {
 
     return (
         <MapContainer center={MAP_DEFAULT_CENTER} zoom={MAP_DEFAULT_ZOOM} style={{ height: "99vh", width: "99vw" }}>
-            <TileLayer url={MAP_TILE_URL} />
+            <TileLayer url={MAP_TILE_URL} attribution={MAP_TILE_ATTRIBUTION}/>
 
             <MapController selectedBus={selectedBus} />
 
