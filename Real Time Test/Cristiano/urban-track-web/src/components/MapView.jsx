@@ -24,7 +24,7 @@ const MapView = ({ buses, loading, selectedBusId, changeSelectedBus }) => {
 
             <MapController selectedBus={selectedBus} />
 
-            {visibleBuses.filter(bus => bus.posizione.latitudine !== undefined && bus.posizione.longitudine !== undefined)
+            {visibleBuses.filter(bus => bus.posizione?.latitudine !== undefined && bus.posizione?.longitudine !== undefined)
                 .map((bus) => (
                     <DriftMarker
                         key={bus.idBus}
