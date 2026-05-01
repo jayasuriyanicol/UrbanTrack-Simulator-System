@@ -5,12 +5,12 @@ import { useTranslation } from 'react-i18next';
 const BusList = ({ buses, loading, selectedBusId, changeSelectedBus }) => {
     const { t } = useTranslation();
 
-    if (Array.isArray(buses) && buses.length === 0) {
-        return <Text c="dimmed" size="sm" ta="center" mt="xl">{t('no_buses')}</Text>;
-    }
-
     if (loading) {
         return <p>{t('loading_fleet')}</p>;
+    }
+
+    if (Array.isArray(buses) && buses.length === 0) {
+        return <Text c="dimmed" size="sm" ta="center" mt="xl">{t('no_buses')}</Text>;
     }
 
     return (
