@@ -7,7 +7,7 @@ import org.mapstruct.*;
 import it.urbantrack.server.dto.*;
 import it.urbantrack.server.entity.*;
 
-@Mapper(uses = DepositoMapper.class)
+@Mapper(componentModel = "spring", uses = DepositoMapper.class)
 public interface AnagraficaBusMapper {
 	@Mapping(target = "idBus", ignore = true)
 	@Mapping(target = "posizioneLogger", ignore = true)
