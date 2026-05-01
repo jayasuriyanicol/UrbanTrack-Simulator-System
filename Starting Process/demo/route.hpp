@@ -79,27 +79,29 @@ public:
 
         struct StopRef { int id; double lat; double lon; };
         std::vector<StopRef> fermateTarget = {
-            {1, 41.920528, 12.564444}, // PONTE MAMMOLO
-            {2, 41.923472, 12.568667}, // PONTE - ANIENE
-            {3, 41.925278, 12.573306}, // REBIBBIA
-            {4, 41.929426, 12.577351}, // GERINI
-            {5, 41.932608, 12.587160}, // TOR CERVARA
-            {6, 41.932787, 12.592482}, // MC
-            {7, 41.932799, 12.597835}, // RENAULT/GRA
-            {8, 41.933391, 12.605161}, // UNICAMILLUS
-            {9, 41.935561, 12.611827}, // SAMBUCI
-            {10, 41.937823, 12.623098}, // SETTECAMINI
-            {11, 41.941512, 12.628432}, // SETTECAMINI/TREVI
-            {12, 41.955670, 12.662269}, // COLLINA DEL SOLE
-            {13, 41.951968, 12.652164}, // SETTEVILLE NORD/CARREFOUR
-            {14, 41.953786, 12.645108}, // MARCO SIMONE
-            {15, 41.956083, 12.643412}, // SETTEVILLE NORD / ROTONDA
-            {16, 41.957433, 12.633956}, // GOLF CENTER
-            {17, 41.960809, 12.624584}, // VIA PALOMBARESE (Fix)
-            {18, 41.967231, 12.630251}, // PARCO AZZURRO
-            {19, 41.969803, 12.634256}, // VIA PALOMBARESE KM18
-            {20, 41.971997, 12.638949}, // PALOMBARESE / VIA GINESTRE
-            {21, 41.971418, 12.643262}  // VIA TACITO
+{22, 41.733167, 12.283556}, // LIDO CENTRO
+            {23, 41.734361, 12.277333}, // BALENIERE
+            {24, 41.740278, 12.284083}, // LIDO NORD
+            {25, 41.755417, 12.298417}, // OSTIA | AREA ARCHEOLOGICA
+            {26, 41.752611, 12.279389}, // OSTIA | Vico Tor Boacciana
+            {27, 41.754833, 12.276139}, // FIUMICINO | Ponte della Scafa
+            {28, 41.756528, 12.273694}, // FIUMICINO | Via della Scafa frt. Via Monte Nozzolo
+            {29, 41.765667, 12.263528}, // FIUMICINO | Via Scafa Via Valderoa
+            {30, 41.768500, 12.260444}, // FIUMICINO | Via Scafa Via Monte Solarolo
+            {31, 41.771333, 12.255972}, // FIUMICINO | Via Scafa Via Coni Zugna
+            {32, 41.764917, 12.243694}, // FIUMICINO | Via Coni Zugna Via Passo Buole
+            {33, 41.764444, 12.239833}, // FIUMICINO | Via Coni Zugna Via Rendina
+            {34, 41.761472, 12.234944}, // FIUMICINO | Via Moschini Via Vistola
+            {35, 41.756611, 12.232528}, // FIUMICINO | Viale Danubio
+            {36, 41.757667, 12.231528}, // FIUMICINO | Via del Faro
+            {37, 41.759389, 12.231028}, // FIUMICINO | Via Giorgis Via Chiglie
+            {38, 41.761167, 12.230056}, // FIUMICINO | Via Giorgis Via Nasse
+            {39, 41.764361, 12.228389}, // FIUMICINO | Via Giorgis Via Attinie
+            {40, 41.766833, 12.227500}, // FIUMICINO | Via Giorgis Via Franchini
+            {41, 41.770111, 12.228500}, // FIUMICINO | Via Fiumara Tempio della Fortuna
+            {42, 41.768250, 12.235361}, // FIUMICINO | Via del Faro (f10902)
+            {43, 41.771167, 12.234889}, // FIUMICINO | Ponte Isola Sacra
+            {44, 41.770528, 12.227444}, // FIUMICINO | Viale Traiano (Darsena)
         };
 
         for (size_t i = 0; i < punti.size(); ++i) {
