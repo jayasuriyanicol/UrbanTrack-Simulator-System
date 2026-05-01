@@ -51,7 +51,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
         // ? CONNECTION POINT: The physical URL where the client establishes the initial handshake.
        //  ? Includes CORS policy for Vite (port 5173) and SockJS fallback for connection stability.
 
-        registry.addEndpoint("/api/bus")
+        registry.addEndpoint("/socket/bus")
 
                 .setAllowedOrigins("http://localhost:5173")
 
