@@ -79,7 +79,7 @@ int main() {
     // * Punto 2 : richiamiamo la classe route per leggere dal file le coordinate GPS che in questo caso legge ogni 5 sec.
     
     route percorso;
-    if (!percorso.caricaPercorso("data/percorsoLidoCentroFiumicino.txt")) {
+    if (!percorso.caricaPercorso("data/percorsoFiumicinoLidoCentro.txt")) {
         std::cerr << "ATTENZIONE ! Errore non è possibile trovare data/percorsoLidoCentroFiumicino!" << std::endl;
         return 1;
     }
