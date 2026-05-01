@@ -10,7 +10,7 @@ const BusList = ({ buses, loading, selectedBusId, changeSelectedBus }) => {
     }
 
     if (loading) {
-        return <p>{t('loading_fleet')}</p>; // ancora????
+        return <p>{t('loading_fleet')}</p>;
     }
 
     return (
