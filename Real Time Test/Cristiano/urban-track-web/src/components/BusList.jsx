@@ -24,10 +24,10 @@ const BusList = ({ buses, loading, selectedBusId, changeSelectedBus }) => {
                         shadow="sm" padding="lg" mb="sm"
                         rightSection={
                             <Badge
-                                color={bus.posizione.statoServizio === 'TRAGITTO' ? 'green' : 'red'}
+                                color={bus.posizione?.statoServizio === 'TRAGITTO' ? 'green' : 'red'}
                                 size="sm"
                             >
-                                {bus.statoServizio}
+                                {bus.posizione?.statoServizio}
                             </Badge>
                         }
                         style={{ borderRadius: '8px', border: '1px solid #e0e0e0' }}
