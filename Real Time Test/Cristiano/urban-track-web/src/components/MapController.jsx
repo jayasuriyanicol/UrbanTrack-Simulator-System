@@ -2,11 +2,12 @@ import { useEffect, useRef } from 'react';
 import { useMap } from 'react-leaflet';
 
 const MapController = ({ selectedBus }) => {
-    if (!selectedBus || !selectedBus.posizione) {
-        return null;
-    }
     const map = useMap();
     const lastSelectedId = useRef(null);
+
+    if (!selectedBus || !selectedBus.posizione) {
+        return null;
+    } 
 
     useEffect(() => {
         const { latitudine, longitudine } = selectedBus.posizione;
