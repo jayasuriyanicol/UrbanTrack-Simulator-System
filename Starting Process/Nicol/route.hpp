@@ -79,29 +79,31 @@ public:
 
         struct StopRef { int id; double lat; double lon; };
         std::vector<StopRef> fermateTarget = {
-{22, 41.733167, 12.283556}, // LIDO CENTRO
-            {23, 41.734361, 12.277333}, // BALENIERE
-            {24, 41.740278, 12.284083}, // LIDO NORD
-            {25, 41.755417, 12.298417}, // OSTIA | AREA ARCHEOLOGICA
-            {26, 41.752611, 12.279389}, // OSTIA | Vico Tor Boacciana
-            {27, 41.754833, 12.276139}, // FIUMICINO | Ponte della Scafa
-            {28, 41.756528, 12.273694}, // FIUMICINO | Via della Scafa frt. Via Monte Nozzolo
-            {29, 41.765667, 12.263528}, // FIUMICINO | Via Scafa Via Valderoa
-            {30, 41.768500, 12.260444}, // FIUMICINO | Via Scafa Via Monte Solarolo
-            {31, 41.771333, 12.255972}, // FIUMICINO | Via Scafa Via Coni Zugna
-            {32, 41.764917, 12.243694}, // FIUMICINO | Via Coni Zugna Via Passo Buole
-            {33, 41.764444, 12.239833}, // FIUMICINO | Via Coni Zugna Via Rendina
-            {34, 41.761472, 12.234944}, // FIUMICINO | Via Moschini Via Vistola
-            {35, 41.756611, 12.232528}, // FIUMICINO | Viale Danubio
-            {36, 41.757667, 12.231528}, // FIUMICINO | Via del Faro
-            {37, 41.759389, 12.231028}, // FIUMICINO | Via Giorgis Via Chiglie
-            {38, 41.761167, 12.230056}, // FIUMICINO | Via Giorgis Via Nasse
-            {39, 41.764361, 12.228389}, // FIUMICINO | Via Giorgis Via Attinie
-            {40, 41.766833, 12.227500}, // FIUMICINO | Via Giorgis Via Franchini
-            {41, 41.770111, 12.228500}, // FIUMICINO | Via Fiumara Tempio della Fortuna
-            {42, 41.768250, 12.235361}, // FIUMICINO | Via del Faro (f10902)
-            {43, 41.771167, 12.234889}, // FIUMICINO | Ponte Isola Sacra
-            {44, 41.770528, 12.227444}, // FIUMICINO | Viale Traiano (Darsena)
+            {45, 41.770528, 12.227444}, // FIUMICINO | Viale Traiano (Darsena)
+            {46, 41.766864, 12.227458}, // FIUMICINO | Via Giorgis Via Franchini
+            {47, 41.764253, 12.228394}, // FIUMICINO | Via Giorgis Via Attinie
+            {48, 41.761458, 12.229860}, // FIUMICINO | Via Giorgis Via Nasse
+            {49, 41.759316, 12.231033}, // FIUMICINO | Via Giorgis Via Chiglie
+            {50, 41.757182, 12.231291}, // FIUMICINO | Via del Faro
+            {51, 41.755974, 12.231801}, // FIUMICINO | Viale Danubio
+            {52, 41.759388, 12.234599}, // FIUMICINO | Via Moschini Via Ebro
+            {53, 41.761306, 12.235005}, // FIUMICINO | Via Moschini Via Vistola (f10912)
+            {54, 41.764365, 12.236445}, // FIUMICINO | Via Coni Zugna Via Faro (f10913)
+            {55, 41.764528, 12.240590}, // FIUMICINO | Via Coni Zugna Via Rendina
+            {56, 41.764885, 12.243705}, // FIUMICINO | Via Coni Zugna Via Passo Buole
+            {57, 41.767130, 12.248316}, // FIUMICINO | Via Coni Zugna Via Val Lagarina
+            {58, 41.771297, 12.255857}, // FIUMICINO | Via Scafa Via Coni Zugna
+            {59, 41.768466, 12.260433}, // FIUMICINO | Via Scafa Via Monte Solarolo
+            {60, 41.765389, 12.263772}, // FIUMICINO | Via Scafa Via Valderoa
+            {61, 41.756661,12.273493}, // FIUMICINO | Via della Scafa frt. Via Monte Nozzolo
+            {62, 41.754759, 12.276303}, // FIUMICINO | Ponte della Scafa
+            {63, 41.752564, 12.279340}, // OSTIA | Vico Tor Boacciana
+            {64, 41.746503, 12.288495}, // OSTIA | Via Ostiense (Multisala)
+            {65, 41.740809, 12.283770}, // OSTIA | Via Azzorre (Lido Nord)
+            {66, 41.739277, 12.280100}, // OSTIA | Via Baleniere Via Capo Verde
+            {67, 41.735782, 12.278118}, // OSTIA | Via Baleniere Via Traghetti
+            {68, 41.732917, 12.279612}, // OSTIA | Via Cardinal Ginnasi (Luna Park)
+            {69, 41.733167, 12.283556}, // LIDO CENTRO
         };
 
         for (size_t i = 0; i < punti.size(); ++i) {
