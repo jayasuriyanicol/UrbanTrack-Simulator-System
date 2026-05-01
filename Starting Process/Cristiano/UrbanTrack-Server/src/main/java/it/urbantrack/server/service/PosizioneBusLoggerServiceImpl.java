@@ -48,11 +48,11 @@ public class PosizioneBusLoggerServiceImpl implements PosizioneBusLoggerService 
 
 		PosizioneBusLoggerDTO dati = mapper.toDTO(trovata);
 
-		socket.convertAndSend("/info/posizioneBus", dati);
+		socket.convertAndSend("/info/bus/posizione", dati);
 
 		repoLogger.flush();
 
-		socket.convertAndSend("info/bus", busService.cercaBusDelDeposito(null));
+		socket.convertAndSend("/info/bus/dettagli", busService.cercaBus(idBus));
 
 		return dati;
 	}
@@ -74,7 +74,11 @@ public class PosizioneBusLoggerServiceImpl implements PosizioneBusLoggerService 
 
 		PosizioneBusLoggerDTO dati = mapper.toDTO(trovata);
 
-		socket.convertAndSend("/info/posizioneBus", dati);
+		socket.convertAndSend("/info/bus/posizione", dati);
+
+		repoLogger.flush();
+
+		socket.convertAndSend("/info/bus/dettagli", busService.cercaBus(idBus));
 
 		return dati;
 	}
