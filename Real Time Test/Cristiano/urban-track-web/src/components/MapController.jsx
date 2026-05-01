@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useMap } from 'react-leaflet';
+import { DRIFT_INTERVAL_MS } from '../constants/appConstants';
 
 const MapController = ({ selectedBus }) => {
     const map = useMap();
@@ -14,9 +15,18 @@ const MapController = ({ selectedBus }) => {
         if (selectedBus.idBus !== lastSelectedId.current) {
             map.flyTo([latitudine, longitudine], 16);
             lastSelectedId.current = selectedBus.idBus;
-        } else {
-            map.panTo([latitudine, longitudine]);
+            return;
         }
+
+        const timer = setTimeout(() => {
+            map.panTo([latitudine, longitudine], {
+                duration: DRIFT_INTERVAL_MS / 1000,
+                noMoveStart: true,
+                easeLinearity: 1.0
+            });
+        }, 0);
+
+        return () => clearTimeout(timer);
     }, [selectedBus, map]);
 
     return null;
