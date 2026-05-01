@@ -19,10 +19,11 @@ function App() {
     setBuses(data);
     setLoading(false);
   }
+
   useEffect(() => {
     fetchInitialData();
-    console.log(buses);
   }, []);
+
   const onMessageReceived = (data) => {
     setBuses((prevBuses) => {
       const changedBusIndex = prevBuses.findIndex(bus => bus.idBus === data.idBus);
