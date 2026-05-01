@@ -10,6 +10,7 @@ import lombok.*;
 public class LineaDTO {
 	private Integer idLinea;
 
+	private String nomeLinea;
 	private String codiceLinea;
 
 	private List<TappaDTO> percorso;

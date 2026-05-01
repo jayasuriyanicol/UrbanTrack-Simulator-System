@@ -9,6 +9,8 @@ import lombok.*;
 @NoArgsConstructor
 public class RegistraLineaDTO {
 	private String codiceLinea;
+	
+	private String nomeLinea;
 
 	private List<Integer> idFermate;
 }
