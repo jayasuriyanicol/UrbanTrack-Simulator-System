@@ -1,9 +1,12 @@
 import L from 'leaflet';
 
-// API
+// API & WebSocket
 export const API_BASE_URL = "http://localhost:8080/api";
+export const WEBSOCKET_URL = "http://localhost:8080/socket/bus";
 export const API_BUS_URL = API_BASE_URL + "/bus";
 export const API_BUS_POSITIONS_URL = API_BUS_URL + "/posizioni";
+export const WEBSOCKET_BUS_POSITIONS_TOPIC = "/info/bus/posizioni";
+export const WEBSOCKET_BUS_DETAILS_TOPIC = "/info/bus/dettagli";
 
 // Leaflet
 export const MAP_TILE_URL = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";

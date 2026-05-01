@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { fetchBuses } from '../services/FetchDettagliBus';
 import { REFRESH_INTERVAL_MS } from '../constants/appConstants';
 
+// ! DEPRECATED
 export function usePollingDettagliBus(intervalMs = REFRESH_INTERVAL_MS) {
   const [buses, setBuses] = useState([]);
   const [loading, setLoading] = useState(true);

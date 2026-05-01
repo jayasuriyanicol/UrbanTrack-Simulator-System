@@ -53,7 +53,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
         registry.addEndpoint("/socket/bus")
 
-                .setAllowedOrigins("http://localhost:5173")
+        		.setAllowedOriginPatterns("*")
 
                 // ? SockJS
                 .withSockJS(); 
