@@ -37,7 +37,7 @@ const MapView = ({ buses, loading, selectedBusId, changeSelectedBus }) => {
                     >
                         <Popup>
                             <strong>{t('bus_id')} {bus.idBus}</strong><br />
-                            {t('service_status')}: {bus.posizione.statoServizio}<br />
+                            {t('service_status')}: {t('service_satus_values.' + bus.posizione?.statoServizio) || "-"}<br />
                             {t('speed')}: {bus.posizione.velocitaMezzo} km/h
                         </Popup>
                     </DriftMarker>

@@ -14,7 +14,7 @@
     "service_satus_values" : {
         "TRAGITTO" : "In tragitto",
         "FUORI_SERVIZIO" : "Fuori servizio",
-        "CAPOLINEA" : "In capolinea",
+        "CAPOLINEA" : "Capolinea",
         "NON_DISPONIBILE" : "Non disponibile"
     },
     "speed" : "Velocità",
