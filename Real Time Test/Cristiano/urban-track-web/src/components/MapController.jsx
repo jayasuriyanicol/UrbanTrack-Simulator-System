@@ -5,11 +5,10 @@ const MapController = ({ selectedBus }) => {
     const map = useMap();
     const lastSelectedId = useRef(null);
 
-    if (!selectedBus || !selectedBus.posizione) {
-        return null;
-    } 
-
     useEffect(() => {
+        if (!selectedBus || !selectedBus.posizione) {
+            return;
+        }
         const { latitudine, longitudine } = selectedBus.posizione;
 
         if (selectedBus.idBus !== lastSelectedId.current) {
