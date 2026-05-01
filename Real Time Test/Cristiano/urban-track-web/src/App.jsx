@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { fetchBuses } from './services/FetchDettagliBus';
 import { useBusSelection } from './hooks/useBusSelection';
 import { useBusWebSocket } from './hooks/useBusWebSocket';
@@ -24,20 +24,17 @@ function App() {
     fetchInitialData();
   }, []);
 
-  const onMessageReceived = (data) => {
-    setBuses((prevBuses) => {
-      const changedBusIndex = prevBuses.findIndex(bus => bus.idBus === data.idBus);
-      if (changedBusIndex !== -1) {
-        const updatedBuses = [...prevBuses];
-        updatedBuses[changedBusIndex] = { ...updatedBuses[changedBusIndex], ...data };
-        setLoading(false);
-        return updatedBuses;
-      } else {
-        setLoading(false);
-        return [...prevBuses, data];
-      }
-    });
-  };
+  const onMessageReceived = useCallback((data) => {
+  setBuses((prevBuses) => {
+    const changedBusIndex = prevBuses.findIndex(bus => bus.idBus === data.idBus);
+    if (changedBusIndex !== -1) {
+      const updatedBuses = [...prevBuses];
+      updatedBuses[changedBusIndex] = { ...updatedBuses[changedBusIndex], ...data };
+      return updatedBuses;
+    }
+    return [...prevBuses, data];
+  });
+}, []);
   useBusWebSocket(onMessageReceived);
 
   return (
