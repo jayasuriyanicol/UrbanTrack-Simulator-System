@@ -13,7 +13,9 @@ public class Linea {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer idLinea;
-
+    
+	private String nomeLinea;
+	
 	private String codiceLinea;
 
 	@OneToMany(mappedBy = "linea", cascade = CascadeType.ALL, orphanRemoval = true)

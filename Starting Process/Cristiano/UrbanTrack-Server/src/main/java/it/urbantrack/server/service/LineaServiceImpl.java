@@ -32,7 +32,12 @@ public class LineaServiceImpl implements LineaService {
 
 	@Override
 	public LineaDTO registraLinea(RegistraLineaDTO nuovaLinea) {
-		Linea toSave = new Linea(null, nuovaLinea.getCodiceLinea(), new ArrayList<PercorsoLinea>());
+		
+		Linea toSave = new Linea();
+
+		toSave.setCodiceLinea(nuovaLinea.getCodiceLinea());
+		toSave.setNomeLinea(nuovaLinea.getNomeLinea());
+		toSave.setPercorso(new ArrayList<PercorsoLinea>());
 
 		List<Integer> ids = nuovaLinea.getIdFermate();
 
@@ -76,7 +81,9 @@ public class LineaServiceImpl implements LineaService {
 		Fermata nuovaFermataLinea = find.fermataOrThrow(idFermataDaAggiungere);
 
 		PercorsoLinea tappa = new PercorsoLinea();
+		
 		tappa.setLinea(foundLinea);
+		
 		tappa.setFermata(nuovaFermataLinea);
 		int nextOrdine = foundLinea.getPercorso().stream().mapToInt(p -> p.getOrdine().value()).max().orElse(0) + 1;
 		tappa.setOrdine(new IntGZ(nextOrdine));
