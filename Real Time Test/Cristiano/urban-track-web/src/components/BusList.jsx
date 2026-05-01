@@ -3,14 +3,14 @@ import React, { useEffect } from 'react'
 import { useTranslation } from 'react-i18next';
 
 const BusList = ({ buses, loading, selectedBusId, changeSelectedBus }) => {
-    if (buses.length === 0) {
+    const { t } = useTranslation();
+
+    if (Array.isArray(buses) && buses.length === 0) {
         return <Text c="dimmed" size="sm" ta="center" mt="xl">{t('no_buses')}</Text>;
     }
 
-    const { t } = useTranslation();
-
     if (loading) {
-        return <p>{t('loading_fleet')}</p>;
+        return <p>{t('loading_fleet')}</p>; // ancora????
     }
 
     return (
