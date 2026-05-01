@@ -29,6 +29,9 @@ public class PosizioneBusLoggerServiceImpl implements PosizioneBusLoggerService 
 	PosizioneBusLoggerRepository repoLogger;
 
 	@Autowired
+	AnagraficaBusService busService;
+
+	@Autowired
 	PosizioneBusLoggerMapper mapper;
 
 	@Autowired
@@ -46,6 +49,10 @@ public class PosizioneBusLoggerServiceImpl implements PosizioneBusLoggerService 
 		PosizioneBusLoggerDTO dati = mapper.toDTO(trovata);
 
 		socket.convertAndSend("/info/posizioneBus", dati);
+
+		repoLogger.flush();
+
+		socket.convertAndSend("info/bus", busService.cercaBusDelDeposito(null));
 
 		return dati;
 	}
