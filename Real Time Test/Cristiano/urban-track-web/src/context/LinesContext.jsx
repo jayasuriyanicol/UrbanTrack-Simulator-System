@@ -6,7 +6,7 @@ export const LinesContext = createContext({
     lines: [],
     loadingLines: true,
     changeSelectedLine: () => { },
-    selectedLine: null
+    selectedLineId: null
 });
 
 export const useLines = () => { return useContext(LinesContext) };
@@ -14,7 +14,7 @@ export const useLines = () => { return useContext(LinesContext) };
 export const LinesProvider = ({ children }) => {
     const [lines, setLines] = useState([]);
     const [loadingLines, setLoadingLines] = useState(true);
-    const { selectedLine, changeSelectedLine } = useLineeSelection();
+    const { selectedLineId, changeSelectedLine } = useLineeSelection();
 
     const fetchInitialData = async () => {
         setLoadingLines(true);
@@ -28,7 +28,7 @@ export const LinesProvider = ({ children }) => {
     }, []);
 
     return (
-        <LinesContext.Provider value={{ lines, loadingLines, changeSelectedLine, selectedLine }}>
+        <LinesContext.Provider value={{ lines, loadingLines, changeSelectedLine, selectedLineId }}>
             {children}
         </LinesContext.Provider>
     )

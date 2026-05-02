@@ -1,4 +1,5 @@
 import { useBus } from '../context/BusContext'
+import { useLines } from '../context/LinesContext';
 import { MapContainer, TileLayer, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import * as LDM from "react-leaflet-drift-marker";
@@ -10,6 +11,7 @@ import MapController from './MapController';
 const MapView = () => {
     const { t } = useTranslation();
     const { buses, loading, selectedBusId, changeSelectedBus } = useBus();
+    const { lines, loadingLines, changeSelectedLine, selectedLine } = useLines();
 
     if (loading) {
         return <p>{t('loading_map')}</p>;

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 const LineeList = () => {
     const { t } = useTranslation();
-    const { lines, loadingLines, selectedLine, changeSelectedLine } = useLines();
+    const { lines, loadingLines, selectedLineId, changeSelectedLine } = useLines();
 
     if (loadingLines) {
         return <p>{t('loading_lines')}</p>;
@@ -25,7 +25,7 @@ const LineeList = () => {
                         description={t('line_code') + ': ' + line.codiceLinea}
                         shadow="sm" padding="lg" mb="sm"
                         style={{ borderRadius: '8px', border: '1px solid #e0e0e0' }}
-                        active={selectedLine === line.idLinea}
+                        active={selectedLineId === line.idLinea}
                         onClick={() => changeSelectedLine(line)}
                     >
                     </NavLink>
