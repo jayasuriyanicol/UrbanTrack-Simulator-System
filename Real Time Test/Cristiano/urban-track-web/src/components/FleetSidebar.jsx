@@ -1,5 +1,6 @@
 import React from 'react'
 import BusList from '../components/BusList';
+import LineeList from '../components/LineeList';
 import { Tabs } from '@mantine/core';
 import { useTranslation } from 'react-i18next'
 
@@ -17,7 +18,7 @@ const FleetSidebar = () => {
                 <Tabs.Tab value="lines">{t("lines")}</Tabs.Tab>
             </Tabs.List>
             <Tabs.Panel value="buses"><BusList /></Tabs.Panel>
-            <Tabs.Panel value="lines">TBA</Tabs.Panel>
+            <Tabs.Panel value="lines"><LineeList /></Tabs.Panel>
         </Tabs>
     )
 }
