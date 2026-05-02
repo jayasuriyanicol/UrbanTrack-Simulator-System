@@ -17,7 +17,7 @@ const LineeList = () => {
             {
                 lines.map(line => {
                     return (
-                        <div>{line.idLinea}</div>
+                        <div key={line.idLinea}>{line.idLinea}</div>
                     )
                 })
             }
