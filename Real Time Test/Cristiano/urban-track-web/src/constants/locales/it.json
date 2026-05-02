@@ -23,5 +23,7 @@
     "longitude" : "Longitudine",
     "bus_id" : "ID bus",
     "loading_map" : "Caricamento mappa...",
-    "loading_fleet" : "Caricamento bus..."
+    "loading_fleet" : "Caricamento bus...",
+    "line" : "Linea",
+    "lines" : "Linee" 
 }

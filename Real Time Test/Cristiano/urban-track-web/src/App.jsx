@@ -1,6 +1,6 @@
 import { AppLayout } from './layouts/AppLayout';
 import MapView from './components/MapView';
-import BusList from './components/BusList';
+import FleetSidebar from './components/FleetSidebar';
 import { MantineProvider } from '@mantine/core';
 import { BusProvider } from './context/BusContext'
 import '@mantine/core/styles.css';
@@ -11,7 +11,7 @@ function App() {
       <MantineProvider defaultColorScheme="light">
         <AppLayout
           navbarContent={
-            <BusList />
+            <FleetSidebar />
           }
           mainContent={
             <MapView />
