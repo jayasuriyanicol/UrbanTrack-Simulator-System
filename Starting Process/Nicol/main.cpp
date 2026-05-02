@@ -59,7 +59,7 @@ using json = nlohmann::json;
 
 int main() {
 
-    std::cout << "--- Avvio PROGRAMMA GPS LOGGER ---\n\nCAPOLINEA PARTENZA: ROMA | Ponte Mammolo (MB)\nCAPOLINEA ARRIVO: GUIDONIA | Marco Simone (Via Tacito)\n\nBUS Partito da : ROMA | Ponte Mammolo (MB)\n\n" << std::endl;
+    std::cout << "--- Avvio PROGRAMMA GPS LOGGER ---\n\nCAPOLINEA PARTENZA: OSTIA | Lido Centro \nCAPOLINEA ARRIVO:  FIUMICINO | Viale Traiano\n\nBUS Partito da : OSTIA | Lido Centro\n\n" << std::endl;
 
     //Associazione Id e percorso 'BASE_URL' backend per invio dei dati GPS.
     int idBus = 1;
@@ -79,8 +79,8 @@ int main() {
     // * Punto 2 : richiamiamo la classe route per leggere dal file le coordinate GPS che in questo caso legge ogni 5 sec.
     
     route percorso;
-    if (!percorso.caricaPercorso("data/percorsoPMaMarcoSimone.txt")) {
-        std::cerr << "ATTENZIONE ! Errore non è possibile trovare data/percorsoPMaMarcoSimone.txt!" << std::endl;
+    if (!percorso.caricaPercorso("data/percorsoFiumicinoLidoCentro.txt")) {
+        std::cerr << "ATTENZIONE ! Errore non è possibile trovare data/percorsoLidoCentroFiumicino!" << std::endl;
         return 1;
     }
 
@@ -179,6 +179,6 @@ int main() {
           
     }
 
-    std::cout << "\n\nBUS Arrivato ad : GUIDONIA | Via Marco Simone Via Tacito \n\n--- Programma Terminato ---" << std::endl;
+    std::cout << "\n\nBUS Arrivato ad : FIUMICINO | Viale Traiano \n\n--- Programma Terminato ---" << std::endl;
     return 0;
 }

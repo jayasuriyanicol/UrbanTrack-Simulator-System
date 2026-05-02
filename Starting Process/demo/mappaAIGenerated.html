@@ -15,7 +15,7 @@
 </head>
 <body>
     <div class="header-overlay">
-        <h2>🚌 UrbanTrack Live: Linea ROMA Ponte Mammolo (MB)- Marco Simone (Via Tacito)</h2>
+        <h2>🚌 UrbanTrack Live: Linea OSTIA ! Lido Centro - FIUMICINO | Viale Traiano</h2>
         <p id="status-text">In attesa di dati dal simulatore C++...</p>
     </div>
     
@@ -42,27 +42,29 @@
 
      
         const fermate = [
-            { id: 1, nome: "ROMA | Ponte Mammolo (MB)", coords: [41.920528, 12.564444] },
-            { id: 2, nome: "ROMA | Via Tiburtina - Ponte Aniene", coords: [41.923472, 12.568667] },
-            { id: 3, nome: "ROMA | Rebibbia (MB)", coords: [41.925278,12.573306] },
-            { id: 4, nome: "ROMA | Via Tiburtina Via Nasini  ", coords: [41.929426, 12.577351] },
-            { id: 5, nome: "ROMA | Via Tiburtina Via Tor Cervara ", coords: [41.932608, 12.587160] },
-            { id: 6, nome: "ROMA | Via Tiburtina Via Tivoli", coords: [41.932787, 12.592482] },
-            { id: 7, nome: "ROMA | Via Tiburtina Via Pesenti ", coords: [41.932799, 12.597835] },
-            { id: 8, nome: "ROMA | Via Tiburtina Via Castel Madama ", coords: [41.933914, 12.605154] },
-            { id: 9, nome: "ROMA | Via Tiburtina Via Sambuci ", coords: [41.935561, 12.611827] },
-            { id: 10, nome: "ROMA | Via Tiburtina (Settecamini) ", coords: [41.937823, 12.623098] },
-            { id: 11, nome: "ROMA | Casal Bianco via Trevi nel Lazio", coords: [41.941512, 12.628432] },
-            { id: 12, nome: "GUIDONIA | Collina del Sole ", coords: [41.955670, 12.662269] },
-            { id: 13, nome: "GUIDONIA | Via M.Simone Via Valle dell'Aniene" , coords: [41.951968, 12.652164] },
-            { id: 14, nome: "GUIDONIA | Via M.Simone Valle dell'Aniene", coords: [41.953786, 12.645108] },
-            { id: 15, nome: "GUIDONIA | Via Palombarese Via Simone ", coords: [41.956083, 12.643412] },
-            { id: 16, nome: "GUIDONIA | Parco Azzurro", coords: [41.957433, 12.633956] },
-            { id: 17, nome: "GUIDONIA | Via Palombarese (KM 15) ", coords: [41.960809, 12.624584] },
-            { id: 18, nome: "GUIDONIA | Via Palombarese Via Ginestre", coords: [41.967231, 12.630251] },
-            { id: 19, nome: "GUIDONIA | Via Palombarese (KM 18)", coords: [41.969803, 12.634256] },
-            { id: 20, nome: "GUIDONIA | Via Palombarese Via Ginestre ", coords: [41.971997, 12.638949] },
-            { id: 21, nome: "GUIDONIA | Marco Simone Via Tacito ", coords: [41.971418, 12.643262] }
+{ id: 22, nome: "LIDO CENTRO", coords: [41.733167, 12.283556] },
+            { id: 23, nome: "BALENIERE", coords: [41.734361, 12.277333] },
+            { id: 24, nome: "LIDO NORD", coords: [41.740278, 12.284083] },
+            { id: 25, nome: "OSTIA | AREA ARCHEOLOGICA", coords: [41.755417, 12.298417] },
+            { id: 26, nome: "OSTIA | Vico Tor Boacciana", coords: [41.752611, 12.279389] },
+            { id: 27, nome: "FIUMICINO | Ponte della Scafa", coords: [41.754833, 12.276139] },
+            { id: 28, nome: "FIUMICINO | Via della Scafa frt. Via Monte Nozzolo", coords: [41.756528, 12.273694] },
+            { id: 29, nome: "FIUMICINO | Via Scafa Via Valderoa", coords: [41.765667, 12.263528] },
+            { id: 30, nome: "FIUMICINO | Via Scafa Via Monte Solarolo", coords: [41.768500, 12.260444] },
+            { id: 31, nome: "FIUMICINO | Via Scafa Via Coni Zugna", coords: [41.771333, 12.255972] },
+            { id: 32, nome: "FIUMICINO | Via Coni Zugna Via Passo Buole", coords: [41.764917, 12.243694] },
+            { id: 33, nome: "FIUMICINO | Via Coni Zugna Via Rendina", coords: [41.764444, 12.239833] },
+            { id: 34, nome: "FIUMICINO | Via Moschini Via Vistola", coords: [41.761472, 12.234944] },
+            { id: 35, nome: "FIUMICINO | Viale Danubio", coords: [41.756611, 12.232528] },
+            { id: 36, nome: "FIUMICINO | Via del Faro", coords: [41.757667, 12.231528] },
+            { id: 37, nome: "FIUMICINO | Via Giorgis Via Chiglie", coords: [41.759389, 12.231028] },
+            { id: 38, nome: "FIUMICINO | Via Giorgis Via Nasse", coords: [41.761167, 12.230056] },
+            { id: 39, nome: "FIUMICINO | Via Giorgis Via Attinie", coords: [41.764361, 12.228389] },
+            { id: 40, nome: "FIUMICINO | Via Giorgis Via Franchini", coords: [41.766833, 12.227500] },
+            { id: 41, nome: "FIUMICINO | Via Fiumara Tempio della Fortuna", coords: [41.770111, 12.228500] },
+            { id: 42, nome: "FIUMICINO | Via del Faro (f10902)", coords: [41.768250, 12.235361] },
+            { id: 43, nome: "FIUMICINO | Ponte Isola Sacra", coords: [41.771167, 12.234889] },
+            { id: 44, nome: "FIUMICINO | Viale Traiano (Darsena)", coords: [41.770528, 12.227444] },
         ];
 
         // Disegno delle fermate sulla mappa

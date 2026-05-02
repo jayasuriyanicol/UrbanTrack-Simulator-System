@@ -79,27 +79,31 @@ public:
 
         struct StopRef { int id; double lat; double lon; };
         std::vector<StopRef> fermateTarget = {
-            {1, 41.920528, 12.564444}, // PONTE MAMMOLO
-            {2, 41.923472, 12.568667}, // PONTE - ANIENE
-            {3, 41.925278, 12.573306}, // REBIBBIA
-            {4, 41.929426, 12.577351}, // GERINI
-            {5, 41.932608, 12.587160}, // TOR CERVARA
-            {6, 41.932787, 12.592482}, // MC
-            {7, 41.932799, 12.597835}, // RENAULT/GRA
-            {8, 41.933391, 12.605161}, // UNICAMILLUS
-            {9, 41.935561, 12.611827}, // SAMBUCI
-            {10, 41.937823, 12.623098}, // SETTECAMINI
-            {11, 41.941512, 12.628432}, // SETTECAMINI/TREVI
-            {12, 41.955670, 12.662269}, // COLLINA DEL SOLE
-            {13, 41.951968, 12.652164}, // SETTEVILLE NORD/CARREFOUR
-            {14, 41.953786, 12.645108}, // MARCO SIMONE
-            {15, 41.956083, 12.643412}, // SETTEVILLE NORD / ROTONDA
-            {16, 41.957433, 12.633956}, // GOLF CENTER
-            {17, 41.960809, 12.624584}, // VIA PALOMBARESE (Fix)
-            {18, 41.967231, 12.630251}, // PARCO AZZURRO
-            {19, 41.969803, 12.634256}, // VIA PALOMBARESE KM18
-            {20, 41.971997, 12.638949}, // PALOMBARESE / VIA GINESTRE
-            {21, 41.971418, 12.643262}  // VIA TACITO
+            {45, 41.770528, 12.227444}, // FIUMICINO | Viale Traiano (Darsena)
+            {46, 41.766864, 12.227458}, // FIUMICINO | Via Giorgis Via Franchini
+            {47, 41.764253, 12.228394}, // FIUMICINO | Via Giorgis Via Attinie
+            {48, 41.761458, 12.229860}, // FIUMICINO | Via Giorgis Via Nasse
+            {49, 41.759316, 12.231033}, // FIUMICINO | Via Giorgis Via Chiglie
+            {50, 41.757182, 12.231291}, // FIUMICINO | Via del Faro
+            {51, 41.755974, 12.231801}, // FIUMICINO | Viale Danubio
+            {52, 41.759388, 12.234599}, // FIUMICINO | Via Moschini Via Ebro
+            {53, 41.761306, 12.235005}, // FIUMICINO | Via Moschini Via Vistola (f10912)
+            {54, 41.764365, 12.236445}, // FIUMICINO | Via Coni Zugna Via Faro (f10913)
+            {55, 41.764528, 12.240590}, // FIUMICINO | Via Coni Zugna Via Rendina
+            {56, 41.764885, 12.243705}, // FIUMICINO | Via Coni Zugna Via Passo Buole
+            {57, 41.767130, 12.248316}, // FIUMICINO | Via Coni Zugna Via Val Lagarina
+            {58, 41.771297, 12.255857}, // FIUMICINO | Via Scafa Via Coni Zugna
+            {59, 41.768466, 12.260433}, // FIUMICINO | Via Scafa Via Monte Solarolo
+            {60, 41.765389, 12.263772}, // FIUMICINO | Via Scafa Via Valderoa
+            {61, 41.756661,12.273493}, // FIUMICINO | Via della Scafa frt. Via Monte Nozzolo
+            {62, 41.754759, 12.276303}, // FIUMICINO | Ponte della Scafa
+            {63, 41.752564, 12.279340}, // OSTIA | Vico Tor Boacciana
+            {64, 41.746503, 12.288495}, // OSTIA | Via Ostiense (Multisala)
+            {65, 41.740809, 12.283770}, // OSTIA | Via Azzorre (Lido Nord)
+            {66, 41.739277, 12.280100}, // OSTIA | Via Baleniere Via Capo Verde
+            {67, 41.735782, 12.278118}, // OSTIA | Via Baleniere Via Traghetti
+            {68, 41.732917, 12.279612}, // OSTIA | Via Cardinal Ginnasi (Luna Park)
+            {69, 41.733167, 12.283556}, // LIDO CENTRO
         };
 
         for (size_t i = 0; i < punti.size(); ++i) {
