@@ -1,9 +1,10 @@
 import { NavLink, Badge, Text } from '@mantine/core';
-import React, { useEffect } from 'react'
+import { useBus } from '../context/BusContext'
 import { useTranslation } from 'react-i18next';
 
-const BusList = ({ buses, loading, selectedBusId, changeSelectedBus }) => {
+const BusList = () => {
     const { t } = useTranslation();
+    const { buses, loading, selectedBusId, changeSelectedBus } = useBus();
 
     if (loading) {
         return <p>{t('loading_fleet')}</p>;
