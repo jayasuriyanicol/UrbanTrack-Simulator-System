@@ -13,6 +13,7 @@ import it.urbantrack.server.service.LineaService;
 
 @RestController
 @RequestMapping(path = "/api/linee")
+@CrossOrigin(origins = "*")
 public class LineaController {
 	private static final String json = "application/json";
 
