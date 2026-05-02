@@ -79,31 +79,26 @@ public:
 
         struct StopRef { int id; double lat; double lon; };
         std::vector<StopRef> fermateTarget = {
-            {45, 41.770528, 12.227444}, // FIUMICINO | Viale Traiano (Darsena)
-            {46, 41.766864, 12.227458}, // FIUMICINO | Via Giorgis Via Franchini
-            {47, 41.764253, 12.228394}, // FIUMICINO | Via Giorgis Via Attinie
-            {48, 41.761458, 12.229860}, // FIUMICINO | Via Giorgis Via Nasse
-            {49, 41.759316, 12.231033}, // FIUMICINO | Via Giorgis Via Chiglie
-            {50, 41.757182, 12.231291}, // FIUMICINO | Via del Faro
-            {51, 41.755974, 12.231801}, // FIUMICINO | Viale Danubio
-            {52, 41.759388, 12.234599}, // FIUMICINO | Via Moschini Via Ebro
-            {53, 41.761306, 12.235005}, // FIUMICINO | Via Moschini Via Vistola (f10912)
-            {54, 41.764365, 12.236445}, // FIUMICINO | Via Coni Zugna Via Faro (f10913)
-            {55, 41.764528, 12.240590}, // FIUMICINO | Via Coni Zugna Via Rendina
-            {56, 41.764885, 12.243705}, // FIUMICINO | Via Coni Zugna Via Passo Buole
-            {57, 41.767130, 12.248316}, // FIUMICINO | Via Coni Zugna Via Val Lagarina
-            {58, 41.771297, 12.255857}, // FIUMICINO | Via Scafa Via Coni Zugna
-            {59, 41.768466, 12.260433}, // FIUMICINO | Via Scafa Via Monte Solarolo
-            {60, 41.765389, 12.263772}, // FIUMICINO | Via Scafa Via Valderoa
-            {61, 41.756661,12.273493}, // FIUMICINO | Via della Scafa frt. Via Monte Nozzolo
-            {62, 41.754759, 12.276303}, // FIUMICINO | Ponte della Scafa
-            {63, 41.752564, 12.279340}, // OSTIA | Vico Tor Boacciana
-            {64, 41.746503, 12.288495}, // OSTIA | Via Ostiense (Multisala)
-            {65, 41.740809, 12.283770}, // OSTIA | Via Azzorre (Lido Nord)
-            {66, 41.739277, 12.280100}, // OSTIA | Via Baleniere Via Capo Verde
-            {67, 41.735782, 12.278118}, // OSTIA | Via Baleniere Via Traghetti
-            {68, 41.732917, 12.279612}, // OSTIA | Via Cardinal Ginnasi (Luna Park)
-            {69, 41.733167, 12.283556}, // LIDO CENTRO
+            {68, 41.971418, 12.643262}, // GUIDONIA | Marco Simone Via Tacito
+            {69, 41.972170, 12.639233}, // GUIDONIA | Via Palombarese Via Ginestre
+            {70, 41.969779, 12.634104}, // GUIDONIA | Via Palombarese (Km 18)
+            {71, 41.967139, 12.629962}, // GUIDONIA | Parco Azzurro
+            {72, 41.960847, 12.624485}, // GUIDONIA | Via Palombarese Via Simone
+            {73, 41.957368, 12.633940}, // GUIDONIA | Via Marco Simone (Golf-Center)
+            {74, 41.953725, 12.645160}, // GUIDONIA | Via M.Simone Valle dell'Aniene
+            {75, 41.952037, 12.651553}, // GUIDONIA | Via M.Simone Via Valle dell'Aniene
+            {76, 41.955670, 12.662269}, // GUIDONIA | Collina del Sole
+            {77, 41.941991, 12.629082}, // ROMA | Casal Bianco via Trevi nel Lazio
+            {78, 41.938172, 12.622920}, // ROMA | Via Tiburtina (Settecamini)
+            {79, 41.935271, 12.610120}, // ROMA | Via Tiburtina Via Sambuci
+            {80, 41.934043, 12.604836}, // ROMA | Via Tiburtina Via Castel Madama
+            {81, 41.932975, 12.597764}, // ROMA | Via Tiburtina Via Pesenti
+            {82, 41.933052, 12.592149}, // ROMA | Via Tiburtina Via Tivoli
+            {83, 41.932804, 12.587110}, // ROMA | Via Tiburtina Via Tor Cervara
+            {84, 41.929488, 12.577110}, // ROMA | Via Tiburtina Via Nasini
+            {85, 41.925584, 12.573600}, // ROMA | Rebibbia (Metro B)
+            {86, 41.920660, 12.564683}  // ROMA | Ponte Mammolo (Metro B - CAPOLINEA)
+
         };
 
         for (size_t i = 0; i < punti.size(); ++i) {
