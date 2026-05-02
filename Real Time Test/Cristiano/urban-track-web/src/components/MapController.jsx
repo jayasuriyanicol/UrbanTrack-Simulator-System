@@ -20,6 +20,7 @@ const MapController = ({ selectedBus }) => {
 
         const timer = setTimeout(() => {
             map.panTo([latitudine, longitudine], {
+                animated: true,
                 duration: DRIFT_INTERVAL_MS / 1000,
                 noMoveStart: true,
                 easeLinearity: 1.0
