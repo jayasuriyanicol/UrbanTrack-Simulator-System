@@ -1,13 +1,17 @@
 import React from 'react'
 import BusList from '../components/BusList';
-import { Box, Tabs, Text } from '@mantine/core';
+import { Tabs } from '@mantine/core';
 import { useTranslation } from 'react-i18next'
 
 const FleetSidebar = () => {
     const { t } = useTranslation();
 
     return (
-        <Tabs>
+        <Tabs variant='pills' styles={{
+            tab: {
+                transition: 'background-color 500ms ease, color 500ms ease',
+            },
+        }}>
             <Tabs.List mb={"md"} grow>
                 <Tabs.Tab value="buses">{t("bus")}</Tabs.Tab>
                 <Tabs.Tab value="lines">{t("lines")}</Tabs.Tab>
