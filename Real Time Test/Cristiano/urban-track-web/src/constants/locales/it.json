@@ -27,5 +27,6 @@
     "loading_lines" : "Caricamento linee...",
     "line" : "Linea",
     "lines" : "Linee",
-    "line_code" : "Codice"
+    "line_code" : "Codice",
+    "no_lines" : "Nessuna linea disponibile"
 }
