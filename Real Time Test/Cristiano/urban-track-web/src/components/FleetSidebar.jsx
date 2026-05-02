@@ -11,7 +11,7 @@ const FleetSidebar = () => {
             tab: {
                 transition: 'background-color 500ms ease, color 500ms ease',
             },
-        }}>
+        }} defaultValue="buses">
             <Tabs.List mb={"md"} grow>
                 <Tabs.Tab value="buses">{t("bus")}</Tabs.Tab>
                 <Tabs.Tab value="lines">{t("lines")}</Tabs.Tab>
