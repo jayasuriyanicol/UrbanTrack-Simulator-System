@@ -19,6 +19,7 @@ export const LinesProvider = ({ children }) => {
     const fetchInitialData = async () => {
         setLoadingLines(true);
         const data = await fetchLinee();
+        console.log("Cosa mi ha dato l'API:", data);
         setLines(data);
         setLoadingLines(false);
     }
