@@ -26,5 +26,6 @@
     "loading_fleet" : "Caricamento bus...",
     "loading_lines" : "Caricamento linee...",
     "line" : "Linea",
-    "lines" : "Linee"
+    "lines" : "Linee",
+    "line_code" : "Codice"
 }
