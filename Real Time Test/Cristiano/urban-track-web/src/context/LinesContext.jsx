@@ -42,6 +42,11 @@ export const LinesProvider = ({ children }) => {
 
             const routeSelectedLine = [...selectedLine?.percorso].sort((point1, point2) => point1.ordine - point2.ordine);
 
+            if (routeSelectedLine.length < 2) {
+                setSelectedLineRoute([]);
+                return;
+            }
+
             let routeOSRM = routeSelectedLine
                 .map(point => `${point.fermata.longitudine},${point.fermata.latitudine}`)
                 .join(';');
