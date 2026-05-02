@@ -1,6 +1,6 @@
 import { useBus } from '../context/BusContext'
 import { useLines } from '../context/LinesContext';
-import { MapContainer, TileLayer, Popup } from 'react-leaflet';
+import { MapContainer, TileLayer, Popup, Polyline, CircleMarker } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import * as LDM from "react-leaflet-drift-marker";
 const DriftMarker = LDM.default?.default || LDM.default || LDM;
@@ -11,22 +11,49 @@ import MapController from './MapController';
 const MapView = () => {
     const { t } = useTranslation();
     const { buses, loading, selectedBusId, changeSelectedBus } = useBus();
-    const { lines, loadingLines, changeSelectedLine, selectedLine } = useLines();
+    const { lines, loadingLines, changeSelectedLine, selectedLineId, selectedLineRoute } = useLines();
 
     if (loading) {
         return <p>{t('loading_map')}</p>;
     }
 
-    const visibleBuses = selectedBusId 
-        ? buses.filter(bus => bus.idBus === selectedBusId) 
+    const visibleBuses = selectedBusId
+        ? buses.filter(bus => bus.idBus === selectedBusId)
         : buses;
     const selectedBus = buses.find(bus => bus.idBus === selectedBusId);
 
+    const selectedLine = lines.find(line => line.idLinea === selectedLineId);
+
     return (
         <MapContainer center={MAP_DEFAULT_CENTER} zoom={MAP_DEFAULT_ZOOM} style={{ height: "100%", width: "100%" }}>
-            <TileLayer url={MAP_TILE_URL} attribution={MAP_TILE_ATTRIBUTION}/>
+            <TileLayer url={MAP_TILE_URL} attribution={MAP_TILE_ATTRIBUTION} />
 
             <MapController selectedBus={selectedBus} />
+
+            {selectedLineRoute && selectedLineRoute.length > 0 && (
+                <Polyline
+                    positions={selectedLineRoute}
+                    color="blue"
+                    weight={5}
+                    opacity={0.7}
+                />
+            )}
+
+            {selectedLine && selectedLine.percorso && selectedLine.percorso.map((point) => (
+                <CircleMarker
+                    key={point.fermata.idFermata || point.ordine}
+                    center={[point.fermata.latitudine, point.fermata.longitudine]}
+                    radius={6}
+                    color="blue"
+                    fillColor="white"
+                    fillOpacity={1}
+                    weight={2}
+                >
+                    <Popup>
+                        <strong>{point.fermata.nomeFermata}</strong>
+                    </Popup>
+                </CircleMarker>
+            ))}
 
             {visibleBuses.filter(bus => bus.posizione?.latitudine !== undefined && bus.posizione?.longitudine !== undefined)
                 .map((bus) => (
