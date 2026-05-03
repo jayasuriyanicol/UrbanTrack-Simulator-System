@@ -1,6 +1,7 @@
 ###  ATTENZIONE !
 Dato che il tuo `AnagraficaBusServiceImpl` esegue `find.depositoOrThrow`, **assicurati che i depositi siano già presenti nel DB** (tabella `depositi`) con quei nomi esatti (es: "ROMA PONTE MAMMOLO" e "ROMA"), altrimenti l'API risponderà con un errore perché non trova il padre della relazione.
 
+---
 
 **Endpoint:** `http://localhost:8080/api/bus`  
 **Metodo:** `POST`  

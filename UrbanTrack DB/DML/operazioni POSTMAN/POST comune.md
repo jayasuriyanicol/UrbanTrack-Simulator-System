@@ -2,6 +2,8 @@
 
 Ricordarsi prima di creare i **comuni** prima dei depositi, dato che un deposito è prima cosa associato ad un comune.
 
+---
+
 **Endpoint:** `http://localhost:8080/api/comuni` (o l'endpoint che hai definito nel tuo Controller)
 **Metodo:** `POST`
 
