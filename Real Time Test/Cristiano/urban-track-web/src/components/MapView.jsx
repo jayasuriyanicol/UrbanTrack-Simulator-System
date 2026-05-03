@@ -32,28 +32,30 @@ const MapView = () => {
 
             {selectedLineRoute && selectedLineRoute.length > 0 && (
                 <Polyline
-                    positions={selectedLineRoute}
+                    positions={selectedLineRoute.filter(coord => coord && coord[0] !== undefined && coord[1] !== undefined)}
                     color="blue"
                     weight={5}
                     opacity={0.7}
                 />
             )}
 
-            {selectedLine && selectedLine.percorso && selectedLine.percorso.map((point) => (
-                <CircleMarker
-                    key={point.fermata.idFermata || point.ordine}
-                    center={[point.fermata.latitudine, point.fermata.longitudine]}
-                    radius={6}
-                    color="blue"
-                    fillColor="white"
-                    fillOpacity={1}
-                    weight={2}
-                >
-                    <Popup>
-                        <strong>{point.fermata.nomeFermata}</strong>
-                    </Popup>
-                </CircleMarker>
-            ))}
+            {selectedLine && selectedLine.percorso && selectedLine.percorso
+                .filter(point => point?.fermata && point.fermata.latitudine != null && point.fermata.longitudine != null)
+                .map((point) => (
+                    <CircleMarker
+                        key={point.fermata.idFermata || point.ordine}
+                        center={[point.fermata.latitudine, point.fermata.longitudine]}
+                        radius={6}
+                        color="blue"
+                        fillColor="white"
+                        fillOpacity={1}
+                        weight={2}
+                    >
+                        <Popup>
+                            <strong>{point.fermata.nomeFermata}</strong>
+                        </Popup>
+                    </CircleMarker>
+                ))}
 
             {visibleBuses.filter(bus => bus.posizione?.latitudine !== undefined && bus.posizione?.longitudine !== undefined)
                 .map((bus) => (
