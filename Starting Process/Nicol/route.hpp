@@ -79,25 +79,10 @@ public:
 
         struct StopRef { int id; double lat; double lon; };
         std::vector<StopRef> fermateTarget = {
-            {68, 41.971418, 12.643262}, // GUIDONIA | Marco Simone Via Tacito
-            {69, 41.972170, 12.639233}, // GUIDONIA | Via Palombarese Via Ginestre
-            {70, 41.969779, 12.634104}, // GUIDONIA | Via Palombarese (Km 18)
-            {71, 41.967139, 12.629962}, // GUIDONIA | Parco Azzurro
-            {72, 41.960847, 12.624485}, // GUIDONIA | Via Palombarese Via Simone
-            {73, 41.957368, 12.633940}, // GUIDONIA | Via Marco Simone (Golf-Center)
-            {74, 41.953725, 12.645160}, // GUIDONIA | Via M.Simone Valle dell'Aniene
-            {75, 41.952037, 12.651553}, // GUIDONIA | Via M.Simone Via Valle dell'Aniene
-            {76, 41.955670, 12.662269}, // GUIDONIA | Collina del Sole
-            {77, 41.941991, 12.629082}, // ROMA | Casal Bianco via Trevi nel Lazio
-            {78, 41.938172, 12.622920}, // ROMA | Via Tiburtina (Settecamini)
-            {79, 41.935271, 12.610120}, // ROMA | Via Tiburtina Via Sambuci
-            {80, 41.934043, 12.604836}, // ROMA | Via Tiburtina Via Castel Madama
-            {81, 41.932975, 12.597764}, // ROMA | Via Tiburtina Via Pesenti
-            {82, 41.933052, 12.592149}, // ROMA | Via Tiburtina Via Tivoli
-            {83, 41.932804, 12.587110}, // ROMA | Via Tiburtina Via Tor Cervara
-            {84, 41.929488, 12.577110}, // ROMA | Via Tiburtina Via Nasini
-            {85, 41.925584, 12.573600}, // ROMA | Rebibbia (Metro B)
-            {86, 41.920660, 12.564683}  // ROMA | Ponte Mammolo (Metro B - CAPOLINEA)
+
+            {83, 41.925584, 12.57360}, // ROMA | Rebibbia (Metro B)
+            {85, 41.923705, 12.56712}, // ROMA | Via Tiburtina Ponte Aniene
+            {84, 41.920660, 12.56468}  // ROMA | Ponte Mammolo (Metro B - CAPOLINEA) 
 
         };
 
