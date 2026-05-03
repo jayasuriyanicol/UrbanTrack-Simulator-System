@@ -31,7 +31,7 @@ ADD CONSTRAINT anagrafica_bus_pkey PRIMARY KEY (id_bus)
 CREATE TABLE public.comune (nome_comune character varying(255) NOT NULL);
 
 ALTER TABLE public.comune
-ADD CONSTRAINT comune_pkey PRIMARY KEY (nome_comune)
+ADD CONSTRAINT comune_pkey PRIMARY KEY (nome_comune);
 
 
 -- Tabella DEPOSITO
@@ -42,7 +42,7 @@ CREATE TABLE public.deposito (
 );
 
 ALTER TABLE public.deposito
-ADD CONSTRAINT deposito_pkey PRIMARY KEY (nome_deposito)
+ADD CONSTRAINT deposito_pkey PRIMARY KEY (nome_deposito);
 
 
 -- Tabella FERMATA
@@ -56,7 +56,7 @@ CREATE TABLE public.fermata (
 );
 
 ALTER TABLE public.fermata
-ADD CONSTRAINT fermata_pkey PRIMARY KEY (id_fermata)
+ADD CONSTRAINT fermata_pkey PRIMARY KEY (id_fermata);
 
 
 
@@ -71,7 +71,7 @@ CREATE TABLE public.linea (
 );
 
 ALTER TABLE public.linea
-ADD CONSTRAINT linea_pkey PRIMARY KEY (id_linea)
+ADD CONSTRAINT linea_pkey PRIMARY KEY (id_linea);
 
 
 
@@ -86,7 +86,7 @@ CREATE TABLE public.percorso_linea (
 );
 
 ALTER TABLE public.percorso_linea
-ADD CONSTRAINT percorso_linea_pkey PRIMARY KEY (id_percorso_linea)
+ADD CONSTRAINT percorso_linea_pkey PRIMARY KEY (id_percorso_linea);
 
 
 -- Tabella POSIZIONE_BUS_LOGGER
@@ -102,8 +102,7 @@ CREATE TABLE public.posizione_bus_logger (
 );
 
 ALTER TABLE public.posizione_bus_logger
-ADD CONSTRAINT posizione_bus_logger_pkey PRIMARY KEY (id_log)
-
+ADD CONSTRAINT posizione_bus_logger_pkey PRIMARY KEY (id_log);
 
 
 
