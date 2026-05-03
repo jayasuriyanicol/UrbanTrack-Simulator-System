@@ -50,10 +50,18 @@ export const LinesProvider = ({ children }) => {
             let routeOSRM = routeSelectedLine
                 .map(point => `${point.fermata.longitudine},${point.fermata.latitudine}`)
                 .join(';');
-            const response = await axios.get(`https://router.project-osrm.org/route/v1/driving/${routeOSRM}?overview=full&geometries=geojson`);
-            const coordinates = response.data.routes[0].geometry.coordinates;
-            const invertedCoordinates = coordinates.map(coord => [coord[1], coord[0]]);
-            setSelectedLineRoute(invertedCoordinates);
+           try {
+                const response = await axios.get(`https://router.project-osrm.org/route/v1/driving/${routeOSRM}?overview=full&geometries=geojson`);
+                const coordinates = response.data.routes[0].geometry.coordinates;
+                const invertedCoordinates = coordinates.map(coord => [coord[1], coord[0]]);
+                
+                setSelectedLineRoute(invertedCoordinates);
+            } catch (error) {
+                setSelectedLineRoute(routeSelectedLine.map(point => [
+                point.fermata.latitudine,
+                point.fermata.longitudine
+            ]));
+            }
         }
         fetchRoute();
     }, [selectedLineId, lines]);
