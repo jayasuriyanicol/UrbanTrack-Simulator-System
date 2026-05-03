@@ -24,23 +24,36 @@ const MapView = () => {
 
     const selectedLine = lines.find(line => line.idLinea === selectedLineId);
 
+    // Funzione helper per verificare se una coordinata è un vero numero valido
+    const isValidCoordinate = (val) => typeof val === 'number' && !isNaN(val);
+
     return (
         <MapContainer center={MAP_DEFAULT_CENTER} zoom={MAP_DEFAULT_ZOOM} style={{ height: "100%", width: "100%" }}>
             <TileLayer url={MAP_TILE_URL} attribution={MAP_TILE_ATTRIBUTION} />
 
             <MapController selectedBus={selectedBus} />
 
+            {/* 1. TRACCIATO STRADALE: Filtro ultra-rigido */}
             {selectedLineRoute && selectedLineRoute.length > 0 && (
                 <Polyline
-                    positions={selectedLineRoute.filter(coord => coord && coord[0] !== undefined && coord[1] !== undefined)}
+                    positions={selectedLineRoute.filter(coord => 
+                        Array.isArray(coord) && 
+                        isValidCoordinate(coord[0]) && 
+                        isValidCoordinate(coord[1])
+                    )}
                     color="blue"
                     weight={5}
                     opacity={0.7}
                 />
             )}
 
+            {/* 2. FERMATE SULLA MAPPA: Filtro ultra-rigido */}
             {selectedLine && selectedLine.percorso && selectedLine.percorso
-                .filter(point => point?.fermata && point.fermata.latitudine != null && point.fermata.longitudine != null)
+                .filter(point => 
+                    point?.fermata && 
+                    isValidCoordinate(point.fermata.latitudine) && 
+                    isValidCoordinate(point.fermata.longitudine)
+                )
                 .map((point) => (
                     <CircleMarker
                         key={point.fermata.idFermata || point.ordine}
@@ -57,7 +70,12 @@ const MapView = () => {
                     </CircleMarker>
                 ))}
 
-            {visibleBuses.filter(bus => bus.posizione?.latitudine !== undefined && bus.posizione?.longitudine !== undefined)
+            {visibleBuses
+                .filter(bus => 
+                    bus.posizione && 
+                    isValidCoordinate(bus.posizione.latitudine) && 
+                    isValidCoordinate(bus.posizione.longitudine)
+                )
                 .map((bus) => (
                     <DriftMarker
                         key={bus.idBus}
