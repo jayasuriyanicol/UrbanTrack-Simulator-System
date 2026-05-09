@@ -20,7 +20,7 @@ Il collegamento non sarà più una semplice richiesta "a domanda", ma un flusso 
 3. **WebSocket (STOMP)**: Notifica istantaneamente tutti i client Frontend connessi.
 4. **Frontend (React)**: Riceve il pacchetto e aggiorna la posizione dell'icona senza ricaricare la pagina.
 
-> **NOTA**: Devono ancora essere implementate le fermate, quindi la demo che adesso Cristiano utilizzerai sarà solo su punti stabiliti tra **capolinea A e B.**
+
 
 ---
 
@@ -65,9 +65,10 @@ Mentre te Cristiano, toccherà passare da **Spring a React/JS**, quindi trasform
 - **Sottoscrizione**: Implementare il client che si connette al server mio e "ascolta" il canale specifico per ogni bus.
 - **State Management**: Gestire lo stato di React per aggiornare solo il bus interessato senza causare il re-render dell'intera mappa.
 
-#### 3. Obiettivo Fluidità (Animate Marker)
+#### 3. Obiettivo Fluidità (Animate Marker) + Percorso Linee tramite OSMR.
 
 - **Interpolazione**: Implementare una logica di transizione fluida tra il **punto A e il punto B**. Il bus non deve "teletrasportarsi", ma scivolare sulla strada tra un aggiornamento e l'altro.
+- **Percorso**: Percorso visualizzazione che sia coerente con la strada, sopratutto in prossimità di incroci,rotonde e curve strette.
 
 ---
 
