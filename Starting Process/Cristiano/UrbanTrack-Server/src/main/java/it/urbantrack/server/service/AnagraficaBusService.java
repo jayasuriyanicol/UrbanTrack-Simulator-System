@@ -14,4 +14,6 @@ public interface AnagraficaBusService {
 	public AnagraficaBusDTO eliminaBus(Integer idBus);
 
 	public Collection<MonitoraggioBusDTO> cercaTutteLePosizioni();
+
+	public DettagliBusCompletiDTO cercaDettagliAvanzatiBus(Integer idBus);
 }

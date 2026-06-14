@@ -1,6 +1,7 @@
 package it.urbantrack.server.utility.mapper;
 
 import java.util.Collection;
+import java.util.List;
 
 import org.mapstruct.*;
 
@@ -41,4 +42,16 @@ public interface AnagraficaBusMapper {
 	    PosizioneBusLogger loggerIniziale = PosizioneBusLogger.createDefault(busCollegato);
 	    busCollegato.setPosizioneLogger(loggerIniziale);
 	}
+
+	// ? Usa il nome esatto del parametro della firma del metodo ("turni") come sorgente
+	@Mapping(target = "infoBus", source = "bus")
+	@Mapping(target = "programmazioneProssimeOre", source = "turni")
+	DettagliBusCompletiDTO toDettagliCompletiDTO(AnagraficaBus bus, List<TurnoServizio> turni);
+
+	// ?Sotto-metodo di supporto per mappare il singolo turno prendendo i dati anche dalla Linea collegata
+	@Mapping(target = "codiceLinea", source = "linea.codiceLinea")
+	@Mapping(target = "nomeLinea", source = "linea.nomeLinea")
+	TurnoServizioDTO toTurnoDTO(TurnoServizio entity);
+
+	List<TurnoServizioDTO> toTurniDTOList(List<TurnoServizio> entities);
 }

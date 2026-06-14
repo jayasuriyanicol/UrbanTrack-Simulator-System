@@ -4,6 +4,7 @@ import java.util.Collection;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import it.urbantrack.server.dto.*;
@@ -43,4 +44,11 @@ public class AnagraficaBusController {
 	public Collection<MonitoraggioBusDTO> cercaTutteLePosizioni() {
 		return busService.cercaTutteLePosizioni();
 	}
+
+	@GetMapping(path="/{idBus}/dettagli", produces = json)
+    public ResponseEntity<DettagliBusCompletiDTO> cercaDettagliServizioBus(@PathVariable Integer idBus) {
+        // Richiama il nuovo metodo del Service che unisce Anagrafica + Logger + Turni
+        DettagliBusCompletiDTO dettagli = busService.cercaDettagliAvanzatiBus(idBus);
+        return ResponseEntity.ok(dettagli);
+    }
 }

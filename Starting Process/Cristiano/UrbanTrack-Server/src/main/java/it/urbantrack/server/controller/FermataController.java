@@ -12,6 +12,7 @@ import it.urbantrack.server.service.FermataService;
 
 @RestController
 @RequestMapping(path = "/api/fermate")
+@CrossOrigin(origins = "*")
 public class FermataController {
 	private static final String json = "application/json";
 
