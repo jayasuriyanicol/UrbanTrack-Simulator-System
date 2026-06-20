@@ -5,23 +5,46 @@ export default function BusCardDettagli({ idBus, onClose }) {
   const [dati, setDati] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+useEffect(() => {
+    let timer;
 
-  useEffect(() => {
-    const caricaDati = async () => {
-      setLoading(true);
-      setError(false);
+    const caricaDati = async (isFirstLoad = false) => {
+      if (isFirstLoad) {
+        setLoading(true);
+      }
+    
       try {
         const data = await fetchDettagliServizioBus(idBus);
         setDati(data);
+        setError(false);
       } catch (err) {
-        setError(true);
+       
+        if (isFirstLoad || !dati) {
+          setError(true);
+        }
       } finally {
-        setLoading(false);
+        if (isFirstLoad) {
+          setLoading(false);
+        }
       }
     };
 
-    if (idBus) caricaDati();
+    if (idBus) {
+     
+      caricaDati(true);
+
+     // ? Update the BusDetailsCard every 2 second, naturally if we do not close it. 
+      timer = setInterval(() => {
+        caricaDati(false);
+      }, 2000);
+    }
+
+    return () => {
+      if (timer) clearInterval(timer);
+    };
   }, [idBus]);
+
+
 
   if (loading) return <div style={{ ...styles.card, ...styles.messaggio }}>Recupero dati in tempo reale...</div>;
   if (error) return <div style={{ ...styles.card, ...styles.messaggio, ...styles.errore }}>⚠️ Errore nel caricamento dei dettagli.</div>;
