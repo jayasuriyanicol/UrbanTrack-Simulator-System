@@ -1,5 +1,6 @@
 package it.urbantrack.server.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties; // <-- Assicurati che ci sia questo import
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -9,12 +10,13 @@ import lombok.*;
 @AllArgsConstructor
 @IdClass(DepositoId.class)
 public class Deposito {
-	@Id
-	private String nomeDeposito;
+    @Id
+    private String nomeDeposito;
 
-	@ManyToOne
-	@JoinColumn(name = "comuneAppartenenza")
-	@EqualsAndHashCode.Exclude
-	@Id
-	private Comune comune;
+    @ManyToOne
+    @JoinColumn(name = "comuneAppartenenza")
+    @EqualsAndHashCode.Exclude
+    @Id
+    @JsonIgnoreProperties("depositi") 
+    private Comune comune;
 }
