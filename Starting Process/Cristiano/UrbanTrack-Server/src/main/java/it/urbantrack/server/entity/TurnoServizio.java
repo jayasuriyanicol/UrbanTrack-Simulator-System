@@ -1,5 +1,6 @@
 package it.urbantrack.server.entity;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import jakarta.persistence.*;
 
@@ -12,20 +13,24 @@ public class TurnoServizio {
     @Column(name = "id_turno")
     private Integer idTurno;
 
-    // Molti turni possono essere assegnati allo stesso bus
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_bus", nullable = false)
     private AnagraficaBus bus;
 
-    // Molti turni possono coprire la stessa linea
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_linea", nullable = false)
     private Linea linea;
 
-    @Column(name = "orario_inizio", nullable = false)
-    private LocalDateTime orarioInizio;
+    @Column(name = "data_turno", nullable = false)
+    private LocalDate dataTurno;
 
-    // Getter e Setter
+    @Column(name = "ora_inizio", nullable = false)
+    private LocalDateTime oraInizio;
+
+    @Column(name = "ora_fine", nullable = false)
+    private LocalDateTime oraFine;
+
+   
     public Integer getIdTurno() { return idTurno; }
     public void setIdTurno(Integer idTurno) { this.idTurno = idTurno; }
 
@@ -35,6 +40,12 @@ public class TurnoServizio {
     public Linea getLinea() { return linea; }
     public void setLinea(Linea linea) { this.linea = linea; }
 
-    public LocalDateTime getOrarioInizio() { return orarioInizio; }
-    public void setOrarioInizio(LocalDateTime orarioInizio) { this.orarioInizio = orarioInizio; }
+    public LocalDate getDataTurno() { return dataTurno; }
+    public void setDataTurno(LocalDate dataTurno) { this.dataTurno = dataTurno; }
+
+    public LocalDateTime getOraInizio() { return oraInizio; }
+    public void setOraInizio(LocalDateTime oraInizio) { this.oraInizio = oraInizio; }
+
+    public LocalDateTime getOraFine() { return oraFine; }
+    public void setOraFine(LocalDateTime oraFine) { this.oraFine = oraFine; }
 }
