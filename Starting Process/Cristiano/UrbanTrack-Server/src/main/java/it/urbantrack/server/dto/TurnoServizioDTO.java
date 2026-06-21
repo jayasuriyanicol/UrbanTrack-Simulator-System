@@ -1,17 +1,24 @@
 package it.urbantrack.server.dto;
 
-
 import java.time.LocalDateTime;
 
-// TODO : Ancora da implementare la logica per prendere i turni futuri, al momento restituisce solo quelli attivi
 public class TurnoServizioDTO {
-    private LocalDateTime orarioInizio;
+    
+    private Integer idTurno;
+    private LocalDateTime oraInizio;
+    private LocalDateTime oraFine;
     private String codiceLinea;
     private String nomeLinea;
 
-    
-    public LocalDateTime getOrarioInizio() { return orarioInizio; }
-    public void setOrarioInizio(LocalDateTime orarioInizio) { this.orarioInizio = orarioInizio; }
+
+    public Integer getIdTurno() { return idTurno; }
+    public void setIdTurno(Integer idTurno) { this.idTurno = idTurno; }
+
+    public LocalDateTime getOraInizio() { return oraInizio; }
+    public void setOraInizio(LocalDateTime OraInizio) { this.oraInizio = OraInizio; }
+
+    public LocalDateTime getOraFine() { return oraFine; }
+    public void setOraFine(LocalDateTime oraFine) { this.oraFine = oraFine; }
 
     public String getCodiceLinea() { return codiceLinea; }
     public void setCodiceLinea(String codiceLinea) { this.codiceLinea = codiceLinea; }
