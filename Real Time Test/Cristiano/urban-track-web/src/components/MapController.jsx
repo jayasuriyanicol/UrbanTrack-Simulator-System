@@ -7,9 +7,19 @@ const MapController = ({ selectedBus }) => {
     const lastSelectedId = useRef(null);
 
     useEffect(() => {
-        if (!selectedBus || !selectedBus.posizione) {
-            return;
+       
+       // *Managed the fact if the bus is FUORI SERVIZIO check the attributes and show the details in the card
+        if (
+            !selectedBus || 
+            !selectedBus.posizione || 
+            selectedBus.posizione.latitudine === null || 
+            selectedBus.posizione.longitudine === null ||
+            selectedBus.posizione.latitudine === undefined || 
+            selectedBus.posizione.longitudine === undefined
+        ) {
+            return; 
         }
+
         const { latitudine, longitudine } = selectedBus.posizione;
 
         if (selectedBus.idBus !== lastSelectedId.current) {
