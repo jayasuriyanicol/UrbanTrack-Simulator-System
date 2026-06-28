@@ -1,202 +1,478 @@
-import React, { useState, useEffect } from 'react';
-import { fetchDettagliServizioBus } from '../services/FetchDettagliServizioBus';
+import React from 'react';
+import { useBusDettagli } from '../hooks/useBusDettagli';
+
+// * Bus card ICON 
+import crowdIcon from '../assets/card-bus/crowd.png';
+import handicapIcon from '../assets/card-bus/handicap.png';
+import timeIcon from '../assets/card-bus/time.png';
+import speedIcon from '../assets/card-bus/speed.png';
+import nowStopIcon from '../assets/card-bus/now-stop.png';
+import nextStopIcon from '../assets/card-bus/next-stop.png';
+import statusCrowdIcon from '../assets/card-bus/status-crowd.png';
+import warningIcon from '../assets/card-bus/warning.png';
 
 export default function BusCardDettagli({ idBus, onClose }) {
-  const [dati, setDati] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
-
-  useEffect(() => {
-    let timer;
-
-    const caricaDati = async (isFirstLoad = false) => {
-      if (isFirstLoad) {
-        setLoading(true);
-      }
-    
-      try {
-      
-        const data = await fetchDettagliServizioBus(idBus);
-        setDati(data);
-        setError(false);
-
-      } catch (err) {
-        
-        setErrorMessage(err.message || JSON.stringify(err));
-        if (isFirstLoad || !dati) {
-          setError(true);
-        }
-      } finally {
-        if (isFirstLoad) {
-          setLoading(false);
-        }
-      }
-    };
-
-    if (idBus) {
-      caricaDati(true);
-
-      timer = setInterval(() => {
-        caricaDati(false);
-      }, 2000);
-    }
-
-    return () => {
-      if (timer) clearInterval(timer);
-    };
-  }, [idBus]);
+  const { loading, error, datiElaborati } = useBusDettagli(idBus);
 
   if (loading) return <div style={{ ...styles.card, ...styles.messaggio }}>Recupero dati in tempo reale...</div>;
-  
-  if (error) {
-    return (
-      <div style={{ ...styles.card, ...styles.erroreBox }}>
-        <h3>⚠️ Errore nel caricamento dei dettagli</h3>
-        <p style={{ fontSize: '0.8rem', background: '#fff', padding: '6px', borderRadius: '4px', color: '#000' }}>
-          <strong>Dettaglio Tecnico:</strong> {errorMessage || "Errore sconosciuto durante la fetch."}
-        </p>
-        <button onClick={onClose} style={{ marginTop: '10px', padding: '4px 8px', cursor: 'pointer' }}>Chiudi</button>
-      </div>
-    );
-  }
+  if (error) return <div style={{ ...styles.card, ...styles.messaggio, ...styles.erroreBox }}>⚠️ ATTENZIONE ! Errore nel caricamento di UrbanTrack !</div>;
+  if (!datiElaborati) return null;
 
-  if (!dati) return null;
+  const {
+    infoBus,
+    posizione,
+    programmazioneProssimeOre,
+    isStatoAttivo,
+    isInMovimento,
+    livelloAffollamento,
+    fotoBus,
+    capienzaMax,
+    haPedanaDisabili,
+    haTratta,
+    codiceLinea,
+    turnoAttuale,
+    nomeFermataCorrente,
+    prossimaFermataCorrente,
+    staRuotando,
+    coloreSfondoCrowd,
+    coloreIconaCrowd
+  } = datiElaborati;
 
-  
-  try {
-    const infoBus = dati.infoBus || {};
-    const programmazioneProssimeOre = dati.programmazioneProssimeOre || [];
-    const posizione = infoBus.posizione || null;
+  return (
+    <div style={styles.card}>
+      {/* ANIMAZIONI CSS OTTIMIZZATE */}
+      <style>
+        {`
+          @keyframes marciaBlink {
+            0% { opacity: 1; transform: scale(1.05); }
+            50% { opacity: 0.4; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1.05); }
+          }
+          @keyframes fermoBlink {
+            0% { opacity: 0.7; }
+            50% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+          }
+          .status-crowd-moving {
+            animation: marciaBlink 1.2s infinite ease-in-out;
+          }
+          .status-crowd-idle {
+            animation: fermoBlink 2s infinite ease-in-out;
+          }
+        `}
+      </style>
 
-    const isFuoriServizio = infoBus.stato === 'FUORI_SERVIZIO' || !posizione;
+      <button onClick={onClose} style={styles.btnClose}>&times;</button>
 
-    const getBadgeStyle = (stato) => {
-      const s = stato?.toLowerCase();
-      if (s === 'tragitto') return { background: '#e3f2fd', color: '#0d47a1' };
-      if (s === 'capolinea') return { background: '#e8f5e9', color: '#1b5e20' };
-      return { background: '#fff3e0', color: '#e65100' };
-    };
-
-    return (
-      <div style={styles.card}>
-        <div style={styles.header}>
-          <div>
-            <h3 style={styles.matricola}>Matricola {infoBus.matricolaBus || 'N/D'}</h3>
-            <p style={styles.targaModello}>
-              {infoBus.modello || 'Modello Sconosciuto'} • <strong>{infoBus.targa || 'Senza Targa'}</strong>
-            </p>
-          </div>
-          <button onClick={onClose} style={styles.btnClose}>&times;</button>
+      {/* SEZIONE FOTO MEZZO */}
+      <div style={styles.wrapperFluttuante}>
+        <div style={styles.containerImmagine}>
+          <img src={fotoBus} alt={infoBus.modello} style={styles.fotoBusMezzo} />
+          <div style={styles.watermarkBrand}>UrbanTrack</div>
         </div>
+      </div>
+
+      {/* ANAGRAFICA MEZZO */}
+      <div style={styles.infoMezzoContainer}>
+        <h2 style={styles.matricolaTitolo}>
+          {infoBus.matricolaBus || '7045'} / <span style={styles.targaEvidenziata}>{infoBus.targa || 'GJ214BH'}</span>
+        </h2>
+        <p style={styles.modelloTesto}>{infoBus.modello || 'Iveco Crossway'}</p>
         
-        <div>
-          <div style={styles.sectionLive}>
-            <div style={styles.statoRow}>
-              <span style={{ ...styles.badgeStato, ...getBadgeStyle(posizione ? posizione.statoServizio : 'FUORI_SERVIZIO') }}>
-                {posizione ? posizione.statoServizio : "FUORI SERVIZIO"}
-              </span>
-             {posizione && posizione.velocitaMezzo !== null && posizione.velocitaMezzo !== undefined && (
-              <span style={styles.velocita}>💨 {posizione.velocitaMezzo} km/h</span>
-            )}
+        {isStatoAttivo && haTratta && (
+          <div style={styles.trattaBox}>
+            <span style={styles.testoTratta}><strong>{codiceLinea}</strong>{turnoAttuale.nomeLinea}</span>
+          </div>
+        )}
+      </div>
+
+      {/* ♿ CARATTERISTICHE TECNICHE ED ACCESSIBILITÀ */}
+      <div style={styles.caratteristicheContainer}>
+        <div style={styles.infoPillolaTech}>
+           <img src={crowdIcon} alt="Capienza" style={styles.iconaPillola} />
+           <span style={{ fontWeight: '600' }}>{capienzaMax} Posti</span>
+        </div>
+
+        <div style={{
+          ...styles.infoPillolaTech,
+          backgroundColor: haPedanaDisabili ? '#e8f5e9' : '#ffebee',
+          color: haPedanaDisabili ? '#2e7d32' : '#c62828'
+        }}>
+          <img src={handicapIcon} alt="Accessibilità" style={styles.iconaPillola} />
+          <span style={{ fontWeight: '600' }}>{haPedanaDisabili ? "Accesso Disabili" : "No pedana"}</span>
+        </div>
+
+        {/* AFFOLAMENTO STATUS */}
+        {isInMovimento && (
+          <div 
+            className={staRuotando ? "status-crowd-moving" : "status-crowd-idle"}
+            style={{
+              ...styles.infoPillolaTech,
+              width: '42px',
+              justifyContent: 'center',
+              backgroundColor: staRuotando ?  coloreIconaCrowd : '#e5e5ea',
+              border: staRuotando ? `2px solid ${coloreIconaCrowd}` : '2px solid #8e8e93',
+              padding: '5px',
+              boxShadow: staRuotando ? `0 0 8px ${coloreIconaCrowd}80` : 'none',
+              transition: 'all 0.3s ease-in-out'
+            }}
+          >
+            <img 
+              src={statusCrowdIcon} 
+              alt="Stato carico" 
+              style={{
+                width: '18px',
+                height: '18px',
+                objectFit: 'contain',
+                filter: staRuotando ? 'brightness(0) invert(1)' : 'brightness(0) opacity(0.6)',
+                transition: 'all 0.3s ease-in-out'
+              }} 
+            />
+          </div>
+        )}
+      </div>
+
+      {/* INFO BUS - STATO */}
+      <div style={styles.badgeRow}>
+        <span style={{ 
+          ...styles.badgeStato, 
+          backgroundColor: isStatoAttivo ? '#e8f5e9' : '#fff3e0', 
+          color: isStatoAttivo ? '#2e7d32' : '#e65100' 
+        }}>
+          {posizione ? posizione.statoServizio : "FUORI_SERVIZIO"}
+        </span>
+      </div>
+
+      {/* MESSAGGIO DEFAULT in FUORI SERVIZIO */}
+        <div style={styles.sezioneDinamica}>
+          {!isStatoAttivo ? (
+            <div style={styles.warningBox}>
+              
+              <img 
+                src={warningIcon} 
+                alt="Attenzione" 
+                style={{
+                  width: '24px',
+                  height: '24px',
+                  objectFit: 'contain',
+                  flexShrink: 0
+                }} 
+              />
+              <div>
+                <strong style={{ color: '#b78103' }}>Bus Fuori Servizio</strong>
+                <p style={{ margin: '3px 0 0 0', fontSize: '0.82rem', color: '#b78103', lineHeight: '1.3' }}>
+                  Il mezzo attualmente non sta trasmettendo dati in tempo reale.
+                </p>
+              </div>
+          </div>
+        ) : (
+          <div style={styles.infoGpsGrid}>
+            <div style={styles.gpsItem}>
+              <img src={speedIcon} alt="Velocità" style={styles.iconaTelemetria} />
+              <strong>Velocità:</strong> {posizione?.velocitaMezzo ?? 0} km/h
+            </div>
+            <div style={styles.gpsItem}>
+              <strong>Aggiornato:</strong> {posizione?.received ? new Date(posizione.received).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Ora'}
+            </div>
+            
+            <div style={styles.fermataRowContainer}>
+              <img src={nowStopIcon} alt="Stop attuale" style={styles.iconaPercorso} />
+              <div style={styles.gpsItemFermata}>
+                <span style={styles.etichettaFermata}>Fermata Corrente:</span>
+                <span style={styles.nomeFermataTesto}>{nomeFermataCorrente}</span>
+              </div>
             </div>
 
-            {isFuoriServizio ? (
-              <div style={styles.warningBox}>
-                <span style={{ fontSize: '1.2rem' }}>⚠️</span>
-                <div>
-                  <strong>Mezzo FUORI SERVIZIO</strong>
-                  <p style={{ margin: '2px 0 0 0', fontSize: '0.8rem', color: '#b78103' }}>
-                    I dati in tempo reale <b>NON DISPONIBILI</b>, riprovare più tardi o consultare prossime partenze nella zona sottostante.
-                  </p>
-                </div>
+            <div style={{ ...styles.fermataRowContainer, borderTop: 'none', paddingTop: 0 }}>
+              <img src={nextStopIcon} alt="Prossimo stop" style={styles.iconaPercorso} />
+              <div style={styles.gpsItemFermata}>
+                <span style={styles.etichettaFermata}>Prossima Fermata:</span>
+                <span style={{ ...styles.nomeFermataTesto, color: '#007aff' }}>{prossimaFermataCorrente}</span>
               </div>
-            ) : (
-              <div style={styles.infoGps}>
-                <p style={styles.p}>📍 <strong>Posizione:</strong> {posizione?.latitudine ? posizione.latitudine.toFixed(5) : '0.0'}, {posizione?.longitudine ? posizione.longitudine.toFixed(5) : '0.0'}</p>
-                <p style={styles.p}>⏰ <strong>Ultimo Update:</strong> {posizione?.received ? new Date(posizione.received).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : 'N/D'}</p>
-                <p style={styles.p}>🚏 <strong>ID Fermata:</strong> {posizione?.id_fermata ? `ID ${posizione.id_fermata}` : "In movimento fuori fermata"}</p>
-              </div>
-            )}
+            </div>
           </div>
+        )}
+      </div>
 
-          <hr style={styles.divider} />
+      <hr style={styles.divider} />
 
-          <div>
-            <h4 style={styles.titoloSezione}>📅 Programmazione Turni (Prossime 3 ore)</h4>
-            {programmazioneProssimeOre.length === 0 ? (
-              <p style={styles.noTurni}>Nessun servizio programmato a breve termine per questo mezzo.</p>
-            ) : (
-              <ul style={styles.listaTurni}>
-                {programmazioneProssimeOre.map((turno, index) => (
-                  <li key={index} style={styles.turnoItem}>
-                    <span style={styles.orarioTurno}>
-                      {turno.orarioInizio ? new Date(turno.orarioInizio).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'N/D'}
-                    </span>
-                    <span>
-                      <strong>{turno.codiceLinea || 'Linea'}</strong> — {turno.nomeLinea || 'Direzione'}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+      {/* PROSSIME CORSE PROGRAMMATE PER IL MEZZO */}
+      <div style={styles.sezioneTurni}>
+        <div style={styles.headerTurniCentrato}>
+          <img src={timeIcon} alt="Orario" style={styles.iconaTurniTitle} />
+          <h4 style={styles.titoloSezioneCentrato}>Programmazione Turni</h4>
+          <p style={styles.sottoTestoOre}>Pianificazione riferita alle prossime 3 ore di servizio</p>
         </div>
+        
+        {programmazioneProssimeOre.length === 0 ? (
+          <p style={styles.noTurni}>Nessun servizio programmato a breve termine per questo mezzo.</p>
+        ) : (
+          <div style={styles.timelineContainer}>
+            {programmazioneProssimeOre.map((turno, index) => (
+              <div key={index} style={styles.turnoCardMini}>
+                <span style={styles.orarioTurno}>
+                  {turno.orarioInizio ? new Date(turno.orarioInizio).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'N/D'}
+                </span>
+                <span style={styles.lineaDettaglio}>
+                  <strong>{turno.codiceLinea || 'Linea'}</strong> — {turno.nomeLinea || 'Direzione'}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
-    );
-  } catch (renderError) {
-    console.error("CRASH AVVENUTO DURANTE IL RENDER JSX:", renderError);
-    return (
-      <div style={{ ...styles.card, ...styles.erroreBox }}>
-        <h3>💥 Crash di Rendering React</h3>
-        <p style={{ fontSize: '0.8rem', backgroundColor: '#fff', padding: '6px', color: '#d32f2f' }}>
-          {renderError.message}
-        </p>
-      </div>
-    );
-  }
+    </div>
+  );
 }
 
 const styles = {
   card: {
     position: 'absolute',
-    top: '80px',
-    right: '20px',
-    width: '340px',
+    top: '120px',
+    right: '25px',
+    width: '360px',
     backgroundColor: '#ffffff',
     zIndex: 1100,
-    borderRadius: '12px',
-    boxShadow: '0 4px 20px rgba(0, 0, 0, 0.15)',
-    padding: '18px',
-    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+    borderRadius: '24px', 
+    boxShadow: '0 10px 30px rgba(0, 0, 0, 0.12)',
+    padding: '24px 20px',
+    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+    display: 'flex',
+    flexDirection: 'column',
+    boxSizing: 'border-box',
+    overflow: 'visible'
   },
-  header: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '15px' },
-  matricola: { margin: 0, fontSize: '1.3rem', color: '#1a1a1a' },
-  targaModello: { margin: '4px 0 0 0', fontSize: '0.85rem', color: '#666' },
-  btnClose: { background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: '#999' },
-  sectionLive: { marginBottom: '10px' },
-  statoRow: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' },
-  badgeStato: { padding: '4px 8px', borderRadius: '6px', fontWeight: 'bold', fontSize: '0.8rem', textTransform: 'uppercase' },
-  velocita: { fontSize: '0.9rem', fontWeight: '600', color: '#444' },
-  infoGps: { backgroundColor: '#f8f9fa', padding: '10px', borderRadius: '8px', fontSize: '0.88rem' },
+  btnClose: {
+    position: 'absolute',
+    top: '16px',
+    right: '20px',
+    background: '#f5f5f7',
+    border: 'none',
+    width: '28px',
+    height: '28px',
+    borderRadius: '50%',
+    fontSize: '1.2rem',
+    cursor: 'pointer',
+    color: '#8e8e93',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 1400
+  },
+  wrapperFluttuante: {
+    width: '100%',
+    height: '100px',
+    position: 'relative',
+    overflow: 'visible',
+    marginBottom: '15px',
+  },
+  containerImmagine: {
+    position: 'absolute',
+    top: '-65px',
+    left: '50%',
+    transform: 'translateX(-50%)',
+    width: '110%',
+    height: '150px',
+    backgroundColor: 'transparent',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    overflow: 'visible'
+  },
+  fotoBusMezzo: {
+    width: '100%',
+    height: '100%',
+    objectFit: 'contain',
+    filter: 'drop-shadow(0 12px 18px rgba(0, 0, 0, 0.2))'
+  },
+  watermarkBrand: {
+    position: 'absolute',
+    top: '35px',
+    left: '30px',
+    color: '#e5e7eb',
+    fontSize: '2.3rem',
+    fontWeight: '900',
+    zIndex: -1,
+    opacity: 0.25,
+    letterSpacing: '-1px',
+    textTransform: 'uppercase'
+  },
+  infoMezzoContainer: {
+    textAlign: 'center',
+    marginTop: '5px',
+    marginBottom: '12px'
+  },
+  matricolaTitolo: {
+    margin: '0 0 4px 0',
+    fontSize: '1.4rem',
+    fontWeight: '800',
+    color: '#1c1c1e',
+    letterSpacing: '-0.5px'
+  },
+  targaEvidenziata: {
+    color: '#48484a',
+    fontWeight: '700'
+  },
+  modelloTesto: {
+    margin: '0',
+    fontSize: '0.9rem',
+    color: '#8e8e93',
+    fontWeight: '500'
+  },
+  trattaBox: {
+    backgroundColor: '#f2f2f7',
+    padding: '6px 12px',
+    borderRadius: '12px',
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '8px',
+    marginTop: '6px',
+    maxWidth: '90%'
+  },
+  testoTratta: {
+    fontSize: '0.85rem',
+    color: '#1c1c1e',
+    textAlign: 'left',
+    whiteSpace: 'nowrap',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis'
+  },
+  caratteristicheContainer: {
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: '8px',
+    marginBottom: '15px'
+  },
+  infoPillolaTech: {
+    backgroundColor: '#f2f2f7',
+    color: '#3a3a3c',
+    padding: '5px 12px',
+    borderRadius: '8px',
+    fontSize: '0.8rem',
+    fontWeight: '500',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '6px',
+    height: '30px',
+    boxSizing: 'border-box'
+  },
+  iconaPillola: {
+    width: '14px',
+    height: '14px',
+    objectFit: 'contain'
+  },
+  badgeRow: { display: 'flex', justifyContent: 'center', marginBottom: '16px' },
+  badgeStato: {
+    padding: '6px 14px',
+    borderRadius: '20px',
+    fontWeight: '700',
+    fontSize: '0.78rem',
+    letterSpacing: '0.3px',
+    textTransform: 'uppercase'
+  },
+  sezioneDinamica: { width: '100%' },
   warningBox: { 
     backgroundColor: '#fffde7', 
     borderLeft: '4px solid #fbc02d', 
-    color: '#f57f17', 
-    padding: '10px 12px', 
-    borderRadius: '4px', 
-    fontSize: '0.85rem',
+    padding: '12px', 
+    borderRadius: '12px', 
     display: 'flex',
-    gap: '10px',
-    alignItems: 'flex-start',
-    lineHeight: '1.4'
+    gap: '12px',
+    alignItems: 'center',
+    textAlign: 'left'
   },
-  divider: { border: 0, borderTop: '1px solid #eee', margin: '15px 0' },
-  titoloSezione: { margin: '0 0 10px 0', fontSize: '1rem', color: '#1a1a1a' },
-  noTurni: { fontSize: '0.85rem', color: '#777', fontStyle: 'italic', margin: 0 },
-  listaTurni: { listStyle: 'none', padding: 0, margin: 0 },
-  turnoItem: { display: 'flex', gap: '12px', padding: '8px 0', borderBottom: '1px solid #f0f0f0', fontSize: '0.88rem' },
-  orarioTurno: { fontWeight: 'bold', color: '#2e7d32' },
-  messaggio: { display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100px', fontWeight: '500' },
-  erroreBox: { color: '#c62828', backgroundColor: '#ffebee', border: '2px solid #c62828', borderRadius: '12px', padding: '15px' }
+  infoGpsGrid: {
+    display: 'grid',
+    gridTemplateColumns: '1fr 1fr',
+    gap: '10px',
+    backgroundColor: '#f2f2f7',
+    padding: '14px 12px',
+    borderRadius: '16px',
+    textAlign: 'left'
+  },
+  gpsItem: { 
+    fontSize: '0.82rem', 
+    color: '#8e8e93', 
+    fontWeight: '600',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '4px'
+  },
+  iconaTelemetria: {
+    width: '14px',
+    height: '14px',
+    objectFit: 'contain'
+  },
+  fermataRowContainer: {
+    gridColumn: 'span 2',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '12px',
+    borderTop: '1px solid #e5e5ea',
+    paddingTop: '8px',
+    marginTop: '4px'
+  },
+  iconaPercorso: {
+    width: '18px',
+    height: '18px',
+    objectFit: 'contain',
+    flexShrink: 0
+  },
+  gpsItemFermata: { display: 'flex', flexDirection: 'column', gap: '2px' },
+  etichettaFermata: { fontSize: '0.75rem', color: '#8e8e93', fontWeight: '500', textTransform: 'uppercase', letterSpacing: '0.2px' },
+  nomeFermataTesto: { fontSize: '0.9rem', color: '#1c1c1e', fontWeight: '700' },
+  divider: { border: 0, borderTop: '1px solid #e5e5ea', margin: '18px 0' },
+  sezioneTurni: { textAlign: 'center' },
+  headerTurniCentrato: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    marginBottom: '14px'
+  },
+  iconaTurniTitle: {
+    width: '20px',
+    height: '20px',
+    marginBottom: '4px',
+    objectFit: 'contain'
+  },
+  titoloSezioneCentrato: {
+    margin: '0 0 2px 0',
+    fontSize: '0.95rem',
+    fontWeight: '700',
+    color: '#1c1c1e'
+  },
+  sottoTestoOre: {
+    margin: 0,
+    fontSize: '0.78rem',
+    color: '#8e8e93',
+    fontWeight: '400'
+  },
+  noTurni: {
+    fontSize: '0.82rem',
+    color: '#8e8e93',
+    fontStyle: 'italic',
+    margin: 0,
+    textAlign: 'center'
+  },
+  timelineContainer: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '8px',
+    textAlign: 'left'
+  },
+  turnoCardMini: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px',
+    padding: '10px',
+    backgroundColor: '#f8f9fa',
+    borderRadius: '10px',
+    fontSize: '0.82rem',
+    borderLeft: '3px solid #34c759'
+  },
+  orarioTurno: { fontWeight: '700', color: '#34c759', minWidth: '45px' },
+  lineaDettaglio: { color: '#2c3e50' },
+  messaggio: { display: 'flex', alignItems: 'center', justifyContent: 'center', height: '200px', fontWeight: '500', color: '#8e8e93' },
+  erroreBox: { color: '#b71c1c', backgroundColor: '#ffebee', padding: '16px', borderRadius: '16px', textAlign: 'center', fontSize: '0.9rem' }
 };
