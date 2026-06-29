@@ -49,9 +49,11 @@ public interface AnagraficaBusMapper {
 	DettagliBusCompletiDTO toDettagliCompletiDTO(AnagraficaBus bus, List<TurnoServizio> turni);
 
 	// ?Sotto-metodo di supporto per mappare il singolo turno prendendo i dati anche dalla Linea collegata
-	@Mapping(target = "codiceLinea", source = "linea.codiceLinea")
-	@Mapping(target = "nomeLinea", source = "linea.nomeLinea")
-	TurnoServizioDTO toTurnoDTO(TurnoServizio entity);
+	
+    @Mapping(target = "codiceLinea", source = "linea.codiceLinea")
+    @Mapping(target = "nomeLinea", source = "linea.nomeLinea")
+    @Mapping(target = "fermate", ignore = true) 
+    TurnoServizioDTO toTurnoDTO(TurnoServizio entity);
 
-	List<TurnoServizioDTO> toTurniDTOList(List<TurnoServizio> entities);
+    List<TurnoServizioDTO> toTurniDTOList(List<TurnoServizio> entities);
 }

@@ -3,6 +3,7 @@ package it.urbantrack.server.service;
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
+import java.util.ArrayList;
 import java.util.Locale;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,97 +14,149 @@ import it.urbantrack.server.dto.*;
 import it.urbantrack.server.entity.AnagraficaBus;
 import it.urbantrack.server.entity.Deposito;
 import it.urbantrack.server.entity.PosizioneBusLogger;
+import it.urbantrack.server.entity.TurnoServizio;
 import it.urbantrack.server.exception.ConflictException;
 import it.urbantrack.server.repository.AnagraficaBusRepository;
 import it.urbantrack.server.repository.TurnoServizioRepository;
 import it.urbantrack.server.utility.EntityFinder;
-import it.urbantrack.server.entity.TurnoServizio;
 import it.urbantrack.server.utility.mapper.AnagraficaBusMapper;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
-
 
 @Service
 @Transactional
 public class AnagraficaBusServiceImpl implements AnagraficaBusService {
 
-	@Autowired
-	private TurnoServizioRepository repoTurni;
+    @Autowired
+    private TurnoServizioRepository repoTurni;
 
-	@Autowired
-	private EntityFinder find;
+    @Autowired
+    private EntityFinder find;
 
-	@Autowired
-	private AnagraficaBusRepository repoBus;
+    @Autowired
+    private AnagraficaBusRepository repoBus;
 
-	@Autowired
-	private AnagraficaBusMapper mapper;
+    @Autowired
+    private AnagraficaBusMapper mapper;
 
-	@Autowired
-	private MessageSource messageSource;
+    @Autowired
+    private MessageSource messageSource;
 
-	@Override
-	public AnagraficaBusDTO registraBus(RegistraBusDTO nuovoBus) {
-		Deposito depositoBus = find.depositoOrThrow(nuovoBus.getDepositoAppartenenza().getComune(),
-				nuovoBus.getDepositoAppartenenza().getNomeDeposito());
+    @PersistenceContext
+    private EntityManager entityManager; 
 
-		if (repoBus.existsByTarga(nuovoBus.getTarga()))
-			throw new ConflictException(messageSource.getMessage("error.bus.conflict_targa",
-					new Object[] { nuovoBus.getTarga() }, Locale.ITALIAN));
+    @Override
+    public AnagraficaBusDTO registraBus(RegistraBusDTO nuovoBus) {
+        Deposito depositoBus = find.depositoOrThrow(nuovoBus.getDepositoAppartenenza().getComune(),
+                nuovoBus.getDepositoAppartenenza().getNomeDeposito());
 
-		AnagraficaBus toSave = mapper.toEntity(nuovoBus);
-		toSave.setDepositoAppartenenza(depositoBus);
+        if (repoBus.existsByTarga(nuovoBus.getTarga()))
+            throw new ConflictException(messageSource.getMessage("error.bus.conflict_targa",
+                    new Object[] { nuovoBus.getTarga() }, Locale.ITALIAN));
 
-		AnagraficaBus saved = repoBus.save(toSave);
+        AnagraficaBus toSave = mapper.toEntity(nuovoBus);
+        toSave.setDepositoAppartenenza(depositoBus);
 
-		return mapper.toDTO(saved);
-	}
+        AnagraficaBus saved = repoBus.save(toSave);
 
-	@Override
-	public DettagliBusDTO cercaBus(Integer idBus) {
-		return mapper.toDettagliDTO(
-				find.busOrThrow(idBus),
-				find.posizioneOrThrow(idBus)
-			);
-	}
+        return mapper.toDTO(saved);
+    }
 
-	@Override
-	public Collection<DettagliBusDTO> cercaBusDelDeposito(String nomeDeposito) {
-		if (nomeDeposito == null)
-			return mapper.toDettagliDTO(repoBus.findAll());
-		return mapper.toDettagliDTO(repoBus.findAll().stream()
-				.filter(((bus) -> bus.getDepositoAppartenenza().getNomeDeposito().equals(nomeDeposito))).toList());
-	}
+    @Override
+    public DettagliBusDTO cercaBus(Integer idBus) {
+        return mapper.toDettagliDTO(
+                find.busOrThrow(idBus),
+                find.posizioneOrThrow(idBus)
+            );
+    }
 
-	@Override
-	public AnagraficaBusDTO eliminaBus(Integer idBus) {
-		AnagraficaBusDTO deleted = mapper.toDTO(find.busOrThrow(idBus));
+    @Override
+    public Collection<DettagliBusDTO> cercaBusDelDeposito(String nomeDeposito) {
+        if (nomeDeposito == null)
+            return mapper.toDettagliDTO(repoBus.findAll());
+        return mapper.toDettagliDTO(repoBus.findAll().stream()
+                .filter(((bus) -> bus.getDepositoAppartenenza().getNomeDeposito().equals(nomeDeposito))).toList());
+    }
 
-		repoBus.deleteById(idBus);
-		return deleted;
-	}
+    @Override
+    public AnagraficaBusDTO eliminaBus(Integer idBus) {
+        AnagraficaBusDTO deleted = mapper.toDTO(find.busOrThrow(idBus));
 
-	@Override
-	public Collection<MonitoraggioBusDTO> cercaTutteLePosizioni() {
-		return mapper.toMonitoraggioDTO(repoBus.findAll());
-	}
+        repoBus.deleteById(idBus);
+        return deleted;
+    }
 
-	
- 
-	@Override
-	public DettagliBusCompletiDTO cercaDettagliAvanzatiBus(Integer idBus) {
-		
-		AnagraficaBus bus = find.busOrThrow(idBus);
-		
-		
-		LocalDateTime oraAttuale = LocalDateTime.now();
-		LocalDateTime oraLimite = oraAttuale.plusHours(3);
-		
-		// TODO : Ancora da implementare la logica per prendere i turni futuri, al momento restituisce solo quelli attivi
-		List<TurnoServizio> turniFuturi = repoTurni.findProgrammazioneProssimeOre(idBus, oraAttuale, oraLimite);
-		
-		
-		return mapper.toDettagliCompletiDTO(bus, turniFuturi);
-	}
+    @Override
+    public Collection<MonitoraggioBusDTO> cercaTutteLePosizioni() {
+        return mapper.toMonitoraggioDTO(repoBus.findAll());
+    }
 
-
+    @Override
+    public DettagliBusCompletiDTO cercaDettagliAvanzatiBus(Integer idBus) {
+        
+        AnagraficaBus bus = find.busOrThrow(idBus);
+        
+       
+        List<TurnoServizio> turniFuturi = repoTurni.findAll().stream()
+            .filter(t -> t.getBus() != null && t.getBus().getIdBus().equals(idBus))
+            .toList();
+        
+        
+        DettagliBusCompletiDTO dettagliCompleti = new DettagliBusCompletiDTO();
+        dettagliCompleti.setInfoBus(mapper.toDettagliDTO(bus));
+        
+        
+        List<TurnoServizioDTO> turniMappati = mapper.toTurniDTOList(turniFuturi);
+        dettagliCompleti.setProgrammazioneProssimeOre(turniMappati);
+        
+       
+        if (!turniMappati.isEmpty() && !turniFuturi.isEmpty()) {
+            TurnoServizioDTO turnoDTO = turniMappati.get(0);
+            TurnoServizio turnoEntity = turniFuturi.get(0);
+            
+            if (turnoEntity.getLinea() != null) {
+                String codiceLinea = turnoEntity.getLinea().getCodiceLinea();
+                
+        try {
+                    
+                    String hql = "SELECT f FROM Linea l JOIN l.percorso pl JOIN pl.fermata f WHERE l.codiceLinea = :codice";
+                    List<it.urbantrack.server.entity.Fermata> fermateRealiDB = entityManager.createQuery(hql, it.urbantrack.server.entity.Fermata.class)
+                            .setParameter("codice", codiceLinea)
+                            .getResultList();
+                    
+                    List<FermataDTO> listaFermateDTO = new ArrayList<>();
+                    for (var fEntity : fermateRealiDB) {
+                        FermataDTO fDto = new FermataDTO();
+                        fDto.setIdFermata(fEntity.getIdFermata());
+                        fDto.setNomeFermata(fEntity.getNomeFermata()); 
+                        listaFermateDTO.add(fDto);
+                    }
+                    
+                
+                    turnoDTO.setFermate(listaFermateDTO);
+                    System.out.println("[UrbanTrack] Forzate con successo " + listaFermateDTO.size() + " fermate reali nel DTO per la linea: " + codiceLinea);
+                    
+                } catch (Exception e) {
+                    System.out.println("[UrbanTrack] Fallback query nativa fermate: " + e.getMessage());
+                    e.printStackTrace();
+                }
+            }}
+        
+       
+        PosizioneBusLogger posizioneEntity = find.posizioneOrThrow(idBus);
+        if (posizioneEntity != null && dettagliCompleti.getInfoBus() != null) {
+            PosizioneBusLoggerDTO posizioneDTO = new PosizioneBusLoggerDTO();
+            posizioneDTO.setReceived(posizioneEntity.getReceived());
+            posizioneDTO.setVelocitaMezzo(posizioneEntity.getVelocitaMezzo());
+            posizioneDTO.setStatoServizio(posizioneEntity.getStatoServizio());
+            posizioneDTO.setIdFermata(posizioneEntity.getIdLog()); 
+            posizioneDTO.setLatitudine(posizioneEntity.getLatitudine());
+            posizioneDTO.setLongitudine(posizioneEntity.getLongitudine());
+            
+            dettagliCompleti.getInfoBus().setPosizione(posizioneDTO);
+        }
+        
+        return dettagliCompleti;
+    }
 }
