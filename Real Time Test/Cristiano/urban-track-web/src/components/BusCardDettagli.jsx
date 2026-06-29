@@ -9,7 +9,7 @@ import speedIcon from '../assets/card-bus/speed.png';
 import nowStopIcon from '../assets/card-bus/now-stop.png';
 import nextStopIcon from '../assets/card-bus/next-stop.png';
 import statusCrowdIcon from '../assets/card-bus/status-crowd.png';
-import warningIcon from '../assets/card-bus/warning.png';
+import warningIcon from '../assets/card-bus/warning.png'; // Agganciata icona warning asset
 
 export default function BusCardDettagli({ idBus, onClose }) {
   const { loading, error, datiElaborati } = useBusDettagli(idBus);
@@ -110,7 +110,7 @@ export default function BusCardDettagli({ idBus, onClose }) {
               ...styles.infoPillolaTech,
               width: '42px',
               justifyContent: 'center',
-              backgroundColor: staRuotando ?  coloreIconaCrowd : '#e5e5ea',
+              backgroundColor: staRuotando ? coloreIconaCrowd : '#e5e5ea',
               border: staRuotando ? `2px solid ${coloreIconaCrowd}` : '2px solid #8e8e93',
               padding: '5px',
               boxShadow: staRuotando ? `0 0 8px ${coloreIconaCrowd}80` : 'none',
@@ -144,26 +144,20 @@ export default function BusCardDettagli({ idBus, onClose }) {
       </div>
 
       {/* MESSAGGIO DEFAULT in FUORI SERVIZIO */}
-        <div style={styles.sezioneDinamica}>
-          {!isStatoAttivo ? (
-            <div style={styles.warningBox}>
-              
-              <img 
-                src={warningIcon} 
-                alt="Attenzione" 
-                style={{
-                  width: '24px',
-                  height: '24px',
-                  objectFit: 'contain',
-                  flexShrink: 0
-                }} 
-              />
-              <div>
-                <strong style={{ color: '#b78103' }}>Bus Fuori Servizio</strong>
-                <p style={{ margin: '3px 0 0 0', fontSize: '0.82rem', color: '#b78103', lineHeight: '1.3' }}>
-                  Il mezzo attualmente non sta trasmettendo dati in tempo reale.
-                </p>
-              </div>
+      <div style={styles.sezioneDinamica}>
+        {!isStatoAttivo ? (
+          <div style={styles.warningBox}>
+            <img 
+              src={warningIcon} 
+              alt="Attenzione" 
+              style={{ width: '24px', height: '24px', objectFit: 'contain', flexShrink: 0 }} 
+            />
+            <div>
+              <strong style={{ color: '#b78103' }}>Bus Fuori Servizio</strong>
+              <p style={{ margin: '3px 0 0 0', fontSize: '0.82rem', color: '#b78103', lineHeight: '1.3' }}>
+                Il mezzo attualmente non sta trasmettendo dati in tempo reale.
+              </p>
+            </div>
           </div>
         ) : (
           <div style={styles.infoGpsGrid}>
