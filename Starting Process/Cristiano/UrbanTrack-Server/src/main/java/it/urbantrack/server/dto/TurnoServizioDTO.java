@@ -1,6 +1,7 @@
 package it.urbantrack.server.dto;
 
 import java.time.LocalDateTime;
+import java.util.List; // 👈 Aggiungi questo import
 
 public class TurnoServizioDTO {
     
@@ -9,13 +10,13 @@ public class TurnoServizioDTO {
     private LocalDateTime oraFine;
     private String codiceLinea;
     private String nomeLinea;
-
+    private List<FermataDTO> fermate; 
 
     public Integer getIdTurno() { return idTurno; }
     public void setIdTurno(Integer idTurno) { this.idTurno = idTurno; }
 
     public LocalDateTime getOraInizio() { return oraInizio; }
-    public void setOraInizio(LocalDateTime OraInizio) { this.oraInizio = OraInizio; }
+    public void setOraInizio(LocalDateTime oraInizio) { this.oraInizio = oraInizio; }
 
     public LocalDateTime getOraFine() { return oraFine; }
     public void setOraFine(LocalDateTime oraFine) { this.oraFine = oraFine; }
@@ -25,4 +26,8 @@ public class TurnoServizioDTO {
 
     public String getNomeLinea() { return nomeLinea; }
     public void setNomeLinea(String nomeLinea) { this.nomeLinea = nomeLinea; }
+
+    
+    public List<FermataDTO> getFermate() { return fermate; }
+    public void setFermate(List<FermataDTO> fermate) { this.fermate = fermate; }
 }
