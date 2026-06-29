@@ -20,6 +20,10 @@ export function useBusDettagli(idBus) {
       if (isFirstLoad) setLoading(true);
       try {
         const data = await fetchDettagliServizioBus(idBus);
+        
+        // ? Info data passed on BusCard
+        console.log("--- DATI STRUTTURA BACKEND ---", data);
+
         setDati(data);
         setError(false);
       } catch (err) {
@@ -43,7 +47,7 @@ export function useBusDettagli(idBus) {
   const programmazioneProssimeOre = dati.programmazioneProssimeOre || [];
   const posizione = infoBus.posizione || null;
 
- const statoServizioNormalizzato = posizione?.statoServizio?.toLowerCase() || "";
+  const statoServizioNormalizzato = posizione?.statoServizio?.toLowerCase() || "";
   const isStatoAttivo = statoServizioNormalizzato === 'tragitto' || statoServizioNormalizzato === 'capolinea';
   
   // *Need it to process the icon 'STATUS FOLLA'
@@ -51,7 +55,7 @@ export function useBusDettagli(idBus) {
 
   const staRuotando = isStatoAttivo && (posizione?.velocitaMezzo > 0);
 
-  // TODO: Need to process the logic o STATUS FOLLA
+
   const passeggeri = posizione?.passeggeriCorrenti || 0; 
   const capienzaMax = infoBus.capienzaMassima || infoBus.capienza || 90;
   
@@ -92,34 +96,46 @@ export function useBusDettagli(idBus) {
   const haPedanaDisabili = isInterurbino ? false : (infoBus.accessoDisabili !== undefined ? infoBus.accessoDisabili : true); 
 
   const turnoAttuale = programmazioneProssimeOre[0];
+  
   const haTratta = turnoAttuale && turnoAttuale.nomeLinea;
-  const codiceLinea = turnoAttuale?.codiceLinea ? `${turnoAttuale.codiceLinea} • ` : "";
+  const codiceLinea = turnoAttuale?.nomeLinea ? `${turnoAttuale.nomeLinea} • ` : "";
 
-  const idFermataAttuale = posizione?.id_fermata || posizione?.idFermata;
-  const fermateDellaLinea = turnoAttuale?.fermate || turnoAttuale?.linea?.fermate || turnoAttuale?.percorso?.fermate || [];
+    // TODO: Logic to gain the Fermata attuale and successiva
+  const idFermataTarget = posizione?.idFermata ?? posizione?.id_fermata;
+  const fermateDellaLinea = turnoAttuale?.fermate || [];
 
-  let nomeFermataCorrente = posizione?.nomeFermata || posizione?.nome_fermata;
-  if (!nomeFermataCorrente && idFermataAttuale && fermateDellaLinea.length > 0) {
-    const fermataTrovata = fermateDellaLinea.find(f => Number(f.id) === Number(idFermataAttuale) || Number(f.idFermata) === Number(idFermataAttuale));
-    if (fermataTrovata) nomeFermataCorrente = fermataTrovata.nome || fermataTrovata.nomeFermata;
-  }
-  if (!nomeFermataCorrente) {
-    nomeFermataCorrente = idFermataAttuale ? `Fermata (ID: ${idFermataAttuale})` : "In movimento...";
-  }
+  let nomeFermataCorrente = "In viaggio...";
+  let prossimaFermataCorrente = "In calcolo percorso...";
+  
+  if (idFermataTarget !== undefined && idFermataTarget !== null && fermateDellaLinea.length > 0) {
+    
+    const indiceTarget = fermateDellaLinea.findIndex(f => {
+      const fId = f.idFermata ?? f.id ?? f.id_fermata;
+      return Number(fId) === Number(idFermataTarget);
+    });
 
-  let geologicalStopTest = posizione?.prossimaFermata || posizione?.prossima_fermata;
-  let prossimaFermataCorrente = geologicalStopTest;
-  if (!prossimaFermataCorrente && idFermataAttuale && fermateDellaLinea.length > 0) {
-    const indiceAttuale = fermateDellaLinea.findIndex(f => Number(f.id) === Number(idFermataAttuale) || Number(f.idFermata) === Number(idFermataAttuale));
-    if (indiceAttuale !== -1 && indiceAttuale + 1 < fermateDellaLinea.length) {
-      const prossimaFermataOggetto = fermateDellaLinea[indiceAttuale + 1];
-      prossimaFermataCorrente = prossimaFermataOggetto.nome || prossimaFermataOggetto.nomeFermata;
-    } else if (indiceAttuale !== -1 && indiceAttuale + 1 === fermateDellaLinea.length) {
-      prossimaFermataCorrente = "In arrivo al Capolinea 🏁";
+    // TODO: Logic to gain the Fermata attuale and successiva
+    if (indiceTarget !== -1) {
+
+      prossimaFermataCorrente = fermateDellaLinea[indiceTarget].nomeFermata || fermateDellaLinea[indiceTarget].nome;
+
+      
+      if (indiceTarget > 0) {
+        const fPrecedente = fermateDellaLinea[indiceTarget - 1];
+        nomeFermataCorrente = fPrecedente.nomeFermata || fPrecedente.nome;
+      } else {
+        nomeFermataCorrente = "Capolinea Partenza 🚩";
+      }
+
+      if (statoServizioNormalizzato === 'capolinea' && indiceTarget === fermateDellaLinea.length - 1) {
+        nomeFermataCorrente = prossimaFermataCorrente;
+        prossimaFermataCorrente = "Fine Corsa 🏁";
+      }
+    } else {
+     
+      nomeFermataCorrente = `Fermata Corrente (ID: ${idFermataTarget})`;
+      prossimaFermataCorrente = `Fermata Successiva (ID: ${Number(idFermataTarget) + 1})`;
     }
-  }
-  if (!prossimaFermataCorrente) {
-    prossimaFermataCorrente = idFermataAttuale ? `Fermata (ID: ${Number(idFermataAttuale) + 1})` : "Calcolo percorso...";
   }
 
   return {
