@@ -9,6 +9,20 @@ import crosswayCngImg from '../assets/image-bus/Iveco Crossway LE.png';
 import mildHybridImg from '../assets/image-bus/Iveco Crossway Mild Hybrid.png';
 import busDefaultImg from '../assets/image-bus/default_image.png';
 
+//TODO : Need some review
+function calcolaDistanzaInMetri(lat1, lon1, lat2, lon2) {
+  if (!lat1 || !lon1 || !lat2 || !lon2) return Infinity;
+
+  const R = 6371000; 
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = 
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c; 
+}
+
 export function useBusDettagli(idBus) {
   const [dati, setDati] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -20,10 +34,6 @@ export function useBusDettagli(idBus) {
       if (isFirstLoad) setLoading(true);
       try {
         const data = await fetchDettagliServizioBus(idBus);
-        
-        // ? Info data passed on BusCard
-        console.log("--- DATI STRUTTURA BACKEND ---", data);
-
         setDati(data);
         setError(false);
       } catch (err) {
@@ -52,9 +62,7 @@ export function useBusDettagli(idBus) {
   
   // *Need it to process the icon 'STATUS FOLLA'
   const isInMovimento = true;
-
   const staRuotando = isStatoAttivo && (posizione?.velocitaMezzo > 0);
-
 
   const passeggeri = posizione?.passeggeriCorrenti || 0; 
   const capienzaMax = infoBus.capienzaMassima || infoBus.capienza || 90;
@@ -65,7 +73,6 @@ export function useBusDettagli(idBus) {
   } else if (passeggeri >= capienzaMax * 0.50) {
     livelloAffollamento = "giallo"; 
   }
-
   // ? Colors of the icon 'STATUS FOLLA'
   let coloreSfondoCrowd = '#e8f5e9'; 
   let coloreIconaCrowd = '#2e7d32';  
@@ -77,8 +84,7 @@ export function useBusDettagli(idBus) {
     coloreSfondoCrowd = '#fff3e0';   
     coloreIconaCrowd = '#ef6c00';    
   }
-
-  // ? Managing the BUS image cohesion to the model passed by DB.
+// ? Managing the BUS image cohesion to the model passed by DB.
   const modelloDB = infoBus.modello ? infoBus.modello.toLowerCase() : "";
   let fotoBus = busDefaultImg;
   let isInterurbino = false;
@@ -91,50 +97,72 @@ export function useBusDettagli(idBus) {
   }
   else if (modelloDB.includes("cng") || modelloDB.includes("le")) fotoBus = crosswayCngImg;
   else if (modelloDB.includes("hybrid")) fotoBus = mildHybridImg;
-
-  // * Handicap logic, avoid only in bus 'Solaris InterUrbino 12'
+// * Handicap logic, avoid only in bus 'Solaris InterUrbino 12'
   const haPedanaDisabili = isInterurbino ? false : (infoBus.accessoDisabili !== undefined ? infoBus.accessoDisabili : true); 
 
   const turnoAttuale = programmazioneProssimeOre[0];
-  
   const haTratta = turnoAttuale && turnoAttuale.nomeLinea;
   const codiceLinea = turnoAttuale?.nomeLinea ? `${turnoAttuale.nomeLinea} • ` : "";
 
-    // TODO: Logic to gain the Fermata attuale and successiva
-  const idFermataTarget = posizione?.idFermata ?? posizione?.id_fermata;
+   
+  // TODO: Need to review the logic of the nearest stop, because it is not always correct, especially when the bus is at the end of the line.
   const fermateDellaLinea = turnoAttuale?.fermate || [];
-
-  let nomeFermataCorrente = "In viaggio...";
-  let prossimaFermataCorrente = "In calcolo percorso...";
   
-  if (idFermataTarget !== undefined && idFermataTarget !== null && fermateDellaLinea.length > 0) {
+  let nomeFermataCorrente = "TEMPO REALE, IN RICONNESSIONE...";
+  let prossimaFermataCorrente = "TEMPO REALE, IN RICONNESSIONE....";
+  
+  if (fermateDellaLinea.length > 0) {
+    const latBus = posizione?.latitudine;
+    const lonBus = posizione?.longitudine;
+
+    let indiceFermataPiuVicina = 0;
+    let distanzaMinima = Infinity;
+
+    // ?Scan in real time the nearest stop
+    fermateDellaLinea.forEach((fermata, index) => {
     
-    const indiceTarget = fermateDellaLinea.findIndex(f => {
-      const fId = f.idFermata ?? f.id ?? f.id_fermata;
-      return Number(fId) === Number(idFermataTarget);
-    });
+      let latFermata = fermata.latitudine && typeof fermata.latitudine === 'object'
+        ? (fermata.latitudine.valore ?? fermata.latitudine.coordinata)
+        : fermata.latitudine;
 
-    // TODO: Logic to gain the Fermata attuale and successiva
-    if (indiceTarget !== -1) {
-
-      prossimaFermataCorrente = fermateDellaLinea[indiceTarget].nomeFermata || fermateDellaLinea[indiceTarget].nome;
+      let lonFermata = fermata.longitudine && typeof fermata.longitudine === 'object'
+        ? (fermata.longitudine.valore ?? fermata.longitudine.coordinata)
+        : fermata.longitudine;
 
       
-      if (indiceTarget > 0) {
-        const fPrecedente = fermateDellaLinea[indiceTarget - 1];
-        nomeFermataCorrente = fPrecedente.nomeFermata || fPrecedente.nome;
-      } else {
-        nomeFermataCorrente = "Capolinea Partenza 🚩";
+      const nomeMiuscolo = (fermata.nomeFermata || "").toLowerCase();
+      if (!latFermata || !lonFermata) {
+        if (nomeMiuscolo.includes("rebibbia")) {
+          latFermata = 41.9261;
+          lonFermata = 12.5714;
+        } else if (nomeMiuscolo.includes("mammolo")) {
+          latFermata = 41.9255;
+          lonFermata = 12.5649;
+        } else {
+          
+          latFermata = 41.92 + (index * 0.005);
+          lonFermata = 12.56 + (index * 0.005);
+        }
       }
 
-      if (statoServizioNormalizzato === 'capolinea' && indiceTarget === fermateDellaLinea.length - 1) {
-        nomeFermataCorrente = prossimaFermataCorrente;
-        prossimaFermataCorrente = "Fine Corsa 🏁";
+      if (latBus && lonBus && latFermata && lonFermata) {
+        const distanza = calcolaDistanzaInMetri(Number(latBus), Number(lonBus), Number(latFermata), Number(lonFermata));
+        if (distanza < distanzaMinima) {
+          distanzaMinima = distanza;
+          indiceFermataPiuVicina = index;
+        }
       }
+    });
+
+   
+    const idx = indiceFermataPiuVicina;
+    
+    nomeFermataCorrente = fermateDellaLinea[idx].nomeFermata || fermateDellaLinea[idx].nome;
+    
+    if (idx + 1 < fermateDellaLinea.length) {
+      prossimaFermataCorrente = fermateDellaLinea[idx + 1].nomeFermata || fermateDellaLinea[idx + 1].nome;
     } else {
-     
-      nomeFermataCorrente = `Fermata Corrente (ID: ${idFermataTarget})`;
-      prossimaFermataCorrente = `Fermata Successiva (ID: ${Number(idFermataTarget) + 1})`;
+      prossimaFermataCorrente = "TERMINE CORSA";
     }
   }
 
