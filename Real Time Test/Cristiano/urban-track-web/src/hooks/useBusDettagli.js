@@ -7,7 +7,7 @@ import skylinerImg from '../assets/image-bus/NeoPlan Skyliner.png';
 import interurbinoImg from '../assets/image-bus/Solaris InterUrbino 12.png'; 
 import crosswayCngImg from '../assets/image-bus/Iveco Crossway LE.png';
 import mildHybridImg from '../assets/image-bus/Iveco Crossway Mild Hybrid.png';
-import busDefaultImg from '../assets/image-bus/Iveco Crossway LE.png';
+import busDefaultImg from '../assets/image-bus/default_image.png';
 
 export function useBusDettagli(idBus) {
   const [dati, setDati] = useState(null);
