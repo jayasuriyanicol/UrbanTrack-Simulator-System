@@ -17,8 +17,8 @@ Naturalmente questo all'inizio, poi successivamente andremo a scambiarci e aiuta
 Ho deciso di procedere nella seguente maniera, instaurando delle sorte di "**CAPITOLI**" che dovremo man mano scrivere nei mesi che verranno. Qui i capitoli del Progetto:
 
 
-1. **STARTING PROCESS**
-2. **REAL TIME TEST**
+1.  ~~**STARTING PROCESS**~~  ✔
+2.  ~~**REAL TIME TEST**~~  ✔
 3. **ADAPTEE TO THE REALITY**
 4. **FINAL TEST**
 
@@ -30,7 +30,7 @@ Quindi è possibile che finiremo tutto anche prima di settembre sia chiaro, ciò
 
 ---
 
-## 1.  STARTING PROCESS (Marzo - Aprile)
+~~## 1.  STARTING PROCESS (Marzo - Aprile)~~  ✔
 
 L'obiettivo di questa fase è stabilire le **fondamenta tecnologiche** e il "dialogo" tra i sistemi. 
 
@@ -46,7 +46,7 @@ L'obiettivo di questa fase è stabilire le **fondamenta tecnologiche** e il "dia
 
 ---
 
-## 2.  REAL-TIME TEST (Maggio - Giugno)
+~~## 2.  REAL-TIME TEST (Maggio - Giugno)~~  ✔
 
 In questa parte implementeremo la logica di **aggiornamento in tempo reale**, proprio il cuore di quello che rappresenta il progetto. 
 
@@ -62,19 +62,35 @@ In questa parte implementeremo la logica di **aggiornamento in tempo reale**, pr
 
 ---
 
-## 3.  ADAPTEE TO THE REALITY (Luglio)
+## 3.  ADAPTEE TO THE REALITY (LUGLIO/AGOSTO)
 
-Nella parte pre-finale, tu procederai con l'abbellimento te che sei molto bravo in questo, ed io mi concentrerò per vedere se ci sono bug o problemi nel backend. 
+**LUGLIO**
+--- 
+Nella parte pre-finale, procedo io per questo mese nell'abbellimento dell'interfaccia grafica, con abbellimento vista FE:
 
-* **Gestione Errori & Logica (NICOL):** Debug dei processi e implementazione della logica per il calcolo dei ritardi o la gestione dei log storici.  **Entro in modalità Picchiami.**
+1. - [x] Card dedicata per ogni bus con con tutti i dettagli, quindi passando da **id bus, TRAGITTO** ad info precise.
+   
+2. - [x] Abbellimento della card in maniera tale da ottenere per ogni card il bus associato con grafica UrbanTrack
+   
+3. - [x] Aggiunta di funzionalità extra tra cui TEMPO REALE: fermata corrente, fermata successiva, indice tempo reale carico passeggeri.
+ 
+4. - [ ] Per ogni fermata possibilità di consultazione dei bus in tragitto sul percorso tale che ad click sulla card dedicata escano dettagli ***
+   
+6. - [ ] ***dettagli che riguardano le fermate di percorso con icona del bus che mostra correttamente il tragitto in cui è presente il bus.
+
+Successivamente sia lato **BE che FE**:
+
+* - [ ] **Gestione Errori & Logica (NICOL):** Debug dei processi e implementazione della logica per il calcolo dei ritardi o la gestione dei log storici.  **Entro in modalità Picchiami.**
 
 
 > *Nota - Nicol:* Verifica dei permessi di rete (**CORS**) e della precisione delle coordinate per evitare rallentamenti. 
 
+---
 
+**AGOSTO***
+---
 
-* **UI/UX & Icone (CRISTIANO):** Rifinitura dell'interfaccia utente con CSS3 | React | JS, inserimento di icone dinamiche per i bus e gestione della **fluidità del marker** (ovvero che il bus deve essere bello e scorrere nella mappa in maniera fluida). 
-
+* - [ ] **UI/UX & Icone (CRISTIANO):** Rifinuture ancora da comunicare riguardo il **FE**, in 
 
 * **Obiettivo:** Praticamente completare tutto quanto perché poi entriamo nel vivo degli esami finali e non avremo tutto sto tempo da dedicargli. Ed avere quindi già una versione del progetto pronto come se fosse da consegnare. 
 
