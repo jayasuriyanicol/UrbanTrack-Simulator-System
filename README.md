@@ -74,9 +74,9 @@ Nella parte pre-finale, procedo io per questo mese nell'abbellimento dell'interf
    
 3. - [x] Aggiunta di funzionalità extra tra cui TEMPO REALE: fermata corrente, fermata successiva, indice tempo reale carico passeggeri.
  
-4. - [ ] Per ogni fermata possibilità di consultazione dei bus in tragitto sul percorso tale che ad click sulla card dedicata escano dettagli ***
+4. - [ ] Per ogni fermata possibilità di consultazione dei bus in tragitto sul percorso tale che ad click sulla card dedicata escano dettagli *
    
-6. - [ ] ***dettagli che riguardano le fermate di percorso con icona del bus che mostra correttamente il tragitto in cui è presente il bus.
+6. - [ ] * dettagli che riguardano le fermate di percorso con icona del bus che mostra correttamente il tragitto in cui è presente il bus.
 
 Successivamente sia lato **BE che FE**:
 
@@ -87,7 +87,7 @@ Successivamente sia lato **BE che FE**:
 
 ---
 
-**AGOSTO***
+**AGOSTO**
 ---
 
 * - [ ] **UI/UX & Icone (CRISTIANO):** Rifinuture ancora da comunicare riguardo il **FE**, in 
