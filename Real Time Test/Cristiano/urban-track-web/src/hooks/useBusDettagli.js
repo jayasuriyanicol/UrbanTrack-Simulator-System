@@ -104,8 +104,7 @@ export function useBusDettagli(idBus) {
   const haTratta = turnoAttuale && turnoAttuale.nomeLinea;
   const codiceLinea = turnoAttuale?.nomeLinea ? `${turnoAttuale.nomeLinea} • ` : "";
 
-   
-  // TODO: Need to review the logic of the nearest stop, because it is not always correct, especially when the bus is at the end of the line.
+// TODO: Need to review the logic of the nearest stop, because it is not always correct, especially when the bus is at the end of the line.
   const fermateDellaLinea = turnoAttuale?.fermate || [];
   
   let nomeFermataCorrente = "TEMPO REALE, IN RICONNESSIONE...";
@@ -117,10 +116,8 @@ export function useBusDettagli(idBus) {
 
     let indiceFermataPiuVicina = 0;
     let distanzaMinima = Infinity;
-
-    // ?Scan in real time the nearest stop
+  // ?Scan in real time the nearest stop
     fermateDellaLinea.forEach((fermata, index) => {
-    
       let latFermata = fermata.latitudine && typeof fermata.latitudine === 'object'
         ? (fermata.latitudine.valore ?? fermata.latitudine.coordinata)
         : fermata.latitudine;
@@ -129,8 +126,7 @@ export function useBusDettagli(idBus) {
         ? (fermata.longitudine.valore ?? fermata.longitudine.coordinata)
         : fermata.longitudine;
 
-      
-      const nomeMiuscolo = (fermata.nomeFermata || "").toLowerCase();
+      const nomeMiuscolo = (fermata.nomeFermata || fermata.nome || "").toLowerCase();
       if (!latFermata || !lonFermata) {
         if (nomeMiuscolo.includes("rebibbia")) {
           latFermata = 41.9261;
@@ -139,7 +135,6 @@ export function useBusDettagli(idBus) {
           latFermata = 41.9255;
           lonFermata = 12.5649;
         } else {
-          
           latFermata = 41.92 + (index * 0.005);
           lonFermata = 12.56 + (index * 0.005);
         }
@@ -154,9 +149,7 @@ export function useBusDettagli(idBus) {
       }
     });
 
-   
     const idx = indiceFermataPiuVicina;
-    
     nomeFermataCorrente = fermateDellaLinea[idx].nomeFermata || fermateDellaLinea[idx].nome;
     
     if (idx + 1 < fermateDellaLinea.length) {
@@ -173,6 +166,7 @@ export function useBusDettagli(idBus) {
       infoBus,
       posizione,
       programmazioneProssimeOre,
+      fermateDellaLinea, 
       isStatoAttivo,
       isInMovimento,
       livelloAffollamento,

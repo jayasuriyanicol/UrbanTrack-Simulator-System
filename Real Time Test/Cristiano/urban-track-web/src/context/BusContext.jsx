@@ -1,49 +1,92 @@
 import { useState, useEffect, createContext, useContext, useCallback } from 'react';
-import { useBusSelection } from '../hooks/useBusSelection';
 import { useBusWebSocket } from '../hooks/useBusWebSocket';
-import { fetchBuses } from '../services/FetchDettagliBus';
+import axios from 'axios';
 
 export const BusContext = createContext({
     buses: [],
     loading: true,
     selectedBusId: null,
-    changeSelectedBus: () => { }
+    corsaSelezionata: null,
+    itinerarioCorsa: [],
+    loadingItinerario: false,
+    changeSelectedBus: () => { },
+    selezionaCorsa: () => { }
 });
 
-export const useBus = () => { return useContext(BusContext) };
+export const useBus = () => useContext(BusContext);
 
 export const BusProvider = ({ children }) => {
     const [buses, setBuses] = useState([]);
     const [loading, setLoading] = useState(true);
-    const { selectedBusId, changeSelectedBus } = useBusSelection();
+    const [selectedBusId, setSelectedBusId] = useState(null);
+    const [corsaSelezionata, setCorsaSelezionata] = useState(null);
+    const [itinerarioCorsa, setItinerarioCorsa] = useState([]);
+    const [loadingItinerario, setLoadingItinerario] = useState(false);
+    const webSocketBuses = useBusWebSocket();
 
-    const fetchInitialData = async () => {
-        setLoading(true);
-        const data = await fetchBuses();
-        setBuses(data);
-        setLoading(false);
-    }
-
+    // *Fetching the list of buses from the backend API on component mount
     useEffect(() => {
-        fetchInitialData();
+        const fetchBuses = async () => {
+            try {
+                setLoading(true);
+                const res = await axios.get('http://localhost:8080/api/bus');
+                setBuses(Array.isArray(res.data) ? res.data : []);
+            } catch (err) {
+                console.error("Errore nel recupero della lista dei bus:", err);
+                setBuses([]);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchBuses();
     }, []);
 
-    const onMessageReceived = useCallback((data) => {
-        setBuses((prevBuses) => {
-            const changedBusIndex = prevBuses.findIndex(bus => bus.idBus === data.idBus);
-            if (changedBusIndex !== -1) {
-                const updatedBuses = [...prevBuses];
-                updatedBuses[changedBusIndex] = { ...updatedBuses[changedBusIndex], ...data };
-                return updatedBuses;
-            }
-            return [...prevBuses, data];
-        });
+    // ? Sync buses with WebSocket updates
+    useEffect(() => {
+        if (webSocketBuses && Array.isArray(webSocketBuses) && webSocketBuses.length > 0) {
+            setBuses(webSocketBuses);
+        }
+    }, [webSocketBuses]);
+
+    // *Selection of a bus and fetching its itinerary
+    const selezionaCorsa = useCallback(async (busOrId) => {
+        
+       // ? Determine the bus ID based on whether the input is an object or a direct ID
+        const idBus = typeof busOrId === 'object' ? (busOrId?.idBus || busOrId?.id) : busOrId;
+        if (!idBus) return;
+
+        setSelectedBusId(idBus);
+        if (typeof busOrId === 'object') {
+            setCorsaSelezionata(busOrId);
+        }
+
+        setLoadingItinerario(true);
+
+        try {
+            const res = await axios.get(`http://localhost:8080/api/bus/${idBus}/dettagli`);
+            const fermate = res.data.linea?.fermate || res.data.fermate || [];
+            setItinerarioCorsa(Array.isArray(fermate) ? fermate : []);
+        } catch (err) {
+            console.error("Errore nel recupero dell'itinerario della corsa:", err);
+            setItinerarioCorsa([]);
+        } finally {
+            setLoadingItinerario(false);
+        }
     }, []);
-    useBusWebSocket(onMessageReceived);
 
     return (
-        <BusContext.Provider value={{ buses, loading, selectedBusId, changeSelectedBus }}>
+        <BusContext.Provider value={{ 
+            buses,
+            loading,
+            selectedBusId,
+            corsaSelezionata, 
+            itinerarioCorsa, 
+            loadingItinerario, 
+            changeSelectedBus: selezionaCorsa,
+            selezionaCorsa 
+        }}>
             {children}
         </BusContext.Provider>
-    )
-}
+    );
+};

@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef } from 'react';
-import { useMap, MapContainer, TileLayer, Popup, Polyline, Marker } from 'react-leaflet';
+import { useState, useEffect } from 'react';
+import { MapContainer, TileLayer, Popup, Polyline, Marker } from 'react-leaflet';
 import { useBus } from '../context/BusContext';
 import { useLines } from '../context/LinesContext';
 import 'leaflet/dist/leaflet.css';
@@ -10,9 +10,10 @@ import { useTranslation } from 'react-i18next';
 import MapController from './MapController';
 import BusCardDettagli from './BusCardDettagli';
 import FermataCardDettagli from './FermataCardDettagli';
+import ItinerarioCorsa from './ItinerarioCorsa';
 import L from 'leaflet';
 
-// Definizione dell'icona grafica fissa per il cartello della fermata
+// *Definition of the stop icon for the map markers
 const STOP_ICON = L.icon({
     iconUrl: 'https://cdn-icons-png.flaticon.com/512/3448/3448623.png',
     iconSize: [24, 24], 
@@ -24,12 +25,10 @@ const MapView = () => {
     const { buses, loading, selectedBusId, changeSelectedBus } = useBus();
     const { lines, loadingLines, changeSelectedLine, selectedLineId, selectedLineRoute } = useLines();
     
-    // STATI LOGICI LA CUI CHIUSURA NON TOCCA I CONTEXT DI CRISTIANO
     const [fermataSelezionata, setFermataSelezionata] = useState(null);
+    const [corsaSelezionataId, setCorsaSelezionataId] = useState(null);
     const [tutteLeFermate, setTutteLeFermate] = useState([]); 
     const [loadingFermate, setLoadingFermate] = useState(true);
-
-    // Stato locale aggiuntivo per forzare la chiusura visiva della card del bus senza mandare in crash l'hook di Cristiano
     const [mostraCardBus, setMostraCardBus] = useState(false);
 
     useEffect(() => {
@@ -42,13 +41,7 @@ const MapView = () => {
                 setTutteLeFermate(data);
             } catch (err) {
                 console.error("Errore nel caricamento globale delle fermate dal DB:", err);
-                
-                // TODO In questo caso, possiamo inserire più fermate, da sistemare
-                setTutteLeFermate([
-                    { idFermata: 83, nomeFermata: "ROMA | Rebibbia (Metro B)", latitudine: 41.925584, longitudine: 12.573600 },
-                    { idFermata: 85, nomeFermata: "ROMA | Via Tiburtina Ponte Aniene", latitudine: 41.923705, longitudine: 12.567126 },
-                    { idFermata: 84, nomeFermata: "ROMA | Ponte Mammolo (Metro B)", latitudine: 41.920660, longitudine: 12.564683 }
-                ]);
+                setTutteLeFermate([]);
             } finally {
                 setLoadingFermate(false);
             }
@@ -57,7 +50,6 @@ const MapView = () => {
         caricaFermateGlobale();
     }, []); 
 
-    // Sincronizziamo lo stato locale con il context di Cristiano: se cambia l'ID bus dall'esterno, mostriamo la card
     useEffect(() => {
         if (selectedBusId) {
             setMostraCardBus(true);
@@ -72,7 +64,6 @@ const MapView = () => {
         ? buses.filter(bus => bus.idBus === selectedBusId)
         : buses;
     const selectedBus = buses.find(bus => bus.idBus === selectedBusId);
-    const selectedLine = lines.find(line => line.idLinea === selectedLineId);
 
     const isValidCoordinate = (val) => typeof val === 'number' && !isNaN(val);
 
@@ -113,7 +104,8 @@ const MapView = () => {
                                             e.originalEvent.stopPropagation();
                                         }
                                         setFermataSelezionata(fermata);
-                                        setMostraCardBus(false); // Chiudiamo la card del bus in modo sicuro senza toccare il context
+                                        setCorsaSelezionataId(null);
+                                        setMostraCardBus(false); 
                                     },
                                 }}
                             />
@@ -134,7 +126,8 @@ const MapView = () => {
                                 click: () => {
                                     changeSelectedBus(bus);
                                     setMostraCardBus(true);
-                                    setFermataSelezionata(null); // Chiude la card della fermata se aperta
+                                    setFermataSelezionata(null); 
+                                    setCorsaSelezionataId(null);
                                 },
                             }}
                         >
@@ -148,7 +141,7 @@ const MapView = () => {
                 }
             </MapContainer>
 
-            {/* CARD DETTAGLI BUS (Usa lo stato locale per chiudersi in sicurezza) */}
+            {/* CARD DETTAGLI BUS */}
             {selectedBusId && mostraCardBus && (
                 <BusCardDettagli 
                     idBus={selectedBusId} 
@@ -157,11 +150,25 @@ const MapView = () => {
             )}
 
             {/* CARD DETTAGLI FERMATA */}
-            {fermataSelezionata && (
+            {fermataSelezionata && !corsaSelezionataId && (
                 <FermataCardDettagli 
                     idFermata={fermataSelezionata.idFermata}
                     nomeFermata={fermataSelezionata.nomeFermata}
                     onClose={() => setFermataSelezionata(null)} 
+                    onSelectCorsa={(selezionato) => {
+                        const idLineaEstraibile = selezionato?.idLinea || selezionato?.linea?.idLinea || selezionato;
+                        
+                        setCorsaSelezionataId(idLineaEstraibile);
+                        setFermataSelezionata(null);
+                    }}
+                />
+            )}
+
+            {/* CARD ITINERARIO CORSA */}
+            {corsaSelezionataId && (
+                <ItinerarioCorsa 
+                    idLinea={corsaSelezionataId} 
+                    onClose={() => setCorsaSelezionataId(null)} 
                 />
             )}
         </div>

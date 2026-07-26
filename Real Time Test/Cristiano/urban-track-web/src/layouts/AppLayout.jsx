@@ -1,4 +1,4 @@
-import { useBus } from '../context/BusContext'
+import { useBus } from '../context/BusContext';
 import { AppShell, Burger, Group, Title, Drawer, ScrollArea } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { useTranslation } from 'react-i18next';
@@ -7,8 +7,10 @@ import { LAYOUT_DRAWER_SIZE } from '../constants/appConstants';
 export function AppLayout({ navbarContent, mainContent }) {
     const [opened, { toggle, close }] = useDisclosure();
     const { t } = useTranslation();
-    const { buses } = useBus();
-    const busCount = buses.lenght;
+    
+   
+    const { buses = [] } = useBus() || {};
+    const busCount = buses?.length || 0;
 
     return (
         <AppShell
@@ -26,7 +28,7 @@ export function AppLayout({ navbarContent, mainContent }) {
 
             <Drawer
                 opened={opened}
-                onClose={(close)}
+                onClose={close}
                 title={t('drawer-title')}
                 size={LAYOUT_DRAWER_SIZE}
                 padding="md"

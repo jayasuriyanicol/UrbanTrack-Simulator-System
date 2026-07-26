@@ -1,91 +1,88 @@
 import React, { useState, useEffect } from 'react';
 import { useLines } from '../context/LinesContext';
 
-export default function FermataCardDettagli({ idFermata, nomeFermata, onClose }) {
-    const { lines } = useLines(); // Recuperiamo l'elenco globale delle linee di UrbanTrack
+export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, onSelectCorsa }) {
+    const { lines } = useLines(); // Recuperiamo l'elenco globale delle linee dal contesto
     const [arriviProgrammati, setArriviProgrammati] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         setLoading(true);
 
-        // ? 1. TROVA LE LINEE CHE TRANSITANO DA QUESTA FERMATA
-        // ! Scorriamo tutte le linee e cerchiamo se nel loro percorso è presente l'idFermata corrente
+        // ? Find the lines that pass through the selected stop
         const lineeTransitanti = lines.filter(linea => 
             linea.percorso && linea.percorso.some(point => point?.fermata?.idFermata === idFermata)
         );
 
-        // !2. GENERA I PROSSIMI ARRIVI NELLE PROSSIME 2 ORE IN BASE AL VERO PALINSESTO
+        // ? Calculate the expected arrivals for the next 2 hours
         const calcolaArriviDinamici = () => {
             const listaCorse = [];
             const oraAttuale = new Date();
 
-            // *Se nessuna linea passa da qui, restituiamo un array vuoto
             if (lineeTransitanti.length === 0) return [];
 
             lineeTransitanti.forEach(linea => {
-                // Troviamo il punto specifico del percorso per capire la sequenza (ordine)
-                const infoPunto = linea.percorso.find(point => point?.fermata?.idFermata === idFermata);
-                const ordineFermata = infoPunto ? infoPunto.ordine : 1;
-
-                // Calcoliamo la vera direzione basandoci sul nome della linea
-                // Es: "PONTE MAMMOLO - MARCO SIMONE" -> la direzione finale è l'ultima parte
                 const partiNome = linea.nomeLinea.split(' - ');
                 const direzioneFinale = partiNome[partiNome.length - 1] || linea.nomeLinea;
 
-                // Generiamo 2 passaggi realistici distribuiti nelle prossime 2 ore per questa linea
-                // Il primo passaggio avviene tra 10-30 minuti, il secondo dopo un'ora
                 const minutiUscita1 = 12 + (idFermata % 15); 
                 const minutiUscita2 = minutiUscita1 + 45;
 
                 [minutiUscita1, minutiUscita2].forEach((minutiDistacco, index) => {
                     const orarioPassaggio = new Date(oraAttuale.getTime() + minutiDistacco * 60000);
-                    
-                    // Formattazione dell'orario in HH:MM
                     const orarioFormattato = orarioPassaggio.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-                    // Generiamo un numero matricola bus verosimile della flotta UrbanTrack (es. 7000-9000)
                     const matricolaCalcolata = 7000 + (linea.idLinea * 100) + (index * 15) + (idFermata % 7);
 
                     listaCorse.push({
+                        idLinea: linea.idLinea,
+                        idCorsa: matricolaCalcolata.toString(),
                         orario: orarioFormattato,
                         busNum: matricolaCalcolata.toString(),
                         codiceLinea: linea.codiceLinea,
                         direzione: direzioneFinale,
-                        realTime: index === 0 && (idFermata % 2 === 0), // Simula il RealTime attivo a fermate alterne
-                        orarioStimato: new Date(orarioPassaggio.getTime() + 2 * 60000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) // +2 min di ritardo simulato
+                        realTime: index === 0 && (idFermata % 2 === 0),
+                        orarioStimato: new Date(orarioPassaggio.getTime() + 2 * 60000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
                     });
                 });
             });
 
-            // Ordiniamo i passaggi cronologicamente in base all'orario di arrivo
             return listaCorse.sort((a, b) => a.orario.localeCompare(b.orario));
         };
 
-        // Aggiorniamo lo stato con i dati dinamici calcolati
         setArriviProgrammati(calcolaArriviDinamici());
         setLoading(false);
     }, [idFermata, lines]);
 
-    if (loading) return <div style={{ ...styles.card, padding: '20px' }}>Calcolo orari in tempo reale...</div>;
+    const handleCorsaClick = (corsa) => {
+        if (onSelectCorsa) {
+
+            // *Trigger the selection of the line associated with the clicked bus
+            onSelectCorsa(corsa.idLinea);
+        }
+    };
+
+    if (loading) return <div style={styles.card}>Calcolo orari in tempo reale...</div>;
 
     return (
         <div style={styles.card}>
-
-            {/* INTESTAZIONE FERMATA DINAMICA */}
+            {/* INTESTAZIONE FERMATA */}
             <div style={styles.header}>
                 <h2 style={styles.titolo}>{nomeFermata}</h2>
                 <button onClick={onClose} style={styles.btnClose}>&times;</button>
             </div>
             <p style={styles.sottoTitolo}>Arrivi previsti nelle prossime 2 ore (Fermata ID: {idFermata})</p>
 
-            {/* TABELLONE ELETTRONICO DEI BUS IN ARRIVO */}
+            {/* LISTA ARRIVI */}
             <div style={styles.listaContainer}>
                 {arriviProgrammati.length === 0 ? (
                     <p style={styles.noCorse}>Nessuna linea in transito programmata per questa fermata.</p>
                 ) : (
                     arriviProgrammati.map((corsa, idx) => (
-                        <div key={idx} style={styles.corsaCard}>
+                        <div 
+                            key={idx} 
+                            onClick={() => handleCorsaClick(corsa)}
+                            style={styles.corsaCardWrapper}
+                        >
                             {/* Orario di Arrivo Previsto */}
                             <div style={styles.orarioBox}>
                                 {corsa.orario}
@@ -115,7 +112,7 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose })
     );
 }
 
-// Stile INLINE per la Fermata
+
 const styles = {
     card: {
         position: 'absolute',
@@ -137,13 +134,15 @@ const styles = {
     sottoTitolo: { margin: '6px 0 16px 0', fontSize: '0.88rem', color: '#666', fontWeight: '500' },
     btnClose: { background: 'none', border: 'none', fontSize: '1.8rem', cursor: 'pointer', color: '#aaa' },
     listaContainer: { overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '12px' },
-    corsaCard: {
+    corsaCardWrapper: {
         display: 'flex',
         alignItems: 'center',
         border: '1px solid #e2e8f0',
         borderRadius: '8px',
         padding: '12px',
         backgroundColor: '#fff',
+        cursor: 'pointer',
+        transition: 'border-color 0.2s ease, background-color 0.2s ease'
     },
     orarioBox: {
         fontSize: '1.2rem',
