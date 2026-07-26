@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # ==============================================================================
-# UrbanTrack - Orchestratore Sequenziale Sincronizzato (Output Diretto su Console)
+# UrbanTrack - Orchestratore Sequenziale Sincronizzato
 # ==============================================================================
 
 set -e
@@ -14,7 +14,7 @@ BASE_DIR="$(pwd)"
 TARGET_COMMAND=$1
 
 # ==============================================================================
-# MODALITÀ STOP (Pulisce i processi in base al nome)
+# MODALITÀ STOP (Pulisce tutti i processi)
 # ==============================================================================
 if [ "$TARGET_COMMAND" == "stop" ]; then
   echo "[INFO] [TEARDOWN] Inizio spegnimento dell'ambiente..."
@@ -25,6 +25,7 @@ if [ "$TARGET_COMMAND" == "stop" ]; then
   pkill -f "UrbanTrack-Server" || true
   pkill -f "UrbanTrackSim" || true
   pkill -f "simulatore_app" || true
+  killall -9 java 2>/dev/null || true
   killall -9 node 2>/dev/null || true
   echo "[SUCCESS] Tutto spento correttamente!"
   exit 0
@@ -44,13 +45,24 @@ docker compose up -d
 sleep 3
 
 # ==============================================================================
-# 2. AVVIO BACKEND (Con attesa stringa di avvio direttamente su terminale)
+# 2. AVVIO BACKEND (Singola Invocazione e Attesa dello Startup)
 # ==============================================================================
 echo "[2/4] [BACKEND] Avvio compilazione ed esecuzione di Spring Boot..."
 cd "$BASE_DIR/Starting Process/Cristiano/UrbanTrack-Server"
 
-# Lanciamo Maven e Java stampando direttamente a schermo, usando una pipe per intercettare l'avvio
-# Usiamo 'tee' per sdoppiare l'output in un descrittore letto dal ciclo while
+# Compilazione
+mvn package -DskipTests
+
+# Avvio del server reindirizzando stdout/stderr su una Named Pipe (FIFO)
+PIPE_FILE="/tmp/urbantrack_backend.pipe"
+rm -f "$PIPE_FILE"
+mkfifo "$PIPE_FILE"
+
+# Lancio di Java UNA SOLA VOLTA in background
+java -jar target/*.jar > "$PIPE_FILE" 2>&1 &
+SPRING_PID=$!
+
+# Lettura live della Pipe per attendere il completamento dell'avvio
 exec {stdout_copy}>&1
 while IFS= read -r line; do
   echo "$line" >&${stdout_copy}
@@ -59,10 +71,10 @@ while IFS= read -r line; do
     echo "[SUCCESS] Backend avviato correttamente ed in ascolto!" >&${stdout_copy}
     break
   fi
-done < <(mvn package -DskipTests && java -jar target/*.jar 2>&1)
+done < "$PIPE_FILE"
 
-# Spostiamo il processo Java in background per non bloccare lo script, mantenendo l'output libero
-java -jar target/*.jar & 2>&1
+# Continua a svuotare la pipe in background per evitare il blocco del processo Java
+cat "$PIPE_FILE" > /dev/null &
 
 # ==============================================================================
 # 3. AVVIO FRONTEND + APERTURA BROWSER
@@ -87,6 +99,5 @@ echo " (Premi CTRL+C in qualsiasi momento per terminare lo script)"
 echo "========================================================================"
 sleep 1
 
-# Eseguiamo il simulatore in primo piano come ultimo processo.
-# In questo modo lo script resta attivo sul terminale e vedi scorrere tutto live.
+# Esecuzione simulatore in foreground
 ./UrbanTrackSim
