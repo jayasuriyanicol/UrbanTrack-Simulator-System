@@ -98,6 +98,8 @@ Successivamente sia lato **BE che FE**:
 
 > *IMPORTANTE - :* Possibile slittamento fino a Novembre - Dicembre per la chiusura del progetto, dovuto allo stop delle vacanze estive / tirocinio con l'aggiunta di miglioramenti e bug fix sull'applicativo.
 
+---
+
 
 ## 🏁 FINAL TEST (Settembre)
 
