@@ -1,10 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { useLines } from '../context/LinesContext';
+import { FERMATA_TICK_MS } from '../constants/appConstants';
 
 export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, onSelectCorsa }) {
     const { lines } = useLines(); // Recuperiamo l'elenco globale delle linee dal contesto
     const [arriviProgrammati, setArriviProgrammati] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [now, setNow] = useState(() => new Date());
+
+    // ? Tick periodico per far scorrere il countdown "in tempo reale" senza dover ricaricare gli arrivi
+    useEffect(() => {
+        const interval = setInterval(() => setNow(new Date()), FERMATA_TICK_MS);
+        return () => clearInterval(interval);
+    }, []);
 
     useEffect(() => {
         setLoading(true);
@@ -37,6 +45,7 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, o
                         idLinea: linea.idLinea,
                         idCorsa: matricolaCalcolata.toString(),
                         orario: orarioFormattato,
+                        orarioPassaggioDate: orarioPassaggio,
                         busNum: matricolaCalcolata.toString(),
                         codiceLinea: linea.codiceLinea,
                         direzione: direzioneFinale,
@@ -65,6 +74,12 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, o
 
     return (
         <div style={styles.card}>
+            <style>{`
+                @keyframes utrack-live-blink {
+                    0%, 100% { opacity: 1;   transform: scale(1);   }
+                    50%      { opacity: 0.3; transform: scale(0.7); }
+                }
+            `}</style>
             {/* INTESTAZIONE FERMATA */}
             <div style={styles.header}>
                 <h2 style={styles.titolo}>{nomeFermata}</h2>
@@ -77,35 +92,49 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, o
                 {arriviProgrammati.length === 0 ? (
                     <p style={styles.noCorse}>Nessuna linea in transito programmata per questa fermata.</p>
                 ) : (
-                    arriviProgrammati.map((corsa, idx) => (
-                        <div 
-                            key={idx} 
-                            onClick={() => handleCorsaClick(corsa)}
-                            style={styles.corsaCardWrapper}
-                        >
-                            {/* Orario di Arrivo Previsto */}
-                            <div style={styles.orarioBox}>
-                                {corsa.orario}
-                            </div>
-                            
-                            {/* Informazioni di Corsa */}
-                            <div style={styles.dettagliBox}>
-                                <div style={styles.lineaRow}>
-                                    <span style={styles.badgeLinea}>{corsa.codiceLinea}</span>
-                                    <span style={styles.badgeBus}>Bus n. {corsa.busNum}</span>
+                    arriviProgrammati.map((corsa, idx) => {
+                        // ? Countdown calcolato live confrontando l'orario di passaggio con "now" (aggiornato ogni secondo)
+                        const minutiRimanenti = Math.round((corsa.orarioPassaggioDate - now) / 60000);
+                        const transitata = minutiRimanenti < 0;
+                        let testoCountdown;
+                        if (transitata) testoCountdown = 'Transitata';
+                        else if (minutiRimanenti === 0) testoCountdown = 'In arrivo ora';
+                        else testoCountdown = `tra ${minutiRimanenti} min`;
+
+                        return (
+                            <div
+                                key={idx}
+                                onClick={() => handleCorsaClick(corsa)}
+                                style={{ ...styles.corsaCardWrapper, opacity: transitata ? 0.5 : 1 }}
+                            >
+                                {/* Orario di Arrivo Previsto */}
+                                <div style={styles.orarioBox}>
+                                    {corsa.orario}
+                                    <div style={styles.countdownText}>{testoCountdown}</div>
                                 </div>
-                                <h4 style={styles.destinazioneTesto}>Direzione: {corsa.direzione}</h4>
-                                
-                                {corsa.realTime ? (
-                                    <span style={styles.realTimeText}>📶 In arrivo (stimato ore {corsa.orarioStimato})</span>
-                                ) : (
-                                    <span style={styles.noRealTimeText}>♿ Tempo reale non disponibile per questa corsa</span>
-                                )}
+
+                                {/* Informazioni di Corsa */}
+                                <div style={styles.dettagliBox}>
+                                    <div style={styles.lineaRow}>
+                                        <span style={styles.badgeLinea}>{corsa.codiceLinea}</span>
+                                        <span style={styles.badgeBus}>Bus n. {corsa.busNum}</span>
+                                    </div>
+                                    <h4 style={styles.destinazioneTesto}>Direzione: {corsa.direzione}</h4>
+
+                                    {corsa.realTime ? (
+                                        <span style={styles.realTimeText}>
+                                            <span style={styles.liveDot} />
+                                            In arrivo (stimato ore {corsa.orarioStimato})
+                                        </span>
+                                    ) : (
+                                        <span style={styles.noRealTimeText}>♿ Tempo reale non disponibile per questa corsa</span>
+                                    )}
+                                </div>
+
+                                <div style={styles.freccia}>➔</div>
                             </div>
-                            
-                            <div style={styles.freccia}>➔</div>
-                        </div>
-                    ))
+                        );
+                    })
                 )}
             </div>
         </div>
@@ -176,7 +205,16 @@ const styles = {
     },
     destinazioneTesto: { margin: '4px 0', fontSize: '0.92rem', color: '#1e293b', fontWeight: '600' },
     noRealTimeText: { fontSize: '0.78rem', color: '#64748b' },
-    realTimeText: { fontSize: '0.78rem', color: '#16a34a', fontWeight: '600' },
+    realTimeText: { fontSize: '0.78rem', color: '#16a34a', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '5px' },
+    countdownText: { fontSize: '0.68rem', fontWeight: '600', color: '#0369a1', marginTop: '3px' },
+    liveDot: {
+        display: 'inline-block',
+        width: '7px',
+        height: '7px',
+        borderRadius: '50%',
+        backgroundColor: '#16a34a',
+        animation: 'utrack-live-blink 1.2s ease-in-out infinite'
+    },
     freccia: { color: '#003366', fontSize: '1.1rem', paddingRight: '4px' },
     noCorse: { fontSize: '0.85rem', color: '#64748b', fontStyle: 'italic', textAlign: 'center', margin: '20px 0' }
 };
