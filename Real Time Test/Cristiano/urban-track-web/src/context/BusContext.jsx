@@ -22,7 +22,6 @@ export const BusProvider = ({ children }) => {
     const [corsaSelezionata, setCorsaSelezionata] = useState(null);
     const [itinerarioCorsa, setItinerarioCorsa] = useState([]);
     const [loadingItinerario, setLoadingItinerario] = useState(false);
-    const webSocketBuses = useBusWebSocket();
 
     // *Fetching the list of buses from the backend API on component mount
     useEffect(() => {
@@ -42,17 +41,25 @@ export const BusProvider = ({ children }) => {
         fetchBuses();
     }, []);
 
-    // ? Sync buses with WebSocket updates
-    useEffect(() => {
-        if (webSocketBuses && Array.isArray(webSocketBuses) && webSocketBuses.length > 0) {
-            setBuses(webSocketBuses);
-        }
-    }, [webSocketBuses]);
+    // ?Update a single bus in the state when a message is received from the WebSocket
+    const aggiornaBusSingolo = useCallback((busAggiornato) => {
+        setBuses(prevBuses => {
+            const idx = prevBuses.findIndex(b => b.idBus === busAggiornato.idBus);
+            if (idx === -1) {
+                return [...prevBuses, busAggiornato];
+            }
+            const copia = [...prevBuses];
+            copia[idx] = busAggiornato;
+            return copia;
+        });
+    }, []);
+
+    useBusWebSocket(aggiornaBusSingolo);
 
     // *Selection of a bus and fetching its itinerary
     const selezionaCorsa = useCallback(async (busOrId) => {
-        
-       // ? Determine the bus ID based on whether the input is an object or a direct ID
+
+        // ? Determine the bus ID based on whether the input is an object or a direct ID
         const idBus = typeof busOrId === 'object' ? (busOrId?.idBus || busOrId?.id) : busOrId;
         if (!idBus) return;
 
