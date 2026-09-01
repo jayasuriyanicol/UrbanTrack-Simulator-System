@@ -25,14 +25,17 @@ export const DRIFT_INTERVAL_MS = 2500;
 // Layout
 export const LAYOUT_DRAWER_SIZE = "400px";
 
-// Splash Screen (avvio applicativo)
-export const SPLASH_LOGO_URL = "/assets/urbantrack-logo-white.png"; // TODO: aggiungere il file del logo in public/assets
-export const SPLASH_DURATA_MS = 5000; // tempo di visualizzazione del logo
-export const SPLASH_FADE_MS = 500;    // durata della dissolvenza in uscita
+// Splash Screen ( initialization applicativo)
+export const SPLASH_LOGO_URL = "/assets/urbantrack-logo-navy.png";
+export const SPLASH_DURATA_MS = 5000; // Time after which the splash screen will start fading out, before the main app is shown
+export const SPLASH_FADE_MS = 500;    // Exit fade duration for the splash screen, before the main app is shown
 
-// Simulazione "tempo reale" corsa/fermate (ItinerarioCorsa)
-export const SIMULAZIONE_TRATTA_MS = 6000;      // tempo simulato per percorrere una tratta fra due fermate
-export const SIMULAZIONE_PAUSA_CAPOLINEA_MS = 4000; // pausa all'arrivo prima di far ripartire la demo dall'inizio
+// Logo
+export const HEADER_LOGO_URL = "/assets/urbantrack-logo-navy.png";
 
-// Aggiornamento "tempo reale" card fermata
-export const FERMATA_TICK_MS = 1000; // frequenza di ricalcolo del countdown arrivi
+// Real time simulation constants
+export const SIMULAZIONE_TRATTA_MS = 6000;      // TODO: Time to traverse the entire route in the simulation (from first stop to last stop)
+export const SIMULAZIONE_PAUSA_CAPOLINEA_MS = 4000; // TODO: Pause at the terminus before restarting the demo from the beginning
+
+// Update frequency for the countdown of arrivals at stops, in milliseconds
+export const FERMATA_TICK_MS = 1000; // TODO: Frequency of countdown updates for stop arrivals

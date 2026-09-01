@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { SPLASH_LOGO_URL, SPLASH_DURATA_MS, SPLASH_FADE_MS } from '../constants/appConstants';
+import { SPLASH_DURATA_MS, SPLASH_FADE_MS } from '../constants/appConstants';
+
+import logoSplash from '../assets/urbantrack-logo-navy.png';
 
 export default function SplashScreen({ onFinished }) {
-    // ? "uscendo" pilota la dissolvenza in uscita prima di smontare definitivamente lo splash
     const [uscendo, setUscendo] = useState(false);
-    // ? Se il logo non si carica (path sbagliato, file mancante) mostriamo un fallback VISIBILE
-    //   invece di nasconderlo silenziosamente, così l'errore si vede subito
-    const [logoNonTrovato, setLogoNonTrovato] = useState(false);
 
     useEffect(() => {
         const timerUscita = setTimeout(() => setUscendo(true), SPLASH_DURATA_MS);
@@ -34,21 +32,11 @@ export default function SplashScreen({ onFinished }) {
                 }
             `}</style>
 
-            {logoNonTrovato ? (
-                // Fallback testuale: se vedi QUESTO invece del logo, il path dell'immagine è sbagliato
-                // (controlla che il file sia in public/assets, NON in src/assets)
-                <div style={styles.logoFallback}>UrbanTrack</div>
-            ) : (
-                <img
-                    src={SPLASH_LOGO_URL}
-                    alt="UrbanTrack"
-                    style={styles.logo}
-                    onError={() => {
-                        console.error(`[SplashScreen] Impossibile caricare il logo da "${SPLASH_LOGO_URL}". Verifica che il file sia in public/assets (non in src/assets).`);
-                        setLogoNonTrovato(true);
-                    }}
-                />
-            )}
+            <img
+                src={logoSplash}
+                alt="UrbanTrack"
+                style={styles.logo}
+            />
 
             <div style={styles.loaderRow}>
                 <span style={{ ...styles.dot, animationDelay: '0ms' }} />
@@ -64,7 +52,7 @@ const styles = {
         position: 'fixed',
         inset: 0,
         zIndex: 5000,
-        backgroundColor: '#003366',
+        backgroundColor: '#ffffff', 
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -73,16 +61,9 @@ const styles = {
         pointerEvents: 'none'
     },
     logo: {
-        width: 'min(60vw, 340px)',
-        animation: 'utrack-splash-pulse 2.4s ease-in-out infinite'
-    },
-    logoFallback: {
-        fontSize: '2.6rem',
-        fontFamily: '"Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-        fontWeight: 'bold',
-        fontStyle: 'italic',
-        color: '#ffffff',
-        letterSpacing: '0.5px',
+        width: 'min(65vw, 340px)',
+        height: 'auto',
+        objectFit: 'contain',
         animation: 'utrack-splash-pulse 2.4s ease-in-out infinite'
     },
     loaderRow: {
@@ -94,7 +75,7 @@ const styles = {
         width: '10px',
         height: '10px',
         borderRadius: '50%',
-        backgroundColor: '#ffffff',
+        backgroundColor: '#003366', 
         animation: 'utrack-splash-dots 1.1s ease-in-out infinite'
     }
 };

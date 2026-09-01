@@ -6,11 +6,12 @@ export default function ItinerarioCorsa({ idLinea, onClose }) {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    // ? Stato della simulazione "tempo reale" del movimento del bus lungo la timeline
-    const [indiceAttuale, setIndiceAttuale] = useState(0);   // indice dell'ultima fermata da cui il bus è partito
-    const [progresso, setProgresso] = useState(0);            // avanzamento 0..1 sulla tratta corrente
-    const [orariTransito, setOrariTransito] = useState({});   // { indiceFermata: DateTransito }
-    const [centriY, setCentriY] = useState([]);               // posizione Y (px) del centro di ogni pallino
+    // ? State of the simulation: current stop index, progress along the current segment, and transit times
+
+    const [indiceAttuale, setIndiceAttuale] = useState(0);    // *indice last stop reached (0-based) along the route
+    const [progresso, setProgresso] = useState(0);            // *advancement along the current segment (0.0 to 1.0)
+    const [orariTransito, setOrariTransito] = useState({});   // *{indiceFermata: DateTransito}
+    const [centriY, setCentriY] = useState([]);               // *position Y of the dots in the timeline, used to position the bus icon correctly
 
     const dotRefs = useRef([]);
     const innerRef = useRef(null);
@@ -23,7 +24,7 @@ export default function ItinerarioCorsa({ idLinea, onClose }) {
             setError(null);
 
             try {
-                // ? Fetch itinerario from backend API
+                // ? Fetch itinerary details for the selected line from the backend API
                 const res = await fetch(`http://localhost:8080/api/linee/${idLinea}`);
                 if (!res.ok) {
                     throw new Error(`Errore Server: ${res.status}`);
@@ -32,7 +33,7 @@ export default function ItinerarioCorsa({ idLinea, onClose }) {
             
                 setLinea(data);
 
-                // ? Reset della simulazione ogni volta che si apre una nuova corsa/linea
+                // ? Reset of the simulation state when a new line is selected
                 setIndiceAttuale(0);
                 setProgresso(0);
                 setOrariTransito({});
@@ -62,12 +63,12 @@ export default function ItinerarioCorsa({ idLinea, onClose }) {
     const ultimoIndice = fermateMappate.length - 1;
     const corsaCompletata = ultimoIndice >= 0 && indiceAttuale >= ultimoIndice;
 
-    // ? Loop di animazione: avanza il progresso sulla tratta corrente con requestAnimationFrame
+    // ? Loop the animation of the bus along the route, simulating real-time movement between stops
     useEffect(() => {
         if (fermateMappate.length < 2) return;
 
         if (corsaCompletata) {
-            // Bus arrivato al capolinea: pausa, poi si riparte da capo per continuare la demo
+            // TODO: After reaching the last stop, wait for a pause before restarting the simulation from the beginning
             const timeoutId = setTimeout(() => {
                 setIndiceAttuale(0);
                 setProgresso(0);
@@ -100,7 +101,7 @@ export default function ItinerarioCorsa({ idLinea, onClose }) {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [indiceAttuale, fermateMappate.length, corsaCompletata]);
 
-    // ? Misura la posizione Y di ogni pallino della timeline per posizionarci sopra l'icona del bus
+    // ? Measure the Y positions of the dots in the timeline to correctly position the bus icon
     useLayoutEffect(() => {
         const misura = () => {
             const centri = dotRefs.current.map(el => el ? el.offsetTop + el.offsetHeight / 2 : 0);
@@ -131,7 +132,7 @@ export default function ItinerarioCorsa({ idLinea, onClose }) {
         );
     }
 
-    // ? Posizione Y dell'icona bus: interpolata fra il centro della fermata corrente e quella successiva
+    // ? Position of the bus icon along the timeline, based on the current stop index and progress along the segment
     const haIconaBus = !corsaCompletata && centriY.length > indiceAttuale + 1;
     const yIconaBus = haIconaBus
         ? centriY[indiceAttuale] + (centriY[indiceAttuale + 1] - centriY[indiceAttuale]) * progresso
