@@ -5,6 +5,15 @@ import { DRIFT_INTERVAL_MS } from '../constants/appConstants';
 const MapController = ({ selectedBus }) => {
     const map = useMap();
     const lastSelectedId = useRef(null);
+    
+    useEffect(() => {
+        const contenitoreMappa = map.getContainer();
+        const resizeObserver = new ResizeObserver(() => {
+            map.invalidateSize();
+        });
+        resizeObserver.observe(contenitoreMappa);
+        return () => resizeObserver.disconnect();
+    }, [map]);
 
     useEffect(() => {
        
