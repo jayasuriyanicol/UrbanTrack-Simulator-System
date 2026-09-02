@@ -1,6 +1,6 @@
 import React from 'react';
 
-// ? Route path for the animated mini-map, representing a stylized bus route with stops
+//  ?Route path for the mini-map animation, with a few stops (bus stops) along the way. The buses will follow this path in a loop, with a small delay between them to simulate real-time movement.
 const PATH_D = "M20,150 C 60,95 65,55 95,60 S 155,145 185,105 S 235,25 270,45";
 
 const FERMATE_STILIZZATE = [
@@ -67,9 +67,9 @@ const styles = {
         position: 'relative',
         backgroundColor: '#ffffff',
         border: '1px solid #e2e8f0',
-        borderRadius: '16px',
-        padding: '18px',
-        width: '290px',
+        borderRadius: '14px',
+        padding: '10px',
+        width: '210px',
         flexShrink: 0,
         boxShadow: '0 4px 16px rgba(0,0,0,0.05)'
     },
@@ -93,8 +93,8 @@ const styles = {
     },
     svg: { width: '100%', height: 'auto', display: 'block' },
     caption: {
-        margin: '6px 0 0 0',
-        fontSize: '0.75rem',
+        margin: '4px 0 0 0',
+        fontSize: '0.66rem',
         color: '#94a3b8',
         textAlign: 'center'
     }
