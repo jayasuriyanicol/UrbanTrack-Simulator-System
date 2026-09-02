@@ -1,98 +1,159 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { Title, Text, Card, Image, Group, Badge } from '@mantine/core';
+import DettaglioMezzo from './DettaglioMezzo';
 
-import crosswayCursorImg from '../assets/image-bus/Iveco Crossway Cursor.png';
-import skylinerImg from '../assets/image-bus/NeoPlan Skyliner.png';
-import interurbinoImg from '../assets/image-bus/Solaris InterUrbino 12.png';
-import crosswayCngImg from '../assets/image-bus/Iveco Crossway LE.png';
-import mildHybridImg from '../assets/image-bus/Iveco Crossway Mild Hybrid.png';
+// Importazione dei loghi e delle immagini
+import logoIveco from '../assets/logo-iveco.png';
+import logoSolaris from '../assets/logo-solaris.png';
+import logoNeoplan from '../assets/logo-neoplan.png';
+import logoNavy from '../assets/urbantrack-logo-navy.png';
+import busCopertina from '../assets/image-bus/copertina.png';
 
-// ? Stesso set di modelli usato in useBusDettagli.js, qui mostrato come "catalogo" del parco mezzi
-const MODELLI_FLOTTA = [
+
+const PARCO_MEZZI = [
     {
-        nome: 'Iveco Crossway LE CNG',
-        immagine: crosswayCngImg,
-        descrizione: 'Alimentato a metano (CNG), pensato per il servizio urbano ed extraurbano con basse emissioni.'
-    },
-    {
+        id: 1,
         nome: 'Iveco Crossway Mild Hybrid',
-        immagine: mildHybridImg,
-        descrizione: 'Variante ibrida della gamma Crossway: consumi ridotti e minor impatto ambientale sulle tratte miste.'
+        produttore: 'IVECO',
+        logoProduttore: logoIveco,
+        annoAcquisto: 2024,
+        numeroFlotta: 'UT-0472',
+        capienza: '82 posti totali (28 seduti + 54 in piedi)',
+        descrizione: 'Variante ibrida della gamma Crossway: consumi ridotti e minor impatto ambientale sulle tratte miste.',
+        foto: [busCopertina, logoNavy, logoNavy]
     },
     {
+        id: 2,
         nome: 'Iveco Crossway Cursor',
-        immagine: crosswayCursorImg,
-        descrizione: 'Versione diesel Euro 6, robusta e affidabile per le tratte extraurbane più lunghe.'
+        produttore: 'IVECO',
+        logoProduttore: logoIveco,
+        annoAcquisto: 2019,
+        numeroFlotta: 'UT-0315',
+        capienza: '76 posti totali (55 seduti + 21 in piedi)',
+        descrizione: 'La spina dorsale delle corse a medio raggio. Affidabile, capiente e collaudato.',
+        foto: [busCopertina, logoNavy]
     },
     {
-        nome: 'Solaris InterUrbino 12',
-        immagine: interurbinoImg,
-        descrizione: 'Bus interurbano da 12 metri del costruttore polacco Solaris, dedicato ai collegamenti tra comuni.'
+        id: 3,
+        nome: 'Iveco Crossway LE CNG',
+        produttore: 'IVECO',
+        logoProduttore: logoIveco,
+        annoAcquisto: 2017,
+        numeroFlotta: 'UT-0288',
+        capienza: '80 posti totali (45 seduti + 35 in piedi)',
+        descrizione: 'Modello Low Entry a metano, ideale per tratte suburbane a ridotto impatto ambientale.',
+        foto: [busCopertina, logoNavy]
     },
     {
+        id: 4,
         nome: 'NeoPlan Skyliner',
-        immagine: skylinerImg,
-        descrizione: 'Autobus a due piani ad alta capienza, impiegato sulle linee a maggiore affluenza.'
+        produttore: 'NEOPLAN',
+        logoProduttore: logoNeoplan,
+        annoAcquisto: 2016,
+        numeroFlotta: 'UT-0102',
+        capienza: '83 posti a sedere (due piani)',
+        descrizione: 'L\'ammiraglia a due piani impiegata sulle direttrici più cariche. Comfort superiore e grande capienza.',
+        foto: [busCopertina, logoNavy, logoNavy]
+    },
+    {
+        id: 5,
+        nome: 'Solaris InterUrbino 12',
+        produttore: 'SOLARIS',
+        logoProduttore: logoSolaris,
+        annoAcquisto: 2014,
+        numeroFlotta: 'UT-0054',
+        capienza: '71 posti totali (51 seduti + 20 in piedi)',
+        descrizione: 'Vettura robusta pensata appositamente per il trasporto interurbano e scolastico extraurbano.',
+        foto: [busCopertina, logoNavy]
     }
 ];
 
 export default function FleetGallery() {
-    return (
-        <div style={styles.container}>
-            <div style={styles.headerBlock}>
-                <h2 style={styles.titolo}>Parco Mezzi</h2>
-                <p style={styles.sottoTitolo}>I modelli di autobus attualmente in circolazione nella flotta UrbanTrack</p>
-            </div>
+    const [mezzoSelezionato, setMezzoSelezionato] = useState(null);
 
-            <div style={styles.grid}>
-                {MODELLI_FLOTTA.map((modello) => (
-                    <div key={modello.nome} style={styles.card}>
-                        <div style={styles.imgWrapper}>
-                            <img src={modello.immagine} alt={modello.nome} style={styles.img} />
+    
+    useEffect(() => {
+        const azzeraSelezione = () => setMezzoSelezionato(null);
+        window.addEventListener('reset-flotta', azzeraSelezione);
+        
+        return () => window.removeEventListener('reset-flotta', azzeraSelezione);
+    }, []);
+
+    // ? Redirect to the detail page if a vehicle is selected
+    if (mezzoSelezionato) {
+        return (
+            <DettaglioMezzo 
+                modello={mezzoSelezionato} 
+                onIndietro={() => setMezzoSelezionato(null)} 
+            />
+        );
+    }
+
+    // ? Redirect to the catalog page if no vehicle is selected
+    return (
+        <div style={{ 
+            height: '100%',               
+            overflowY: 'auto', 
+            padding: '40px 60px', 
+            backgroundColor: '#f8fafc', 
+            boxSizing: 'border-box'       
+        }}>
+            <Title order={1} style={{ color: '#003366', marginBottom: '8px' }}>Catalogo Flotta</Title>
+            <Text c="dimmed" mb="xl">Consulta i modelli attualmente in servizio, dal più recente al più storico.</Text>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', paddingBottom: '40px' }}>
+                {PARCO_MEZZI.map((bus) => (
+                    <Card 
+                        key={bus.id} 
+                        shadow="sm" 
+                        padding="lg" 
+                        radius="md" 
+                        withBorder 
+                        onClick={() => setMezzoSelezionato(bus)}
+                        style={{ 
+                            display: 'flex', 
+                            flexDirection: 'row', 
+                            alignItems: 'center', 
+                            gap: '24px',
+                            cursor: 'pointer',
+                            transition: 'transform 0.2s ease, box-shadow 0.2s ease'
+                        }}
+                        onMouseEnter={(e) => {
+                            e.currentTarget.style.transform = 'translateY(-3px)';
+                            e.currentTarget.style.boxShadow = '0 8px 20px rgba(0,0,0,0.08)';
+                        }}
+                        onMouseLeave={(e) => {
+                            e.currentTarget.style.transform = 'none';
+                            e.currentTarget.style.boxShadow = '0 1px 3px rgba(0,0,0,0.05)';
+                        }}
+                    >
+                        <div style={{ width: '220px', flexShrink: 0, backgroundColor: '#f1f5f9', borderRadius: '8px', padding: '10px', display: 'flex', justifyContent: 'center' }}>
+                            <Image 
+                                src={bus.foto[0]} 
+                                alt={bus.nome} 
+                                fallbackSrc={logoNavy}
+                                style={{ height: '120px', width: 'auto', objectFit: 'contain' }}
+                            />
                         </div>
-                        <h3 style={styles.nomeModello}>{modello.nome}</h3>
-                        <p style={styles.descrizione}>{modello.descrizione}</p>
-                    </div>
+                        
+                        <div style={{ flexGrow: 1 }}>
+                            <Group justify="space-between" mb="xs">
+                                <Title order={3} style={{ color: '#1e293b' }}>{bus.nome}</Title>
+                                <Badge size="lg" color="#003366" variant="light">Anno {bus.annoAcquisto}</Badge>
+                            </Group>
+                            
+                            <Text size="sm" c="dimmed" mb="md" lineClamp={2}>
+                                {bus.descrizione}
+                            </Text>
+
+                            <Group gap="xl" align="center">
+                                <img src={bus.logoProduttore} alt={bus.produttore} style={{ height: '40px', objectFit: 'contain' }} />
+                                <Badge variant="dot" color="gray" size="md">Flotta n° {bus.numeroFlotta}</Badge>
+                            </Group>
+                        </div>
+                    </Card>
                 ))}
             </div>
         </div>
     );
 }
-
-const styles = {
-    container: {
-        height: '100%',
-        overflowY: 'auto',
-        padding: '32px 40px',
-        backgroundColor: '#f8fafc',
-        boxSizing: 'border-box'
-    },
-    headerBlock: { marginBottom: '28px' },
-    titolo: { margin: 0, fontSize: '1.6rem', color: '#003366', fontWeight: 'bold' },
-    sottoTitolo: { margin: '6px 0 0 0', fontSize: '0.9rem', color: '#64748b' },
-    grid: {
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
-        gap: '20px'
-    },
-    card: {
-        backgroundColor: '#ffffff',
-        border: '1px solid #e2e8f0',
-        borderRadius: '14px',
-        padding: '18px',
-        boxShadow: '0 2px 10px rgba(0,0,0,0.05)',
-        display: 'flex',
-        flexDirection: 'column',
-        transition: 'transform 0.15s ease, box-shadow 0.15s ease'
-    },
-    imgWrapper: {
-        width: '100%',
-        height: '120px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        marginBottom: '12px'
-    },
-    img: { maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' },
-    nomeModello: { margin: '0 0 6px 0', fontSize: '1rem', color: '#1e293b', fontWeight: '600' },
-    descrizione: { margin: 0, fontSize: '0.82rem', color: '#64748b', lineHeight: 1.4 }
-};
