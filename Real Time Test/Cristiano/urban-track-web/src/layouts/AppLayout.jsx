@@ -18,7 +18,6 @@ export function AppLayout({ sezioneAttiva, onCambiaSezione, navbarContent, mainC
         >
             <AppShell.Header>
                 <Group h="100%" px="md" justify="space-between">
-                    {/* PARTE SINISTRA: BURGER + LOGO NAVY SENZA TESTO */}
                     <Group gap="xs" align="center">
                         {sezioneAttiva === 'mappa' && (
                             <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" />
@@ -38,7 +37,6 @@ export function AppLayout({ sezioneAttiva, onCambiaSezione, navbarContent, mainC
                         />
                     </Group>
 
-                    {/* PARTE DESTRA: TASTI SEZIONI */}
                     <Group gap="xs">
                         <Button 
                             variant={sezioneAttiva === 'simulatore' ? 'filled' : 'subtle'} 
@@ -57,7 +55,10 @@ export function AppLayout({ sezioneAttiva, onCambiaSezione, navbarContent, mainC
                         <Button 
                             variant={sezioneAttiva === 'flotta' ? 'filled' : 'subtle'} 
                             color="#003366"
-                            onClick={() => onCambiaSezione('flotta')}
+                            onClick={() => {
+                                onCambiaSezione('flotta');
+                                window.dispatchEvent(new Event('reset-flotta'));
+                            }}
                         >
                             Flotta
                         </Button>
