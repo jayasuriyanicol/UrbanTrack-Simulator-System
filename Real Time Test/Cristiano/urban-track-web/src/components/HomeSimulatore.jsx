@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { useBus } from '../context/BusContext';
 import { useLines } from '../context/LinesContext';
-import MiniMappaAnimata from './MiniMappaAnimata';
+import FasiAnimate from './FasiAnimate';
 import busHeroImg from '../assets/image-bus/copertina.png';
 
 const FASI_SIMULATORE = [
@@ -31,9 +31,30 @@ export default function HomeSimulatore({ onVaiAllaMappa }) {
     const { buses = [] } = useBus() || {};
     const { lines = [] } = useLines() || {};
 
+    const headerRef = useRef(null);
+    const colonnaRef = useRef(null);
+
+    const [misure, setMisure] = useState({ altezzaTotale: null, offsetTop: 0 });
+
+    useLayoutEffect(() => {
+        if (!colonnaRef.current || !headerRef.current) return;
+
+        const ricalcola = () => {
+            setMisure({
+                altezzaTotale: colonnaRef.current.offsetHeight,
+                offsetTop: headerRef.current.offsetHeight
+            });
+        };
+
+        ricalcola();
+
+        const resizeObserver = new ResizeObserver(ricalcola);
+        resizeObserver.observe(colonnaRef.current);
+        return () => resizeObserver.disconnect();
+    }, []);
+
     return (
         <div style={styles.pagina}>
-            {/*LOGO*/}
             <div style={styles.hero}>
                 <div style={styles.heroPattern} />
 
@@ -54,7 +75,6 @@ export default function HomeSimulatore({ onVaiAllaMappa }) {
                 <img src={busHeroImg} alt="UrbanTrack bus" style={styles.heroBusImg} />
             </div>
 
-            {/* Striscia statistiche live */}
             <div style={styles.tickerBar}>
                 <span style={styles.tickerItem}>🚌 {buses.length} bus monitorati</span>
                 <span style={styles.tickerDivider} />
@@ -63,13 +83,15 @@ export default function HomeSimulatore({ onVaiAllaMappa }) {
                 <span style={styles.tickerItem}>⚙️ Dati generati dal simulatore C++</span>
             </div>
 
-            {/* Sezione Spiegazione */}
             <div style={styles.sezioneSpiegazioneWrapper}>
-                <div style={styles.sezioneSpiegazione}>
-                    <h2 style={styles.titoloSezione}>Come funziona</h2>
-                    <p style={styles.sottoTitoloSezione}>
-                        Dal percorso su file alla mappa in tempo reale, in quattro passaggi
-                    </p>
+            
+                <div ref={colonnaRef} style={styles.sezioneSpiegazione}>
+                    <div ref={headerRef}>
+                        <h2 style={styles.titoloSezione}>Come funziona</h2>
+                        <p style={styles.sottoTitoloSezione}>
+                            Dal percorso su file alla mappa in tempo reale, in quattro passaggi
+                        </p>
+                    </div>
 
                     <div style={styles.stepList}>
                         {FASI_SIMULATORE.map((fase, index) => (
@@ -92,135 +114,55 @@ export default function HomeSimulatore({ onVaiAllaMappa }) {
                     </div>
                 </div>
 
-                <MiniMappaAnimata />
+                
+                <div style={styles.fasiContainer}>
+                    <FasiAnimate altezza={misure.altezzaTotale} offsetTop={misure.offsetTop} />
+                </div>
             </div>
         </div>
     );
 }
 
 const styles = {
-    pagina: { 
-        height: '100%', 
-        overflowY: 'auto', 
-        backgroundColor: '#f8fafc' 
-    },
-
+    pagina: { height: '100%', overflowY: 'auto', backgroundColor: '#f8fafc' },
     hero: {
-        position: 'relative',
-        overflow: 'hidden',
-        background: 'linear-gradient(135deg, #003366 0%, #0a5aa8 100%)',
-        borderRadius: '0 0 70px 0',
-        padding: '56px 60px',
-        minHeight: '380px',
-        display: 'flex',
-        alignItems: 'center'
+        position: 'relative', overflow: 'hidden', background: 'linear-gradient(135deg, #003366 0%, #0a5aa8 100%)',
+        borderRadius: '0 0 70px 0', padding: '56px 60px', minHeight: '380px', display: 'flex', alignItems: 'center'
     },
-    heroPattern: {
-        position: 'absolute',
-        inset: 0,
-        backgroundImage: 'radial-gradient(rgba(255,255,255,0.07) 2px, transparent 2px)',
-        backgroundSize: '26px 26px',
-        pointerEvents: 'none'
-    },
-    heroContenuto: { 
-        position: 'relative', 
-        zIndex: 2, 
-        maxWidth: '520px' 
-    },
-    heroEyebrow: {
-        display: 'inline-block',
-        color: '#bfe0ff',
-        fontSize: '0.75rem',
-        fontWeight: 'bold',
-        letterSpacing: '1.2px',
-        marginBottom: '14px'
-    },
-    heroTitolo: {
-        margin: 0,
-        color: '#ffffff',
-        fontSize: '2.6rem',
-        lineHeight: 1.15,
-        fontWeight: '800'
-    },
-    heroTesto: {
-        color: '#dbeafe',
-        fontSize: '0.98rem',
-        lineHeight: 1.6,
-        margin: '20px 0 28px 0'
-    },
-    ctaButton: {
-        border: 'none',
-        backgroundColor: '#ffffff',
-        color: '#003366',
-        fontWeight: 'bold',
-        fontSize: '0.95rem',
-        padding: '15px 26px',
-        borderRadius: '12px',
-        cursor: 'pointer',
-        boxShadow: '0 6px 18px rgba(0,0,0,0.18)',
-        transition: 'transform 0.15s ease'
-    },
-    heroBusImg: {
-        position: 'absolute',
-        right: '-30px',
-        bottom: '-38px',
-        width: 'min(46vw, 620px)',
-        zIndex: 1,
-        filter: 'drop-shadow(0 20px 20px rgba(0,0,0,0.35))'
-    },
-
-    tickerBar: {
-        display: 'flex',
-        alignItems: 'center',
-        gap: '14px',
-        padding: '14px 60px',
-        backgroundColor: '#ffffff',
-        borderBottom: '1px solid #e2e8f0',
-        fontSize: '0.82rem',
-        color: '#475569',
-        fontWeight: '600',
-        flexWrap: 'wrap'
-    },
+    heroPattern: { position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(rgba(255,255,255,0.07) 2px, transparent 2px)', backgroundSize: '26px 26px', pointerEvents: 'none' },
+    heroContenuto: { position: 'relative', zIndex: 2, maxWidth: '520px' },
+    heroEyebrow: { display: 'inline-block', color: '#bfe0ff', fontSize: '0.75rem', fontWeight: 'bold', letterSpacing: '1.2px', marginBottom: '14px' },
+    heroTitolo: { margin: 0, color: '#ffffff', fontSize: '2.6rem', lineHeight: 1.15, fontWeight: '800' },
+    heroTesto: { color: '#dbeafe', fontSize: '0.98rem', lineHeight: 1.6, margin: '20px 0 28px 0' },
+    ctaButton: { border: 'none', backgroundColor: '#ffffff', color: '#003366', fontWeight: 'bold', fontSize: '0.95rem', padding: '15px 26px', borderRadius: '12px', cursor: 'pointer', boxShadow: '0 6px 18px rgba(0,0,0,0.18)', transition: 'transform 0.15s ease' },
+    heroBusImg: { position: 'absolute', right: '-30px', bottom: '-38px', width: 'min(46vw, 620px)', zIndex: 1, filter: 'drop-shadow(0 20px 20px rgba(0,0,0,0.35))' },
+    tickerBar: { display: 'flex', alignItems: 'center', gap: '14px', padding: '14px 60px', backgroundColor: '#ffffff', borderBottom: '1px solid #e2e8f0', fontSize: '0.82rem', color: '#475569', fontWeight: '600', flexWrap: 'wrap' },
     tickerItem: { whiteSpace: 'nowrap' },
     tickerDivider: { width: '1px', height: '14px', backgroundColor: '#cbd5e1' },
-
     sezioneSpiegazioneWrapper: {
         padding: '48px 60px 60px 60px',
         display: 'flex',
-        gap: '40px',
+        justifyContent: 'space-between', 
         alignItems: 'flex-start',
+        gap: '40px',
         flexWrap: 'wrap'
     },
     sezioneSpiegazione: { maxWidth: '560px', flex: '1 1 420px' },
+    fasiContainer: { 
+        flex: '1 1 420px', 
+        display: 'flex', 
+        justifyContent: 'center', 
+        paddingRight: '5vw' 
+    },
     titoloSezione: { margin: 0, fontSize: '1.5rem', color: '#003366', fontWeight: 'bold' },
     sottoTitoloSezione: { margin: '6px 0 30px 0', fontSize: '0.9rem', color: '#64748b' },
-
     stepList: {},
     stepRow: { display: 'flex', gap: '16px' },
     stepIndicatore: { display: 'flex', flexDirection: 'column', alignItems: 'center' },
-    stepEmoji: {
-        fontSize: '1.3rem',
-        width: '42px',
-        height: '42px',
-        borderRadius: '50%',
-        backgroundColor: '#ffffff',
-        border: '2px solid #003366',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        flexShrink: 0
-    },
+    stepEmoji: { fontSize: '1.3rem', width: '42px', height: '42px', borderRadius: '50%', backgroundColor: '#ffffff', border: '2px solid #003366', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
     stepLine: { width: '2px', flexGrow: 1, backgroundColor: '#cbd5e1', minHeight: '24px' },
     stepTesto: { paddingBottom: '24px' },
     stepTitolo: { margin: '8px 0 4px 0', fontSize: '1rem', color: '#1e293b', fontWeight: '600' },
     stepDescrizione: { margin: 0, fontSize: '0.85rem', color: '#64748b', lineHeight: 1.5 },
-
-    noteBox: {
-        backgroundColor: '#eff6ff',
-        border: '1px solid #bfdbfe',
-        borderRadius: '10px',
-        padding: '14px 16px',
-        fontSize: '0.82rem',
-        color: '#1e40af'
-    }
+    noteBox: { backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '10px', padding: '14px 16px', fontSize: '0.82rem', color: '#1e40af' }
 };
