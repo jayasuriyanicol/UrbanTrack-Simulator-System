@@ -2,11 +2,11 @@ import { useState, useEffect } from 'react';
 import { fetchDettagliServizioBus } from '../services/FetchDettagliServizioBus';
 
 // *Import images of buses
-import crosswayCursorImg from '../assets/image-bus/Iveco Crossway Cursor.png';
-import skylinerImg from '../assets/image-bus/NeoPlan Skyliner.png';
-import interurbinoImg from '../assets/image-bus/Solaris InterUrbino 12.png'; 
-import crosswayCngImg from '../assets/image-bus/Iveco Crossway LE.png';
-import mildHybridImg from '../assets/image-bus/Iveco Crossway Mild Hybrid.png';
+import crosswayCursorImg from '../assets/image-bus/iveco-crossway-cursor.png';
+import skylinerImg from '../assets/image-bus/neoplan-skyliner.png';
+import interurbinoImg from '../assets/image-bus/solaris-interurbino-12.png'; 
+import crosswayCngImg from '../assets/image-bus/iveco-crossway-le-cng.png';
+import mildHybridImg from '../assets/image-bus/iveco-crossway-mild-hybrid.png';
 import busDefaultImg from '../assets/image-bus/default_image.png';
 
 //TODO : Need some review

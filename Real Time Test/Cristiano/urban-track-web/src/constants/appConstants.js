@@ -26,7 +26,7 @@ export const DRIFT_INTERVAL_MS = 2500;
 export const LAYOUT_DRAWER_SIZE = "400px";
 
 // Splash Screen ( initialization applicativo)
-export const SPLASH_LOGO_URL = "/assets/urbantrack-logo-navy.png";
+export const SPLASH_LOGO_URL = "/assets/logo-bus/urbantrack-logo-navy.png";
 export const SPLASH_DURATA_MS = 5000; // Time after which the splash screen will start fading out, before the main app is shown
 export const SPLASH_FADE_MS = 500;    // Exit fade duration for the splash screen, before the main app is shown
 

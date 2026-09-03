@@ -1,7 +1,7 @@
 import React from 'react';
 import { AppShell, Burger, Group, Button } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import logoNavy from '../assets/urbantrack-logo-navy.png';
+import logoNavy from '../assets/logo-bus/urbantrack-logo-navy.png';
 
 export function AppLayout({ sezioneAttiva, onCambiaSezione, navbarContent, mainContent }) {
     const [opened, { toggle }] = useDisclosure();
