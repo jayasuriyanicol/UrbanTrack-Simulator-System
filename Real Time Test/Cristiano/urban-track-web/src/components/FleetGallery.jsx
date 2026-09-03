@@ -3,12 +3,20 @@ import { Title, Text, Card, Image, Group, Badge } from '@mantine/core';
 import DettaglioMezzo from './DettaglioMezzo';
 
 // Importazione dei loghi e delle immagini
-import logoIveco from '../assets/logo-iveco.png';
-import logoSolaris from '../assets/logo-solaris.png';
-import logoNeoplan from '../assets/logo-neoplan.png';
-import logoNavy from '../assets/urbantrack-logo-navy.png';
+import logoIveco from '../assets/logo-bus/logo-iveco.png';
+import logoSolaris from '../assets/logo-bus/logo-solaris.png';
+import logoNeoplan from '../assets/logo-bus/logo-neoplan.png';
+import logoNavy from '../assets/logo-bus/urbantrack-logo-navy.png';
 import busCopertina from '../assets/image-bus/copertina.png';
-
+import IvecoCrosswayMildHybrid from '../assets/image-bus/iveco-crossway-mild-hybrid.png';
+import IvecoCrosswayCursor from '../assets/image-bus/iveco-crossway-cursor.png';
+import IvecoCrosswayLECNG from '../assets/image-bus/iveco-crossway-le-cng.png';
+import NeoPlanSkyliner from '../assets/image-bus/neoplan-skyliner.png';
+import SolarisInterUrbino12 from '../assets/image-bus/solaris-interurbino-12.png';
+import lefirst from '../assets/inside-bus/crossway LE/first.png';
+import lesecond from '../assets/inside-bus/crossway LE/second.png';
+import mildfirst from '../assets/inside-bus/mild/first.png';
+import mildsecond from '../assets/inside-bus/mild/second.png';
 
 const PARCO_MEZZI = [
     {
@@ -20,7 +28,7 @@ const PARCO_MEZZI = [
         numeroFlotta: 'UT-0472',
         capienza: '82 posti totali (28 seduti + 54 in piedi)',
         descrizione: 'Variante ibrida della gamma Crossway: consumi ridotti e minor impatto ambientale sulle tratte miste.',
-        foto: [busCopertina, logoNavy, logoNavy]
+        foto: [IvecoCrosswayMildHybrid, mildfirst, mildsecond]
     },
     {
         id: 2,
@@ -31,7 +39,7 @@ const PARCO_MEZZI = [
         numeroFlotta: 'UT-0315',
         capienza: '76 posti totali (55 seduti + 21 in piedi)',
         descrizione: 'La spina dorsale delle corse a medio raggio. Affidabile, capiente e collaudato.',
-        foto: [busCopertina, logoNavy]
+        foto: [IvecoCrosswayCursor, logoNavy]
     },
     {
         id: 3,
@@ -42,7 +50,7 @@ const PARCO_MEZZI = [
         numeroFlotta: 'UT-0288',
         capienza: '80 posti totali (45 seduti + 35 in piedi)',
         descrizione: 'Modello Low Entry a metano, ideale per tratte suburbane a ridotto impatto ambientale.',
-        foto: [busCopertina, logoNavy]
+        foto: [IvecoCrosswayLECNG, lefirst, lesecond]
     },
     {
         id: 4,
@@ -53,7 +61,7 @@ const PARCO_MEZZI = [
         numeroFlotta: 'UT-0102',
         capienza: '83 posti a sedere (due piani)',
         descrizione: 'L\'ammiraglia a due piani impiegata sulle direttrici più cariche. Comfort superiore e grande capienza.',
-        foto: [busCopertina, logoNavy, logoNavy]
+        foto: [NeoPlanSkyliner, logoNavy, logoNavy]
     },
     {
         id: 5,
@@ -64,7 +72,7 @@ const PARCO_MEZZI = [
         numeroFlotta: 'UT-0054',
         capienza: '71 posti totali (51 seduti + 20 in piedi)',
         descrizione: 'Vettura robusta pensata appositamente per il trasporto interurbano e scolastico extraurbano.',
-        foto: [busCopertina, logoNavy]
+        foto: [SolarisInterUrbino12, logoNavy]
     }
 ];
 
