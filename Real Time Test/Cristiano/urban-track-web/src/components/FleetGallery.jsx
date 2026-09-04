@@ -17,7 +17,8 @@ import lefirst from '../assets/inside-bus/crossway LE/first.png';
 import lesecond from '../assets/inside-bus/crossway LE/second.png';
 import mildfirst from '../assets/inside-bus/mild/first.png';
 import mildsecond from '../assets/inside-bus/mild/second.png';
-
+import cursorfirst from '../assets/inside-bus/cursor/first.png';
+import cursorsecond from '../assets/inside-bus/cursor/second.png';
 const PARCO_MEZZI = [
     {
         id: 1,
@@ -39,7 +40,7 @@ const PARCO_MEZZI = [
         numeroFlotta: 'UT-0315',
         capienza: '76 posti totali (55 seduti + 21 in piedi)',
         descrizione: 'La spina dorsale delle corse a medio raggio. Affidabile, capiente e collaudato.',
-        foto: [IvecoCrosswayCursor, logoNavy]
+        foto: [IvecoCrosswayCursor, cursorfirst, cursorsecond]
     },
     {
         id: 3,
