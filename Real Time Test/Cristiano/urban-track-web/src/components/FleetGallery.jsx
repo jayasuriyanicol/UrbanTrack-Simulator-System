@@ -19,6 +19,8 @@ import mildfirst from '../assets/inside-bus/mild/first.png';
 import mildsecond from '../assets/inside-bus/mild/second.png';
 import cursorfirst from '../assets/inside-bus/cursor/first.png';
 import cursorsecond from '../assets/inside-bus/cursor/second.png';
+import solarisfirst from '../assets/inside-bus/solaris/first.png';
+import solarissecond from '../assets/inside-bus/solaris/second.png';
 const PARCO_MEZZI = [
     {
         id: 1,
@@ -73,7 +75,7 @@ const PARCO_MEZZI = [
         numeroFlotta: 'UT-0054',
         capienza: '71 posti totali (51 seduti + 20 in piedi)',
         descrizione: 'Vettura robusta pensata appositamente per il trasporto interurbano e scolastico extraurbano.',
-        foto: [SolarisInterUrbino12, logoNavy]
+        foto: [SolarisInterUrbino12, solarisfirst, solarissecond]
     }
 ];
 
