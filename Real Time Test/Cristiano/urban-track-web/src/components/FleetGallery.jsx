@@ -21,6 +21,9 @@ import cursorfirst from '../assets/inside-bus/cursor/first.png';
 import cursorsecond from '../assets/inside-bus/cursor/second.png';
 import solarisfirst from '../assets/inside-bus/solaris/first.png';
 import solarissecond from '../assets/inside-bus/solaris/second.png';
+import skylinerfirst from '../assets/inside-bus/skyliner/first.png';
+import skylinersecond from '../assets/inside-bus/skyliner/second.png';
+
 const PARCO_MEZZI = [
     {
         id: 1,
@@ -64,7 +67,7 @@ const PARCO_MEZZI = [
         numeroFlotta: 'UT-0102',
         capienza: '83 posti a sedere (due piani)',
         descrizione: 'L\'ammiraglia a due piani impiegata sulle direttrici più cariche. Comfort superiore e grande capienza.',
-        foto: [NeoPlanSkyliner, logoNavy, logoNavy]
+        foto: [NeoPlanSkyliner, skylinerfirst, skylinersecond]
     },
     {
         id: 5,
