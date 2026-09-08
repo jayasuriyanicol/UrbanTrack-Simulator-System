@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
 
-// ?Page of details for a single vehicle model, 
-// *showing: the producer's logo, the fleet number, the capacity, 
-// *and below that a row of photos of the vehicle (centered, large, clickable for full-screen zoom).
+// ? Page of details for a single vehicle model,
+// *showing: the producer's logo, the fleet number, the capacity,
+// *and below that the vehicle's photos shown magazine-style: large, one after
+// *another in sequence (not a grid of small cards), each still clickable for zoom.
+
+const ETICHETTE_FOTO = ['Vista esterna', 'Interno — vista 1', 'Interno — vista 2', 'Interno — vista 3'];
 
 export default function DettaglioMezzo({ modello, onIndietro }) {
     const [immagineZoom, setImmagineZoom] = useState(null);
@@ -25,27 +28,35 @@ export default function DettaglioMezzo({ modello, onIndietro }) {
                 <h2 style={styles.nomeModello}>{modello.nome}</h2>
 
                 <div style={styles.chipRow}>
-                    <span style={styles.chip}>🚌 Flotta n° {modello.numeroFlotta}</span>
-                    <span style={styles.chip}>🧍 {modello.capienza}</span>
+                    <span style={styles.chip}>Flotta n° {modello.numeroFlotta}</span>
+                    <span style={styles.chip}>{modello.capienza}</span>
                 </div>
 
                 <p style={styles.descrizione}>{modello.descrizione}</p>
             </div>
 
+            {/* Sezione foto in stile rivista: immagini grandi, in sequenza, una dopo l'altra */}
             <div style={styles.sezioneFoto}>
                 <h3 style={styles.titoloFoto}>Foto del mezzo</h3>
                 <p style={styles.sottotitoloFoto}>Clicca su una foto per ingrandirla</p>
 
-                <div style={styles.righeFoto}>
+                <div style={styles.rivista}>
                     {modello.foto.map((src, i) => (
-                        <button
-                            key={i}
-                            style={styles.miniaturaBottone}
-                            onClick={() => setImmagineZoom(src)}
-                            aria-label={`Ingrandisci foto ${i + 1} di ${modello.nome}`}
-                        >
-                            <img src={src} alt={`${modello.nome} - foto ${i + 1}`} style={styles.miniaturaImg} />
-                        </button>
+                        <figure key={i} style={styles.spread}>
+                            <span style={styles.numeroSpread}>{String(i + 1).padStart(2, '0')}</span>
+
+                            <button
+                                style={styles.immagineBottone}
+                                onClick={() => setImmagineZoom(src)}
+                                aria-label={`Ingrandisci foto ${i + 1} di ${modello.nome}`}
+                            >
+                                <img src={src} alt={`${modello.nome} - foto ${i + 1}`} style={styles.immagineSpread} />
+                            </button>
+
+                            <figcaption style={styles.captionSpread}>
+                                {ETICHETTE_FOTO[i] || `Foto ${i + 1}`}
+                            </figcaption>
+                        </figure>
                     ))}
                 </div>
             </div>
@@ -93,15 +104,14 @@ const styles = {
         width: '100%'
     },
 
-    // DEFINIZIONE UNICA DEL LOGO
-    logoProduttoreImg: { 
+    logoProduttoreImg: {
         height: '110px',
         minHeight: '110px',
         width: 'auto',
         maxWidth: '350px',
-        objectFit: 'contain', 
+        objectFit: 'contain',
         marginBottom: '16px',
-        transform: 'scale(1.4)', // Ingrandisce il logo ignorando i bordi trasparenti
+        transform: 'scale(1.4)',
         transformOrigin: 'center bottom'
     },
 
@@ -130,37 +140,63 @@ const styles = {
     descrizione: { margin: 0, fontSize: '0.92rem', color: '#64748b', lineHeight: 1.6 },
 
     sezioneFoto: {
-        marginTop: '40px',
+        marginTop: '44px',
         width: '100%',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center'
     },
     titoloFoto: { margin: 0, fontSize: '1.1rem', color: '#003366', fontWeight: 'bold' },
-    sottotitoloFoto: { margin: '4px 0 24px 0', fontSize: '0.82rem', color: '#94a3b8' },
+    sottotitoloFoto: { margin: '4px 0 36px 0', fontSize: '0.82rem', color: '#94a3b8' },
 
-    righeFoto: {
+    // ? Impaginazione "a rivista": un'unica colonna, immagini grandi in sequenza,
+    //   ognuna con un numero editoriale e una didascalia sotto — non più una griglia.
+    rivista: {
         display: 'flex',
-        flexWrap: 'wrap',
-        justifyContent: 'center',
-        gap: '20px',
-        width: '100%',
-        maxWidth: '1000px'
-    },
-    miniaturaBottone: {
-        border: '1px solid #e2e8f0',
-        backgroundColor: '#ffffff',
-        borderRadius: '14px',
-        padding: '10px',
-        cursor: 'zoom-in',
-        width: '260px',
-        height: '190px',
-        display: 'flex',
+        flexDirection: 'column',
         alignItems: 'center',
-        justifyContent: 'center',
-        boxShadow: '0 4px 16px rgba(0,0,0,0.05)'
+        gap: '56px',
+        width: '100%',
+        maxWidth: '760px'
     },
-    miniaturaImg: { width: '100%', height: '100%', objectFit: 'contain' },
+    spread: {
+        margin: 0,
+        width: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center'
+    },
+    numeroSpread: {
+        alignSelf: 'flex-start',
+        fontSize: '0.8rem',
+        fontWeight: '800',
+        letterSpacing: '2px',
+        color: '#94a3b8',
+        marginBottom: '10px'
+    },
+    immagineBottone: {
+        border: 'none',
+        backgroundColor: '#ffffff',
+        borderRadius: '16px',
+        padding: '18px',
+        cursor: 'zoom-in',
+        width: '100%',
+        boxSizing: 'border-box',
+        boxShadow: '0 8px 28px rgba(0,0,0,0.07)'
+    },
+    immagineSpread: {
+        width: '100%',
+        maxHeight: '480px',
+        objectFit: 'contain',
+        display: 'block',
+        margin: '0 auto'
+    },
+    captionSpread: {
+        marginTop: '14px',
+        fontSize: '0.85rem',
+        fontStyle: 'italic',
+        color: '#64748b'
+    },
 
     overlayZoom: {
         position: 'fixed',
