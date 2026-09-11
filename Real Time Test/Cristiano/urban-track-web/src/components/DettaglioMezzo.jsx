@@ -1,62 +1,183 @@
-import React, { useState } from 'react';
-
-// ? Page of details for a single vehicle model,
-// *showing: the producer's logo, the fleet number, the capacity,
-// *and below that the vehicle's photos shown magazine-style: large, one after
-// *another in sequence (not a grid of small cards), each still clickable for zoom.
+import React, { useEffect, useState } from 'react';
 
 const ETICHETTE_FOTO = ['Vista esterna', 'Interno — vista 1', 'Interno — vista 2', 'Interno — vista 3'];
+const SLIDE_WIDTH = 760;  // larghezza fissa di una slide, in px (foto più grandi)
+const SLIDE_GAP = 28;     // spazio fra una slide e l'altra, in px
 
 export default function DettaglioMezzo({ modello, onIndietro }) {
     const [immagineZoom, setImmagineZoom] = useState(null);
 
+    // ? The initial active slide is 1 (the first interior photo) if there are multiple photos, otherwise 0 (the only photo).
+    // * This is to avoid showing the exterior photo first when there are interior photos available.
+    const indicePartenza = (modello?.foto?.length ?? 0) > 1 ? 1 : 0;
+
+    const [attivo, setAttivo] = useState(indicePartenza);
+
+    useEffect(() => {
+        setAttivo((modello?.foto?.length ?? 0) > 1 ? 1 : 0);
+    }, [modello]);
+
+    useEffect(() => {
+        const onKeyDown = (e) => {
+            if (immagineZoom) {
+                if (e.key === 'Escape') setImmagineZoom(null);
+                return;
+            }
+            if (e.key === 'ArrowRight') vaiA(Math.min(attivo + 1, (modello?.foto.length || 1) - 1));
+            if (e.key === 'ArrowLeft') vaiA(Math.max(attivo - 1, 0));
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+        
+    }, [attivo, immagineZoom, modello]);
+
     if (!modello) return null;
 
+    const vaiA = (i) => {
+        const clampato = Math.max(0, Math.min(i, modello.foto.length - 1));
+        setAttivo(clampato);
+    };
+
+    const scorriGalleria = () => {
+        document.getElementById('utrack-galleria-mezzo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    // ? Calculate the offset for the track to center the active slide in the viewport.
+    const offsetTrack = `-${SLIDE_WIDTH / 2 + attivo * (SLIDE_WIDTH + SLIDE_GAP)}px`;
+
     return (
-        <div style={styles.container}>
-            <button style={styles.bottoneIndietro} onClick={onIndietro}>
-                ‹ Torna al parco mezzi
-            </button>
+        <div style={styles.pagina}>
+            <style>{`
+                @keyframes utrack-fade-up {
+                    from { opacity: 0; transform: translateY(18px); }
+                    to   { opacity: 1; transform: translateY(0); }
+                }
+                @keyframes utrack-bounce {
+                    0%, 100% { transform: translateY(0); }
+                    50%      { transform: translateY(6px); }
+                }
+            `}</style>
 
-            <div style={styles.intestazione}>
-                {modello.logoProduttore ? (
-                    <img src={modello.logoProduttore} alt={modello.produttore} style={styles.logoProduttoreImg} />
-                ) : (
-                    <div style={styles.logoProduttoreFallback}>{modello.produttore}</div>
-                )}
+            {/*PAGINA INIZIALE CON HERO */}
+            <div style={styles.hero}>
+                <div style={styles.heroPattern} />
 
-                <h2 style={styles.nomeModello}>{modello.nome}</h2>
+                <button style={styles.bottoneIndietro} onClick={onIndietro}>
+                    ‹ Parco mezzi
+                </button>
 
-                <div style={styles.chipRow}>
-                    <span style={styles.chip}>Flotta n° {modello.numeroFlotta}</span>
-                    <span style={styles.chip}>{modello.capienza}</span>
+                <div style={styles.heroGrid}>
+                    <div style={styles.heroTesto}>
+                        {modello.logoProduttore ? (
+                            <img
+                                src={modello.logoProduttore}
+                                alt={modello.produttore}
+                                style={{ ...styles.logoProduttoreImg, animationDelay: '0.05s' }}
+                                loading="eager"
+                                decoding="async"
+                            />
+                        ) : (
+                            <div style={{ ...styles.logoProduttoreFallback, animationDelay: '0.05s' }}>
+                                {modello.produttore}
+                            </div>
+                        )}
+
+                        <h1 style={{ ...styles.nomeModello, animationDelay: '0.12s' }}>{modello.nome}</h1>
+
+                        <div style={{ ...styles.chipRow, animationDelay: '0.2s' }}>
+                            <span style={styles.chip}>Flotta n° {modello.numeroFlotta}</span>
+                            <span style={styles.chip}>{modello.capienza}</span>
+                            {modello.annoAcquisto && <span style={styles.chip}>In flotta dal {modello.annoAcquisto}</span>}
+                        </div>
+
+                        <p style={{ ...styles.descrizione, animationDelay: '0.28s' }}>{modello.descrizione}</p>
+
+                        <button style={styles.scrollCue} onClick={scorriGalleria}>
+                            Galleria foto <span style={styles.scrollCueFreccia}>⌄</span>
+                        </button>
+                    </div>
+
+                    <img
+                        src={modello.foto[0]}
+                        alt={modello.nome}
+                        style={styles.heroBusImg}
+                        loading="eager"
+                        decoding="async"
+                    />
                 </div>
-
-                <p style={styles.descrizione}>{modello.descrizione}</p>
             </div>
 
-            {/* Sezione foto in stile rivista: immagini grandi, in sequenza, una dopo l'altra */}
-            <div style={styles.sezioneFoto}>
-                <h3 style={styles.titoloFoto}>Foto del mezzo</h3>
-                <p style={styles.sottotitoloFoto}>Clicca su una foto per ingrandirla</p>
+            {/* GALLERIA IMMAGINI*/}
+            <div id="utrack-galleria-mezzo" style={styles.sezioneGalleria}>
+                <div style={styles.galleriaHeader}>
+                    <div>
+                        <h2 style={styles.titoloGalleria}>Galleria</h2>
+                        <p style={styles.sottotitoloGalleria}>Usa le frecce, i pallini o i tasti ← →</p>
+                    </div>
+                    <div style={styles.frecceNav}>
+                        <button
+                            style={{ ...styles.frecciaNavBtn, opacity: attivo === 0 ? 0.35 : 1 }}
+                            onClick={() => vaiA(attivo - 1)}
+                            disabled={attivo === 0}
+                            aria-label="Foto precedente"
+                        >
+                            ‹
+                        </button>
+                        <button
+                            style={{ ...styles.frecciaNavBtn, opacity: attivo === modello.foto.length - 1 ? 0.35 : 1 }}
+                            onClick={() => vaiA(attivo + 1)}
+                            disabled={attivo === modello.foto.length - 1}
+                            aria-label="Foto successiva"
+                        >
+                            ›
+                        </button>
+                    </div>
+                </div>
 
-                <div style={styles.rivista}>
-                    {modello.foto.map((src, i) => (
-                        <figure key={i} style={styles.spread}>
-                            <span style={styles.numeroSpread}>{String(i + 1).padStart(2, '0')}</span>
-
-                            <button
-                                style={styles.immagineBottone}
-                                onClick={() => setImmagineZoom(src)}
-                                aria-label={`Ingrandisci foto ${i + 1} di ${modello.nome}`}
+                <div style={styles.viewport}>
+                    <div style={{ ...styles.track, transform: `translateX(${offsetTrack})` }}>
+                        {modello.foto.map((src, i) => (
+                            <div
+                                key={i}
+                                style={{
+                                    ...styles.slide,
+                                    transform: i === attivo ? 'scale(1)' : 'scale(0.86)',
+                                    opacity: i === attivo ? 1 : 0.45,
+                                    filter: i === attivo ? 'blur(0px)' : 'blur(2px)',
+                                    boxShadow: i === attivo ? '0 20px 40px rgba(0,0,0,0.3)' : 'none'
+                                }}
+                                onClick={() => (i === attivo ? setImmagineZoom(src) : vaiA(i))}
                             >
-                                <img src={src} alt={`${modello.nome} - foto ${i + 1}`} style={styles.immagineSpread} />
-                            </button>
+                                <img
+                                    src={src}
+                                    alt={`${modello.nome} - foto ${i + 1}`}
+                                    style={styles.slideImg}
+                                    loading={Math.abs(i - attivo) <= 1 ? 'eager' : 'lazy'}
+                                    decoding="async"
+                                />
+                                <div style={styles.slideScrim} />
+                                <div style={styles.slideCaption}>
+                                    <span style={styles.slideNumero}>{String(i + 1).padStart(2, '0')}</span>
+                                    <span>{ETICHETTE_FOTO[i] || `Foto ${i + 1}`}</span>
+                                </div>
+                                {i === attivo && <span style={styles.slideZoomHint}>🔍 Clicca per ingrandire</span>}
+                            </div>
+                        ))}
+                    </div>
+                </div>
 
-                            <figcaption style={styles.captionSpread}>
-                                {ETICHETTE_FOTO[i] || `Foto ${i + 1}`}
-                            </figcaption>
-                        </figure>
+                <div style={styles.dotsRow}>
+                    {modello.foto.map((_, i) => (
+                        <button
+                            key={i}
+                            onClick={() => vaiA(i)}
+                            aria-label={`Vai alla foto ${i + 1}`}
+                            style={{
+                                ...styles.dot,
+                                width: i === attivo ? '22px' : '7px',
+                                backgroundColor: i === attivo ? '#0a5aa8' : '#cbd5e1'
+                            }}
+                        />
                     ))}
                 </div>
             </div>
@@ -64,7 +185,14 @@ export default function DettaglioMezzo({ modello, onIndietro }) {
             {immagineZoom && (
                 <div style={styles.overlayZoom} onClick={() => setImmagineZoom(null)}>
                     <button style={styles.chiudiZoom} onClick={() => setImmagineZoom(null)} aria-label="Chiudi">✕</button>
-                    <img src={immagineZoom} alt={modello.nome} style={styles.immagineZoomata} onClick={(e) => e.stopPropagation()} />
+                    <span style={styles.contatoreZoom}>{attivo + 1} / {modello.foto.length}</span>
+                    <img
+                        src={immagineZoom}
+                        alt={modello.nome}
+                        style={styles.immagineZoomata}
+                        onClick={(e) => e.stopPropagation()}
+                        decoding="async"
+                    />
                 </div>
             )}
         </div>
@@ -72,136 +200,212 @@ export default function DettaglioMezzo({ modello, onIndietro }) {
 }
 
 const styles = {
-    container: {
-        height: '100%',
-        overflowY: 'auto',
-        padding: '28px 40px 60px 40px',
-        backgroundColor: '#f8fafc',
-        boxSizing: 'border-box',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center'
-    },
+    pagina: { height: '100%', overflowY: 'auto', backgroundColor: '#f8fafc' },
 
+    // *Hero section
+    hero: {
+        position: 'relative',
+        overflow: 'hidden',
+        background: 'linear-gradient(135deg, #003366 0%, #0a5aa8 100%)',
+        borderRadius: '0 0 60px 0',
+        padding: '70px 60px 56px 60px',
+        minHeight: '420px'
+    },
+    heroPattern: {
+        position: 'absolute',
+        inset: 0,
+        backgroundImage: 'radial-gradient(rgba(255,255,255,0.07) 2px, transparent 2px)',
+        backgroundSize: '26px 26px',
+        pointerEvents: 'none'
+    },
     bottoneIndietro: {
-        alignSelf: 'flex-start',
-        border: 'none',
-        background: 'transparent',
-        color: '#003366',
+        position: 'relative',
+        zIndex: 2,
+        border: '1px solid rgba(255,255,255,0.3)',
+        backgroundColor: 'rgba(255,255,255,0.08)',
+        color: '#ffffff',
         fontWeight: '700',
-        fontSize: '0.9rem',
+        fontSize: '0.85rem',
+        padding: '9px 16px',
+        borderRadius: '999px',
         cursor: 'pointer',
-        padding: '6px 4px',
-        marginBottom: '18px'
+        marginBottom: '28px',
+        display: 'inline-block'
     },
-
-    intestazione: {
+    heroGrid: {
+        position: 'relative',
+        zIndex: 2,
         display: 'flex',
-        flexDirection: 'column',
         alignItems: 'center',
-        textAlign: 'center',
-        maxWidth: '620px',
-        width: '100%'
+        justifyContent: 'space-between',
+        gap: '30px',
+        flexWrap: 'wrap'
     },
-
+    heroTesto: { maxWidth: '520px', flex: '1 1 380px' },
     logoProduttoreImg: {
-        height: '110px',
-        minHeight: '110px',
-        width: 'auto',
-        maxWidth: '350px',
+        height: '40px',
         objectFit: 'contain',
-        marginBottom: '16px',
-        transform: 'scale(1.4)',
-        transformOrigin: 'center bottom'
+        marginBottom: '18px',
+        filter: 'brightness(0) invert(1)',
+        opacity: 0.92,
+        animation: 'utrack-fade-up 0.6s ease both'
     },
-
     logoProduttoreFallback: {
         display: 'inline-block',
-        border: '2px solid #003366',
-        color: '#003366',
+        border: '1.5px solid rgba(255,255,255,0.6)',
+        color: '#ffffff',
         fontWeight: '800',
-        fontSize: '0.85rem',
-        letterSpacing: '1.5px',
+        fontSize: '0.8rem',
+        letterSpacing: '2px',
         padding: '6px 16px',
         borderRadius: '8px',
-        marginBottom: '14px'
+        marginBottom: '18px',
+        animation: 'utrack-fade-up 0.6s ease both'
     },
-    nomeModello: { margin: '0 0 12px 0', fontSize: '1.6rem', color: '#1e293b', fontWeight: '800' },
-    chipRow: { display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '16px' },
+    nomeModello: {
+        margin: '0 0 16px 0',
+        fontSize: 'clamp(1.8rem, 3.2vw, 2.6rem)',
+        lineHeight: 1.1,
+        color: '#ffffff',
+        fontWeight: '800',
+        animation: 'utrack-fade-up 0.6s ease both'
+    },
+    chipRow: {
+        display: 'flex',
+        gap: '10px',
+        flexWrap: 'wrap',
+        marginBottom: '18px',
+        animation: 'utrack-fade-up 0.6s ease both'
+    },
     chip: {
-        backgroundColor: '#eff6ff',
-        border: '1px solid #bfdbfe',
-        color: '#1e40af',
-        fontWeight: '700',
+        backgroundColor: 'rgba(255,255,255,0.14)',
+        border: '1px solid rgba(255,255,255,0.25)',
+        color: '#ffffff',
+        fontWeight: '600',
         fontSize: '0.82rem',
         padding: '7px 14px',
         borderRadius: '999px'
     },
-    descrizione: { margin: 0, fontSize: '0.92rem', color: '#64748b', lineHeight: 1.6 },
-
-    sezioneFoto: {
-        marginTop: '44px',
-        width: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center'
+    descrizione: {
+        margin: '0 0 24px 0',
+        fontSize: '0.98rem',
+        lineHeight: 1.6,
+        color: 'rgba(255,255,255,0.85)',
+        animation: 'utrack-fade-up 0.6s ease both'
     },
-    titoloFoto: { margin: 0, fontSize: '1.1rem', color: '#003366', fontWeight: 'bold' },
-    sottotitoloFoto: { margin: '4px 0 36px 0', fontSize: '0.82rem', color: '#94a3b8' },
-
-    // ? Impaginazione "a rivista": un'unica colonna, immagini grandi in sequenza,
-    //   ognuna con un numero editoriale e una didascalia sotto — non più una griglia.
-    rivista: {
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        gap: '56px',
-        width: '100%',
-        maxWidth: '760px'
-    },
-    spread: {
-        margin: 0,
-        width: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center'
-    },
-    numeroSpread: {
-        alignSelf: 'flex-start',
-        fontSize: '0.8rem',
-        fontWeight: '800',
-        letterSpacing: '2px',
-        color: '#94a3b8',
-        marginBottom: '10px'
-    },
-    immagineBottone: {
+    scrollCue: {
         border: 'none',
-        backgroundColor: '#ffffff',
-        borderRadius: '16px',
-        padding: '18px',
-        cursor: 'zoom-in',
-        width: '100%',
-        boxSizing: 'border-box',
-        boxShadow: '0 8px 28px rgba(0,0,0,0.07)'
+        background: 'transparent',
+        color: 'rgba(255,255,255,0.8)',
+        fontSize: '0.82rem',
+        fontWeight: '700',
+        cursor: 'pointer',
+        padding: 0,
+        display: 'flex',
+        alignItems: 'center',
+        gap: '6px'
     },
-    immagineSpread: {
+    scrollCueFreccia: { fontSize: '1.1rem', animation: 'utrack-bounce 1.6s ease-in-out infinite' },
+    heroBusImg: {
+        flex: '1 1 320px',
+        maxWidth: '46vw',
         width: '100%',
-        maxHeight: '480px',
+        maxHeight: '320px',
         objectFit: 'contain',
-        display: 'block',
-        margin: '0 auto'
-    },
-    captionSpread: {
-        marginTop: '14px',
-        fontSize: '0.85rem',
-        fontStyle: 'italic',
-        color: '#64748b'
+        filter: 'drop-shadow(0 20px 24px rgba(0,0,0,0.35))'
     },
 
+    // *Images gallery section
+    sezioneGalleria: { padding: '52px 60px 70px 60px' },
+    galleriaHeader: {
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'flex-end',
+        marginBottom: '26px'
+    },
+    titoloGalleria: { margin: 0, fontSize: '1.4rem', color: '#003366', fontWeight: '800' },
+    sottotitoloGalleria: { margin: '6px 0 0 0', fontSize: '0.85rem', color: '#64748b' },
+    frecceNav: { display: 'flex', gap: '8px' },
+    frecciaNavBtn: {
+        width: '38px',
+        height: '38px',
+        borderRadius: '50%',
+        border: '1px solid #e2e8f0',
+        backgroundColor: '#ffffff',
+        color: '#003366',
+        fontSize: '1.2rem',
+        cursor: 'pointer'
+    },
+
+    // *Viewport and track for the peek carousel
+    viewport: {
+        position: 'relative',
+        width: '100%',
+        maxWidth: '1320px',
+        margin: '0 auto',
+        height: '500px',
+        overflow: 'hidden'
+    },
+    track: {
+        position: 'absolute',
+        top: 0,
+        left: '50%',
+        display: 'flex',
+        alignItems: 'center',
+        height: '100%',
+        gap: `${SLIDE_GAP}px`,
+        transition: 'transform 0.45s ease',
+        willChange: 'transform'
+    },
+    slide: {
+        position: 'relative',
+        flex: '0 0 auto',
+        width: `${SLIDE_WIDTH}px`,
+        height: '460px',
+        borderRadius: '20px',
+        overflow: 'hidden',
+        cursor: 'pointer',
+        transition: 'transform 0.45s ease, opacity 0.45s ease, box-shadow 0.45s ease, filter 0.45s ease',
+        willChange: 'transform, opacity, filter'
+    },
+    slideImg: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' },
+    slideScrim: {
+        position: 'absolute',
+        inset: 0,
+        background: 'linear-gradient(180deg, transparent 55%, rgba(6,10,20,0.85) 100%)'
+    },
+    slideCaption: {
+        position: 'absolute',
+        left: '20px',
+        bottom: '18px',
+        display: 'flex',
+        alignItems: 'baseline',
+        gap: '10px',
+        color: '#ffffff',
+        fontWeight: '700',
+        fontSize: '0.95rem'
+    },
+    slideNumero: { fontSize: '0.8rem', fontWeight: '800', color: '#7dd3fc', letterSpacing: '1px' },
+    slideZoomHint: {
+        position: 'absolute',
+        top: '16px',
+        right: '16px',
+        backgroundColor: 'rgba(15,23,42,0.7)',
+        color: '#ffffff',
+        fontSize: '0.72rem',
+        fontWeight: '600',
+        padding: '6px 12px',
+        borderRadius: '999px'
+    },
+
+    dotsRow: { display: 'flex', justifyContent: 'center', gap: '7px', marginTop: '26px' },
+    dot: { height: '7px', borderRadius: '999px', border: 'none', cursor: 'pointer', transition: 'width 0.3s ease' },
+
+    // *Overlay for zoomed image
     overlayZoom: {
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(15, 23, 42, 0.92)',
+        backgroundColor: 'rgba(6, 10, 20, 0.96)',
         zIndex: 6000,
         display: 'flex',
         alignItems: 'center',
@@ -210,7 +414,15 @@ const styles = {
         padding: '40px',
         boxSizing: 'border-box'
     },
-    immagineZoomata: { maxWidth: '90vw', maxHeight: '85vh', objectFit: 'contain', cursor: 'default' },
+    immagineZoomata: { maxWidth: '90vw', maxHeight: '85vh', objectFit: 'contain', cursor: 'default', borderRadius: '8px' },
+    contatoreZoom: {
+        position: 'absolute',
+        top: '24px',
+        left: '28px',
+        color: 'rgba(255,255,255,0.8)',
+        fontSize: '0.85rem',
+        fontWeight: '700'
+    },
     chiudiZoom: {
         position: 'absolute',
         top: '20px',
