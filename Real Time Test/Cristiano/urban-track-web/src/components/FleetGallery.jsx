@@ -2,27 +2,30 @@ import React, { useState, useEffect } from 'react';
 import { Title, Text, Card, Image, Group, Badge } from '@mantine/core';
 import DettaglioMezzo from './DettaglioMezzo';
 
-// Importazione dei loghi e delle immagini
+// *Logos of bus manufacturers
 import logoIveco from '../assets/logo-bus/logo-iveco.png';
 import logoSolaris from '../assets/logo-bus/logo-solaris.png';
 import logoNeoplan from '../assets/logo-bus/logo-neoplan.png';
 import logoNavy from '../assets/logo-bus/urbantrack-logo-navy.png';
-import busCopertina from '../assets/image-bus/copertina.png';
+
+// *Bus images
 import IvecoCrosswayMildHybrid from '../assets/image-bus/iveco-crossway-mild-hybrid.png';
 import IvecoCrosswayCursor from '../assets/image-bus/iveco-crossway-cursor.png';
 import IvecoCrosswayLECNG from '../assets/image-bus/iveco-crossway-le-cng.png';
 import NeoPlanSkyliner from '../assets/image-bus/neoplan-skyliner.png';
 import SolarisInterUrbino12 from '../assets/image-bus/solaris-interurbino-12.png';
-import lefirst from '../assets/inside-bus/crossway LE/first.png';
-import lesecond from '../assets/inside-bus/crossway LE/second.png';
-import mildfirst from '../assets/inside-bus/mild/first.png';
-import mildsecond from '../assets/inside-bus/mild/second.png';
-import cursorfirst from '../assets/inside-bus/cursor/first.png';
-import cursorsecond from '../assets/inside-bus/cursor/second.png';
-import solarisfirst from '../assets/inside-bus/solaris/first.png';
-import solarissecond from '../assets/inside-bus/solaris/second.png';
-import skylinerfirst from '../assets/inside-bus/skyliner/first.png';
-import skylinersecond from '../assets/inside-bus/skyliner/second.png';
+
+// *Inside bus images
+import lefirst from '../assets/inside-bus/crossway LE/first.jpg';
+import lesecond from '../assets/inside-bus/crossway LE/second.jpg';
+import mildfirst from '../assets/inside-bus/mild/first.jpg';
+import mildsecond from '../assets/inside-bus/mild/second.jpg';
+import cursorfirst from '../assets/inside-bus/cursor/first.jpg';
+import cursorsecond from '../assets/inside-bus/cursor/second.jpg';
+import solarisfirst from '../assets/inside-bus/solaris/first.jpg';
+import solarissecond from '../assets/inside-bus/solaris/second.jpg';
+import skylinerfirst from '../assets/inside-bus/skyliner/first.jpg';
+import skylinersecond from '../assets/inside-bus/skyliner/second.jpg';
 
 const PARCO_MEZZI = [
     {
@@ -85,49 +88,48 @@ const PARCO_MEZZI = [
 export default function FleetGallery() {
     const [mezzoSelezionato, setMezzoSelezionato] = useState(null);
 
-    
     useEffect(() => {
         const azzeraSelezione = () => setMezzoSelezionato(null);
         window.addEventListener('reset-flotta', azzeraSelezione);
-        
+
         return () => window.removeEventListener('reset-flotta', azzeraSelezione);
     }, []);
 
-    // ? Redirect to the detail page if a vehicle is selected
+    // ?Redirect to the detail page if a vehicle is selected
     if (mezzoSelezionato) {
         return (
-            <DettaglioMezzo 
-                modello={mezzoSelezionato} 
-                onIndietro={() => setMezzoSelezionato(null)} 
+            <DettaglioMezzo
+                modello={mezzoSelezionato}
+                onIndietro={() => setMezzoSelezionato(null)}
             />
         );
     }
 
-    // ? Redirect to the catalog page if no vehicle is selected
+    // ?Redirect to the catalog page if no vehicle is selected
     return (
-        <div style={{ 
-            height: '100%',               
-            overflowY: 'auto', 
-            padding: '40px 60px', 
-            backgroundColor: '#f8fafc', 
-            boxSizing: 'border-box'       
+        <div style={{
+            height: '100%',
+            overflowY: 'auto',
+            padding: '40px 60px',
+            backgroundColor: '#f8fafc',
+            boxSizing: 'border-box'
         }}>
             <Title order={1} style={{ color: '#003366', marginBottom: '8px' }}>Catalogo Flotta</Title>
             <Text c="dimmed" mb="xl">Consulta i modelli attualmente in servizio, dal più recente al più storico.</Text>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', paddingBottom: '40px' }}>
                 {PARCO_MEZZI.map((bus) => (
-                    <Card 
-                        key={bus.id} 
-                        shadow="sm" 
-                        padding="lg" 
-                        radius="md" 
-                        withBorder 
+                    <Card
+                        key={bus.id}
+                        shadow="sm"
+                        padding="lg"
+                        radius="md"
+                        withBorder
                         onClick={() => setMezzoSelezionato(bus)}
-                        style={{ 
-                            display: 'flex', 
-                            flexDirection: 'row', 
-                            alignItems: 'center', 
+                        style={{
+                            display: 'flex',
+                            flexDirection: 'row',
+                            alignItems: 'center',
                             gap: '24px',
                             cursor: 'pointer',
                             transition: 'transform 0.2s ease, box-shadow 0.2s ease'
@@ -142,20 +144,20 @@ export default function FleetGallery() {
                         }}
                     >
                         <div style={{ width: '220px', flexShrink: 0, backgroundColor: '#f1f5f9', borderRadius: '8px', padding: '10px', display: 'flex', justifyContent: 'center' }}>
-                            <Image 
-                                src={bus.foto[0]} 
-                                alt={bus.nome} 
-                                fallbackSrc={logoNavy}
+                            <Image
+                                src={bus.foto[0]}
+                                alt={bus.nome}
+                                onError={(e) => { e.currentTarget.src = logoNavy; }}
                                 style={{ height: '120px', width: 'auto', objectFit: 'contain' }}
                             />
                         </div>
-                        
+
                         <div style={{ flexGrow: 1 }}>
                             <Group justify="space-between" mb="xs">
                                 <Title order={3} style={{ color: '#1e293b' }}>{bus.nome}</Title>
                                 <Badge size="lg" color="#003366" variant="light">Anno {bus.annoAcquisto}</Badge>
                             </Group>
-                            
+
                             <Text size="sm" c="dimmed" mb="md" lineClamp={2}>
                                 {bus.descrizione}
                             </Text>
