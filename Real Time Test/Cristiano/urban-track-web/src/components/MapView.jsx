@@ -16,7 +16,7 @@ import L from 'leaflet';
 // *Definition of the stop icon for the map markers
 const STOP_ICON = L.icon({
     iconUrl: 'https://cdn-icons-png.flaticon.com/512/3448/3448623.png',
-    iconSize: [24, 24], 
+    iconSize: [24, 24],
     iconAnchor: [12, 12]
 });
 
@@ -24,19 +24,20 @@ const MapView = () => {
     const { t } = useTranslation();
     const { buses, loading, selectedBusId, changeSelectedBus } = useBus();
     const { lines, loadingLines, changeSelectedLine, selectedLineId, selectedLineRoute } = useLines();
-    
+
     const [fermataSelezionata, setFermataSelezionata] = useState(null);
     const [corsaSelezionataId, setCorsaSelezionataId] = useState(null);
-    const [tutteLeFermate, setTutteLeFermate] = useState([]); 
+    const [itinerarioBusRealeId, setItinerarioBusRealeId] = useState(null); // idBus per l'itinerario guidato da GPS reale
+    const [tutteLeFermate, setTutteLeFermate] = useState([]);
     const [loadingFermate, setLoadingFermate] = useState(true);
     const [mostraCardBus, setMostraCardBus] = useState(false);
 
     useEffect(() => {
         const caricaFermateGlobale = async () => {
             try {
-                const res = await fetch('http://localhost:8080/api/fermate'); 
+                const res = await fetch('http://localhost:8080/api/fermate');
                 if (!res.ok) throw new Error(`Errore server: ${res.status}`);
-                
+
                 const data = await res.json();
                 setTutteLeFermate(data);
             } catch (err) {
@@ -48,7 +49,7 @@ const MapView = () => {
         };
 
         caricaFermateGlobale();
-    }, []); 
+    }, []);
 
     useEffect(() => {
         if (selectedBusId) {
@@ -69,16 +70,26 @@ const MapView = () => {
 
     return (
         <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-            
+
             <MapContainer center={MAP_DEFAULT_CENTER} zoom={MAP_DEFAULT_ZOOM} style={{ height: "100%", width: "100%" }}>
-                <TileLayer url={MAP_TILE_URL} attribution={MAP_TILE_ATTRIBUTION} />
+
+                {/*Minimal style to render the map in grayscale*/}
+                <style>{`
+                            .mappa{
+                            filter: grayscale(100%) brightness(1.05) contrast(0.9) opacity(0.75);}`}</style>
+
+                <TileLayer
+                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                    className="mappa"
+                />
 
                 <MapController selectedBus={mostraCardBus ? selectedBus : null} />
 
-                {/* TRACCIATO STRADALE */}
+                {/*Route line on the map*/}
                 {selectedLineRoute && selectedLineRoute.length > 0 && (
                     <Polyline
-                        positions={selectedLineRoute.filter(coord => 
+                        positions={selectedLineRoute.filter(coord =>
                             Array.isArray(coord) && isValidCoordinate(coord[0]) && isValidCoordinate(coord[1])
                         )}
                         color="blue"
@@ -87,7 +98,7 @@ const MapView = () => {
                     />
                 )}
 
-                {/* FERMATE FISSE SULLA MAPPA */}
+                {/*Bus stops on the map*/}
                 {tutteLeFermate
                     .filter(f => isValidCoordinate(f.latitudine) && isValidCoordinate(f.longitudine))
                     .map((fermata, index) => {
@@ -105,7 +116,8 @@ const MapView = () => {
                                         }
                                         setFermataSelezionata(fermata);
                                         setCorsaSelezionataId(null);
-                                        setMostraCardBus(false); 
+                                        setItinerarioBusRealeId(null);
+                                        setMostraCardBus(false);
                                     },
                                 }}
                             />
@@ -113,7 +125,7 @@ const MapView = () => {
                     })
                 }
 
-                {/* MARKER DEI BUS */}
+                {/*Bus Markers*/}
                 {visibleBuses
                     .filter(bus => bus.posizione && isValidCoordinate(bus.posizione.latitudine) && isValidCoordinate(bus.posizione.longitudine))
                     .map((bus) => (
@@ -126,8 +138,9 @@ const MapView = () => {
                                 click: () => {
                                     changeSelectedBus(bus);
                                     setMostraCardBus(true);
-                                    setFermataSelezionata(null); 
+                                    setFermataSelezionata(null);
                                     setCorsaSelezionataId(null);
+                                    setItinerarioBusRealeId(null);
                                 },
                             }}
                         >
@@ -141,34 +154,40 @@ const MapView = () => {
                 }
             </MapContainer>
 
-            {/* CARD DETTAGLI BUS */}
+            {/*Card showing the details of a selected bus*/}
             {selectedBusId && mostraCardBus && (
-                <BusCardDettagli 
-                    idBus={selectedBusId} 
-                    onClose={() => setMostraCardBus(false)} 
+                <BusCardDettagli
+                    idBus={selectedBusId}
+                    onClose={() => setMostraCardBus(false)}
+                    onVediItinerario={(idBus) => {
+                        setItinerarioBusRealeId(idBus);
+                        setCorsaSelezionataId(null);
+                        setFermataSelezionata(null);
+                    }}
                 />
             )}
 
-            {/* CARD DETTAGLI FERMATA */}
-            {fermataSelezionata && !corsaSelezionataId && (
-                <FermataCardDettagli 
+            {/*Card showing the details of a selected stop*/}
+            {fermataSelezionata && !corsaSelezionataId && !itinerarioBusRealeId && (
+                <FermataCardDettagli
                     idFermata={fermataSelezionata.idFermata}
                     nomeFermata={fermataSelezionata.nomeFermata}
-                    onClose={() => setFermataSelezionata(null)} 
+                    onClose={() => setFermataSelezionata(null)}
                     onSelectCorsa={(selezionato) => {
                         const idLineaEstraibile = selezionato?.idLinea || selezionato?.linea?.idLinea || selezionato;
-                        
+
                         setCorsaSelezionataId(idLineaEstraibile);
                         setFermataSelezionata(null);
                     }}
                 />
             )}
 
-            {/* CARD ITINERARIO CORSA */}
-            {corsaSelezionataId && (
-                <ItinerarioCorsa 
-                    idLinea={corsaSelezionataId} 
-                    onClose={() => setCorsaSelezionataId(null)} 
+            {/*Card showing the itinerary of a selected route or the real-time position of a bus*/}
+            {(corsaSelezionataId || itinerarioBusRealeId) && (
+                <ItinerarioCorsa
+                    idLinea={corsaSelezionataId}
+                    idBus={itinerarioBusRealeId}
+                    onClose={() => { setCorsaSelezionataId(null); setItinerarioBusRealeId(null); }}
                 />
             )}
         </div>
