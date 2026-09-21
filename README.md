@@ -1,7 +1,7 @@
 
 ## WORKFLOW: Progetto UrbanTrack
 
-Questo è il documento che riguarda le fasi del progetto che avviamo, in queste fasi andremo a costruire passo per passo "**una panoramica**" dei punti di ciò che ci accompagnerà dalla prima settimana di Marzo: **09 Marzo 2026** ad un massimo scadere del **28 Settembre 2026**. 
+Questo è il documento che riguarda le fasi del progetto che avviamo, in queste fasi andremo a costruire passo per passo "**una panoramica**" dei punti di ciò che ci accompagnerà dalla prima settimana di Marzo: **09 Marzo 2026** ad un massimo scadere del **~~28 Settembre 2026~~** -> **21 Dicembre 2026**. 
 
 La mia intenzione era quella di suddividere per prima cosa i ruoli:
 
@@ -15,6 +15,8 @@ Naturalmente questo all'inizio, poi successivamente andremo a scambiarci e aiuta
 
 
 Ho deciso di procedere nella seguente maniera, instaurando delle sorte di "**CAPITOLI**" che dovremo man mano scrivere nei mesi che verranno. Qui i capitoli del Progetto:
+
+> *IMPORTANTE - :* Slittamento fino a Novembre - Dicembre per la chiusura del progetto, dovuto alla gestione/fix del simulatore GPS e anche allo stop delle vacanze estive / tirocinio, ma anche per l'aggiunta di miglioramenti e bug fix sull'applicativo.
 
 
 1.  ~~**STARTING PROCESS**~~  ✔
@@ -62,9 +64,9 @@ In questa parte implementeremo la logica di **aggiornamento in tempo reale**, pr
 
 ---
 
-## 3.  ADAPTEE TO THE REALITY (LUGLIO/AGOSTO)
+## 3.  ADAPTEE TO THE REALITY ~~(LUGLIO/AGOSTO)~~ (SETTEMBRE/OTTOBRE)
 
-**LUGLIO**
+**SETTEMBRE**
 --- 
 Nella parte pre-finale, procedo io per questo mese nell'abbellimento dell'interfaccia grafica, con abbellimento vista FE:
 
@@ -80,12 +82,12 @@ Nella parte pre-finale, procedo io per questo mese nell'abbellimento dell'interf
 
 Successivamente sia lato **BE che FE**:
 
-* - [ ] **Gestione Errori & Logica (NICOL):** Debug dei processi e implementazione della logica per il calcolo dei ritardi o la gestione dei log storici.  **Entro in modalità Picchiami.**
+* - [ ] **Gestione Errori & Logica (NICOL):** Debug dei processi e implementazione della logica per il calcolo dei ritardi o la gestione dei log storici.  
 
 
 ---
 
-**AGOSTO**
+**OTTOBRE**
 ---
 
 * - [ ] **UI/UX & Icone (CRISTIANO):** Rifinuture ancora da comunicare riguardo il **FE**, in 
@@ -96,12 +98,8 @@ Successivamente sia lato **BE che FE**:
 
 ---
 
-> *IMPORTANTE - :* Possibile slittamento fino a Novembre - Dicembre per la chiusura del progetto, dovuto allo stop delle vacanze estive / tirocinio con l'aggiunta di miglioramenti e bug fix sull'applicativo.
 
----
-
-
-## 🏁 FINAL TEST (Settembre)
+## 🏁 FINAL TEST ~~(Settembre)~~ NOVEMBRE/DICEMBRE
 
 Fase finale del progetto, procederemo entrambi lavorando sulla **documentazione** da allegare al progetto e pubblicando su **GitHub** il nostro lavoro.
 
