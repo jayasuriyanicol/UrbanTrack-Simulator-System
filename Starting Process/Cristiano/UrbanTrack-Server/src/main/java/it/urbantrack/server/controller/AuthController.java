@@ -39,8 +39,8 @@ public class AuthController {
         nuovoUtente.setRuolo("ROLE_ADMIN");
         
         utenteRepository.save(nuovoUtente);
-        return ResponseEntity.ok("Utente registrato con successo!");
-    }
+        return ResponseEntity.ok("SUCCESSO ! Utente registrato con successo !");
+    } 
 
     // *Endpoint to authenticate a user and generate a JWT token
     @PostMapping("/login")
