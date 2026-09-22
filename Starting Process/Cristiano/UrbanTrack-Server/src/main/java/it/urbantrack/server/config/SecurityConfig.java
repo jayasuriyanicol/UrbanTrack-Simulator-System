@@ -21,7 +21,7 @@ public class SecurityConfig {
             // *ABLE: Enable CORS configuration for REST APIs
             .cors(cors -> cors.configure(http))
             
-            // ?EMPORARY: Disable HTTP Basic and Form Login for REST APIs
+            // ?TEMPORARY: Disable HTTP Basic and Form Logi  n for REST APIs
             .httpBasic(basic -> basic.disable())
             .formLogin(form -> form.disable())
             
