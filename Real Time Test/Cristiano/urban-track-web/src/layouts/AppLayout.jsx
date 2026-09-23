@@ -1,10 +1,12 @@
 import React from 'react';
-import { AppShell, Burger, Group, Button } from '@mantine/core';
+import { AppShell, Burger, Group, Button, Text } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import logoNavy from '../assets/logo-bus/urbantrack-logo-navy.png';
 
-export function AppLayout({ sezioneAttiva, onCambiaSezione, navbarContent, mainContent }) {
+export function AppLayout({ sezioneAttiva, onCambiaSezione, navbarContent, mainContent, authProps }) {
     const [opened, { toggle }] = useDisclosure();
+
+    const { isAuthenticated, userEmail, userName, onOpenLogin, onLogout } = authProps || {}; 
 
     return (
         <AppShell
@@ -62,6 +64,35 @@ export function AppLayout({ sezioneAttiva, onCambiaSezione, navbarContent, mainC
                         >
                             Flotta
                         </Button>
+
+                        <div style={{ width: '1px', height: '24px', backgroundColor: '#e0e0e0', margin: '0 4px' }} />
+
+                        {!isAuthenticated ? (
+                            <Button 
+                                variant="filled"
+                                size="sm"
+                                onClick={onOpenLogin}
+                                style={{ 
+                                    backgroundColor: '#003366', 
+                                    color: '#ffffff', 
+                                    fontWeight: 500,
+                                    borderRadius: '6px',
+                                    border: 'none'
+                                }}
+                            >
+                                Accedi
+                            </Button>
+                        ) : (
+                            <Group gap="xs">
+                                {/* Display user name or email */}
+                                <Text size="sm" fw={600} c="#002147" visibleFrom="md">
+                                    {userName ? `Ciao, ${userName}` : userEmail}
+                                </Text>
+                                <Button variant="outline" color="red" size="xs" onClick={onLogout}>
+                                    Esci
+                                </Button>
+                            </Group>
+                        )}
                     </Group>
                 </Group>
             </AppShell.Header>
