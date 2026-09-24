@@ -50,6 +50,13 @@ sleep 3
 echo "[2/4] [BACKEND] Avvio compilazione ed esecuzione di Spring Boot..."
 cd "$BASE_DIR/Starting Process/Cristiano/UrbanTrack-Server"
 
+# Caricamento variavili d'ambiente da .env 
+if [ -f ".env" ]; then
+  set -a
+  source .env
+  set +a
+fi
+
 # Compilazione
 mvn package -DskipTests
 
