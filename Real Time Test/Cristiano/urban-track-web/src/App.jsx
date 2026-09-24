@@ -25,16 +25,21 @@ function App() {
     const token = localStorage.getItem('jwt_token');
     const email = localStorage.getItem('user_email');
     const name = localStorage.getItem('user_name'); 
+    
     if (token) {
       setIsAuthenticated(true);
       setUserEmail(email || '');
       setUserName(name || ''); 
     }
+
+    // ?RE-DIRECT: if the user is already authenticated and tries to access the login page, redirect them to the main page 
+    if (window.location.pathname.includes('/reset-password')) {
+      setLoginModalOpened(true);
+    }
   }, []);
 
   const handleLogout = () => {
     setIsLoggingOut(true);
-    
     
     setTimeout(() => {
       localStorage.removeItem('jwt_token');
@@ -124,7 +129,6 @@ function App() {
                   alt="UrbanTrack" 
                   style={{ height: '46px', width: 'auto', objectFit: 'contain', display: 'block' }} 
                 />
-                
                 
                 <div style={{
                   width: '44px', height: '44px', borderRadius: '50%',
