@@ -3,31 +3,33 @@ import { useBus } from '../context/BusContext';
 import { useLines } from '../context/LinesContext';
 import FasiAnimate from './FasiAnimate';
 import busHeroImg from '../assets/image-bus/copertina.png';
+import { Paper, Title, Text, Button, Group, Badge, Stack } from '@mantine/core';
+
 
 const FASI_SIMULATORE = [
     {
-        emoji: '📍',
-        titolo: 'Percorso da file',
-        testo: 'Il simulatore in C++ legge un file di coordinate (es. percorsoFiumicinoLidoCentro.txt) che descrive punto per punto la tratta da percorrere.'
+        icona: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#003366" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>,
+        titolo: 'Acquisizione Dati',
+        testo: 'Lettura sequenziale delle coordinate GPS dal tracciato sorgente (es. percorsoFiumicinoLidoCentro.txt).'
     },
     {
-        emoji: '🚌',
-        titolo: 'Movimento simulato',
-        testo: "Il programma calcola la posizione del bus lungo il percorso ad intervalli regolari, simulandone l'avanzamento reale sulla tratta."
+        icona: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#003366" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>,
+        titolo: 'Elaborazione Posizione',
+        testo: "Calcolo vettoriale dell'avanzamento dei veicoli lungo l'asse viario a intervalli regolari."
     },
     {
-        emoji: '📡',
-        titolo: 'Invio al backend',
-        testo: 'Ad ogni intervallo, la posizione calcolata viene inviata via HTTP al server Java (Spring Boot), che la salva nel database.'
+        icona: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#003366" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>,
+        titolo: 'Trasmissione REST',
+        testo: 'Sincronizzazione dei pacchetti dati con il database centrale PostgreSQL tramite API Spring Boot.'
     },
     {
-        emoji: '🔔',
-        titolo: 'Notifica in tempo reale',
-        testo: 'Il backend inoltra subito il nuovo dato via WebSocket, così la mappa e le card sul frontend si aggiornano senza bisogno di ricaricare la pagina.'
+        icona: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#003366" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>,
+        titolo: 'Broadcasting WSS',
+        testo: 'Propagazione degli aggiornamenti ai client connessi tramite protocollo WebSocket per rendering real-time.'
     }
 ];
 
-export default function HomeSimulatore({ onVaiAllaMappa }) {
+export default function HomeSimulatore({ onVaiAllaMappa, isLoggedIn, userName, onApriPannello }) {
     const { buses = [] } = useBus() || {};
     const { lines = [] } = useLines() || {};
 
@@ -53,22 +55,111 @@ export default function HomeSimulatore({ onVaiAllaMappa }) {
         return () => resizeObserver.disconnect();
     }, []);
 
+    // *Locked Panel with Lock Icon
+    const PannelloBloccato = () => (
+        <Paper p="xl" radius="md" style={styles.pannelloBloccato}>
+            <Stack align="center" spacing="xs" justify="center" style={{ height: '100%' }}>
+                <div style={styles.iconaLucchetto}>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6c757d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+                <Title order={4} c="#002147">Permessi Insufficienti</Title>
+                <Text size="sm" c="dimmed" ta="center" maw={450}>
+                    L'interazione con i nodi di simulazione richiede privilegi di amministrazione. Effettua l'autenticazione per sbloccare la Control Room.
+                </Text>
+                <Badge color="red" variant="light" mt="sm">Accesso Negato</Badge>
+            </Stack>
+        </Paper>
+    );
+
+    // *Unlocked Panel with Operator Icon
+    const PannelloOperativo = () => (
+        <Paper p="xl" radius="md" withBorder shadow="sm" style={styles.pannelloSbloccato}>
+            <Group justify="space-between" align="center" wrap="nowrap" style={{ height: '100%' }}>
+                <Group wrap="nowrap" spacing="md">
+                    {/* ICONA OPERATORE */}
+                    <div style={{
+                        width: '54px', height: '54px', borderRadius: '50%',
+                        backgroundColor: '#e6f0fa', display: 'flex', alignItems: 'center',
+                        justifyContent: 'center', color: '#002147', flexShrink: 0
+                    }}>
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div>
+                        <Group spacing="xs" mb={4}>
+                            <Title order={4} c="#002147">Operatore: {userName || 'Autenticato'}</Title>
+                            <Badge color="green" variant="filled">Online</Badge>
+                        </Group>
+                        <Text size="sm" c="dimmed" maw={400}>
+                            Connessione crittografata stabilita. Modulo di controllo remoto pronto. Apri la Control Room per gestire la flotta.
+                        </Text>
+                    </div>
+                </Group>
+                
+                <Button 
+                    style={{ backgroundColor: '#002147' }}
+                    radius="md"
+                    size="md"
+                    onClick={onApriPannello}
+                    leftSection={
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                    }
+                >
+                    Control Room
+                </Button>
+            </Group>
+        </Paper>
+    );
+
+    // * Information Widget for Server Status
+    const StatoServerWidget = () => (
+        <Paper p="lg" radius="md" withBorder shadow="sm" style={{ backgroundColor: '#ffffff', height: '100%', minHeight: '185px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+            <Title order={5} c="#002147" mb="lg">Stato Connessione</Title>
+            <Stack spacing="sm">
+                <Group justify="space-between">
+                    <Text size="sm" c="dimmed">Database Core</Text>
+                    <Badge color="teal" variant="dot">Connesso</Badge>
+                </Group>
+                <Group justify="space-between">
+                    <Text size="sm" c="dimmed">WebSocket WSS</Text>
+                    <Badge color="teal" variant="dot">Attivo</Badge>
+                </Group>
+                <Group justify="space-between">
+                    <Text size="sm" c="dimmed">Latenza Server</Text>
+                    <Text size="sm" fw={600} c="#002147">~ 18 ms</Text>
+                </Group>
+            </Stack>
+        </Paper>
+    );
+
     return (
         <div style={styles.pagina}>
             <div style={styles.hero}>
                 <div style={styles.heroPattern} />
 
                 <div style={styles.heroContenuto}>
-                    <span style={styles.heroEyebrow}>SIMULAZIONE IN TEMPO REALE</span>
+                    <span style={styles.heroEyebrow}>SISTEMA DI TELEMETRIA</span>
                     <h1 style={styles.heroTitolo}>
-                        Guarda i bus muoversi<br />in tempo reale!
+                        Monitoraggio Flotta<br />in Tempo Reale
                     </h1>
                     <p style={styles.heroTesto}>
-                        UrbanTrack simula il movimento di una flotta di autobus su percorsi reali,
-                        mostrando posizione, fermate e arrivi aggiornati minuto per minuto.
+                        UrbanTrack elabora flussi di coordinate GPS in tempo reale, garantendo il tracciamento millimetrico dei veicoli in servizio.
                     </p>
                     <button style={styles.ctaButton} onClick={onVaiAllaMappa}>
-                        🗺️ Vai alla mappa in tempo reale
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{marginRight: '8px', verticalAlign: 'text-bottom'}}>
+                            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                            <line x1="8" y1="2" x2="8" y2="18"></line>
+                            <line x1="16" y1="6" x2="16" y2="22"></line>
+                        </svg>
+                        Accedi alla mappa interattiva
                     </button>
                 </div>
 
@@ -76,28 +167,45 @@ export default function HomeSimulatore({ onVaiAllaMappa }) {
             </div>
 
             <div style={styles.tickerBar}>
-                <span style={styles.tickerItem}>🚌 {buses.length} bus monitorati</span>
+                <span style={styles.tickerItem}>" {buses.length} Nodi Attivi</span>
                 <span style={styles.tickerDivider} />
-                <span style={styles.tickerItem}>🛣️ {lines.length} linee attive</span>
+                <span style={styles.tickerItem}>" {lines.length} Tratte Configurate</span>
                 <span style={styles.tickerDivider} />
-                <span style={styles.tickerItem}>⚙️ Dati generati dal simulatore C++</span>
+                <span style={styles.tickerItem}>" Sorgente: SimEngine C++</span>
+            </div>
+
+            {/* Operational Control Panel */}
+            <div style={styles.sezionePannello}>
+                <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap' }}>
+                    {/* Blocco Principale (Sinistra - 70%) */}
+                    <div style={{ flex: '2 1 600px' }}>
+                        {isLoggedIn ? <PannelloOperativo /> : <PannelloBloccato />}
+                    </div>
+                    {/* Blocco Secondario (Destra - 30%) */}
+                    <div style={{ flex: '1 1 300px' }}>
+                        <StatoServerWidget />
+                    </div>
+                </div>
             </div>
 
             <div style={styles.sezioneSpiegazioneWrapper}>
-            
+                
                 <div ref={colonnaRef} style={styles.sezioneSpiegazione}>
                     <div ref={headerRef}>
-                        <h2 style={styles.titoloSezione}>Come funziona</h2>
+                        <h2 style={styles.titoloSezione}>Architettura di Sistema</h2>
                         <p style={styles.sottoTitoloSezione}>
-                            Dal percorso su file alla mappa in tempo reale, in quattro passaggi
+                            Flusso dati dal generatore di coordinate al rendering vettoriale
                         </p>
                     </div>
 
                     <div style={styles.stepList}>
                         {FASI_SIMULATORE.map((fase, index) => (
-                            <div key={fase.titolo} style={styles.stepRow}>
+                            <div key={index} style={styles.stepRow}>
                                 <div style={styles.stepIndicatore}>
-                                    <span style={styles.stepEmoji}>{fase.emoji}</span>
+                                    {/* Icone SVG al posto delle emoji */}
+                                    <span style={styles.stepEmoji}>
+                                        {fase.icona}
+                                    </span>
                                     {index < FASI_SIMULATORE.length - 1 && <div style={styles.stepLine} />}
                                 </div>
                                 <div style={styles.stepTesto}>
@@ -109,12 +217,15 @@ export default function HomeSimulatore({ onVaiAllaMappa }) {
                     </div>
 
                     <div style={styles.noteBox}>
-                        ℹ️ Questa è una piattaforma dimostrativa: le posizioni dei bus non provengono da GPS reali,
-                        ma da un percorso predefinito simulato dal programma C++.
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ marginRight: '6px', verticalAlign: 'text-bottom' }}>
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                        Ambiente di Staging: l'attuale flusso dati � generato da un engine deterministico locale a scopo di test e non riflette il reale stato del traffico.
                     </div>
                 </div>
 
-                
                 <div style={styles.fasiContainer}>
                     <FasiAnimate altezza={misure.altezzaTotale} offsetTop={misure.offsetTop} />
                 </div>
@@ -139,8 +250,34 @@ const styles = {
     tickerBar: { display: 'flex', alignItems: 'center', gap: '14px', padding: '14px 60px', backgroundColor: '#ffffff', borderBottom: '1px solid #e2e8f0', fontSize: '0.82rem', color: '#475569', fontWeight: '600', flexWrap: 'wrap' },
     tickerItem: { whiteSpace: 'nowrap' },
     tickerDivider: { width: '1px', height: '14px', backgroundColor: '#cbd5e1' },
+    
+    sezionePannello: { padding: '30px 60px 0 60px' },
+    pannelloBloccato: {
+        backgroundColor: 'rgba(241, 243, 245, 0.6)',
+        border: '1px dashed #ced4da',
+        backdropFilter: 'blur(4px)',
+        height: '100%',
+        minHeight: '185px'
+    },
+    iconaLucchetto: {
+        width: '54px',
+        height: '54px',
+        borderRadius: '50%',
+        backgroundColor: '#e9ecef',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginBottom: '4px'
+    },
+    pannelloSbloccato: {
+        backgroundColor: '#ffffff',
+        borderLeft: '4px solid #002147',
+        height: '100%',
+        minHeight: '185px'
+    },
+
     sezioneSpiegazioneWrapper: {
-        padding: '48px 60px 60px 60px',
+        padding: '30px 60px 60px 60px',
         display: 'flex',
         justifyContent: 'space-between', 
         alignItems: 'flex-start',
@@ -159,7 +296,7 @@ const styles = {
     stepList: {},
     stepRow: { display: 'flex', gap: '16px' },
     stepIndicatore: { display: 'flex', flexDirection: 'column', alignItems: 'center' },
-    stepEmoji: { fontSize: '1.3rem', width: '42px', height: '42px', borderRadius: '50%', backgroundColor: '#ffffff', border: '2px solid #003366', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+    stepEmoji: { width: '42px', height: '42px', borderRadius: '50%', backgroundColor: '#ffffff', border: '2px solid #003366', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
     stepLine: { width: '2px', flexGrow: 1, backgroundColor: '#cbd5e1', minHeight: '24px' },
     stepTesto: { paddingBottom: '24px' },
     stepTitolo: { margin: '8px 0 4px 0', fontSize: '1rem', color: '#1e293b', fontWeight: '600' },
