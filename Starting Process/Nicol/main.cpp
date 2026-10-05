@@ -28,157 +28,118 @@
  * =========================================================================
  */
 
-//Librerie standard: input/output, gestione file e per le stringhe.
 #include <iostream>
 #include <fstream>
 #include <string>
-
-//Libreria Vector per gestire array in questo caso per i dati Long/Lat e route per gestire il percorso.
 #include <vector>
-#include "route.hpp"
-
-//Libreria PARSING che permette di convertire le stringhe da "41.890,12.500" ad esempio due variabiili double.
 #include <sstream>
-
-//Libreria chrono & thread per gestire il tempo dei thread (esempio .sleep(3s) per simulare l'invio dei dati ogni 3 secondi)
 #include <chrono>
 #include <thread>
 
-//Libreria 'nlohmann/json' che è simile a JSON in JS, permette la creazione di OBJ JSON in C++ e conversione per l'invio in modalità backend in Java.
+
+#include "route.hpp"
 #include <nlohmann/json.hpp>
-
-//Libreria CPR, che ci permette di inviare richieste HTTP in C++ a JAVA, simile al 'HttpClient' che troviamo nel Handler o Controller.
-
-// ! Nel caso noti  che la libreria dia errore, è data dal fatto che C++ non riconosce la libreria dato che è stata importata da GitHub.
-// ! In caso di compilazione tranquillo che andrà tutto bene, builda tutto.
 #include <cpr/cpr.h> 
 
-
-//Specifichiamo che JSON come alias, senza scrivere ogni volta nlohmann:json.
 using json = nlohmann::json;
 
-int main() {
+// *HELPER: function to parse bus IDs from a comma-separated string
+std::vector<int> parseBusIds(const std::string& input) {
+    std::vector<int> result;
+    std::stringstream ss(input);
+    std::string token;
+    while (std::getline(ss, token, ',')) {
+        if(!token.empty()) {
+            result.push_back(std::stoi(token));
+        }
+    }
+    return result;
+}
 
-    std::cout << "--- Avvio PROGRAMMA GPS LOGGER ---\n\nCAPOLINEA PARTENZA: OSTIA | Lido Centro \nCAPOLINEA ARRIVO:  FIUMICINO | Viale Traiano\n\nBUS Partito da : OSTIA | Lido Centro\n\n" << std::endl;
 
-    //Associazione Id e percorso 'BASE_URL' backend per invio dei dati GPS.
-    int idBus = 1;
+int main(int argc, char* argv[]) {
 
-
-    // * Endpoint per invio dati GPS, con idBus dinamico.
-    std::string BASE_URL = "http://localhost:8080/api/bus/" + std::to_string(idBus) + "/posizione"; 
-
-
-    // ! In questo caso ci sono due modalità di creazione del percorso: 
-    // ! 1. Crei in maniera manuale un file 'percorso.txt' che nel tempo incrementa le posizioni in maniera randomica.
-    // ! 2. Sennò tramite dei dati forniti direttamente da Google Maps o come ho fatto io con Gemini* su percorsi già esistenti.
-    // ? *  Ho chiesto di generarmi il percorso da ROMA| Ponte Mammolo (MB) a GUIDONIA| Marco Simone (Via Tacito), su punti che non seguono ahimè la mappa con uno sleep di 5 secondi.
-    // ? *  Per far seguire la mappa devi prenderti un file da Google Maps, molto complesso ma che proveremo a fare.
-
-   
-    // * Punto 2 : richiamiamo la classe route per leggere dal file le coordinate GPS che in questo caso legge ogni 5 sec.
+    std::string busIdsParam = "1"; 
+    std::string nomeFilePercorso = "data/percorsoRebibbiaPM.txt";
     
+    // *READ: Parse command line arguments for bus IDs and route file
+    for (int i = 1; i < argc; ++i) {
+        std::string arg = argv[i];
+        if (arg == "--bus" && i + 1 < argc) {
+            busIdsParam = argv[++i];
+        } else if (arg == "--percorso" && i + 1 < argc) {
+            nomeFilePercorso = argv[++i];
+        }
+    }
+
+    // ?LIST: Parse the bus IDs into a vector of integers
+    std::vector<int> idBuses = parseBusIds(busIdsParam);
+
+    std::cout << "--- Avvio PROGRAMMA GPS LOGGER DINAMICO ---\n" << std::endl;
+    std::cout << "PERCORSO SELEZIONATO: " << nomeFilePercorso << std::endl;
+    std::cout << "BUS IN PARTENZA: " << busIdsParam << "\n" << std::endl;
+
+    // Richiamiamo la classe route per leggere dal file le coordinate
     route percorso;
-    if (!percorso.caricaPercorso("data/percorsoRebibbiaPM.txt")) {
-        std::cerr << "ATTENZIONE ! Errore non è possibile trovare data/percorsoLidoCentroFiumicino!" << std::endl;
+  
+    if (!percorso.caricaPercorso(nomeFilePercorso)) {
+        std::cerr << "ATTENZIONE! Errore: non è possibile trovare il file: " << nomeFilePercorso << "!" << std::endl;
         return 1;
     }
 
-    // * Ciclo per ogni punto del percorso, con sleep di 5 secondi per simulare l'invio dei dati GPS in tempo reale.
+    // Ciclo per ogni punto del percorso
     for (size_t i = 0; i < percorso.totalePunti(); ++i) {
 
-        // ? otteniamo le coordinate del percorso, lo stato (CAPOLINEA o TRAGITTO) e una velocità randomica tra 25 e 40 km/h per simulare il bus in movimento.
         coordinate c = percorso.getPunto(i);
         std::string stato = percorso.determinaStato(i);
         int velocita = percorso.getVelocita(i);
+        int idFermata = percorso.getIdFermata(i);
+
+        // Formato data leggibile
+        auto ora = std::chrono::system_clock::now();
+        std::time_t ora_c = std::chrono::system_clock::to_time_t(ora);
+        char buffer[20];
+        std::strftime(buffer, sizeof(buffer), "%Y-%m-%dT%H:%M:%S", std::localtime(&ora_c));
 
 
+        json pacchettoBase;
+        pacchettoBase["latitudine"] = c.lat;
+        pacchettoBase["longitudine"] = c.lon;
+        pacchettoBase["velocitaMezzo"] = velocita;
+        pacchettoBase["statoServizio"] = stato;
+        pacchettoBase["received"] = std::string(buffer);
+        if (idFermata != 0) {
+            pacchettoBase["id_fermata"] = idFermata;
+        } else {
+            pacchettoBase["id_fermata"] = nullptr;
+        }
 
-                    // *Formato generato by AI per avere un timestamp leggibile come LocalDateTime.
-                    auto ora = std::chrono::system_clock::now();
-                    std::time_t ora_c = std::chrono::system_clock::to_time_t(ora);
-                    char buffer[20];
-                    std::strftime(buffer, sizeof(buffer), "%Y-%m-%dT%H:%M:%S", std::localtime(&ora_c));
+        std::string json_invio = pacchettoBase.dump();
+        std::cout << "\n[DEBUG] Punto " << i << " | ID Fermata: " << idFermata << std::endl;
+
+        // *SEND: Send the JSON data to the server for each bus ID
+        for (int idBus : idBuses) {
+            std::string BASE_URL = "http://localhost:8080/api/bus/" + std::to_string(idBus) + "/posizione";
+            
+            std::cout << " -> Aggiornamento Bus [" << idBus << "] | Pos: " << c.lat << ", " << c.lon << std::endl;
+            
+            cpr::Response r = cpr::Put(
+                cpr::Url{BASE_URL}, 
+                cpr::Header{{"Content-Type", "application/json"}},
+                cpr::Body{json_invio}
+            );
+
+            if (r.status_code == 200 || r.status_code == 201) {
                 
+            } else {
+                std::cerr << "  >> [ERRORE BUS " << idBus << "] Status: " << r.status_code << " | Msg: " << r.text << std::endl;
+            }
+        }
 
-                
-                json pacchetto;
-                pacchetto["latitudine"] = c.lat;
-                pacchetto["longitudine"] = c.lon;
-                pacchetto["velocitaMezzo"] =  velocita; //* Velocità del bus, gestita da route.hpp.
-                pacchetto["statoServizio"] = stato; //* Stato del bus, stato dinamico gestito da route.hpp.
-                pacchetto["received"] = std::string(buffer); //* Timestamp di ricezione del pacchetto, convertito in formato leggibile.  
-                /*cpr::Verbose{true};*/  // *1 Per vedere in tempo reale la richiesta HTTP inviata al backend, con header, body e risposta. 
-               
-                int idFermata = percorso.getIdFermata(i);
-
-                std::cout << "[DEBUG] Punto " << i << " | ID Fermata rilevato: " << idFermata << std::endl;
-
-                if (idFermata != 0) {
-                    pacchetto["id_fermata"] = idFermata; // * Se idFermata è diverso da 0, lo aggiungiamo al pacchetto JSON.
-                }
-                else{
-                    pacchetto["id_fermata"] = nullptr; // * Se idFermata è uguale a 0, lo aggiungiamo al pacchetto JSON.
-                }
-
-
-
-                //DEBUG: Verifica funzionamento Simulazione GPS.
-                std::cout << "[Tempo Reale] Posizione Matricola Mezzo: '" << idBus << "' -> " << c.lat << ", " << c.lon << std::endl;
-
-                
-                // *2 Invio dati al backend JAVA tramite PUT, nel formato richiesto dalla controller 
-        
-                
-                // * Dati NO FORMATO JSON 
-                /*
-                           cpr::Response r = cpr::Put
-                                  (cpr::Url{BASE_URL}, 
-                                   cpr::Header{{"Content-Type", "application/json"}},
-                                   cpr::Body{pacchetto.dump()});
-                
-                */
-
-
-    
-                
-                        std::string json_invio = pacchetto.dump();
-
-                        
-                        std::cout << "\n>>> [HTTP PUT] Invio a: " << BASE_URL << std::endl;
-                        std::cout << ">>> [BODY]: " << json_invio << std::endl;
-
-                        cpr::Response r = cpr::Put(
-                            cpr::Url{BASE_URL}, 
-                            cpr::Header{{"Content-Type", "application/json"}},
-                            cpr::Body{json_invio}
-                        );
-
-                       
-                        std::cout << "<<< [HTTP STATUS]: " << r.status_code << std::endl;
-                        std::cout << "<<< [SERVER DATA]: " << r.text << "\n" << std::endl;
-                   
-                
-                
-                
-                
-                // ? Gestione risposte HTTP da parte della CONTROLLER nel server BACKEND.
-
-                if (r.status_code == 200 || r.status_code == 201) {
-                    std::cout << "  >> [SUCCESSO] Il Bus " << idBus << " è stato aggiornato correttamente!" << std::endl;
-                } else {
-
-                    // Se r.status_code è 0, il server è spento.
-                    std::cerr << "  >> [ERRORE] Status: " << r.status_code << " | Msg: " << r.text << std::endl;
-                }
-
-                // ? Timing '.sleep()',  passato da 3 secondi a 5 secondi per essere un pò più realistici.
-                // ? Impostiamo 30 secondi di default come simulazione reale.
-                std::this_thread::sleep_for(std::chrono::seconds(5));
-
-          
+        // *WAIT: Wait for 5 seconds before sending the next point
+        std::this_thread::sleep_for(std::chrono::seconds(5));
     }
 
-    std::cout << "\n\nBUS Arrivato ad : FIUMICINO | Viale Traiano \n\n--- Programma Terminato ---" << std::endl;
+    std::cout << "\n\n--- TRAGITTO COMPLETATO ---" << std::endl;
     return 0;
 }
