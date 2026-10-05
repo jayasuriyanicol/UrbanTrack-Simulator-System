@@ -95,16 +95,15 @@ echo "[INFO] Apertura della mappa sul browser..."
 xdg-open "http://localhost:5173" 2>/dev/null || true
 
 # ==============================================================================
-# 4. AVVIO SIMULATORE C++
+# 4. AVVIO SIMULATORE C++ (DISABILITATO IN AVVIO AUTOMATICO)
 # ==============================================================================
-echo "[4/4] [C++] Avvio del simulatore C++ (UrbanTrackSim)..."
-cd "$BASE_DIR/Starting Process/Nicol/build"
+echo "[4/4] [C++] Il simulatore C++ è in standby (in attesa di comando dal Pannello Web)."
+# cd "$BASE_DIR/Starting Process/Nicol/build"
 
 echo "========================================================================"
-echo " 🎉 ECOISTEMA ONLINE! I log di tutti i moduli confluiranno qui sotto:"
+echo " ECOSISTEMA ONLINE! I log di tutti i moduli confluiranno qui sotto:"
 echo " (Premi CTRL+C in qualsiasi momento per terminare lo script)"
 echo "========================================================================"
 sleep 1
 
-# Esecuzione simulatore in foreground
-./UrbanTrackSim
+wait $SPRING_PID
