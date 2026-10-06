@@ -9,6 +9,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -20,8 +21,9 @@ public class SimulatoreService {
     private final List<String> ultimeRighe = new CopyOnWriteArrayList<>();
     private static final int MAX_RIGHE_BUFFER = 200;
 
-    // *PREVENT: Status check to avoid false positives when the process is about to terminate immediately after starting.
-    private final String PATH_SIMULATORE = "/home/its/Scrivania/Progetti /UrbanTrack/Starting Process/Nicol/build";
+    // *STATUS: Path to the simulator executable, can be configured via environment variable SIMULATORE_PATH.
+    @Value("${SIMULATORE_PATH:}")
+    private String pathConfigurato;
 
     // ?GRACE: Time in milliseconds to wait after starting the process before checking if it's still alive.
     private static final long GRACE_PERIOD_MS = 700;
@@ -34,6 +36,15 @@ public class SimulatoreService {
         return Collections.unmodifiableList(ultimeRighe);
     }
 
+    private File risolviCartellaSimulatore() {
+        if (pathConfigurato != null && !pathConfigurato.isBlank()) {
+            return new File(pathConfigurato);
+        }
+        // ?If no path is configured, assume the default relative path from the current working directory.
+        File workingDir = new File(System.getProperty("user.dir"));
+        return new File(workingDir, "../../Nicol/build").getAbsoluteFile();
+    }
+
     public String avviaSimulatore(String busIds, String percorsoFile) {
         if (isRunning()) {
             return "Il simulatore è già in esecuzione.";
@@ -42,12 +53,30 @@ public class SimulatoreService {
         String targetBuses = (busIds != null && !busIds.trim().isEmpty()) ? busIds : "1";
         String targetRoute = (percorsoFile != null && !percorsoFile.trim().isEmpty()) ? percorsoFile : "data/percorsoRebibbiaPM.txt";
 
-        // *VALIDATION: Check if the specified route file exists in the expected directory before attempting to start the simulator.
-        File fileRoute = new File(PATH_SIMULATORE, targetRoute);
+        File cartellaSimulatore = risolviCartellaSimulatore();
+
+        if (!cartellaSimulatore.isDirectory()) {
+            String msg = "ERRORE ! Cartella del simulatore non trovata: " + cartellaSimulatore.getAbsolutePath()
+                    + " — se la struttura del tuo repo è diversa dallo standard, imposta SIMULATORE_PATH nel .env del backend.";
+            ultimeRighe.clear();
+            ultimeRighe.add(msg);
+            return msg;
+        }
+
+        File eseguibile = new File(cartellaSimulatore, "UrbanTrackSim");
+        if (!eseguibile.isFile()) {
+            String msg = "ERRORE ! Eseguibile del simulatore non trovato: " + eseguibile.getAbsolutePath()
+                    + " — hai eseguito 'cmake --build build' in questa cartella?";
+            ultimeRighe.clear();
+            ultimeRighe.add(msg);
+            return msg;
+        }
+
+        File fileRoute = new File(cartellaSimulatore, targetRoute);
         if (!fileRoute.isFile()) {
             String msg = "ERRORE ! Il file del percorso non esiste: " + fileRoute.getAbsolutePath()
                     + " — il nome generato dal pannello non corrisponde a un file reale in "
-                    + PATH_SIMULATORE + "/data/";
+                    + cartellaSimulatore.getAbsolutePath() + "/data/";
             ultimeRighe.clear();
             ultimeRighe.add(msg);
             return msg;
@@ -61,8 +90,8 @@ public class SimulatoreService {
                     "--bus", targetBuses,
                     "--percorso", targetRoute
             );
-            builder.directory(new File(PATH_SIMULATORE));
-            builder.redirectErrorStream(true); 
+            builder.directory(cartellaSimulatore);
+            builder.redirectErrorStream(true);
 
             processoSimulatore = builder.start();
 
@@ -98,7 +127,7 @@ public class SimulatoreService {
                         + (dettaglio.isEmpty() ? "Nessun output catturato." : dettaglio);
             }
 
-            return "SUCCESSO ! Simulatore avviato con i parametri: Bus [" + targetBuses + "] su [" + targetRoute + "]";
+            return "SUCCESSO ! Simulatore avviato con i parametri: Bus [" + targetBuses + "] su [" + targetRoute + "] — cartella: " + cartellaSimulatore.getAbsolutePath();
 
         } catch (IOException e) {
             e.printStackTrace();
