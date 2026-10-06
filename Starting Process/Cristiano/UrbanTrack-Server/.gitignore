@@ -34,3 +34,12 @@ build/
 
 # Secrets
 .env
+
+## Simulator Cache ##
+UrbanTrackSim
+*.o
+*.o.d
+# Nel caso usassi CMake in futuro, ignoriamo anche queste cartelle:
+CMakeFiles/
+CMakeCache.txt
+build/
