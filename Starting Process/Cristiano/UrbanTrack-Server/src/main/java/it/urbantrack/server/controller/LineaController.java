@@ -3,22 +3,24 @@ package it.urbantrack.server.controller;
 import java.util.Collection;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import it.urbantrack.server.dto.LineaDTO;
 import it.urbantrack.server.dto.RegistraLineaDTO;
 import it.urbantrack.server.service.LineaService;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping(path = "/api/linee")
 @CrossOrigin(origins = "*")
+@RequiredArgsConstructor 
 public class LineaController {
+	
 	private static final String json = "application/json";
 
-	@Autowired
-	private LineaService lineaService;
+	private final LineaService lineaService;
 
 	@PostMapping(consumes = json, produces = json)
 	@ResponseStatus(HttpStatus.CREATED)

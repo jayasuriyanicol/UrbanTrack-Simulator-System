@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.stereotype.Service;
 
 import it.urbantrack.server.domain.IntGZ;
@@ -17,18 +17,20 @@ import it.urbantrack.server.repository.LineaRepository;
 import it.urbantrack.server.utility.EntityFinder;
 import it.urbantrack.server.utility.mapper.LineaMapper;
 import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
 
 @Service
 @Transactional
+@RequiredArgsConstructor 
 public class LineaServiceImpl implements LineaService {
-	@Autowired
-	LineaRepository repoLinea;
+	
+	final LineaRepository repoLinea;
 
-	@Autowired
-	EntityFinder find;
 
-	@Autowired
-	LineaMapper mapper;
+	final EntityFinder find;
+
+	
+	final LineaMapper mapper;
 
 	@Override
 	public LineaDTO registraLinea(RegistraLineaDTO nuovaLinea) {

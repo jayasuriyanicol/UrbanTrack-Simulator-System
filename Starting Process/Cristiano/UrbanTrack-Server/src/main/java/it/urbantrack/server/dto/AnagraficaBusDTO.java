@@ -1,7 +1,6 @@
 package it.urbantrack.server.dto;
 
-import it.urbantrack.server.domain.*;
-import it.urbantrack.server.entity.Deposito;
+
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

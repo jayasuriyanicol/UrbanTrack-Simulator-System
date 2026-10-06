@@ -2,22 +2,24 @@ package it.urbantrack.server.controller;
 
 import java.util.Collection;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import it.urbantrack.server.dto.*;
 import it.urbantrack.server.service.AnagraficaBusService;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/bus")
+@RequiredArgsConstructor 	
 @CrossOrigin(origins = "*")
 public class AnagraficaBusController {
 	private static final String json = "application/json";
 
-	@Autowired
-	private AnagraficaBusService busService;
+	
+
+	private final AnagraficaBusService busService;
 
 	@PostMapping(consumes = json, produces = json)
 	@ResponseStatus(HttpStatus.CREATED)

@@ -2,22 +2,24 @@ package it.urbantrack.server.controller;
 
 import java.util.Collection;
 
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import it.urbantrack.server.dto.FermataDTO;
 import it.urbantrack.server.dto.RegistraFermataDTO;
 import it.urbantrack.server.service.FermataService;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping(path = "/api/fermate")
 @CrossOrigin(origins = "*")
+@RequiredArgsConstructor 
 public class FermataController {
+	
 	private static final String json = "application/json";
 
-	@Autowired
-	private FermataService fermataService;
+	private final FermataService fermataService;
 
 	@PostMapping(consumes = json, produces = json)
 	@ResponseStatus(HttpStatus.CREATED)

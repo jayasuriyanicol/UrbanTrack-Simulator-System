@@ -2,7 +2,7 @@ package it.urbantrack.server.service;
 
 import java.util.Locale;
 
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Service;
 
@@ -13,24 +13,25 @@ import it.urbantrack.server.repository.ComuneRepository;
 import it.urbantrack.server.utility.EntityFinder;
 import it.urbantrack.server.utility.mapper.*;
 import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
 
 @Service
-@Transactional
+@Transactional 
+@RequiredArgsConstructor 
 public class ComuneServiceImpl implements ComuneService {
-	@Autowired
-	private EntityFinder find;
 
-	@Autowired
-	private MessageSource messageSource;
+	private final EntityFinder find;
+	
+    private final MessageSource messageSource;
 
-	@Autowired
-	private ComuneRepository repoComuni;
 
-	@Autowired
-	private ComuneMapper mapperC;
+	private final ComuneRepository repoComuni;
 
-	@Autowired
-	private DepositoMapper mapperD;
+	
+	private final ComuneMapper mapperC;
+
+
+	private final DepositoMapper mapperD;
 
 	@Override
 	public ComuneDTO registraComune(ComuneDTO comuneDaRegistrare) {

@@ -5,10 +5,9 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-import org.springframework.stereotype.Repository;
 import it.urbantrack.server.entity.TurnoServizio;
 
-@Repository
+
 public interface TurnoServizioRepository extends JpaRepository<TurnoServizio, Integer> {
 
     //? Query per mostrare su 'BusDettagliCard.jsx', la programmazione delle prossime corse di un determinato idBus

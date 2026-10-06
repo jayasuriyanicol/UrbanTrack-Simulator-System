@@ -1,19 +1,21 @@
 package it.urbantrack.server.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import it.urbantrack.server.dto.*;
 import it.urbantrack.server.service.ComuneService;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping(path = "/api/comuni/{nomeComune}/depositi")
+@RequiredArgsConstructor 
 public class DepositoController {
 	private static final String json = "application/json";
 
-	@Autowired
-	private ComuneService comuneService;
+
+	private final ComuneService comuneService;
 
 	@PostMapping(consumes = json, produces = json)
 	@ResponseStatus(HttpStatus.CREATED)

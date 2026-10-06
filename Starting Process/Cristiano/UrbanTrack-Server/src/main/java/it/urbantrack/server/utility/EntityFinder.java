@@ -2,7 +2,7 @@ package it.urbantrack.server.utility;
 
 import java.util.Locale;
 
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Component;
 
@@ -10,25 +10,28 @@ import it.urbantrack.server.entity.*;
 import it.urbantrack.server.exception.NotFoundException;
 import it.urbantrack.server.repository.*;
 
+import lombok.RequiredArgsConstructor;
+
 @Component
+@RequiredArgsConstructor
 public class EntityFinder {
-	@Autowired
-	private MessageSource messageSource;
+	
+	private final MessageSource messageSource;
 
-	@Autowired
-	private AnagraficaBusRepository repoBus;
+	
+	private final AnagraficaBusRepository repoBus;
 
-	@Autowired
-	private ComuneRepository repoComuni;
+	
+	private final ComuneRepository repoComuni;
 
-	@Autowired
-	private PosizioneBusLoggerRepository repoLogger;
 
-	@Autowired
-	private FermataRepository repoFermata;
+	private final PosizioneBusLoggerRepository repoLogger;
 
-	@Autowired
-	private LineaRepository repoLinea;
+	
+	private final FermataRepository repoFermata;
+
+	
+	private final LineaRepository repoLinea;
 
 	public AnagraficaBus busOrThrow(Integer idBus) {
 		return repoBus.findById(idBus).orElseThrow(() -> new NotFoundException(

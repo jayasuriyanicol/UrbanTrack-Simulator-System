@@ -38,6 +38,7 @@ public class SecurityConfig {
              // TODO: Restrict .anyRequest() to .authenticated() before production deployment
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/**").permitAll()
+                .requestMatchers("/socket/bus/**").permitAll() 
                 .anyRequest().permitAll()
             );
 

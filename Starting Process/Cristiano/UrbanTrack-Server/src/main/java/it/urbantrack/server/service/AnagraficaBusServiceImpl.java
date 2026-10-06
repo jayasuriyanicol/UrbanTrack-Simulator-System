@@ -1,12 +1,12 @@
 package it.urbantrack.server.service;
 
-import java.time.LocalDateTime;
+
 import java.util.Collection;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Locale;
 
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Service;
 
@@ -23,25 +23,25 @@ import it.urbantrack.server.utility.mapper.AnagraficaBusMapper;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class AnagraficaBusServiceImpl implements AnagraficaBusService {
 
-    @Autowired
-    private TurnoServizioRepository repoTurni;
+    private final TurnoServizioRepository repoTurni;
 
-    @Autowired
-    private EntityFinder find;
+  
+    private final EntityFinder find;
 
-    @Autowired
-    private AnagraficaBusRepository repoBus;
 
-    @Autowired
-    private AnagraficaBusMapper mapper;
+    private final AnagraficaBusRepository repoBus;
+    
+    private final AnagraficaBusMapper mapper;
 
-    @Autowired
-    private MessageSource messageSource;
+
+    private final MessageSource messageSource;
 
     @PersistenceContext
     private EntityManager entityManager; 

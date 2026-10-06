@@ -8,7 +8,8 @@ import it.urbantrack.server.entity.TurnoServizio;
 import it.urbantrack.server.repository.AnagraficaBusRepository;
 import it.urbantrack.server.repository.LineaRepository;
 import it.urbantrack.server.repository.TurnoServizioRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -16,16 +17,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor  
 public class TurnoServizioService {
 
-    @Autowired
-    private TurnoServizioRepository turnoServizioRepository;
 
-    @Autowired
-    private AnagraficaBusRepository busRepository;
+    private final TurnoServizioRepository turnoServizioRepository;
 
-    @Autowired
-    private LineaRepository lineaRepository;
+
+    private final AnagraficaBusRepository busRepository;
+
+
+    private final LineaRepository lineaRepository;
 
     
     // *Metodo per il recupero dati fi programmazione per le prossime tot ore: in questo caso 3

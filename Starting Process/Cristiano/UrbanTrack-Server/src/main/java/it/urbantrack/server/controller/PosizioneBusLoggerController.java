@@ -1,21 +1,22 @@
 package it.urbantrack.server.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.web.bind.annotation.*;
 
 import it.urbantrack.server.dto.PosizioneBusLoggerDTO;
 import it.urbantrack.server.dto.PosizioneDTO;
 import it.urbantrack.server.service.PosizioneBusLoggerService;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/bus/{idBus}/posizione")
 @CrossOrigin(origins = "*")
-
+@RequiredArgsConstructor 
 public class PosizioneBusLoggerController {
+
 	private static final String json = "application/json";
 
-	@Autowired
-	PosizioneBusLoggerService posizioneService;
+	final PosizioneBusLoggerService posizioneService;
 
 	@PutMapping(consumes = json, produces = json)
 	public PosizioneBusLoggerDTO aggiornaLogger(@PathVariable Integer idBus, @RequestBody PosizioneBusLoggerDTO nuovoLogger) {

@@ -3,7 +3,6 @@ package it.urbantrack.server.service;
 import java.util.Collection;
 import java.util.Locale;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Service;
 
@@ -16,21 +15,22 @@ import it.urbantrack.server.repository.FermataRepository;
 import it.urbantrack.server.utility.EntityFinder;
 import it.urbantrack.server.utility.mapper.FermataMapper;
 import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class FermataServiceImpl implements FermataService {
-	@Autowired
-	FermataRepository repoFermata;
 
-	@Autowired
-	EntityFinder find;
+	final FermataRepository repoFermata;
 
-	@Autowired
-	FermataMapper mapper;
+	final EntityFinder find;
 
-	@Autowired
-	MessageSource messageSource;
+	
+	final FermataMapper mapper;
+
+	
+	final MessageSource messageSource;
 
 	@Override
 	public FermataDTO registraFermata(RegistraFermataDTO fermataDaRegistrare) {
