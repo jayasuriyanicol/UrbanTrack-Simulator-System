@@ -39,7 +39,7 @@ fi
 # ==============================================================================
 # 1. AVVIO DATABASE
 # ==============================================================================
-echo "[1/4] [DOCKER] Avvio del database PostgreSQL..."
+echo "[1/5] [DOCKER] Avvio del database PostgreSQL..."
 cd "$BASE_DIR/docker"
 docker compose up -d
 sleep 3
@@ -47,10 +47,10 @@ sleep 3
 # ==============================================================================
 # 2. AVVIO BACKEND (Singola Invocazione e Attesa dello Startup)
 # ==============================================================================
-echo "[2/4] [BACKEND] Avvio compilazione ed esecuzione di Spring Boot..."
+echo "[2/5] [BACKEND] Avvio compilazione ed esecuzione di Spring Boot..."
 cd "$BASE_DIR/Starting Process/Cristiano/UrbanTrack-Server"
 
-# Caricamento variavili d'ambiente da .env 
+# Caricamento variabili d'ambiente da .env 
 if [ -f ".env" ]; then
   set -a
   source .env
@@ -84,9 +84,19 @@ done < "$PIPE_FILE"
 cat "$PIPE_FILE" > /dev/null &
 
 # ==============================================================================
-# 3. AVVIO FRONTEND + APERTURA BROWSER
+# 3. BUILD DEL SIMULATORE C++ (Evita binari stantii)
 # ==============================================================================
-echo "[3/4] [FRONTEND] Avvio di Vite..."
+echo "[3/5] [C++] Compilazione del simulatore..."
+cd "$BASE_DIR/Starting Process/Nicol"
+if [ ! -d "build" ]; then
+  cmake -S . -B build
+fi
+cmake --build build
+
+# ==============================================================================
+# 4. AVVIO FRONTEND + APERTURA BROWSER
+# ==============================================================================
+echo "[4/5] [FRONTEND] Avvio di Vite..."
 cd "$BASE_DIR/Real Time Test/Cristiano/urban-track-web"
 npm run dev &
 
@@ -95,9 +105,9 @@ echo "[INFO] Apertura della mappa sul browser..."
 xdg-open "http://localhost:5173" 2>/dev/null || true
 
 # ==============================================================================
-# 4. AVVIO SIMULATORE C++ (DISABILITATO IN AVVIO AUTOMATICO)
+# 5. AVVIO SIMULATORE C++ (DISABILITATO IN AVVIO AUTOMATICO)
 # ==============================================================================
-echo "[4/4] [C++] Il simulatore C++ è in standby (in attesa di comando dal Pannello Web)."
+echo "[5/5] [C++] Il simulatore C++ è in standby (in attesa di comando dal Pannello Web)."
 # cd "$BASE_DIR/Starting Process/Nicol/build"
 
 echo "========================================================================"
