@@ -43,3 +43,5 @@ UrbanTrackSim
 CMakeFiles/
 CMakeCache.txt
 build/
+
+setting.json
