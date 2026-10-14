@@ -6,7 +6,7 @@ import SplashScreen from './components/SplashScreen';
 import FleetGallery from './components/FleetGallery';
 import HomeSimulatore from './components/HomeSimulatore';
 import Login from './components/Login';
-import { MantineProvider, Modal, Loader, Stack, Text, Paper, Title, Drawer, Button, Group, Badge, MultiSelect, Select } from '@mantine/core';
+import { MantineProvider, Modal, Loader, Stack, Text, Paper, Title, Drawer, Button, Group, Badge, MultiSelect, Select, Tooltip } from '@mantine/core';
 import { BusProvider } from './context/BusContext';
 import { LinesProvider } from './context/LinesContext';
 import logoNavy from './assets/logo-bus/urbantrack-logo-navy.png';
@@ -18,7 +18,7 @@ const FILE_TRACCIATO_PER_LINEA = {
   'RM02': 'data/percorsoPMaMarcoSimone.txt',       
   'RM03': 'data/percorsoLidoCentroFiumicino.txt',  
   'RM04': 'data/percorsoRebibbiaPM.txt',           
-  'GD01': 'data/percorsoMarcoSimonePM.txt',       
+  'GD01': 'data/percorsoMarcoSimonePM.txt',        
   'FM01': 'data/percorsoFiumicinoLidoCentro.txt'   
 };
 
@@ -31,16 +31,16 @@ function App() {
   const [splashVisibile, setSplashVisibile] = useState(true);
   const [sezioneAttiva, setSezioneAttiva] = useState('simulatore');
   
-
-  // ?STATUS: Indicates the control panel state (open/closed), simulator running state, processing state, and any error messages from the simulator.
+  // ?STATUS: Indicates the control panel state
   const [pannelloOperativoAperto, setPannelloOperativoAperto] = useState(false);
   const [simulatoreRunning, setSimulatoreRunning] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [erroreSimulatore, setErroreSimulatore] = useState('');
 
-  // ?DATA: Options for buses and routes, loading state, and user selections for buses and routes.
+  // ?DATA: Options for buses and routes
   const [opzioniBus, setOpzioniBus] = useState([]);
   const [opzioniPercorso, setOpzioniPercorso] = useState([]);
+  const [tuttiBusDB, setTuttiBusDB] = useState([]); 
   const [isLoadingDati, setIsLoadingDati] = useState(false);
 
   // ?SELECTIONS: Selected buses and selected route for the simulation.
@@ -61,13 +61,71 @@ function App() {
     if (window.location.pathname.includes('/reset-password')) {
       setLoginModalOpened(true);
     }
+
+    //* SESSION: Check if we need to restore the fleet state after a reset
+    if (sessionStorage.getItem('ripristino_flotta') === 'true') {
+      setSplashVisibile(false); 
+      setSezioneAttiva('mappa');
+      setPannelloOperativoAperto(true);
+      sessionStorage.removeItem('ripristino_flotta'); 
+    }
   }, []);
 
+ 
+  const fetchDatiDalDB = async () => {
+    setIsLoadingDati(true);
+    try {
+      const token = localStorage.getItem('jwt_token');
+      const headers = { 'Authorization': `Bearer ${token}` };
+
+      // *Load the buses from the BE
+      const resBus = await fetch('http://localhost:8080/api/bus', { headers }); 
+      if (resBus.ok) {
+        const busesDb = await resBus.json();
+        setTuttiBusDB(busesDb); 
+
+        if (busesDb.length > 0) {
+          const opzioniB = busesDb.map(b => {
+            const val = String(b.idBus != null ? b.idBus : (b.id != null ? b.id : Math.random()));
+            const cap = b.capienzaMassima != null ? b.capienzaMassima : 'N/D';
+            const stato = b.stato ? ` [${b.stato}]` : '';
+            return {
+              value: val, 
+              label: `Bus ${val} (Cap: ${cap})${stato}` 
+            };
+          });
+          setOpzioniBus(opzioniB);
+          
+         // *PRESERVE: If the previously selected buses are still available, keep them selected; otherwise, reset the selection.
+          setBusSelezionati(prev => prev.length > 0 ? prev : []);
+        }
+      }
+
+      // *Load the lines from the BE
+      const resLinee = await fetch('http://localhost:8080/api/linee', { headers }); 
+      if (resLinee.ok) {
+        const lineeDb = await resLinee.json();
+        if (lineeDb.length > 0) {
+          const opzioniL = lineeDb.map(l => {
+              const code = l.codiceLinea || 'N/D';
+              const name = l.nomeLinea || 'Tratta Sconosciuta';
+              const val = FILE_TRACCIATO_PER_LINEA[code] || 'data/percorsoRebibbiaPM.txt'; // Fallback per evitare crash
+              return { value: val, label: `[${code}] ${name}` };
+            }).filter(Boolean);
+
+          setOpzioniPercorso(opzioniL);
+          setPercorsoSelezionato(prev => (prev && opzioniL.some(o => o.value === prev)) ? prev : (opzioniL[0]?.value || null));
+        }
+      }
+    } catch (error) {
+      console.error("ERRORE ! Connessione con il server per il caricamento dei dati:", error);
+    } finally {
+      setIsLoadingDati(false);
+    }
+  };
 
   useEffect(() => {
     if (pannelloOperativoAperto) {
-      
-      // *AUTH: Check the simulator status from the backend using the JWT token for authorization.
       const tokenStatus = localStorage.getItem('jwt_token');
       fetch('http://localhost:8080/api/simulatore/status', {
         headers: { 'Authorization': `Bearer ${tokenStatus}` }
@@ -75,66 +133,6 @@ function App() {
         .then(res => res.json())
         .then(data => setSimulatoreRunning(data.isRunning))
         .catch(err => console.error("Errore controllo stato simulatore:", err));
-
-      const fetchDatiDalDB = async () => {
-        setIsLoadingDati(true);
-        
-        try {
-          const token = localStorage.getItem('jwt_token');
-          const headers = { 'Authorization': `Bearer ${token}` };
-
-          // *Load the buses from the BE
-          const resBus = await fetch('http://localhost:8080/api/bus', { headers }); 
-          if (resBus.ok) {
-            const busesDb = await resBus.json();
-            if (busesDb.length > 0) {
-              const opzioniB = busesDb.map(b => {
-                const val = String(b.idBus != null ? b.idBus : (b.id != null ? b.id : Math.random()));
-                const cap = b.capienzaMassima != null ? b.capienzaMassima : 'N/D';
-                return {
-                  value: val, 
-                  label: `Bus ${val} (Capienza: ${cap})`
-                };
-              });
-              setOpzioniBus(opzioniB);
-              setBusSelezionati(prev => prev.length === 0 ? [opzioniB[0].value] : prev);
-            }
-          }
-
-          // *Load the lines from the BE, with a realtive advoidance of lines that do not have a mapped GPS track file.
-          const resLinee = await fetch('http://localhost:8080/api/linee', { headers }); 
-          if (resLinee.ok) {
-            const lineeDb = await resLinee.json();
-            if (lineeDb.length > 0) {
-              const opzioniL = lineeDb
-                .map(l => {
-                  const code = l.codiceLinea || 'N/D';
-                  const name = l.nomeLinea || 'Tratta Sconosciuta';
-                  const val = FILE_TRACCIATO_PER_LINEA[code];
-
-                 
-                  if (!val) {
-                    console.warn(`[ERROR LOAD] ATTENZIONE ! Non risulta nessun file di tracciato mappato per la linea ${code} (${name}).`);
-                    return null;
-                  }
-
-                  return { value: val, label: `[${code}] ${name}` };
-                })
-                .filter(Boolean);
-
-              setOpzioniPercorso(opzioniL);
-              setPercorsoSelezionato(prev =>
-                (prev && opzioniL.some(o => o.value === prev)) ? prev : (opzioniL[0]?.value || null)
-              );
-            }
-          }
-
-        } catch (error) {
-          console.error("ERRORE ! Connessione con il server per il caricamento dei dati:", error);
-        } finally {
-          setIsLoadingDati(false);
-        }
-      };
 
       fetchDatiDalDB();
     }
@@ -145,7 +143,6 @@ function App() {
     setErroreSimulatore('');
     try {
       const token = localStorage.getItem('jwt_token');
-      
       const payload = action === 'start' ? {
         busIds: busSelezionati.join(','),
         percorsoFile: percorsoSelezionato
@@ -174,6 +171,45 @@ function App() {
       setIsProcessing(false);
     }
   };
+   
+  // ?RESET: Function to reset the fleet state in the backend and refresh the page
+  const azzeraStatoBus = async () => {
+    setIsProcessing(true);
+    console.log("[DEBUG REACT] Pulsante premuto: Avvio la richiesta di reset al backend...");
+    try {
+      const token = localStorage.getItem('jwt_token');
+      
+      const response = await fetch('http://localhost:8080/api/simulatore/reset-bus', {
+        method: 'POST',
+        headers: { 
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json' 
+        }
+      });
+      
+      const responseData = await response.json();
+      console.log("[DEBUG REACT] Risposta ricevuta dal backend:", responseData);
+
+     
+      sessionStorage.setItem('ripristino_flotta', 'true');
+      
+      // *RELOAD: Refresh the page to reflect the reset state
+      window.location.reload(); 
+      
+    } catch (error) {
+      console.error("[ERRORE REACT] Impossibile chiamare l'API di reset:", error);
+      setIsProcessing(false); 
+    }
+  }
+
+  
+  const selezionaBusDisponibili = () => {
+    const disponibili = tuttiBusDB
+      .filter(b => b.stato === 'FUORI_SERVIZIO' || b.stato === 'CAPOLINEA')
+      .map(b => String(b.idBus || b.id));
+    
+    setBusSelezionati(disponibili.length > 0 ? disponibili : opzioniBus.map(o => o.value));
+  };
 
   const handleLogout = () => {
     setIsLoggingOut(true);
@@ -198,10 +234,36 @@ function App() {
   };
 
   const renderContenutoPrincipale = () => (
-    <>
+    <div style={{ position: 'relative', height: '100%' }}>
       <div style={{ display: sezioneAttiva === 'mappa' ? 'block' : 'none', height: '100%' }}>
         <MapView />
       </div>
+      
+      {/* CONTROL ROOM BUTTON */}
+      {isAuthenticated && sezioneAttiva === 'mappa' && !pannelloOperativoAperto && (
+        <Button
+          onClick={() => setPannelloOperativoAperto(true)}
+          style={{
+            position: 'absolute', 
+            right: 0,
+            top: '50%',
+            transform: 'translateY(-50%)',
+            zIndex: 900, 
+            borderTopRightRadius: 0,
+            borderBottomRightRadius: 0,
+            backgroundColor: '#002147',
+            height: '100px',
+            padding: '0 8px',
+            boxShadow: '-4px 0 15px rgba(0,0,0,0.3)'
+          }}
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <span style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', fontSize: '12px', fontWeight: 'bold' }}>Control Room</span>
+          </div>
+        </Button>
+      )}
+
       {sezioneAttiva === 'flotta' && <FleetGallery />}
       {sezioneAttiva === 'simulatore' && (
         <HomeSimulatore 
@@ -211,7 +273,7 @@ function App() {
           onApriPannello={handleApriPannello}
         />
       )}
-    </>
+    </div>
   );
 
   return (
@@ -278,7 +340,7 @@ function App() {
             </Paper>
           </Modal>
 
-          {/*STATUS CONTROL*/}
+          {/* CONTROL ROOM DRAWER */}
           <Drawer
             opened={pannelloOperativoAperto}
             onClose={() => setPannelloOperativoAperto(false)}
@@ -325,10 +387,15 @@ function App() {
                 </Paper>
               )}
 
-              {/*DINAMIC SECTION*/}
+              {/*SELECTION PANEL*/}
               <Paper p="md" withBorder radius="md">
                 <Stack spacing="md">
-                  <Text size="sm" fw={600} c="#002147">Parametri di Configurazione</Text>
+                  <Group justify="space-between" mb={-8}>
+                    <Text size="sm" fw={600} c="#002147">Parametri di Configurazione</Text>
+                    <Button variant="transparent" size="xs" color="blue" onClick={selezionaBusDisponibili} p={0} disabled={simulatoreRunning || isProcessing}>
+                      Seleziona Bus disponibili
+                    </Button>
+                  </Group>
                   
                   <MultiSelect
                     label="Autobus da monitorare"
@@ -356,7 +423,6 @@ function App() {
               </Paper>
 
               <div>
-                {/*PRINT STATUS ERROR BE*/}
                 {erroreSimulatore && (
                   <Text size="xs" c="red" mb="sm" ta="center" style={{ whiteSpace: 'pre-wrap', lineHeight: 1.4 }}>
                     {erroreSimulatore}
@@ -384,6 +450,38 @@ function App() {
                     Avvia Sequenza
                   </Button>
                 </Group>
+              
+                {!simulatoreRunning && (
+                  <div style={{ marginTop: '15px' }}>
+                    <Tooltip 
+                      label="Forza tutti i veicoli in 'Fuori Servizio' per sbloccare eventuali anomalie di fine corsa" 
+                      position="top" 
+                      withArrow 
+                      multiline 
+                      w={220}
+                    >
+                      <Button 
+                        variant="default" 
+                        size="sm" 
+                        fullWidth
+                        onClick={azzeraStatoBus}
+                        loading={isProcessing}
+                        disabled={isProcessing}
+                        leftSection={<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#868e96" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg>}
+                        style={{
+                          border: '1px dashed #ced4da',
+                          backgroundColor: 'transparent',
+                          color: '#495057',
+                          fontWeight: 500,
+                          transition: 'all 0.2s ease'
+                        }}
+                      >
+                        Ripristina stato flotta
+                      </Button>
+                    </Tooltip>
+                  </div>
+                )}
+
                 {(busSelezionati.length === 0 || !percorsoSelezionato) && !simulatoreRunning && !isLoadingDati && (
                    <Text size="xs" c="red" mt="xs" ta="center">Seleziona almeno un bus e un tracciato per avviare</Text>
                 )}
