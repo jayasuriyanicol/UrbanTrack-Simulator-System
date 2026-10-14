@@ -222,7 +222,7 @@ export default function HomeSimulatore({ onVaiAllaMappa, isLoggedIn, userName, o
                             <line x1="12" y1="16" x2="12" y2="12"></line>
                             <line x1="12" y1="8" x2="12.01" y2="8"></line>
                         </svg>
-                        Ambiente di Staging: l'attuale flusso dati � generato da un engine deterministico locale a scopo di test e non riflette il reale stato del traffico.
+                        Ambiente di Staging: l'attuale flusso dati è generato da un engine deterministico locale a scopo di test e non riflette il reale stato del traffico.
                     </div>
                 </div>
 
