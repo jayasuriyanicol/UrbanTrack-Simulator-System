@@ -81,7 +81,10 @@ export default function BusCardDettagli({ idBus, onClose }) {
         
         {isStatoAttivo && haTratta && (
           <div style={styles.trattaBox}>
-            <span style={styles.testoTratta}><strong>{codiceLinea}</strong>{turnoAttuale.nomeLinea}</span>
+            <span style={styles.badgeCodiceLinea}>
+              {codiceLinea}
+            </span>
+            <span style={styles.testoTratta}>{turnoAttuale.nomeLinea}</span>
           </div>
         )}
       </div>
@@ -319,17 +322,27 @@ const styles = {
     borderRadius: '12px',
     display: 'inline-flex',
     alignItems: 'center',
+    justifyContent: 'center',
+    flexWrap: 'wrap',
     gap: '8px',
     marginTop: '6px',
-    maxWidth: '90%'
+    maxWidth: '95%'
+  },
+  badgeCodiceLinea: {
+    backgroundColor: '#002147',
+    color: '#ffffff',
+    padding: '2px 8px',
+    borderRadius: '6px',
+    fontWeight: '700',
+    fontSize: '0.8rem',
+    flexShrink: 0
   },
   testoTratta: {
     fontSize: '0.85rem',
     color: '#1c1c1e',
     textAlign: 'left',
-    whiteSpace: 'nowrap',
-    overflow: 'hidden',
-    textOverflow: 'ellipsis'
+    wordBreak: 'break-word',
+    lineHeight: '1.2'
   },
   caratteristicheContainer: {
     display: 'flex',
@@ -411,7 +424,7 @@ const styles = {
     width: '18px',
     height: '18px',
     objectFit: 'contain',
-    flexShrink: 0
+    flexShrink: '0'
   },
   gpsItemFermata: { display: 'flex', flexDirection: 'column', gap: '2px' },
   etichettaFermata: { fontSize: '0.75rem', color: '#8e8e93', fontWeight: '500', textTransform: 'uppercase', letterSpacing: '0.2px' },

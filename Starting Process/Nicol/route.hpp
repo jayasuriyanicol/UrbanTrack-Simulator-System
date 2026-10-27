@@ -15,7 +15,6 @@
 
 using json = nlohmann::json;
 
-
 struct coordinate {
     double lat;
     double lon;
@@ -23,7 +22,6 @@ struct coordinate {
 
 class route {
 private:
-
     std::vector<coordinate> punti;
     std::vector<double> velocitaMezzo;
     std::vector<int> idFermate;
@@ -71,24 +69,18 @@ public:
         return true;
     }
 
-    // * Configurazione delle fermate basata su coordinate GPS (lan/lon), prese una ad una a mano.
     void configuraFermate() {
         idFermate.assign(punti.size(), 0);
 
-        // ? Struttura dati per indicare la fermata, sostituibile con il percorso, lasciando il resto invariato.
-
         struct StopRef { int id; double lat; double lon; };
         std::vector<StopRef> fermateTarget = {
-
             {83, 41.925584, 12.57360}, // ROMA | Rebibbia (Metro B)
             {85, 41.923705, 12.56712}, // ROMA | Via Tiburtina Ponte Aniene
             {84, 41.920660, 12.56468}  // ROMA | Ponte Mammolo (Metro B - CAPOLINEA) 
-
         };
 
         for (size_t i = 0; i < punti.size(); ++i) {
             for (const auto& f : fermateTarget) {
-                // Tolleranza 20 metri per agganciare il punto GPS
                 if (calcolaDistanza(punti[i], {f.lat, f.lon}) < 20.0) {
                     idFermate[i] = f.id;
                     break;
@@ -96,9 +88,6 @@ public:
             }
         }
     }
-
-
-    // * Individuazione dei semafori reali tramite API OSM (Overpass) e confronto con i punti del percorso, per adattare le velocità.
 
     void scaricaSemaforiReali() {
         if (punti.empty()) return;
@@ -114,7 +103,6 @@ public:
 
         std::string query = "[out:json];node[\"highway\"=\"traffic_signals\"](" + bbox + ");out;";
 
-        // ? Chiamata API OSM (Overpass) per scaricare i semafori reali, con gestione della risposta JSON e confronto con i punti del percorso.
         auto r = cpr::Get(cpr::Url{"https://overpass-api.de/api/interpreter"},
                           cpr::Parameters{{"data", query}});
 
@@ -125,85 +113,60 @@ public:
                 for (auto& element : data["elements"]) {
                     semaforiReali.push_back({element["lat"], element["lon"]});
                 }
-
-                // ? Gestione informazioni di chiamata API con il simulatore.
-
                 std::cout << "✅ CORRETTA individuazione Radar: trovati " << semaforiReali.size() << " semafori." << std::endl;
             } catch (const std::exception& e) {
-
-                std::cerr << "❌ ATTENZIONE ! Errore COLLEGAMENTO con API OSM durante l'elaborazione dei semafori: " << e.what() << std::endl;
+                std::cerr << "❌ ATTENZIONE ! Errore COLLEGAMENTO con API OSM: " << e.what() << std::endl;
             }
         }
     }
 
-// ? Configurazione INTELLIGENTE delle velocità in base al percorso, semafori,fermate e nodi. 
-// ? Qui si svolge dopo i semafori anche altri adattamenti su curve, fermate, nodi e rettilinei, con una logica più sofisticata e realistica.
+    void configuraVelocita() {
+        velocitaMezzo.assign(punti.size(), 45.0); 
 
-void configuraVelocita() {
-   
+        // Limita rigorosamente la velocità urbana tra 30 e 50 km/h per evitare picchi anomali
+        for (size_t i = 0; i < punti.size(); ++i) {
+            double vTarget = 45.0;
 
-    velocitaMezzo.assign(punti.size(), 65.0); 
-
-    // ! Velocità base tra 65 e 70 km/h, poi adattata in base a curve, semafori e fermate
-    for (size_t i = 0; i < punti.size(); ++i) {
-        double vTarget = 70.0;
-
-        // * 1. Gestione delle CURVE e NODI: punti vicini indicano una curva mentre lontani sono rettilinei
-        if (i < punti.size() - 1) {
-            double dist = calcolaDistanza(punti[i], punti[i+1]);
-            
-            // *Individuazione delle curve
-            if (dist < 8.0) {
-                vTarget = 30.0; 
-            // * Individuazione dei rettilinei, con velocità più alta se i punti sono distanti tra loro
-            } else if (dist > 90.0) {
-                vTarget = 90.0;
-            
-            // * Velocità media per tratti normali, con un leggero aumento se i punti sono più distanti (fino a 75 km/h)
-            } else if (dist > 50.0) {
-                vTarget = 75.0; 
+            if (i < punti.size() - 1) {
+                double dist = calcolaDistanza(punti[i], punti[i+1]);
+                if (dist < 8.0) {
+                    vTarget = 20.0; 
+                } else if (dist > 90.0) {
+                    vTarget = 50.0; // Cap a 50 km/h urbani
+                } else {
+                    vTarget = 35.0; 
+                }
             }
+
+            for (const auto& sem : semaforiReali) {
+                if (calcolaDistanza(punti[i], {sem.lat, sem.lon}) < 15.0) {
+                    vTarget = std::min(vTarget, 15.0); 
+                }
+            }
+
+            for (int j = -2; j <= 2; ++j) {
+                int idx = (int)i + j;
+                if (idx >= 0 && idx < (int)punti.size() && getIdFermata(idx) != 0) {
+                    double vFermata = std::abs(j) * 15.0; 
+                    if (vFermata < vTarget) vTarget = vFermata;
+                }
+            }
+            velocitaMezzo[i] = vTarget;
         }
 
-        // * 2. Gestione dei SEMAFORI: se un semaforo è entro 15 metri, riduci la velocità a 40 km/h per prepararsi alla possibile fermata
-        for (const auto& sem : semaforiReali) {
-            if (calcolaDistanza(punti[i], {sem.lat, sem.lon}) < 15.0) {
-                vTarget = std::min(vTarget, 40.0); 
-            }
+        for (size_t i = 1; i < velocitaMezzo.size() - 1; ++i) {
+            velocitaMezzo[i] = (velocitaMezzo[i-1] * 0.2) + 
+                               (velocitaMezzo[i] * 0.6) + 
+                               (velocitaMezzo[i+1] * 0.2);
         }
-
-        // * 3. Gestione delle FERMATE
-       
-        for (int j = -2; j <= 2; ++j) {
-            int idx = (int)i + j;
-            if (idx >= 0 && idx < (int)punti.size() && getIdFermata(idx) != 0) {
-               
-                double vFermata = std::abs(j) * 30.0; 
-                if (vFermata < vTarget) vTarget = vFermata;
-            }
-        }
-        velocitaMezzo[i] = vTarget;
     }
 
-    // * 4. Gestione fluidità del mezzo in maniera tale da sembrare più realistico, evitando cambi di velocità troppo bruschi tra punti vicini. con una media mobile semplice.
-    for (size_t i = 1; i < velocitaMezzo.size() - 1; ++i) {
-        velocitaMezzo[i] = (velocitaMezzo[i-1] * 0.1) + 
-                           (velocitaMezzo[i] * 0.8) + 
-                           (velocitaMezzo[i+1] * 0.1);
-    }
-}
-
-    // ? Getter utilizzati nel main per fornire informazioni al simulatore.
     size_t totalePunti() const { return punti.size(); }
-
     coordinate getPunto(size_t i) const { return punti[i]; }
-
     int getIdFermata(size_t i) const { return (i < (int)idFermate.size()) ? idFermate[i] : 0; }
-
     double getVelocita(size_t i) const { return (i < (int)velocitaMezzo.size()) ? velocitaMezzo[i] : 0.0; }
 
     std::string determinaStato(size_t i) const { 
-
         if (i == 0 || i == punti.size() - 1) return "CAPOLINEA";
         return (getVelocita(i) < 1.0) ? "FERMATA" : "TRAGITTO";
     }
