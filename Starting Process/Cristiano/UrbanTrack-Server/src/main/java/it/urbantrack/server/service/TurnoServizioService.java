@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -79,6 +80,15 @@ public class TurnoServizioService {
             throw new IllegalArgumentException("CONFLITTO ! L'orario di fine non può essere antecedente all'orario di inizio!");
         }
 
+        // *VALIDATION: Check if the date of the shift is today or tomorrow, otherwise throw an exception
+        LocalDate dataVerifica = req.getDataTurno() != null ? req.getDataTurno() : req.getOraInizio().toLocalDate();
+        LocalDate oggi = LocalDate.now();
+        LocalDate massimoConsentito = oggi.plusDays(1);
+
+        if (dataVerifica.isBefore(oggi) || dataVerifica.isAfter(massimoConsentito)) {
+            throw new IllegalArgumentException("ERRORE: La data del turno può essere inserita solo per oggi o al massimo per il giorno seguente!");
+        }
+
         
         //? Controlla se tutto è corente per la creazione dell'OBJ
         boolean haConflitti = turnoServizioRepository.existsSovrapposizioni(
@@ -104,7 +114,7 @@ public class TurnoServizioService {
         TurnoServizio nuovoTurno = new TurnoServizio();
         nuovoTurno.setBus(bus);
         nuovoTurno.setLinea(linea);
-        nuovoTurno.setDataTurno(req.getDataTurno() != null ? req.getDataTurno() : req.getOraInizio().toLocalDate());
+        nuovoTurno.setDataTurno(dataVerifica);
         nuovoTurno.setOraInizio(req.getOraInizio());
         nuovoTurno.setOraFine(req.getOraFine());
 

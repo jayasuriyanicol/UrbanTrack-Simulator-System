@@ -47,6 +47,17 @@ function App() {
   const [busSelezionati, setBusSelezionati] = useState([]);
   const [percorsoSelezionato, setPercorsoSelezionato] = useState(null);
 
+  // ?STATES: Manage the start and end times of the service shift, as well as the date of the shift.
+  const [orarioInizioTurno, setOrarioInizioTurno] = useState('');
+  const [orarioFineTurno, setOrarioFineTurno] = useState('');
+  
+
+  const oggiIso = new Date().toISOString().split('T')[0];
+  const domaniObj = new Date();
+  domaniObj.setDate(domaniObj.getDate() + 1);
+  const domaniIso = domaniObj.toISOString().split('T')[0];
+  const [dataTurno, setDataTurno] = useState(oggiIso);
+
   useEffect(() => {
     const token = localStorage.getItem('jwt_token');
     const email = localStorage.getItem('user_email');
@@ -110,7 +121,7 @@ function App() {
               const code = l.codiceLinea || 'N/D';
               const name = l.nomeLinea || 'Tratta Sconosciuta';
               const val = FILE_TRACCIATO_PER_LINEA[code] || 'data/percorsoRebibbiaPM.txt'; // Fallback per evitare crash
-              return { value: val, label: `[${code}] ${name}` };
+              return { value: val, label: `[${code}] ${name}`, idLinea: l.idLinea };
             }).filter(Boolean);
 
           setOpzioniPercorso(opzioniL);
@@ -143,6 +154,37 @@ function App() {
     setErroreSimulatore('');
     try {
       const token = localStorage.getItem('jwt_token');
+
+      // *HANDLE: If starting the simulation, save the shift details to the backend first
+      if (action === 'start' && orarioInizioTurno && orarioFineTurno) {
+        const percorsoObj = opzioniPercorso.find(p => p.value === percorsoSelezionato);
+        const idLineaTrovato = percorsoObj ? percorsoObj.idLinea : 1;
+
+        for (const busId of busSelezionati) {
+          const payloadTurno = {
+            idBus: parseInt(busId, 10),
+            idLinea: idLineaTrovato,
+            dataTurno: dataTurno,
+            orarioInizio: `${dataTurno}T${orarioInizioTurno}:00`,
+            orarioFine: `${dataTurno}T${orarioFineTurno}:00`
+          };
+
+          const resTurno = await fetch('http://localhost:8080/api/turni/salva', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify(payloadTurno)
+          });
+
+          if (!resTurno.ok) {
+            const errText = await resTurno.text();
+            throw new Error(errText || "Conflitto o errore nel salvataggio del turno sul DB.");
+          }
+        }
+      }
+
       const payload = action === 'start' ? {
         busIds: busSelezionati.join(','),
         percorsoFile: percorsoSelezionato
@@ -166,7 +208,7 @@ function App() {
       }
     } catch (error) {
       console.error(`ERRORE ! Comando ${action} FALLITO:`, error);
-      setErroreSimulatore('ATTENZIONE ! Errore di comunicazione con il server.');
+      setErroreSimulatore(error.message || 'ATTENZIONE ! Errore di comunicazione con il server.');
     } finally {
       setIsProcessing(false);
     }
@@ -419,6 +461,39 @@ function App() {
                     searchable
                     comboboxProps={{ zIndex: 2000, withinPortal: true }}
                   />
+
+                  {/*MANAGE SERVICE SHIFT TIMES AND DATE*/}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '4px' }}>
+                    <Text size="xs" fw={600} c="#002147">Pianificazione Turno di Servizio</Text>
+                    <input 
+                      type="date" 
+                      min={oggiIso} 
+                      max={domaniIso}
+                      value={dataTurno} 
+                      onChange={(e) => setDataTurno(e.target.value)}
+                      style={{ padding: '6px 8px', borderRadius: '4px', border: '1px solid #ced4da', fontSize: '0.85rem' }}
+                    />
+                    <div style={{ display: 'flex', gap: '8px' }}>
+                      <div style={{ flex: 1 }}>
+                        <Text size="10px" c="dimmed">Inizio</Text>
+                        <input 
+                          type="time" 
+                          value={orarioInizioTurno} 
+                          onChange={(e) => setOrarioInizioTurno(e.target.value)}
+                          style={{ width: '100%', padding: '6px 8px', borderRadius: '4px', border: '1px solid #ced4da', fontSize: '0.85rem' }}
+                        />
+                      </div>
+                      <div style={{ flex: 1 }}>
+                        <Text size="10px" c="dimmed">Fine</Text>
+                        <input 
+                          type="time" 
+                          value={orarioFineTurno} 
+                          onChange={(e) => setOrarioFineTurno(e.target.value)}
+                          style={{ width: '100%', padding: '6px 8px', borderRadius: '4px', border: '1px solid #ced4da', fontSize: '0.85rem' }}
+                        />
+                      </div>
+                    </div>
+                  </div>
                 </Stack>
               </Paper>
 
