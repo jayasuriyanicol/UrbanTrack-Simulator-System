@@ -1,143 +1,108 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { useBus } from '../context/BusContext';
+import { useLines } from '../context/LinesContext';
 import { fetchDettagliServizioBus } from '../services/FetchDettagliServizioBus';
+import { coordinateValue, getCurrentTrip, getOrderedStops, isGpsFresh, projectPositionOnRoute } from '../utils/realtime';
 
 import crosswayCursorImg from '../assets/image-bus/iveco-crossway-cursor.png';
 import skylinerImg from '../assets/image-bus/neoplan-skyliner.png';
-import interurbinoImg from '../assets/image-bus/solaris-interurbino-12.png'; 
+import interurbinoImg from '../assets/image-bus/solaris-interurbino-12.png';
 import crosswayCngImg from '../assets/image-bus/iveco-crossway-le-cng.png';
 import mildHybridImg from '../assets/image-bus/iveco-crossway-mild-hybrid.png';
 import busDefaultImg from '../assets/image-bus/default_image.png';
 
-function calcolaDistanzaInMetri(lat1, lon1, lat2, lon2) {
-  if (!lat1 || !lon1 || !lat2 || !lon2) return Infinity;
-  const R = 6371000; 
-  const dLat = (lat2 - lat1) * Math.PI / 180;
-  const dLon = (lon2 - lon1) * Math.PI / 180;
-  const a = 
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return R * c; 
-}
-
 export function useBusDettagli(idBus) {
-  const [dati, setDati] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const { buses } = useBus();
+  const { lines } = useLines();
+  const [risultato, setRisultato] = useState({ idBus: null, dati: null, loading: true, error: false });
 
   useEffect(() => {
+    let attivo = true;
     let timer;
-    const caricaDati = async (isFirstLoad = false) => {
-      if (isFirstLoad) setLoading(true);
+
+    const caricaDati = async (primoCaricamento = false) => {
       try {
         const data = await fetchDettagliServizioBus(idBus);
-        setDati(data);
-        setError(false);
-      } catch (err) {
-        if (isFirstLoad || !dati) setError(true);
-      } finally {
-        if (isFirstLoad) setLoading(false);
+        if (attivo) {
+          setRisultato({ idBus, dati: data, loading: false, error: false });
+        }
+      } catch {
+        if (attivo) {
+          setRisultato(previous => previous.idBus === idBus && previous.dati
+            ? previous
+            : { idBus, dati: null, loading: false, error: primoCaricamento });
+        }
       }
     };
 
     if (idBus) {
       caricaDati(true);
-      timer = setInterval(() => caricaDati(false), 2000);
+      timer = setInterval(() => caricaDati(), 30000);
     }
-    return () => { if (timer) clearInterval(timer); };
+
+    return () => {
+      attivo = false;
+      if (timer) clearInterval(timer);
+    };
   }, [idBus]);
 
+  const dati = risultato.idBus === idBus ? risultato.dati : null;
+  const loading = risultato.idBus !== idBus || risultato.loading;
+  const error = risultato.idBus === idBus && risultato.error;
   if (!dati) return { loading, error, datiElaborati: null };
 
   const infoBus = dati.infoBus || {};
   const programmazioneProssimeOre = dati.programmazioneProssimeOre || [];
-  const posizione = infoBus.posizione || null;
+  const liveBus = buses.find(bus => bus.idBus === idBus);
+  const posizione = liveBus?.posizione || infoBus.posizione || null;
+  const stato = posizione?.statoServizio?.toUpperCase() || '';
+  const isStatoAttivo = stato === 'TRAGITTO' || stato === 'CAPOLINEA';
+  const velocita = coordinateValue(posizione?.velocitaMezzo) ?? 0;
+  const isInMovimento = isStatoAttivo && velocita > 0;
+  const gpsDisponibile = isGpsFresh(posizione);
 
-  const statoServizioNormalizzato = posizione?.statoServizio?.toLowerCase() || "";
-  const isStatoAttivo = statoServizioNormalizzato === 'tragitto' || statoServizioNormalizzato === 'capolinea';
-  
-  const isInMovimento = true;
-  const staRuotando = isStatoAttivo && (posizione?.velocitaMezzo > 0);
+  const turnoAttuale = getCurrentTrip(programmazioneProssimeOre) ||
+    (stato === 'TRAGITTO' && programmazioneProssimeOre.length === 1 ? programmazioneProssimeOre[0] : null);
+  const lineaAttuale = lines.find(linea =>
+    linea.codiceLinea && linea.codiceLinea === turnoAttuale?.codiceLinea
+  );
+  const fermateDellaLinea = getOrderedStops(lineaAttuale);
 
-  const passeggeri = posizione?.passeggeriCorrenti || 0; 
-  const capienzaMax = infoBus.capienzaMassima || infoBus.capienza || 90;
-  
-  let livelloAffollamento = "rosso"; 
-  if (passeggeri >= capienzaMax * 0.85) {
-    livelloAffollamento = "rosso"; 
-  } else if (passeggeri >= capienzaMax * 0.50) {
-    livelloAffollamento = "giallo"; 
-  }
+  let nomeFermataCorrente = gpsDisponibile ? 'Fermata non determinabile' : 'In attesa di segnale GPS';
+  let prossimaFermataCorrente = gpsDisponibile ? 'Percorso non disponibile' : 'In attesa di segnale GPS';
+  let avanzamento = null;
 
-  let coloreSfondoCrowd = '#e8f5e9'; 
-  let coloreIconaCrowd = '#2e7d32';  
+  if (gpsDisponibile && fermateDellaLinea.length > 1) {
+    avanzamento = projectPositionOnRoute(posizione, fermateDellaLinea);
 
-  if (livelloAffollamento === 'rosso') {
-    coloreSfondoCrowd = '#ffebee';    
-    coloreIconaCrowd = '#c62828';    
-  } else if (livelloAffollamento === 'giallo') {
-    coloreSfondoCrowd = '#fff3e0';    
-    coloreIconaCrowd = '#ef6c00';    
-  }
-
-  const modelloDB = infoBus.modello ? infoBus.modello.toLowerCase() : "";
-  let fotoBus = busDefaultImg;
-  let isInterurbino = false;
-
-  if (modelloDB.includes("cursor")) fotoBus = crosswayCursorImg;
-  else if (modelloDB.includes("skyliner")) fotoBus = skylinerImg;
-  else if (modelloDB.includes("interurbino")) { 
-    fotoBus = interurbinoImg; 
-    isInterurbino = true; 
-  }
-  else if (modelloDB.includes("cng") || modelloDB.includes("le")) fotoBus = crosswayCngImg;
-  else if (modelloDB.includes("hybrid")) fotoBus = mildHybridImg;
-
-  const haPedanaDisabili = isInterurbino ? false : (infoBus.accessoDisabili !== undefined ? infoBus.accessoDisabili : true); 
-
-  const turnoAttuale = programmazioneProssimeOre[0];
-  const haTratta = turnoAttuale && turnoAttuale.nomeLinea;
-  const codiceLinea = turnoAttuale?.codiceLinea ? `${turnoAttuale.codiceLinea}` : "";
-
-  const fermateDellaLinea = turnoAttuale?.fermate || [];
-  
-  let nomeFermataCorrente = "IN ATTESA DI SEGNALE GPS...";
-  let prossimaFermataCorrente = "IN ATTESA DI SEGNALE GPS...";
-  
-  if (fermateDellaLinea.length > 0) {
-    const latBus = posizione?.latitudine;
-    const lonBus = posizione?.longitudine;
-
-    let indiceFermataPiuVicina = 0;
-    let distanzaMinima = Infinity;
-
-    fermateDellaLinea.forEach((fermata, index) => {
-      let latFermata = fermata.latitudine && typeof fermata.latitudine === 'object'
-        ? (fermata.latitudine.valore ?? fermata.latitudine.coordinata)
-        : fermata.latitudine;
-
-      let lonFermata = fermata.longitudine && typeof fermata.longitudine === 'object'
-        ? (fermata.longitudine.valore ?? fermata.longitudine.coordinata)
-        : fermata.longitudine;
-
-      if (latBus && lonBus && latFermata && lonFermata) {
-        const distanza = calcolaDistanzaInMetri(Number(latBus), Number(lonBus), Number(latFermata), Number(lonFermata));
-        if (distanza < distanzaMinima) {
-          distanzaMinima = distanza;
-          indiceFermataPiuVicina = index;
-        }
-      }
-    });
-
-    const idx = indiceFermataPiuVicina;
-    nomeFermataCorrente = fermateDellaLinea[idx].nomeFermata || fermateDellaLinea[idx].nome;
-    
-    if (idx + 1 < fermateDellaLinea.length) {
-      prossimaFermataCorrente = fermateDellaLinea[idx + 1].nomeFermata || fermateDellaLinea[idx + 1].nome;
-    } else {
-      prossimaFermataCorrente = "TERMINE CORSA / CAPOLINEA";
+    if (avanzamento) {
+      const indice = avanzamento.currentStopIndex;
+      nomeFermataCorrente = fermateDellaLinea[indice]?.nome || nomeFermataCorrente;
+      prossimaFermataCorrente = fermateDellaLinea[indice + 1]?.nome || 'Capolinea';
     }
   }
+
+  const passeggeri = posizione?.passeggeriCorrenti || 0;
+  const capienzaMax = infoBus.capienzaMassima || infoBus.capienza || 90;
+  let livelloAffollamento = 'verde';
+  if (passeggeri >= capienzaMax * 0.85) livelloAffollamento = 'rosso';
+  else if (passeggeri >= capienzaMax * 0.5) livelloAffollamento = 'giallo';
+
+  const coloreSfondoCrowd = livelloAffollamento === 'rosso' ? '#ffebee'
+    : livelloAffollamento === 'giallo' ? '#fff3e0' : '#e8f5e9';
+  const coloreIconaCrowd = livelloAffollamento === 'rosso' ? '#c62828'
+    : livelloAffollamento === 'giallo' ? '#ef6c00' : '#2e7d32';
+
+  const modelloDB = infoBus.modello ? infoBus.modello.toLowerCase() : '';
+  let fotoBus = busDefaultImg;
+  if (modelloDB.includes('cursor')) fotoBus = crosswayCursorImg;
+  else if (modelloDB.includes('skyliner')) fotoBus = skylinerImg;
+  else if (modelloDB.includes('interurbino')) fotoBus = interurbinoImg;
+  else if (modelloDB.includes('cng') || modelloDB.includes('le')) fotoBus = crosswayCngImg;
+  else if (modelloDB.includes('hybrid')) fotoBus = mildHybridImg;
+
+  const haPedanaDisabili = !modelloDB.includes('interurbino') &&
+    (infoBus.accessoDisabili !== undefined ? infoBus.accessoDisabili : true);
 
   return {
     loading,
@@ -145,20 +110,22 @@ export function useBusDettagli(idBus) {
     datiElaborati: {
       infoBus,
       posizione,
+      gpsDisponibile,
       programmazioneProssimeOre,
-      fermateDellaLinea, 
+      fermateDellaLinea,
+      avanzamento,
       isStatoAttivo,
       isInMovimento,
       livelloAffollamento,
       fotoBus,
       capienzaMax,
       haPedanaDisabili,
-      haTratta,
-      codiceLinea,
+      haTratta: Boolean(turnoAttuale),
+      codiceLinea: turnoAttuale?.codiceLinea || '',
       turnoAttuale,
       nomeFermataCorrente,
       prossimaFermataCorrente,
-      staRuotando,
+      staRuotando: isInMovimento,
       coloreSfondoCrowd,
       coloreIconaCrowd
     }

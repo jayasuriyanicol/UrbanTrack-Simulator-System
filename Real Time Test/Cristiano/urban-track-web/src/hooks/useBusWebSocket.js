@@ -9,11 +9,23 @@ export function useBusWebSocket(onMessageReceived) {
 
     const client = new Client({
       webSocketFactory: () => new SockJS(WEBSOCKET_URL),
+      reconnectDelay: 5000,
+      heartbeatIncoming: 10000,
+      heartbeatOutgoing: 10000,
       onConnect: () => {
         client.subscribe(WEBSOCKET_BUS_DETAILS_TOPIC, (message) => {
-          const dati = JSON.parse(message.body);
-          onMessageReceived(dati); 
+          try {
+            onMessageReceived(JSON.parse(message.body));
+          } catch (error) {
+            console.error('Messaggio WebSocket bus non valido:', error);
+          }
         });
+      },
+      onStompError: (frame) => {
+        console.error('Errore del broker WebSocket:', frame.headers.message);
+      },
+      onWebSocketError: (error) => {
+        console.error('Errore di connessione WebSocket:', error);
       },
     });
 
