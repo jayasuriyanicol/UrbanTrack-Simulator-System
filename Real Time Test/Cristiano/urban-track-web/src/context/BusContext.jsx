@@ -2,6 +2,19 @@ import { useState, useEffect, createContext, useContext, useCallback } from 'rea
 import { useBusWebSocket } from '../hooks/useBusWebSocket';
 import axios from 'axios';
 
+const timestampPosizione = posizione => {
+    const timestamp = posizione?.received ? new Date(posizione.received).getTime() : 0;
+    return Number.isFinite(timestamp) ? timestamp : 0;
+};
+
+const unisciBus = (precedente, aggiornato) => {
+    if (!precedente) return aggiornato;
+    const posizione = timestampPosizione(precedente.posizione) > timestampPosizione(aggiornato.posizione)
+        ? precedente.posizione
+        : aggiornato.posizione || precedente.posizione;
+    return { ...precedente, ...aggiornato, posizione };
+};
+
 export const BusContext = createContext({
     buses: [],
     loading: true,
@@ -29,7 +42,12 @@ export const BusProvider = ({ children }) => {
             try {
                 setLoading(true);
                 const res = await axios.get('http://localhost:8080/api/bus');
-                setBuses(Array.isArray(res.data) ? res.data : []);
+                setBuses(previous => {
+                    const ricevuti = Array.isArray(res.data) ? res.data : [];
+                    const perId = new Map(previous.map(bus => [bus.idBus, bus]));
+                    ricevuti.forEach(bus => perId.set(bus.idBus, unisciBus(perId.get(bus.idBus), bus)));
+                    return [...perId.values()];
+                });
             } catch (err) {
                 console.error("Errore nel recupero della lista dei bus:", err);
                 setBuses([]);
@@ -49,7 +67,7 @@ export const BusProvider = ({ children }) => {
                 return [...prevBuses, busAggiornato];
             }
             const copia = [...prevBuses];
-            copia[idx] = busAggiornato;
+            copia[idx] = unisciBus(copia[idx], busAggiornato);
             return copia;
         });
     }, []);

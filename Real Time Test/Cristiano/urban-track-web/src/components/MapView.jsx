@@ -5,13 +5,14 @@ import { useLines } from '../context/LinesContext';
 import 'leaflet/dist/leaflet.css';
 import * as LDM from "react-leaflet-drift-marker";
 const DriftMarker = LDM.default?.default || LDM.default || LDM;
-import { MAP_TILE_URL, MAP_TILE_ATTRIBUTION, MAP_DEFAULT_CENTER, MAP_DEFAULT_ZOOM, BUS_ICON, DRIFT_INTERVAL_MS } from '../constants/appConstants';
+import { MAP_DEFAULT_CENTER, MAP_DEFAULT_ZOOM, BUS_ICON, DRIFT_INTERVAL_MS } from '../constants/appConstants';
 import { useTranslation } from 'react-i18next';
 import MapController from './MapController';
 import BusCardDettagli from './BusCardDettagli';
 import FermataCardDettagli from './FermataCardDettagli';
 import ItinerarioCorsa from './ItinerarioCorsa';
 import L from 'leaflet';
+import { coordinateValue } from '../utils/realtime';
 
 // *Definition of the stop icon for the map markers
 const STOP_ICON = L.icon({
@@ -23,14 +24,14 @@ const STOP_ICON = L.icon({
 const MapView = () => {
     const { t } = useTranslation();
     const { buses, loading, selectedBusId, changeSelectedBus } = useBus();
-    const { lines, loadingLines, changeSelectedLine, selectedLineId, selectedLineRoute } = useLines();
+    const { selectedLineRoute } = useLines();
 
     const [fermataSelezionata, setFermataSelezionata] = useState(null);
     const [corsaSelezionataId, setCorsaSelezionataId] = useState(null);
     const [itinerarioBusRealeId, setItinerarioBusRealeId] = useState(null); // idBus per l'itinerario guidato da GPS reale
     const [tutteLeFermate, setTutteLeFermate] = useState([]);
     const [loadingFermate, setLoadingFermate] = useState(true);
-    const [mostraCardBus, setMostraCardBus] = useState(false);
+    const [idBusCardChiusa, setIdBusCardChiusa] = useState(null);
 
     useEffect(() => {
         const caricaFermateGlobale = async () => {
@@ -51,22 +52,18 @@ const MapView = () => {
         caricaFermateGlobale();
     }, []);
 
-    useEffect(() => {
-        if (selectedBusId) {
-            setMostraCardBus(true);
-        }
-    }, [selectedBusId]);
-
     if (loading || loadingFermate) {
         return <p>{t('loading_map')}</p>;
     }
 
+    const mostraCardBus = selectedBusId != null && idBusCardChiusa !== selectedBusId;
     const visibleBuses = selectedBusId && mostraCardBus
         ? buses.filter(bus => bus.idBus === selectedBusId)
         : buses;
     const selectedBus = buses.find(bus => bus.idBus === selectedBusId);
+    const busInItinerario = buses.find(bus => bus.idBus === itinerarioBusRealeId);
 
-    const isValidCoordinate = (val) => typeof val === 'number' && !isNaN(val);
+    const isValidCoordinate = (val) => coordinateValue(val) !== null;
 
     return (
         <div style={{ position: 'relative', width: '100%', height: '100%' }}>
@@ -84,7 +81,7 @@ const MapView = () => {
                     className="mappa"
                 />
 
-                <MapController selectedBus={mostraCardBus ? selectedBus : null} />
+                <MapController selectedBus={mostraCardBus ? selectedBus : busInItinerario} />
 
                 {/*Route line on the map*/}
                 {selectedLineRoute && selectedLineRoute.length > 0 && (
@@ -107,7 +104,7 @@ const MapView = () => {
                         return (
                             <Marker
                                 key={chiaveFermata}
-                                position={[fermata.latitudine, fermata.longitudine]}
+                                position={[coordinateValue(fermata.latitudine), coordinateValue(fermata.longitudine)]}
                                 icon={STOP_ICON}
                                 eventHandlers={{
                                     click: (e) => {
@@ -117,7 +114,7 @@ const MapView = () => {
                                         setFermataSelezionata(fermata);
                                         setCorsaSelezionataId(null);
                                         setItinerarioBusRealeId(null);
-                                        setMostraCardBus(false);
+                                        setIdBusCardChiusa(selectedBusId);
                                     },
                                 }}
                             />
@@ -131,13 +128,13 @@ const MapView = () => {
                     .map((bus) => (
                         <DriftMarker
                             key={bus.idBus}
-                            position={[bus.posizione.latitudine, bus.posizione.longitudine]}
+                            position={[coordinateValue(bus.posizione.latitudine), coordinateValue(bus.posizione.longitudine)]}
                             icon={BUS_ICON}
                             duration={DRIFT_INTERVAL_MS}
                             eventHandlers={{
                                 click: () => {
-                                    changeSelectedBus(bus);
-                                    setMostraCardBus(true);
+                                changeSelectedBus(bus);
+                                setIdBusCardChiusa(null);
                                     setFermataSelezionata(null);
                                     setCorsaSelezionataId(null);
                                     setItinerarioBusRealeId(null);
@@ -158,11 +155,12 @@ const MapView = () => {
             {selectedBusId && mostraCardBus && (
                 <BusCardDettagli
                     idBus={selectedBusId}
-                    onClose={() => setMostraCardBus(false)}
+                    onClose={() => setIdBusCardChiusa(selectedBusId)}
                     onVediItinerario={(idBus) => {
                         setItinerarioBusRealeId(idBus);
                         setCorsaSelezionataId(null);
                         setFermataSelezionata(null);
+                        setIdBusCardChiusa(selectedBusId);
                     }}
                 />
             )}
@@ -174,10 +172,12 @@ const MapView = () => {
                     nomeFermata={fermataSelezionata.nomeFermata}
                     onClose={() => setFermataSelezionata(null)}
                     onSelectCorsa={(selezionato) => {
-                        const idLineaEstraibile = selezionato?.idLinea || selezionato?.linea?.idLinea || selezionato;
-
-                        setCorsaSelezionataId(idLineaEstraibile);
+                        const idBus = selezionato?.idBus;
+                        if (!idBus) return;
+                        setItinerarioBusRealeId(idBus);
+                        setCorsaSelezionataId(null);
                         setFermataSelezionata(null);
+                        setIdBusCardChiusa(selectedBusId);
                     }}
                 />
             )}

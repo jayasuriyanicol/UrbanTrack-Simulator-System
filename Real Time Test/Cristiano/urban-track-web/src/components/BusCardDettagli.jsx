@@ -1,4 +1,3 @@
-import React from 'react';
 import { useBusDettagli } from '../hooks/useBusDettagli';
 
 // * Bus card ICON 
@@ -24,7 +23,7 @@ export default function BusCardDettagli({ idBus, onClose }) {
     programmazioneProssimeOre,
     isStatoAttivo,
     isInMovimento,
-    livelloAffollamento,
+    gpsDisponibile,
     fotoBus,
     capienzaMax,
     haPedanaDisabili,
@@ -34,7 +33,6 @@ export default function BusCardDettagli({ idBus, onClose }) {
     nomeFermataCorrente,
     prossimaFermataCorrente,
     staRuotando,
-    coloreSfondoCrowd,
     coloreIconaCrowd
   } = datiElaborati;
 
@@ -169,8 +167,13 @@ export default function BusCardDettagli({ idBus, onClose }) {
               <strong>Velocità:</strong> {posizione?.velocitaMezzo ?? 0} km/h
             </div>
             <div style={styles.gpsItem}>
-              <strong>Aggiornato:</strong> {posizione?.received ? new Date(posizione.received).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Ora'}
+              <strong>Aggiornato:</strong> {posizione?.received ? new Date(posizione.received).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'N/D'}
             </div>
+            {!gpsDisponibile && (
+              <div style={styles.avvisoGps}>
+                Segnale GPS non aggiornato: fermata e posizione potrebbero non essere attuali.
+              </div>
+            )}
             
             <div style={styles.fermataRowContainer}>
               <img src={nowStopIcon} alt="Stop attuale" style={styles.iconaPercorso} />
@@ -397,6 +400,15 @@ const styles = {
     padding: '14px 12px',
     borderRadius: '16px',
     textAlign: 'left'
+  },
+  avvisoGps: {
+    gridColumn: 'span 2',
+    color: '#92400e',
+    backgroundColor: '#fef3c7',
+    borderRadius: '8px',
+    padding: '7px 9px',
+    fontSize: '0.74rem',
+    lineHeight: 1.35
   },
   gpsItem: { 
     fontSize: '0.82rem', 

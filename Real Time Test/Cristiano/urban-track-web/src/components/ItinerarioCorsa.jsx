@@ -1,226 +1,160 @@
-import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
-import { SIMULAZIONE_TRATTA_MS, SIMULAZIONE_PAUSA_CAPOLINEA_MS } from '../constants/appConstants';
+import { useEffect, useState } from 'react';
+import { API_BUS_URL, API_LINES_URL } from '../constants/appConstants';
+import { useBus } from '../context/BusContext';
+import { useLines } from '../context/LinesContext';
+import { getCurrentTrip, getOrderedStops, isGpsFresh, latestPosition, projectPositionOnRoute } from '../utils/realtime';
 
-export default function ItinerarioCorsa({ idLinea, onClose }) {
-    const [linea, setLinea] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-
-    // ? State of the simulation: current stop index, progress along the current segment, and transit times
-
-    const [indiceAttuale, setIndiceAttuale] = useState(0);    // *indice last stop reached (0-based) along the route
-    const [progresso, setProgresso] = useState(0);            // *advancement along the current segment (0.0 to 1.0)
-    const [orariTransito, setOrariTransito] = useState({});   // *{indiceFermata: DateTransito}
-    const [centriY, setCentriY] = useState([]);               // *position Y of the dots in the timeline, used to position the bus icon correctly
-
-    const dotRefs = useRef([]);
-    const innerRef = useRef(null);
-
-    useEffect(() => {
-        if (!idLinea) return;
-
-        const fetchItinerarioLinea = async () => {
-            setLoading(true);
-            setError(null);
-
-            try {
-                // ? Fetch itinerary details for the selected line from the backend API
-                const res = await fetch(`http://localhost:8080/api/linee/${idLinea}`);
-                if (!res.ok) {
-                    throw new Error(`Errore Server: ${res.status}`);
-                }
-                const data = await res.json();
-            
-                setLinea(data);
-
-                // ? Reset of the simulation state when a new line is selected
-                setIndiceAttuale(0);
-                setProgresso(0);
-                setOrariTransito({});
-            } catch (err) {
-            
-                setError("ATTENZIONE ! Impossibile recuperare i dettagli dell'itinerario dal DB !");
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchItinerarioLinea();
-    }, [idLinea]);
-
-    // * Process the itinerary data to extract the list of stops (fermate)
-    const listaPercorso = linea?.percorso || linea?.percorsoLinea || linea?.fermate || [];
-
-    const fermateMappate = listaPercorso.map((item, index) => {
-        const f = item.fermata || item;
-        return {
-            id: f.idFermata || item.idPercorso || index,
-            nome: f.nomeFermata || f.nome || `Fermata ${index + 1}`,
-            progressivo: item.ordineFermata || item.progressivo || index + 1
-        };
+export default function ItinerarioCorsa({ idLinea, idBus, onClose }) {
+    const { buses } = useBus();
+    const { lines, loadingLines } = useLines();
+    const chiaveCaricamento = `${idBus ?? ''}:${idLinea ?? ''}`;
+    const [risultato, setRisultato] = useState({
+        chiave: null,
+        dettagliBus: null,
+        lineaRichiesta: null,
+        errore: null
     });
 
-    const ultimoIndice = fermateMappate.length - 1;
-    const corsaCompletata = ultimoIndice >= 0 && indiceAttuale >= ultimoIndice;
-
-    // ? Loop the animation of the bus along the route, simulating real-time movement between stops
     useEffect(() => {
-        if (fermateMappate.length < 2) return;
+        let attivo = true;
 
-        if (corsaCompletata) {
-            // TODO: After reaching the last stop, wait for a pause before restarting the simulation from the beginning
-            const timeoutId = setTimeout(() => {
-                setIndiceAttuale(0);
-                setProgresso(0);
-                setOrariTransito({});
-            }, SIMULAZIONE_PAUSA_CAPOLINEA_MS);
-            return () => clearTimeout(timeoutId);
-        }
+        const carica = async () => {
+            try {
+                if (idBus) {
+                    const response = await fetch(`${API_BUS_URL}/${idBus}/dettagli`);
+                    if (!response.ok) throw new Error(`Errore Server: ${response.status}`);
+                    const data = await response.json();
+                    if (attivo) setRisultato({
+                        chiave: chiaveCaricamento,
+                        dettagliBus: data,
+                        lineaRichiesta: null,
+                        errore: null
+                    });
+                    return;
+                }
 
-        let rafId;
-        let startTs = null;
-
-        const tick = (ts) => {
-            if (startTs === null) startTs = ts;
-            const elapsed = ts - startTs;
-            const frac = Math.min(1, elapsed / SIMULAZIONE_TRATTA_MS);
-            setProgresso(frac);
-
-            if (frac < 1) {
-                rafId = requestAnimationFrame(tick);
-            } else {
-                // ? La fermata da cui il bus sta appena partendo viene segnata come "transitata"
-                const fermataAppenaTransitata = indiceAttuale;
-                setOrariTransito(prev => ({ ...prev, [fermataAppenaTransitata]: new Date() }));
-                setIndiceAttuale(fermataAppenaTransitata + 1);
+                if (idLinea) {
+                    const response = await fetch(`${API_LINES_URL}/${idLinea}`);
+                    if (!response.ok) throw new Error(`Errore Server: ${response.status}`);
+                    const data = await response.json();
+                    if (attivo) setRisultato({
+                        chiave: chiaveCaricamento,
+                        dettagliBus: null,
+                        lineaRichiesta: data,
+                        errore: null
+                    });
+                }
+            } catch {
+                if (attivo) setRisultato({
+                    chiave: chiaveCaricamento,
+                    dettagliBus: null,
+                    lineaRichiesta: null,
+                    errore: 'Impossibile recuperare il percorso dal server.'
+                });
             }
         };
 
-        rafId = requestAnimationFrame(tick);
-        return () => cancelAnimationFrame(rafId);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [indiceAttuale, fermateMappate.length, corsaCompletata]);
+        carica();
+        return () => { attivo = false; };
+    }, [chiaveCaricamento, idBus, idLinea]);
 
-    // ? Measure the Y positions of the dots in the timeline to correctly position the bus icon
-    useLayoutEffect(() => {
-        const misura = () => {
-            const centri = dotRefs.current.map(el => el ? el.offsetTop + el.offsetHeight / 2 : 0);
-            setCentriY(centri);
-        };
-        misura();
-        window.addEventListener('resize', misura);
-        return () => window.removeEventListener('resize', misura);
-    }, [linea, fermateMappate.length]);
-
-    if (loading) {
-        return (
-            <div style={styles.card}>
-                <p style={styles.loadingText}>Caricamento itinerario IN CORSO...</p>
-            </div>
-        );
-    }
-
-    if (error || !linea) {
-        return (
-            <div style={styles.card}>
-                <div style={styles.header}>
-                    <h3 style={styles.titolo}>Dettagli Itinerario</h3>
-                    <button onClick={onClose} style={styles.btnClose}>&times;</button>
-                </div>
-                <p style={styles.errorText}>{error || "Linea NON TROVATA."}</p>
-            </div>
-        );
-    }
-
-    // ? Position of the bus icon along the timeline, based on the current stop index and progress along the segment
-    const haIconaBus = !corsaCompletata && centriY.length > indiceAttuale + 1;
-    const yIconaBus = haIconaBus
-        ? centriY[indiceAttuale] + (centriY[indiceAttuale + 1] - centriY[indiceAttuale]) * progresso
+    const loading = risultato.chiave !== chiaveCaricamento;
+    const dettagliBus = loading ? null : risultato.dettagliBus;
+    const lineaRichiesta = loading ? null : risultato.lineaRichiesta;
+    const error = loading ? null : risultato.errore;
+    const bus = buses.find(item => item.idBus === idBus);
+    const turni = dettagliBus?.programmazioneProssimeOre || [];
+    const turnoAttuale = getCurrentTrip(turni) ||
+        (bus?.posizione?.statoServizio?.toUpperCase() === 'TRAGITTO' && turni.length === 1 ? turni[0] : null);
+    const linea = lineaRichiesta || lines.find(item =>
+        item.codiceLinea && item.codiceLinea === turnoAttuale?.codiceLinea
+    ) || null;
+    const fermate = getOrderedStops(linea);
+    const posizione = latestPosition(bus?.posizione, dettagliBus?.infoBus?.posizione);
+    const gpsDisponibile = isGpsFresh(posizione);
+    const avanzamento = gpsDisponibile
+        ? projectPositionOnRoute(posizione, fermate)
         : null;
+    const errorePercorso = error || (!loading && !loadingLines && !linea
+        ? idBus && dettagliBus && !turnoAttuale
+            ? 'Il mezzo non ha una corsa attiva associata al segnale GPS.'
+            : idBus && turnoAttuale
+                ? `Percorso della linea ${turnoAttuale.codiceLinea} non disponibile.`
+                : 'Linea non trovata.'
+        : null);
+
+    if (loading || loadingLines) {
+        return <div style={styles.card}><p style={styles.messaggio}>Caricamento percorso…</p></div>;
+    }
+
+    if (errorePercorso || !linea) {
+        return (
+            <section style={styles.card}>
+                <header style={styles.header}>
+                    <h3 style={styles.titolo}>Dettagli corsa</h3>
+                    <button onClick={onClose} style={styles.btnClose} aria-label="Chiudi">&times;</button>
+                </header>
+                <p style={styles.errore}>{errorePercorso || 'Percorso non disponibile.'}</p>
+            </section>
+        );
+    }
+
+    const indiceFermataAttuale = avanzamento?.currentStopIndex ?? -1;
+    const yBus = avanzamento
+        ? avanzamento.segmentIndex * 56 + avanzamento.fraction * 56 + 9
+        : null;
+    const direzione = (turnoAttuale?.nomeLinea || linea.nomeLinea || '').split(' - ').at(-1);
 
     return (
-        <div style={styles.card}>
-            <style>{`
-                @keyframes utrack-bus-blink {
-                    0%, 100% { opacity: 1;    box-shadow: 0 0 0 0 rgba(22,163,74,0.55); }
-                    50%      { opacity: 0.55; box-shadow: 0 0 0 6px rgba(22,163,74,0); }
-                }
-            `}</style>
-
-            {/* Header Card */}
-            <div style={styles.header}>
+        <section style={styles.card} aria-label="Percorso della corsa">
+            <header style={styles.header}>
                 <div>
-                    <h3 style={styles.titolo}>Linea {linea.codiceLinea || `ID ${linea.idLinea}`}</h3>
-                    <p style={styles.sottoTitolo}>{linea.nomeLinea}</p>
+                    <span style={styles.eyebrow}>LINEA {linea.codiceLinea || linea.idLinea}</span>
+                    <h3 style={styles.titolo}>{direzione || linea.nomeLinea}</h3>
                 </div>
-                <button onClick={onClose} style={styles.btnClose}>&times;</button>
-            </div>
+                <button onClick={onClose} style={styles.btnClose} aria-label="Chiudi">&times;</button>
+            </header>
 
-            {/* Badge stato corsa, coerente col linguaggio usato nel resto dell'app (CAPOLINEA / IN TRAGITTO) */}
             <div style={{
-                ...styles.statoBadge,
-                backgroundColor: corsaCompletata ? '#fee2e2' : '#dcfce7',
-                color: corsaCompletata ? '#b91c1c' : '#15803d'
+                ...styles.stato,
+                color: gpsDisponibile && avanzamento ? '#15803d' : '#64748b',
+                background: gpsDisponibile && avanzamento ? '#f0fdf4' : '#f1f5f9'
             }}>
-                {!corsaCompletata && <span style={styles.statoBadgeDot} />}
-                {corsaCompletata ? 'ARRIVATO A CAPOLINEA' : 'IN TRAGITTO — TEMPO REALE'}
+                <span style={{
+                    ...styles.puntoStato,
+                    background: gpsDisponibile && avanzamento ? '#16a34a' : '#94a3b8'
+                }} />
+                {gpsDisponibile && avanzamento
+                    ? `In tempo reale · ${fermate[indiceFermataAttuale]?.nome || 'in percorso'}`
+                    : 'Posizione GPS non aggiornata'}
             </div>
 
-            <hr style={styles.divider} />
-
-            {/* Timeline delle fermate */}
-            <div style={styles.timelineContainer}>
-                {fermateMappate.length === 0 ? (
-                    <p style={styles.noData}>ERRORE: Nessuna fermata associata a questa linea sul DB !</p>
+            <div style={styles.timeline}>
+                {fermate.length < 2 ? (
+                    <p style={styles.messaggio}>Il percorso non contiene fermate geolocalizzate.</p>
                 ) : (
-                    <div style={styles.timelineInner} ref={innerRef}>
-
-                        {/* Icona del bus animata, sovrapposta alla linea, lampeggiante quando in movimento */}
-                        {haIconaBus && (
-                            <div style={{ ...styles.busIcon, top: `${yIconaBus}px` }}>
-                                🚌
-                            </div>
+                    <div style={styles.timelineInner}>
+                        {yBus !== null && (
+                            <div style={{ ...styles.busMarker, top: `${yBus}px` }} aria-label="Posizione GPS del bus">●</div>
                         )}
-
-                        {fermateMappate.map((fermata, index) => {
-                            const isFirst = index === 0;
-                            const isLast = index === fermateMappate.length - 1;
-                            const dataTransito = orariTransito[index];
-                            const transitata = !!dataTransito;
+                        {fermate.map((fermata, index) => {
+                            const transitata = gpsDisponibile && avanzamento && index < indiceFermataAttuale;
+                            const corrente = gpsDisponibile && avanzamento && index === indiceFermataAttuale;
 
                             return (
-                                <div key={fermata.id} style={styles.stepRow}>
-                                    {/* Indicatore grafico timeline */}
-                                    <div style={styles.timelineGraphic}>
-                                        <div
-                                            ref={(el) => { dotRefs.current[index] = el; }}
-                                            style={{
-                                                ...styles.dot,
-                                                backgroundColor: isFirst || isLast ? '#003366' : '#fff',
-                                                borderColor: '#003366',
-                                                borderWidth: isFirst || isLast ? '3px' : '2px'
-                                            }}
-                                        />
-                                        {!isLast && <div style={styles.line} />}
-                                    </div>
-
-                                    {/* Contenuto testuale fermata */}
-                                    <div style={{ ...styles.fermataInfo, opacity: transitata ? 0.45 : 1 }}>
+                                <div key={fermata.id} style={styles.step}>
+                                    <div style={styles.lineaTimeline}>
                                         <span style={{
-                                            ...styles.nomeFermata,
-                                            fontWeight: isFirst || isLast ? 'bold' : '500',
-                                            color: isFirst || isLast ? '#003366' : '#1e293b'
-                                        }}>
-                                            {fermata.nome}
-                                        </span>
-                                        {isFirst && <span style={styles.tagCapolinea}> (Capolinea Partenza)</span>}
-                                        {isLast && <span style={styles.tagCapolinea}> (Capolinea Arrivo)</span>}
-
-                                        {transitata && (
-                                            <div style={styles.transitatoText}>
-                                                Transitato alle {dataTransito.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
-                                            </div>
-                                        )}
+                                            ...styles.pallino,
+                                            background: corrente ? '#16a34a' : index === 0 || index === fermate.length - 1 ? '#003366' : '#fff',
+                                            borderColor: corrente ? '#16a34a' : '#003366'
+                                        }} />
+                                        {index < fermate.length - 1 && <span style={styles.connettore} />}
+                                    </div>
+                                    <div style={{ ...styles.fermata, opacity: transitata ? 0.45 : 1 }}>
+                                        <strong style={{ color: corrente ? '#15803d' : '#1e293b' }}>{fermata.nome}</strong>
+                                        {corrente && <span style={styles.tagCorrente}>BUS QUI</span>}
+                                        {transitata && <span style={styles.tagTransitata}>Transitata</span>}
                                     </div>
                                 </div>
                             );
@@ -228,74 +162,40 @@ export default function ItinerarioCorsa({ idLinea, onClose }) {
                     </div>
                 )}
             </div>
-        </div>
+            {idBus && (
+                <p style={styles.nota}>
+                    {bus?.matricolaBus || dettagliBus?.infoBus?.matricolaBus
+                        ? `Matricola ${bus?.matricolaBus || dettagliBus?.infoBus?.matricolaBus}`
+                        : `Bus ${idBus}`}
+                    {' · '}
+                    {gpsDisponibile && posizione?.received
+                        ? `GPS aggiornato alle ${new Date(posizione.received).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
+                        : 'In attesa di un nuovo aggiornamento'}
+                </p>
+            )}
+        </section>
     );
 }
 
 const styles = {
-    card: {
-        position: 'absolute',
-        top: '50%',                  
-        right: '25px',              
-        transform: 'translateY(-50%)',
-        width: '420px',              
-        maxHeight: '82vh',
-        backgroundColor: '#ffffff',
-        zIndex: 1200,
-        borderRadius: '16px',
-        boxShadow: '0 8px 30px rgba(0,0,0,0.18)',
-        padding: '24px',
-        fontFamily: '"Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-        display: 'flex',
-        flexDirection: 'column'
-    },
-    header: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' },
-    titolo: { margin: 0, fontSize: '1.25rem', color: '#003366', fontWeight: 'bold' },
-    sottoTitolo: { margin: '4px 0 0 0', fontSize: '0.85rem', color: '#64748b', fontWeight: '500' },
-    btnClose: { background: 'none', border: 'none', fontSize: '1.6rem', cursor: 'pointer', color: '#94a3b8' },
-    divider: { border: 'none', borderBottom: '1px solid #e2e8f0', margin: '14px 0' },
-    loadingText: { color: '#64748b', fontSize: '0.9rem', textAlign: 'center', margin: '15px 0' },
-    errorText: { color: '#ef4444', fontSize: '0.88rem', margin: '10px 0' },
-    noData: { color: '#64748b', fontSize: '0.85rem', fontStyle: 'italic', textAlign: 'center', padding: '15px 0' },
-    timelineContainer: { overflowY: 'auto', paddingRight: '6px', marginTop: '6px' },
+    card: { position: 'absolute', top: '50%', right: '20px', transform: 'translateY(-50%)', width: 'min(420px, calc(100vw - 32px))', maxHeight: '82vh', background: '#fff', zIndex: 1200, borderRadius: '16px', boxShadow: '0 12px 36px rgba(15, 23, 42, 0.18)', padding: '22px', fontFamily: '"Segoe UI", Roboto, sans-serif', display: 'flex', flexDirection: 'column', boxSizing: 'border-box' },
+    header: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' },
+    eyebrow: { display: 'block', fontSize: '0.69rem', color: '#64748b', fontWeight: 700, letterSpacing: '0.1em', marginBottom: '4px' },
+    titolo: { margin: 0, fontSize: '1.05rem', color: '#0f2744' },
+    btnClose: { border: 0, background: '#f1f5f9', borderRadius: '50%', width: '32px', height: '32px', fontSize: '1.3rem', color: '#475569', cursor: 'pointer', flexShrink: 0 },
+    stato: { display: 'inline-flex', alignItems: 'center', alignSelf: 'flex-start', gap: '7px', borderRadius: '20px', padding: '6px 10px', margin: '14px 0', fontSize: '0.75rem', fontWeight: 600 },
+    puntoStato: { width: '7px', height: '7px', borderRadius: '50%' },
+    timeline: { overflowY: 'auto', padding: '4px 4px 4px 0' },
     timelineInner: { position: 'relative' },
-    stepRow: { display: 'flex', alignItems: 'flex-start', minHeight: '46px' },
-    timelineGraphic: { display: 'flex', flexDirection: 'column', alignItems: 'center', marginRight: '14px', width: '16px' },
-    dot: { width: '12px', height: '12px', borderRadius: '50%', borderStyle: 'solid', zIndex: 2, backgroundClip: 'padding-box' },
-    line: { width: '2px', backgroundColor: '#cbd5e1', flexGrow: 1, marginTop: '-2px', marginBottom: '-2px', minHeight: '32px' },
-    fermataInfo: { flexGrow: 1, fontSize: '0.9rem', paddingTop: '0px', transition: 'opacity 0.6s ease' },
-    nomeFermata: { display: 'inline-block' },
-    tagCapolinea: { fontSize: '0.75rem', color: '#0284c7', fontWeight: 'bold' },
-    transitatoText: { fontSize: '0.68rem', color: '#94a3b8', fontStyle: 'italic', marginTop: '2px' },
-    statoBadge: {
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: '6px',
-        alignSelf: 'flex-start',
-        marginTop: '10px',
-        padding: '4px 10px',
-        borderRadius: '20px',
-        fontSize: '0.72rem',
-        fontWeight: 'bold',
-        letterSpacing: '0.3px'
-    },
-    statoBadgeDot: {
-        width: '7px',
-        height: '7px',
-        borderRadius: '50%',
-        backgroundColor: '#16a34a',
-        display: 'inline-block'
-    },
-    busIcon: {
-        position: 'absolute',
-        left: '-7px',
-        transform: 'translateY(-50%)',
-        fontSize: '22px',
-        lineHeight: 1,
-        zIndex: 3,
-        borderRadius: '50%',
-        backgroundColor: '#ffffff',
-        animation: 'utrack-bus-blink 1s ease-in-out infinite',
-        transition: 'top 0.05s linear'
-    }
+    step: { height: '56px', display: 'flex', alignItems: 'stretch' },
+    lineaTimeline: { width: '18px', marginRight: '13px', display: 'flex', flexDirection: 'column', alignItems: 'center', flexShrink: 0 },
+    pallino: { width: '12px', height: '12px', border: '2px solid', borderRadius: '50%', zIndex: 1, flexShrink: 0, marginTop: '3px', boxSizing: 'border-box' },
+    connettore: { width: '2px', flex: 1, background: '#cbd5e1' },
+    fermata: { display: 'flex', alignItems: 'flex-start', gap: '8px', paddingTop: '1px', fontSize: '0.83rem', transition: 'opacity 0.2s' },
+    tagCorrente: { fontSize: '0.62rem', color: '#15803d', fontWeight: 700, background: '#dcfce7', padding: '3px 5px', borderRadius: '4px' },
+    tagTransitata: { color: '#94a3b8', fontSize: '0.68rem' },
+    busMarker: { position: 'absolute', zIndex: 2, left: '-3px', transform: 'translateY(-50%)', width: '18px', height: '18px', borderRadius: '50%', background: '#16a34a', color: '#fff', border: '3px solid #fff', boxShadow: '0 1px 5px #64748b', fontSize: '0', transition: 'top 0.5s ease' },
+    messaggio: { color: '#64748b', textAlign: 'center', fontSize: '0.85rem', padding: '15px 4px' },
+    errore: { color: '#b91c1c', fontSize: '0.85rem', margin: '16px 0 4px' },
+    nota: { borderTop: '1px solid #e2e8f0', paddingTop: '11px', margin: '12px 0 0', color: '#64748b', fontSize: '0.7rem' }
 };
