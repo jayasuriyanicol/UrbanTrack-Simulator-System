@@ -1,6 +1,22 @@
 
 ## WORKFLOW: Progetto UrbanTrack
 
+## Avvio locale (WSL)
+
+Avviare l'ambiente con `bash ScriptAvvio/run.sh start`. Al primo avvio, se le tabelle della flotta e dei percorsi sono vuote, lo script carica il dataset demo da `UrbanTrack DB/dump.sql`; se il database contiene già dati, li conserva. La mappa mostra le fermate e i mezzi con coordinate disponibili. Per ricevere nuove posizioni GPS, autenticarsi e avviare il simulatore dalla Control Room selezionando autobus e tracciato.
+
+Il reset della password richiede un account SMTP configurato nel file `.env` del backend (non inserire le credenziali nel repository):
+```dotenv
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=indirizzo-mittente@gmail.com
+MAIL_PASSWORD=password-per-app
+MAIL_FROM=indirizzo-mittente@gmail.com
+MAIL_SMTP_AUTH=true
+MAIL_SMTP_STARTTLS=true
+```
+Per Gmail usare una password per le app, non la password normale dell'account. Dopo aver modificato `.env`, riavviare il backend con `bash run.sh stop` e `bash run.sh start`. Senza configurazione SMTP il backend si avvia normalmente, ma il reset restituisce un errore esplicito.
+
 Questo è il documento che riguarda le fasi del progetto che avviamo, in queste fasi andremo a costruire passo per passo "**una panoramica**" dei punti di ciò che ci accompagnerà dalla prima settimana di Marzo: **09 Marzo 2026** ad un massimo scadere del **~~28 Settembre 2026~~** -> **21 Dicembre 2026**. 
 
 La mia intenzione era quella di suddividere per prima cosa i ruoli:
@@ -78,7 +94,7 @@ Nella parte pre-finale, procedo io per questo mese nell'abbellimento dell'interf
  
 4. - [x] Per ogni fermata possibilità di consultazione dei bus in tragitto sul percorso tale che ad click sulla card dedicata escano dettagli *
    
-6. - [ ] * dettagli che riguardano le fermate di percorso con icona del bus che mostra correttamente il tragitto in cui è presente il bus.
+6. - [x] Dettagli fermata e percorso: avanzamento della corsa, fermata corrente, fermate transitate e stime d'arrivo basati sulla posizione GPS e sulla velocità effettiva del bus.
 
 Successivamente sia lato **BE che FE**:
 
