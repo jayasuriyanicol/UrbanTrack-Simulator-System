@@ -57,6 +57,9 @@ if [ -f ".env" ]; then
   set +a
 fi
 
+SIM_BUILD_DIR="${SIMULATORE_PATH:-/tmp/urbantrack-simulator-$(printf '%s' "$BASE_DIR" | sha256sum | cut -c1-12)}"
+export SIMULATORE_PATH="$SIM_BUILD_DIR"
+
 # Compilazione
 mvn package -DskipTests
 
@@ -71,16 +74,43 @@ SPRING_PID=$!
 
 # Lettura live della Pipe per attendere il completamento dell'avvio
 exec {stdout_copy}>&1
+BACKEND_STARTED=0
 while IFS= read -r line; do
   echo "$line" >&${stdout_copy}
   if [[ "$line" == *"Started UrbanTrackServerApplication"* ]]; then
     echo "------------------------------------------------------------------------" >&${stdout_copy}
     echo "[SUCCESS] Backend avviato correttamente ed in ascolto!" >&${stdout_copy}
+    BACKEND_STARTED=1
     break
   fi
 done < "$PIPE_FILE"
 
-# Continua a svuotare la pipe in background per evitare il blocco del processo Java
+if [ "$BACKEND_STARTED" -ne 1 ]; then
+  echo "[ERROR] Il backend si è arrestato prima di completare l'avvio." >&${stdout_copy}
+  if wait "$SPRING_PID"; then
+    :
+  fi
+  exit 1
+fi
+
+# ?SEED Data to versionate a demo DB
+SEED_DATA_COUNT=$(docker exec urbantrack-postgres psql -U postgres -d urbantrack_db -tAc \
+  "SELECT (SELECT COUNT(*) FROM comune) + (SELECT COUNT(*) FROM deposito) + (SELECT COUNT(*) FROM anagrafica_bus) + (SELECT COUNT(*) FROM fermata) + (SELECT COUNT(*) FROM linea) + (SELECT COUNT(*) FROM percorso_linea) + (SELECT COUNT(*) FROM posizione_bus_logger) + (SELECT COUNT(*) FROM turni_servizio)")
+if [ "$SEED_DATA_COUNT" = "0" ]; then
+  echo "[INFO] Database vuoto: caricamento del dataset demo..."
+  docker exec -i urbantrack-postgres psql --single-transaction -v ON_ERROR_STOP=1 -U postgres -d urbantrack_db \
+    < "$BASE_DIR/UrbanTrack DB/dump.sql"
+  docker exec urbantrack-postgres psql -v ON_ERROR_STOP=1 -U postgres -d urbantrack_db -c "
+    SELECT setval(pg_get_serial_sequence('anagrafica_bus', 'id_bus'), COALESCE(MAX(id_bus), 1), MAX(id_bus) IS NOT NULL) FROM anagrafica_bus;
+    SELECT setval(pg_get_serial_sequence('fermata', 'id_fermata'), COALESCE(MAX(id_fermata), 1), MAX(id_fermata) IS NOT NULL) FROM fermata;
+    SELECT setval(pg_get_serial_sequence('linea', 'id_linea'), COALESCE(MAX(id_linea), 1), MAX(id_linea) IS NOT NULL) FROM linea;
+    SELECT setval(pg_get_serial_sequence('percorso_linea', 'id_percorso_linea'), COALESCE(MAX(id_percorso_linea), 1), MAX(id_percorso_linea) IS NOT NULL) FROM percorso_linea;
+    SELECT setval(pg_get_serial_sequence('posizione_bus_logger', 'id_log'), COALESCE(MAX(id_log), 1), MAX(id_log) IS NOT NULL) FROM posizione_bus_logger;
+    SELECT setval(pg_get_serial_sequence('turni_servizio', 'id_turno'), COALESCE(MAX(id_turno), 1), MAX(id_turno) IS NOT NULL) FROM turni_servizio;"
+else
+  echo "[INFO] Database già popolato: il dataset esistente viene mantenuto."
+fi
+
 cat "$PIPE_FILE" > /dev/null &
 
 # ==============================================================================
@@ -88,19 +118,45 @@ cat "$PIPE_FILE" > /dev/null &
 # ==============================================================================
 echo "[3/5] [C++] Compilazione del simulatore..."
 cd "$BASE_DIR/Starting Process/Nicol"
-if [ ! -d "build" ]; then
-  cmake -S . -B build
-fi
-cmake --build build
+cmake -S . -B "$SIM_BUILD_DIR"
+cmake --build "$SIM_BUILD_DIR"
+mkdir -p "$SIM_BUILD_DIR/data"
+cp "$BASE_DIR/Starting Process/Nicol"/data/*.txt "$SIM_BUILD_DIR/data/"
 
 # ==============================================================================
 # 4. AVVIO FRONTEND + APERTURA BROWSER
 # ==============================================================================
 echo "[4/5] [FRONTEND] Avvio di Vite..."
 cd "$BASE_DIR/Real Time Test/Cristiano/urban-track-web"
-npm run dev &
 
-sleep 2
+# node_modules potrebbe essere stato installato da Windows e contenere binding nativi incompatibili con WSL.
+if ! node --input-type=module -e 'import("vite")' >/dev/null 2>&1; then
+  echo "[INFO] Dipendenze frontend non compatibili con WSL: installazione da package-lock.json..."
+  npm ci --include=optional
+fi
+
+npm run dev -- --host 0.0.0.0 &
+VITE_PID=$!
+
+FRONTEND_READY=0
+for attempt in $(seq 1 30); do
+  if curl --silent --fail http://127.0.0.1:5173/ >/dev/null; then
+    FRONTEND_READY=1
+    break
+  fi
+
+  if ! kill -0 "$VITE_PID" 2>/dev/null; then
+    break
+  fi
+  sleep 1
+done
+
+if [ "$FRONTEND_READY" -ne 1 ]; then
+  echo "[ERROR] Vite non si è avviato o non risponde su http://localhost:5173."
+  kill "$SPRING_PID" 2>/dev/null || true
+  exit 1
+fi
+
 echo "[INFO] Apertura della mappa sul browser..."
 xdg-open "http://localhost:5173" 2>/dev/null || true
 
