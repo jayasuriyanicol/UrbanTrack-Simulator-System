@@ -8,8 +8,10 @@ import org.springframework.stereotype.Service;
 
 import it.urbantrack.server.dto.PosizioneBusLoggerDTO;
 import it.urbantrack.server.dto.PosizioneDTO;
+import it.urbantrack.server.entity.Linea;
 import it.urbantrack.server.entity.PosizioneBusLogger;
 
+import it.urbantrack.server.repository.LineaRepository;
 import it.urbantrack.server.repository.PosizioneBusLoggerRepository;
 import it.urbantrack.server.utility.EntityFinder;
 import it.urbantrack.server.utility.mapper.PosizioneBusLoggerMapper;
@@ -29,6 +31,7 @@ public class PosizioneBusLoggerServiceImpl implements PosizioneBusLoggerService 
 	// * communication injection via DB
 	final PosizioneBusLoggerRepository repoLogger;
 
+	final LineaRepository lineaRepository;
 
 	final AnagraficaBusService busService;
 
@@ -44,6 +47,12 @@ public class PosizioneBusLoggerServiceImpl implements PosizioneBusLoggerService 
 		PosizioneBusLogger trovata = find.posizioneOrThrow(idBus);
 
 		mapper.update(nuovaPosizione, trovata);
+		if (nuovaPosizione.getIdLineaAttiva() != null) {
+			Linea lineaAttiva = lineaRepository.findById(nuovaPosizione.getIdLineaAttiva())
+					.orElseThrow(() -> new IllegalArgumentException(
+							"Linea attiva non trovata: " + nuovaPosizione.getIdLineaAttiva()));
+			trovata.setLineaAttiva(lineaAttiva);
+		}
 
 		trovata.setReceived(LocalDateTime.now());
 

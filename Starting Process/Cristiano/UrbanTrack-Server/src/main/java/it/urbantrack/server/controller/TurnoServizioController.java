@@ -6,11 +6,13 @@ import it.urbantrack.server.entity.TurnoServizio;
 import it.urbantrack.server.service.TurnoServizioService;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import lombok.RequiredArgsConstructor;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/turni")
@@ -19,7 +21,7 @@ import java.util.List;
 public class TurnoServizioController {
 
 
-    private TurnoServizioService turnoServizioService;
+    private final TurnoServizioService turnoServizioService;
 
     // ?SHOULD: Get the next scheduled shifts for a specific bus
     @GetMapping("/bus/{idBus}/prossimi")
@@ -33,11 +35,15 @@ public class TurnoServizioController {
     public ResponseEntity<?> creaNuovoTurno(@RequestBody NuovoTurnoRequest request) {
         try {
             TurnoServizio turnoSalvato = turnoServizioService.salvaTurno(request);
-            return ResponseEntity.ok(turnoSalvato);
+            return ResponseEntity.ok(Map.of(
+                    "message", "Turno programmato con successo.",
+                    "idTurno", turnoSalvato.getIdTurno()
+            ));
         } catch (IllegalArgumentException | IllegalStateException e) {
-            
-            // *Return a bad request response with the error message
-            return ResponseEntity.badRequest().body(e.getMessage());
+            HttpStatus status = e instanceof IllegalStateException
+                    ? HttpStatus.CONFLICT
+                    : HttpStatus.BAD_REQUEST;
+            return ResponseEntity.status(status).body(e.getMessage());
         }
     }
 }

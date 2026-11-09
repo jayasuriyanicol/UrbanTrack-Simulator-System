@@ -36,6 +36,7 @@ public class SimulatoreController {
     public static class StartSimulatoreRequest {  
         private String busIds;  
         private String percorsoFile;  
+        private Integer idLinea;
     }
 
     @GetMapping("/status")  
@@ -53,10 +54,11 @@ public class SimulatoreController {
         // *EXTRACTION: params of the request body, with default values if null or empty
         String busIds = (req != null) ? req.getBusIds() : "1";  
         String percorsoFile = (req != null) ? req.getPercorsoFile() : "data/percorsoRebibbiaPM.txt";
+        Integer idLinea = (req != null) ? req.getIdLinea() : null;
         
         System.out.println("\n[DEBUG JAVA] Dati ricevuti da React -> Bus: " + busIds + " | File: " + percorsoFile + "\n");
         // *LINK: call the service to start the simulator and get the result message
-        String risultato = simulatoreService.avviaSimulatore(busIds, percorsoFile);  
+        String risultato = simulatoreService.avviaSimulatore(busIds, percorsoFile, idLinea);
         boolean inEsecuzione = simulatoreService.isRunning();
         
         return ResponseEntity.ok(Map.of(  
@@ -85,6 +87,7 @@ public class SimulatoreController {
             int posizioniAggiornate = entityManager.createQuery("UPDATE PosizioneBusLogger p SET p.statoServizio = :statoServ")
                                                 .setParameter("statoServ", StatoServizio.FUORI_SERVIZIO)
                                                 .executeUpdate();
+            entityManager.createQuery("UPDATE PosizioneBusLogger p SET p.lineaAttiva = null").executeUpdate();
             
             int anagraficheAggiornate = entityManager.createQuery("UPDATE AnagraficaBus a SET a.stato = :statoMez")
                                                 .setParameter("statoMez", StatoMezzo.FUORI_SERVIZIO)

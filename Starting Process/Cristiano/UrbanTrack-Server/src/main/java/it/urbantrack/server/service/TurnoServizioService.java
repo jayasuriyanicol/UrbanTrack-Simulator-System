@@ -11,6 +11,7 @@ import it.urbantrack.server.repository.TurnoServizioRepository;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -55,7 +56,8 @@ public class TurnoServizioService {
         return dtos;
     }
 
-   // ? Procede con il salavataggio del turno prevai verifica di non sovrapposizioni, senno Exception
+   // ? Saves a shift only after validating its dates and checking the bus schedule.
+    @Transactional
     public TurnoServizio salvaTurno(NuovoTurnoRequest req) {
      
 
@@ -76,12 +78,17 @@ public class TurnoServizioService {
             throw new IllegalArgumentException("ERRORE: Orari di inizio e fine turno obbligatori!");
         }
         
-        if (req.getOraFine().isBefore(req.getOraInizio())) {
-            throw new IllegalArgumentException("CONFLITTO ! L'orario di fine non può essere antecedente all'orario di inizio!");
+        if (!req.getOraFine().isAfter(req.getOraInizio())) {
+            throw new IllegalArgumentException("L'orario di fine deve essere successivo all'orario di inizio.");
+        }
+
+        LocalDate dataInizio = req.getOraInizio().toLocalDate();
+        if (req.getDataTurno() != null && !req.getDataTurno().equals(dataInizio)) {
+            throw new IllegalArgumentException("La data del turno deve coincidere con la data di inizio.");
         }
 
         // *VALIDATION: Check if the date of the shift is today or tomorrow, otherwise throw an exception
-        LocalDate dataVerifica = req.getDataTurno() != null ? req.getDataTurno() : req.getOraInizio().toLocalDate();
+        LocalDate dataVerifica = dataInizio;
         LocalDate oggi = LocalDate.now();
         LocalDate massimoConsentito = oggi.plusDays(1);
 
@@ -90,6 +97,10 @@ public class TurnoServizioService {
         }
 
         
+        // Locking the bus row serializes concurrent schedule checks for the same bus.
+        AnagraficaBus bus = busRepository.findByIdForUpdate(req.getIdBus())
+                .orElseThrow(() -> new IllegalArgumentException("ERRORE: Bus NON trovato nel sistema con ID: " + req.getIdBus()));
+
         //? Controlla se tutto è corente per la creazione dell'OBJ
         boolean haConflitti = turnoServizioRepository.existsSovrapposizioni(
                 req.getIdBus(),
@@ -98,13 +109,10 @@ public class TurnoServizioService {
         );
 
         if (haConflitti) {
-            throw new IllegalStateException("ERRORE nella CREAZIONE DEL TURNO! Il bus selezionato è già occupato in un altro turno in questa fascia oraria !");
+            throw new IllegalStateException("È già programmato un turno per il bus selezionato in questa fascia oraria.");
         }
 
        // ! Errori controllati e recupero tramite il DB
-        AnagraficaBus bus = busRepository.findById(req.getIdBus())
-                .orElseThrow(() -> new IllegalArgumentException("ERRORE: Bus NON trovato nel sistema con ID: " + req.getIdBus()));
-
         Linea linea = lineaRepository.findById(req.getIdLinea())
                 .orElseThrow(() -> new IllegalArgumentException("ERRORE: Linea NON trovata nel sistema con ID: " + req.getIdLinea()));
 

@@ -35,10 +35,16 @@ public interface AnagraficaBusMapper {
 	public Collection<MonitoraggioBusDTO> toMonitoraggioDTO(Collection<AnagraficaBus> anagraficaBusEntities);
 
 	@Mapping(target = "stato", source = "bus.stato")
+	@Mapping(target = "posizione.idLineaAttiva", source = "posizione.lineaAttiva.idLinea")
+	@Mapping(target = "posizione.codiceLineaAttiva", source = "posizione.lineaAttiva.codiceLinea")
+	@Mapping(target = "posizione.nomeLineaAttiva", source = "posizione.lineaAttiva.nomeLinea")
 	DettagliBusDTO toDettagliDTO(AnagraficaBus bus, PosizioneBusLogger posizione);
 
 	@Mapping(target = "posizione", source = "bus.posizioneLogger")
 	@Mapping(target = "stato", source = "bus.stato")
+	@Mapping(target = "posizione.idLineaAttiva", source = "bus.posizioneLogger.lineaAttiva.idLinea")
+	@Mapping(target = "posizione.codiceLineaAttiva", source = "bus.posizioneLogger.lineaAttiva.codiceLinea")
+	@Mapping(target = "posizione.nomeLineaAttiva", source = "bus.posizioneLogger.lineaAttiva.nomeLinea")
 	DettagliBusDTO toDettagliDTO(AnagraficaBus bus);
 
 	Collection<DettagliBusDTO> toDettagliDTO(Collection<AnagraficaBus> entities);

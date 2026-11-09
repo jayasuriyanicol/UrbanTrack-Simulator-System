@@ -27,6 +27,10 @@ public class PosizioneBusLogger {
 	@JoinColumn(name = "id_bus")
 	private AnagraficaBus bus;
 
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "id_linea_attiva")
+	private Linea lineaAttiva;
+
 	public static PosizioneBusLogger createDefault(AnagraficaBus busCollegato) {
 		PosizioneBusLogger loggerIniziale = new PosizioneBusLogger();
 

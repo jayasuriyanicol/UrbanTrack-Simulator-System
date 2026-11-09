@@ -153,6 +153,11 @@ public class AnagraficaBusServiceImpl implements AnagraficaBusService {
             posizioneDTO.setIdFermata(posizioneEntity.getIdLog()); 
             posizioneDTO.setLatitudine(posizioneEntity.getLatitudine());
             posizioneDTO.setLongitudine(posizioneEntity.getLongitudine());
+            if (posizioneEntity.getLineaAttiva() != null) {
+                posizioneDTO.setIdLineaAttiva(posizioneEntity.getLineaAttiva().getIdLinea());
+                posizioneDTO.setCodiceLineaAttiva(posizioneEntity.getLineaAttiva().getCodiceLinea());
+                posizioneDTO.setNomeLineaAttiva(posizioneEntity.getLineaAttiva().getNomeLinea());
+            }
             
             dettagliCompleti.getInfoBus().setPosizione(posizioneDTO);
         }

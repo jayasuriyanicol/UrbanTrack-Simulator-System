@@ -19,6 +19,10 @@ public class PosizioneBusLoggerDTO extends PosizioneDTO {
 
 	private StatoServizio statoServizio;
 
+	private Integer idLineaAttiva;
+	private String codiceLineaAttiva;
+	private String nomeLineaAttiva;
+
 	@Column(name = "id_fermata")
 	@JsonProperty("id_fermata")
 	private Integer idFermata;
