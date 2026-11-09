@@ -61,6 +61,7 @@ int main(int argc, char* argv[]) {
 
     std::string busIdsParam = "1"; 
     std::string nomeFilePercorso = "data/percorsoRebibbiaPM.txt";
+    int idLineaAttiva = 0;
     
     // *READ: Parse command line arguments for bus IDs and route file
     for (int i = 1; i < argc; ++i) {
@@ -69,6 +70,8 @@ int main(int argc, char* argv[]) {
             busIdsParam = argv[++i];
         } else if (arg == "--percorso" && i + 1 < argc) {
             nomeFilePercorso = argv[++i];
+        } else if (arg == "--linea" && i + 1 < argc) {
+            idLineaAttiva = std::stoi(argv[++i]);
         }
     }
 
@@ -78,6 +81,7 @@ int main(int argc, char* argv[]) {
     std::cout << "--- Avvio PROGRAMMA GPS LOGGER DINAMICO ---\n" << std::endl;
     std::cout << "PERCORSO SELEZIONATO: " << nomeFilePercorso << std::endl;
     std::cout << "BUS IN PARTENZA: " << busIdsParam << "\n" << std::endl;
+    std::cout << "LINEA ATTIVA: " << idLineaAttiva << "\n" << std::endl;
 
     // Richiamiamo la classe route per leggere dal file le coordinate
     route percorso;
@@ -87,9 +91,7 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    // Ciclo per ogni punto del percorso
-    for (size_t i = 0; i < percorso.totalePunti(); ++i) {
-
+    auto inviaPunto = [&](size_t i) {
         coordinate c = percorso.getPunto(i);
         std::string stato = percorso.determinaStato(i);
         int velocita = percorso.getVelocita(i);
@@ -108,6 +110,9 @@ int main(int argc, char* argv[]) {
         pacchettoBase["velocitaMezzo"] = velocita;
         pacchettoBase["statoServizio"] = stato;
         pacchettoBase["received"] = std::string(buffer);
+        if (idLineaAttiva > 0) {
+            pacchettoBase["idLineaAttiva"] = idLineaAttiva;
+        }
         if (idFermata != 0) {
             pacchettoBase["id_fermata"] = idFermata;
         } else {
@@ -136,8 +141,13 @@ int main(int argc, char* argv[]) {
             }
         }
 
-        // *WAIT: Wait for 5 seconds before sending the next point
-        std::this_thread::sleep_for(std::chrono::seconds(5));
+    };
+
+    for (size_t i = 0; i < percorso.totalePunti(); ++i) {
+        inviaPunto(i);
+        if (i + 1 < percorso.totalePunti()) {
+            std::this_thread::sleep_for(std::chrono::seconds(5));
+        }
     }
 
     std::cout << "\n\n--- TRAGITTO COMPLETATO ---" << std::endl;
