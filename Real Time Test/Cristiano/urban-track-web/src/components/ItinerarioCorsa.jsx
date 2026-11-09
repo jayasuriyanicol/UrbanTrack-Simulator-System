@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { API_BUS_URL, API_LINES_URL } from '../constants/appConstants';
 import { useBus } from '../context/BusContext';
 import { useLines } from '../context/LinesContext';
-import { getCurrentTrip, getOrderedStops, isGpsFresh, latestPosition, projectPositionOnRoute } from '../utils/realtime';
+import { getCurrentTrip, getOrderedStops, getStopPassageTime, isGpsFresh, latestPosition, projectPositionOnRoute } from '../utils/realtime';
 
 export default function ItinerarioCorsa({ idLinea, idBus, onClose }) {
-    const { buses } = useBus();
+    const { buses, positionHistory } = useBus();
     const { lines, loadingLines } = useLines();
     const chiaveCaricamento = `${idBus ?? ''}:${idLinea ?? ''}`;
     const [risultato, setRisultato] = useState({
@@ -63,14 +63,22 @@ export default function ItinerarioCorsa({ idLinea, idBus, onClose }) {
     const lineaRichiesta = loading ? null : risultato.lineaRichiesta;
     const error = loading ? null : risultato.errore;
     const bus = buses.find(item => item.idBus === idBus);
+    const posizione = latestPosition(bus?.posizione, dettagliBus?.infoBus?.posizione);
     const turni = dettagliBus?.programmazioneProssimeOre || [];
-    const turnoAttuale = getCurrentTrip(turni) ||
+    const lineaAttiva = lines.find(item =>
+        String(item.idLinea) === String(posizione?.idLineaAttiva)
+    ) || lines.find(item =>
+        item.codiceLinea && item.codiceLinea === posizione?.codiceLineaAttiva
+    ) || null;
+    const turnoAttuale = (lineaAttiva ? {
+        codiceLinea: lineaAttiva.codiceLinea,
+        nomeLinea: lineaAttiva.nomeLinea
+    } : null) || getCurrentTrip(turni) ||
         (bus?.posizione?.statoServizio?.toUpperCase() === 'TRAGITTO' && turni.length === 1 ? turni[0] : null);
-    const linea = lineaRichiesta || lines.find(item =>
+    const linea = lineaRichiesta || lineaAttiva || lines.find(item =>
         item.codiceLinea && item.codiceLinea === turnoAttuale?.codiceLinea
     ) || null;
     const fermate = getOrderedStops(linea);
-    const posizione = latestPosition(bus?.posizione, dettagliBus?.infoBus?.posizione);
     const gpsDisponibile = isGpsFresh(posizione);
     const avanzamento = gpsDisponibile
         ? projectPositionOnRoute(posizione, fermate)
@@ -135,11 +143,21 @@ export default function ItinerarioCorsa({ idLinea, idBus, onClose }) {
                 ) : (
                     <div style={styles.timelineInner}>
                         {yBus !== null && (
-                            <div style={{ ...styles.busMarker, top: `${yBus}px` }} aria-label="Posizione GPS del bus">●</div>
+                            <div style={{ ...styles.busMarker, top: `${yBus}px` }} aria-label="Posizione GPS del bus">
+                                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                                    <path d="M6 20V7a6 6 0 0 1 12 0v13" fill="#fff" stroke="#003366" strokeWidth="1.8" strokeLinejoin="round" />
+                                    <path d="M8 7h8v5H8zM8 15h2m4 0h2M8 20v1m8-1v1" fill="none" stroke="#003366" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
+                                    <circle cx="8.5" cy="18" r="1.2" fill="#003366" />
+                                    <circle cx="15.5" cy="18" r="1.2" fill="#003366" />
+                                </svg>
+                            </div>
                         )}
                         {fermate.map((fermata, index) => {
                             const transitata = gpsDisponibile && avanzamento && index < indiceFermataAttuale;
                             const corrente = gpsDisponibile && avanzamento && index === indiceFermataAttuale;
+                            const passataAlle = transitata
+                                ? getStopPassageTime(positionHistory?.[idBus] || [], fermate, index)
+                                : null;
 
                             return (
                                 <div key={fermata.id} style={styles.step}>
@@ -154,7 +172,13 @@ export default function ItinerarioCorsa({ idLinea, idBus, onClose }) {
                                     <div style={{ ...styles.fermata, opacity: transitata ? 0.45 : 1 }}>
                                         <strong style={{ color: corrente ? '#15803d' : '#1e293b' }}>{fermata.nome}</strong>
                                         {corrente && <span style={styles.tagCorrente}>BUS QUI</span>}
-                                        {transitata && <span style={styles.tagTransitata}>Transitata</span>}
+                                        {transitata && (
+                                            <span style={styles.tagTransitata}>
+                                                Transitata{passataAlle
+                                                    ? ` · ${new Date(passataAlle).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`
+                                                    : ''}
+                                            </span>
+                                        )}
                                     </div>
                                 </div>
                             );
@@ -188,13 +212,13 @@ const styles = {
     timeline: { overflowY: 'auto', padding: '4px 4px 4px 0' },
     timelineInner: { position: 'relative' },
     step: { height: '56px', display: 'flex', alignItems: 'stretch' },
-    lineaTimeline: { width: '18px', marginRight: '13px', display: 'flex', flexDirection: 'column', alignItems: 'center', flexShrink: 0 },
+    lineaTimeline: { width: '22px', marginRight: '9px', display: 'flex', flexDirection: 'column', alignItems: 'center', flexShrink: 0 },
     pallino: { width: '12px', height: '12px', border: '2px solid', borderRadius: '50%', zIndex: 1, flexShrink: 0, marginTop: '3px', boxSizing: 'border-box' },
     connettore: { width: '2px', flex: 1, background: '#cbd5e1' },
     fermata: { display: 'flex', alignItems: 'flex-start', gap: '8px', paddingTop: '1px', fontSize: '0.83rem', transition: 'opacity 0.2s' },
     tagCorrente: { fontSize: '0.62rem', color: '#15803d', fontWeight: 700, background: '#dcfce7', padding: '3px 5px', borderRadius: '4px' },
-    tagTransitata: { color: '#94a3b8', fontSize: '0.68rem' },
-    busMarker: { position: 'absolute', zIndex: 2, left: '-3px', transform: 'translateY(-50%)', width: '18px', height: '18px', borderRadius: '50%', background: '#16a34a', color: '#fff', border: '3px solid #fff', boxShadow: '0 1px 5px #64748b', fontSize: '0', transition: 'top 0.5s ease' },
+    tagTransitata: { color: '#475569', background: '#f1f5f9', padding: '2px 6px', borderRadius: '6px', fontSize: '0.68rem', fontWeight: 600, whiteSpace: 'nowrap' },
+    busMarker: { position: 'absolute', zIndex: 2, left: '0px', transform: 'translateY(-50%)', width: '22px', height: '22px', display: 'flex', alignItems: 'center', justifyContent: 'center', filter: 'drop-shadow(0 1px 2px rgba(15, 23, 42, 0.28))', transition: 'top 0.5s ease' },
     messaggio: { color: '#64748b', textAlign: 'center', fontSize: '0.85rem', padding: '15px 4px' },
     errore: { color: '#b91c1c', fontSize: '0.85rem', margin: '16px 0 4px' },
     nota: { borderTop: '1px solid #e2e8f0', paddingTop: '11px', margin: '12px 0 0', color: '#64748b', fontSize: '0.7rem' }

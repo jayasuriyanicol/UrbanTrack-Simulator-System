@@ -15,8 +15,23 @@ const unisciBus = (precedente, aggiornato) => {
     return { ...precedente, ...aggiornato, posizione };
 };
 
+const aggiungiPosizioniStoriche = (storico, bus) => {
+    const posizione = bus?.posizione;
+    if (!bus?.idBus || !posizione?.received) return storico;
+
+    const precedenti = storico[bus.idBus] || [];
+    if (precedenti.some(item => item.received === posizione.received)) return storico;
+
+    const aggiornate = [...precedenti, posizione]
+        .sort((a, b) => timestampPosizione(a) - timestampPosizione(b))
+        .slice(-500);
+
+    return { ...storico, [bus.idBus]: aggiornate };
+};
+
 export const BusContext = createContext({
     buses: [],
+    positionHistory: {},
     loading: true,
     selectedBusId: null,
     corsaSelezionata: null,
@@ -30,37 +45,51 @@ export const useBus = () => useContext(BusContext);
 
 export const BusProvider = ({ children }) => {
     const [buses, setBuses] = useState([]);
+    const [positionHistory, setPositionHistory] = useState({});
     const [loading, setLoading] = useState(true);
     const [selectedBusId, setSelectedBusId] = useState(null);
     const [corsaSelezionata, setCorsaSelezionata] = useState(null);
     const [itinerarioCorsa, setItinerarioCorsa] = useState([]);
     const [loadingItinerario, setLoadingItinerario] = useState(false);
 
-    // *Fetching the list of buses from the backend API on component mount
+    // *Refresh from the API as a fallback so map positions stay live if the socket drops updates.
     useEffect(() => {
+        let attivo = true;
+        let richiestaInCorso = false;
+
         const fetchBuses = async () => {
+            if (richiestaInCorso) return;
+            richiestaInCorso = true;
             try {
-                setLoading(true);
                 const res = await axios.get('http://localhost:8080/api/bus');
+                if (!attivo) return;
                 setBuses(previous => {
                     const ricevuti = Array.isArray(res.data) ? res.data : [];
                     const perId = new Map(previous.map(bus => [bus.idBus, bus]));
                     ricevuti.forEach(bus => perId.set(bus.idBus, unisciBus(perId.get(bus.idBus), bus)));
                     return [...perId.values()];
                 });
+                setPositionHistory(previous => (Array.isArray(res.data) ? res.data : [])
+                    .reduce(aggiungiPosizioniStoriche, previous));
             } catch (err) {
                 console.error("Errore nel recupero della lista dei bus:", err);
-                setBuses([]);
             } finally {
-                setLoading(false);
+                richiestaInCorso = false;
+                if (attivo) setLoading(false);
             }
         };
 
         fetchBuses();
+        const timer = setInterval(fetchBuses, 3000);
+        return () => {
+            attivo = false;
+            clearInterval(timer);
+        };
     }, []);
 
     // ?Update a single bus in the state when a message is received from the WebSocket
     const aggiornaBusSingolo = useCallback((busAggiornato) => {
+        setPositionHistory(previous => aggiungiPosizioniStoriche(previous, busAggiornato));
         setBuses(prevBuses => {
             const idx = prevBuses.findIndex(b => b.idBus === busAggiornato.idBus);
             if (idx === -1) {
@@ -103,6 +132,7 @@ export const BusProvider = ({ children }) => {
     return (
         <BusContext.Provider value={{ 
             buses,
+            positionHistory,
             loading,
             selectedBusId,
             corsaSelezionata, 

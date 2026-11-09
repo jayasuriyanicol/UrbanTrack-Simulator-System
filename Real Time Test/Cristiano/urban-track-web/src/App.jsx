@@ -27,6 +27,7 @@ function App() {
   const [userEmail, setUserEmail] = useState('');
   const [userName, setUserName] = useState(''); 
   const [loginModalOpened, setLoginModalOpened] = useState(false);
+  const [avvisoPianificazione, setAvvisoPianificazione] = useState(null);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [splashVisibile, setSplashVisibile] = useState(true);
   const [sezioneAttiva, setSezioneAttiva] = useState('simulatore');
@@ -50,13 +51,29 @@ function App() {
   // ?STATES: Manage the start and end times of the service shift, as well as the date of the shift.
   const [orarioInizioTurno, setOrarioInizioTurno] = useState('');
   const [orarioFineTurno, setOrarioFineTurno] = useState('');
+  const [turnoProgrammato, setTurnoProgrammato] = useState('');
+  const [confermaAvvioSenzaTurno, setConfermaAvvioSenzaTurno] = useState(false);
   
 
-  const oggiIso = new Date().toISOString().split('T')[0];
+  const formattaDataLocale = (data) => {
+    const anno = data.getFullYear();
+    const mese = String(data.getMonth() + 1).padStart(2, '0');
+    const giorno = String(data.getDate()).padStart(2, '0');
+    return `${anno}-${mese}-${giorno}`;
+  };
+  const oggiIso = formattaDataLocale(new Date());
   const domaniObj = new Date();
   domaniObj.setDate(domaniObj.getDate() + 1);
-  const domaniIso = domaniObj.toISOString().split('T')[0];
+  const domaniIso = formattaDataLocale(domaniObj);
   const [dataTurno, setDataTurno] = useState(oggiIso);
+  const lineaSelezionata = opzioniPercorso.find(percorso => percorso.value === percorsoSelezionato);
+  const fingerprintTurno = JSON.stringify({
+    bus: [...busSelezionati].sort(),
+    idLinea: lineaSelezionata?.idLinea,
+    data: dataTurno,
+    inizio: orarioInizioTurno,
+    fine: orarioFineTurno
+  });
 
   useEffect(() => {
     const token = localStorage.getItem('jwt_token');
@@ -121,7 +138,7 @@ function App() {
               const code = l.codiceLinea || 'N/D';
               const name = l.nomeLinea || 'Tratta Sconosciuta';
               const val = FILE_TRACCIATO_PER_LINEA[code] || 'data/percorsoRebibbiaPM.txt'; // Fallback per evitare crash
-              return { value: val, label: `[${code}] ${name}`, idLinea: l.idLinea };
+              return { value: val, label: `[${code}] ${name}`, idLinea: l.idLinea, codiceLinea: code };
             }).filter(Boolean);
 
           setOpzioniPercorso(opzioniL);
@@ -149,71 +166,157 @@ function App() {
     }
   }, [pannelloOperativoAperto]);
 
-  const toggleSimulatore = async (action) => {
+  const validaPianificazioneTurno = () => {
+    if (busSelezionati.length === 0 || !lineaSelezionata?.idLinea) {
+      setAvvisoPianificazione({ title: 'Selezione incompleta', message: 'Seleziona almeno un autobus e un tracciato prima di programmare il turno.' });
+      return false;
+    }
+    if (!dataTurno || !orarioInizioTurno || !orarioFineTurno) {
+      setAvvisoPianificazione({ title: 'Orari incompleti', message: 'Inserisci la data, l’orario di inizio e l’orario di fine del turno.' });
+      return false;
+    }
+    const inizioTurno = new Date(`${dataTurno}T${orarioInizioTurno}:00`);
+    const fineTurno = new Date(`${dataTurno}T${orarioFineTurno}:00`);
+    if (Number.isNaN(inizioTurno.getTime()) || Number.isNaN(fineTurno.getTime()) || fineTurno <= inizioTurno || dataTurno < oggiIso || dataTurno > domaniIso) {
+      setAvvisoPianificazione({ title: 'Orari non validi', message: 'Seleziona oggi o domani e imposta un orario di fine successivo all’inizio.' });
+      return false;
+    }
+    return true;
+  };
+
+  const programmaTurno = async () => {
+    if (!validaPianificazioneTurno()) return;
     setIsProcessing(true);
     setErroreSimulatore('');
     try {
       const token = localStorage.getItem('jwt_token');
-
-      // *HANDLE: If starting the simulation, save the shift details to the backend first
-      if (action === 'start' && orarioInizioTurno && orarioFineTurno) {
-        const percorsoObj = opzioniPercorso.find(p => p.value === percorsoSelezionato);
-        const idLineaTrovato = percorsoObj ? percorsoObj.idLinea : 1;
-
-        for (const busId of busSelezionati) {
-          const payloadTurno = {
-            idBus: parseInt(busId, 10),
-            idLinea: idLineaTrovato,
-            dataTurno: dataTurno,
-            orarioInizio: `${dataTurno}T${orarioInizioTurno}:00`,
-            orarioFine: `${dataTurno}T${orarioFineTurno}:00`
-          };
-
-          const resTurno = await fetch('http://localhost:8080/api/turni/salva', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${token}`
-            },
-            body: JSON.stringify(payloadTurno)
-          });
-
-          if (!resTurno.ok) {
-            const errText = await resTurno.text();
-            throw new Error(errText || "Conflitto o errore nel salvataggio del turno sul DB.");
-          }
+      for (const busId of busSelezionati) {
+        const response = await fetch('http://localhost:8080/api/turni/salva', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+          body: JSON.stringify({
+            idBus: Number(busId),
+            idLinea: lineaSelezionata.idLinea,
+            dataTurno,
+            oraInizio: `${dataTurno}T${orarioInizioTurno}:00`,
+            oraFine: `${dataTurno}T${orarioFineTurno}:00`
+          })
+        });
+        if (!response.ok) {
+          const detail = await response.text();
+          throw new Error(response.status === 409 ? 'È già programmato un turno per il bus selezionato negli orari scelti.' : (detail || 'Impossibile salvare il turno nel database.'));
         }
       }
-
-      const payload = action === 'start' ? {
-        busIds: busSelezionati.join(','),
-        percorsoFile: percorsoSelezionato
-      } : null;
-
-      const response = await fetch(`http://localhost:8080/api/simulatore/${action}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
-        body: payload ? JSON.stringify(payload) : null 
-      });
-      
-      const data = await response.json();
-      setSimulatoreRunning(data.isRunning);
-
-      // *HANDLE: Manage error messages from the BE 
-      if (!data.isRunning && action === 'start') {
-        setErroreSimulatore(data.message || 'ATTENZIONE ! Impossibile avviare il simulatore.');
-      }
+      setTurnoProgrammato(fingerprintTurno);
+      setAvvisoPianificazione({ title: 'Turno programmato', message: 'Il turno di servizio è stato salvato. Puoi avviare la corsa separatamente.' });
     } catch (error) {
-      console.error(`ERRORE ! Comando ${action} FALLITO:`, error);
-      setErroreSimulatore(error.message || 'ATTENZIONE ! Errore di comunicazione con il server.');
+      setAvvisoPianificazione({ title: 'Errore di pianificazione', message: error.message || 'Impossibile salvare il turno nel database.' });
     } finally {
       setIsProcessing(false);
     }
   };
-   
+
+  const avviaCorsa = async () => {
+    setIsProcessing(true);
+    setErroreSimulatore('');
+    try {
+      const token = localStorage.getItem('jwt_token');
+      const response = await fetch('http://localhost:8080/api/simulatore/start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({
+          busIds: busSelezionati.join(','),
+          percorsoFile: percorsoSelezionato,
+          idLinea: Number(lineaSelezionata.idLinea)
+        })
+      });
+      const data = await response.json();
+      setSimulatoreRunning(data.isRunning);
+      if (!data.isRunning) setErroreSimulatore(data.message || 'Impossibile avviare il simulatore.');
+    } catch (error) {
+      console.error('Errore durante l’avvio della corsa:', error);
+      setErroreSimulatore(error.message || 'Errore di comunicazione con il server.');
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const haTurnoProgrammazioneSalvato = async () => {
+    if (turnoProgrammato === fingerprintTurno) return true;
+
+    try {
+      const token = localStorage.getItem('jwt_token');
+      const dettagli = await Promise.all(busSelezionati.map(async busId => {
+        const response = await fetch(`http://localhost:8080/api/bus/${busId}/dettagli`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (!response.ok) {
+          throw new Error(`Non è stato possibile verificare la programmazione del bus ${busId}.`);
+        }
+        return response.json();
+      }));
+      const oraAttuale = Date.now();
+
+      return dettagli.every(bus => {
+        const turni = bus?.programmazioneProssimeOre || [];
+        return turni.some(turno => {
+          if (turno.codiceLinea !== lineaSelezionata?.codiceLinea) return false;
+          const inizio = new Date(turno.oraInizio).getTime();
+          const fine = new Date(turno.oraFine).getTime();
+          if (!Number.isFinite(inizio) || !Number.isFinite(fine)) return false;
+
+          if (orarioInizioTurno && orarioFineTurno) {
+            return inizio === new Date(`${dataTurno}T${orarioInizioTurno}:00`).getTime()
+              && fine === new Date(`${dataTurno}T${orarioFineTurno}:00`).getTime();
+          }
+          return inizio <= oraAttuale && oraAttuale <= fine;
+        });
+      });
+    } catch (error) {
+      throw new Error(error.message || 'Verifica della programmazione non riuscita.', { cause: error });
+    }
+  };
+
+  const toggleSimulatore = async (action) => {
+    if (action === 'start') {
+      if (busSelezionati.length === 0 || !percorsoSelezionato || !lineaSelezionata?.idLinea) {
+        setAvvisoPianificazione({ title: 'Selezione incompleta', message: 'Seleziona almeno un autobus e un tracciato prima di avviare la corsa.' });
+        return;
+      }
+      let turnoSalvato;
+      try {
+        turnoSalvato = await haTurnoProgrammazioneSalvato();
+      } catch (error) {
+        setAvvisoPianificazione({
+          title: 'Verifica non riuscita',
+          message: error.message || 'Non è stato possibile verificare i turni salvati. Riprova prima di avviare.'
+        });
+        return;
+      }
+      if (!turnoSalvato) {
+        setConfermaAvvioSenzaTurno(true);
+        return;
+      }
+      await avviaCorsa();
+      return;
+    }
+    setIsProcessing(true);
+    try {
+      const token = localStorage.getItem('jwt_token');
+      const response = await fetch('http://localhost:8080/api/simulatore/stop', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const data = await response.json();
+      setSimulatoreRunning(data.isRunning);
+      if (!data.isRunning) setErroreSimulatore(data.message || 'Impossibile arrestare il simulatore.');
+    } catch (error) {
+      console.error('Errore durante l’arresto del simulatore:', error);
+      setErroreSimulatore(error.message || 'Errore di comunicazione con il server.');
+    } finally {
+      setIsProcessing(false);
+    }
+  };
   // ?RESET: Function to reset the fleet state in the backend and refresh the page
   const azzeraStatoBus = async () => {
     setIsProcessing(true);
@@ -294,14 +397,16 @@ function App() {
             borderTopRightRadius: 0,
             borderBottomRightRadius: 0,
             backgroundColor: '#002147',
-            height: '100px',
-            padding: '0 8px',
+            color: '#ffffff',
+            height: '112px',
+            width: '48px',
+            padding: '0 10px',
             boxShadow: '-4px 0 15px rgba(0,0,0,0.3)'
           }}
         >
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            <span style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', fontSize: '12px', fontWeight: 'bold' }}>Control Room</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <span style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', fontSize: '10px', fontWeight: 800, letterSpacing: '0.25px', color: '#ffffff', whiteSpace: 'nowrap' }}>Control Room</span>
           </div>
         </Button>
       )}
@@ -353,6 +458,73 @@ function App() {
               setUserName(name || ''); 
               setLoginModalOpened(false);
             }} />
+          </Modal>
+
+          <Modal
+            opened={Boolean(avvisoPianificazione)}
+            onClose={() => setAvvisoPianificazione(null)}
+            centered
+            withCloseButton={false}
+            zIndex={100000}
+            overlayProps={{ backgroundOpacity: 0.7, color: '#000000', blur: 5 }}
+            styles={{
+              content: { backgroundColor: '#ffffff', opacity: 1, backdropFilter: 'none' },
+              body: { backgroundColor: '#ffffff', opacity: 1 }
+            }}
+          >
+            <Paper p="xl" radius="md" style={{ backgroundColor: '#ffffff', textAlign: 'center' }}>
+              <Stack align="center" spacing="md" py="md">
+                <img src={logoNavy} alt="UrbanTrack" style={{ height: '46px', width: 'auto', objectFit: 'contain', display: 'block' }} />
+                <div style={{ width: '44px', height: '44px', borderRadius: '50%', backgroundColor: '#e8eef5', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#002147', fontSize: '22px', fontWeight: 'bold' }}>!</div>
+                <Title order={4} c="#002147" fw={600}>{avvisoPianificazione?.title}</Title>
+                <Text size="xs" c="dimmed" ta="center" maw={300} style={{ lineHeight: '1.4' }}>
+                  {avvisoPianificazione?.message}
+                </Text>
+                <Button fullWidth size="xs" radius="sm" style={{ backgroundColor: '#002147', marginTop: '8px' }} onClick={() => setAvvisoPianificazione(null)}>
+                  Ho capito
+                </Button>
+              </Stack>
+            </Paper>
+          </Modal>
+
+          <Modal
+            opened={confermaAvvioSenzaTurno}
+            onClose={() => setConfermaAvvioSenzaTurno(false)}
+            centered
+            withCloseButton={false}
+            zIndex={100000}
+            overlayProps={{ backgroundOpacity: 0.7, color: '#000000', blur: 5 }}
+            styles={{
+              content: { backgroundColor: '#ffffff', opacity: 1, backdropFilter: 'none' },
+              body: { backgroundColor: '#ffffff', opacity: 1 }
+            }}
+          >
+            <Paper p="xl" radius="md" style={{ backgroundColor: '#ffffff', textAlign: 'center' }}>
+              <Stack align="center" spacing="md" py="md">
+                <img src={logoNavy} alt="UrbanTrack" style={{ height: '46px', width: 'auto', objectFit: 'contain', display: 'block' }} />
+                <div style={{ width: '44px', height: '44px', borderRadius: '50%', backgroundColor: '#e8eef5', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#002147', fontSize: '22px', fontWeight: 'bold' }}>?</div>
+                <Title order={4} c="#002147" fw={600}>Turno non programmato</Title>
+                <Text size="xs" c="dimmed" ta="center" maw={300} style={{ lineHeight: '1.4' }}>
+                  Non risulta salvato un turno per i parametri selezionati. Vuoi avviare comunque la corsa?
+                </Text>
+                <Group grow w="100%" mt="xs">
+                  <Button size="xs" radius="sm" variant="default" onClick={() => setConfermaAvvioSenzaTurno(false)}>
+                    No, continua la pianificazione
+                  </Button>
+                  <Button
+                    size="xs"
+                    radius="sm"
+                    style={{ backgroundColor: '#002147' }}
+                    onClick={() => {
+                      setConfermaAvvioSenzaTurno(false);
+                      avviaCorsa();
+                    }}
+                  >
+                    Sì, avvia la corsa
+                  </Button>
+                </Group>
+              </Stack>
+            </Paper>
           </Modal>
 
           <Modal
@@ -493,6 +665,16 @@ function App() {
                         />
                       </div>
                     </div>
+                    <Button
+                      fullWidth
+                      variant={turnoProgrammato === fingerprintTurno ? 'light' : 'filled'}
+                      color="#002147"
+                      onClick={programmaTurno}
+                      disabled={simulatoreRunning || isProcessing || isLoadingDati}
+                      loading={isProcessing}
+                    >
+                      {turnoProgrammato === fingerprintTurno ? 'Turno programmato' : 'Programma turno'}
+                    </Button>
                   </div>
                 </Stack>
               </Paper>
@@ -522,7 +704,7 @@ function App() {
                     style={{ backgroundColor: (simulatoreRunning || busSelezionati.length === 0 || !percorsoSelezionato) ? '#f1f3f5' : '#002147', color: (simulatoreRunning || busSelezionati.length === 0 || !percorsoSelezionato) ? '#adb5bd' : '#fff' }}
                     leftSection={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>}
                   >
-                    Avvia Sequenza
+                    Avvia corsa
                   </Button>
                 </Group>
               

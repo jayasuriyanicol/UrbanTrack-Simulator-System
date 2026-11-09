@@ -63,13 +63,21 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, o
             const stato = posizione?.statoServizio?.toUpperCase();
             if (stato !== 'TRAGITTO' || !isGpsFresh(posizione, now)) return [];
 
-            const turno = getCurrentTrip(dettaglio.programmazioneProssimeOre) ||
+            const lineaAttiva = lines.find(linea =>
+                String(linea.idLinea) === String(posizione?.idLineaAttiva)
+            ) || lines.find(linea =>
+                linea.codiceLinea && linea.codiceLinea === posizione?.codiceLineaAttiva
+            );
+            const turno = (lineaAttiva ? {
+                codiceLinea: lineaAttiva.codiceLinea,
+                nomeLinea: lineaAttiva.nomeLinea
+            } : null) || getCurrentTrip(dettaglio.programmazioneProssimeOre) ||
                 (dettaglio.programmazioneProssimeOre?.length === 1
                     ? dettaglio.programmazioneProssimeOre[0]
                     : null);
             if (!turno?.codiceLinea) return [];
 
-            const linea = lines.find(item => item.codiceLinea === turno.codiceLinea);
+            const linea = lineaAttiva || lines.find(item => item.codiceLinea === turno.codiceLinea);
             if (!linea) return [];
 
             const fermate = getOrderedStops(linea);

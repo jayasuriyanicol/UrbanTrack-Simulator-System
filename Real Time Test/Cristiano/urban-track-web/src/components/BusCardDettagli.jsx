@@ -10,6 +10,24 @@ import nextStopIcon from '../assets/card-bus/next-stop.png';
 import statusCrowdIcon from '../assets/card-bus/status-crowd.png';
 import warningIcon from '../assets/card-bus/warning.png'; // Agganciata icona warning asset
 
+function formattaOrarioServizio(dataOra) {
+  if (!dataOra) return null;
+  const valore = String(dataOra);
+  const oraIso = valore.match(/T(\d{2}:\d{2})/);
+  if (oraIso) return oraIso[1];
+
+  const data = new Date(dataOra);
+  return Number.isNaN(data.getTime())
+    ? null
+    : data.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+function formattaFasciaServizio(turno) {
+  const inizio = formattaOrarioServizio(turno.oraInizio);
+  const fine = formattaOrarioServizio(turno.oraFine);
+  return inizio && fine ? `${inizio} – ${fine}` : 'Orario non disponibile';
+}
+
 export default function BusCardDettagli({ idBus, onClose }) {
   const { loading, error, datiElaborati } = useBusDettagli(idBus);
 
@@ -32,7 +50,6 @@ export default function BusCardDettagli({ idBus, onClose }) {
     turnoAttuale,
     nomeFermataCorrente,
     prossimaFermataCorrente,
-    staRuotando,
     coloreIconaCrowd
   } = datiElaborati;
 
@@ -104,33 +121,33 @@ export default function BusCardDettagli({ idBus, onClose }) {
         </div>
 
         {/* AFFOLAMENTO STATUS */}
-        {isInMovimento && (
-          <div 
-            className={staRuotando ? "status-crowd-moving" : "status-crowd-idle"}
+        <div
+          className={isInMovimento ? "status-crowd-moving" : "status-crowd-idle"}
+          aria-label={isInMovimento ? "Affollamento durante il tragitto" : "Mezzo fermo"}
+          title={isInMovimento ? "Indicatore affollamento attivo durante il tragitto" : "Mezzo fermo"}
+          style={{
+            ...styles.infoPillolaTech,
+            width: '42px',
+            justifyContent: 'center',
+            backgroundColor: isInMovimento ? coloreIconaCrowd : '#e5e5ea',
+            border: isInMovimento ? `2px solid ${coloreIconaCrowd}` : '2px solid #8e8e93',
+            padding: '5px',
+            boxShadow: isInMovimento ? `0 0 8px ${coloreIconaCrowd}80` : 'none',
+            transition: 'all 0.3s ease-in-out'
+          }}
+        >
+          <img
+            src={statusCrowdIcon}
+            alt=""
             style={{
-              ...styles.infoPillolaTech,
-              width: '42px',
-              justifyContent: 'center',
-              backgroundColor: staRuotando ? coloreIconaCrowd : '#e5e5ea',
-              border: staRuotando ? `2px solid ${coloreIconaCrowd}` : '2px solid #8e8e93',
-              padding: '5px',
-              boxShadow: staRuotando ? `0 0 8px ${coloreIconaCrowd}80` : 'none',
+              width: '18px',
+              height: '18px',
+              objectFit: 'contain',
+              filter: isInMovimento ? 'brightness(0) invert(1)' : 'brightness(0) opacity(0.6)',
               transition: 'all 0.3s ease-in-out'
             }}
-          >
-            <img 
-              src={statusCrowdIcon} 
-              alt="Stato carico" 
-              style={{
-                width: '18px',
-                height: '18px',
-                objectFit: 'contain',
-                filter: staRuotando ? 'brightness(0) invert(1)' : 'brightness(0) opacity(0.6)',
-                transition: 'all 0.3s ease-in-out'
-              }} 
-            />
-          </div>
-        )}
+          />
+        </div>
       </div>
 
       {/* INFO BUS - STATO */}
@@ -211,7 +228,7 @@ export default function BusCardDettagli({ idBus, onClose }) {
             {programmazioneProssimeOre.map((turno, index) => (
               <div key={index} style={styles.turnoCardMini}>
                 <span style={styles.orarioTurno}>
-                  {turno.orarioInizio ? new Date(turno.orarioInizio).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'N/D'}
+                  {formattaFasciaServizio(turno)}
                 </span>
                 <span style={styles.lineaDettaglio}>
                   <strong>{turno.codiceLinea || 'Linea'}</strong> — {turno.nomeLinea || 'Direzione'}
@@ -490,7 +507,7 @@ const styles = {
     fontSize: '0.82rem',
     borderLeft: '3px solid #34c759'
   },
-  orarioTurno: { fontWeight: '700', color: '#34c759', minWidth: '45px' },
+  orarioTurno: { fontWeight: '700', color: '#1c1c1e', minWidth: '45px' },
   lineaDettaglio: { color: '#2c3e50' },
   messaggio: { display: 'flex', alignItems: 'center', justifyContent: 'center', height: '200px', fontWeight: '500', color: '#8e8e93' },
   erroreBox: { color: '#b71c1c', backgroundColor: '#ffebee', padding: '16px', borderRadius: '16px', textAlign: 'center', fontSize: '0.9rem' }

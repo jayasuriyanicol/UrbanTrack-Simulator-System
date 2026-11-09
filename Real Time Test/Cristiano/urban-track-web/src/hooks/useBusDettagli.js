@@ -15,6 +15,12 @@ export function useBusDettagli(idBus) {
   const { buses } = useBus();
   const { lines } = useLines();
   const [risultato, setRisultato] = useState({ idBus: null, dati: null, loading: true, error: false });
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     let attivo = true;
@@ -56,17 +62,32 @@ export function useBusDettagli(idBus) {
   const liveBus = buses.find(bus => bus.idBus === idBus);
   const posizione = liveBus?.posizione || infoBus.posizione || null;
   const stato = posizione?.statoServizio?.toUpperCase() || '';
-  const isStatoAttivo = stato === 'TRAGITTO' || stato === 'CAPOLINEA';
+  const ricevutoAlle = posizione?.received ? new Date(posizione.received).getTime() : NaN;
+  const appenaAlCapolinea = stato === 'CAPOLINEA'
+    && Number.isFinite(ricevutoAlle)
+    && now - ricevutoAlle >= 0
+    && now - ricevutoAlle < 10_000;
+  const capolineaScaduto = stato === 'CAPOLINEA'
+    && (!Number.isFinite(ricevutoAlle) || now - ricevutoAlle >= 20_000);
+  const isStatoAttivo = stato === 'TRAGITTO' || (stato === 'CAPOLINEA' && !capolineaScaduto);
   const velocita = coordinateValue(posizione?.velocitaMezzo) ?? 0;
-  const isInMovimento = isStatoAttivo && velocita > 0;
+  const isInMovimento = (stato === 'TRAGITTO' && velocita > 0) || appenaAlCapolinea;
   const gpsDisponibile = isGpsFresh(posizione);
 
-  const turnoAttuale = getCurrentTrip(programmazioneProssimeOre) ||
+  const lineaAttiva = lines.find(linea =>
+    String(linea.idLinea) === String(posizione?.idLineaAttiva)
+  ) || lines.find(linea =>
+    linea.codiceLinea && linea.codiceLinea === posizione?.codiceLineaAttiva
+  );
+  const turnoAttuale = (lineaAttiva ? {
+    codiceLinea: lineaAttiva.codiceLinea,
+    nomeLinea: lineaAttiva.nomeLinea
+  } : null) || getCurrentTrip(programmazioneProssimeOre) ||
     (stato === 'TRAGITTO' && programmazioneProssimeOre.length === 1 ? programmazioneProssimeOre[0] : null);
-  const lineaAttuale = lines.find(linea =>
+  const lineaDaTurno = lines.find(linea =>
     linea.codiceLinea && linea.codiceLinea === turnoAttuale?.codiceLinea
   );
-  const fermateDellaLinea = getOrderedStops(lineaAttuale);
+  const fermateDellaLinea = getOrderedStops(lineaAttiva || lineaDaTurno);
 
   let nomeFermataCorrente = gpsDisponibile ? 'Fermata non determinabile' : 'In attesa di segnale GPS';
   let prossimaFermataCorrente = gpsDisponibile ? 'Percorso non disponibile' : 'In attesa di segnale GPS';
