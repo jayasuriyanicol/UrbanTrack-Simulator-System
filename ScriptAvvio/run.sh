@@ -69,7 +69,7 @@ rm -f "$PIPE_FILE"
 mkfifo "$PIPE_FILE"
 
 # Lancio di Java UNA SOLA VOLTA in background
-java -jar target/*.jar > "$PIPE_FILE" 2>&1 &
+java -Dsun.net.inetaddr.negative.ttl=0 -jar target/*.jar > "$PIPE_FILE" 2>&1 &
 SPRING_PID=$!
 
 # Lettura live della Pipe per attendere il completamento dell'avvio
@@ -111,7 +111,7 @@ else
   echo "[INFO] Database già popolato: il dataset esistente viene mantenuto."
 fi
 
-cat "$PIPE_FILE" > /dev/null &
+cat "$PIPE_FILE" >&${stdout_copy} &
 
 # ==============================================================================
 # 3. BUILD DEL SIMULATORE C++ (Evita binari stantii)
