@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Locale;
+import java.time.LocalDateTime;
 
 
 import org.springframework.context.MessageSource;
@@ -98,9 +99,12 @@ public class AnagraficaBusServiceImpl implements AnagraficaBusService {
         AnagraficaBus bus = find.busOrThrow(idBus);
         
        
-        List<TurnoServizio> turniFuturi = repoTurni.findAll().stream()
-            .filter(t -> t.getBus() != null && t.getBus().getIdBus().equals(idBus))
-            .toList();
+        LocalDateTime oraAttuale = LocalDateTime.now();
+        List<TurnoServizio> turniFuturi = repoTurni.findProgrammazioneProssimeOre(
+            idBus,
+            oraAttuale,
+            oraAttuale.plusDays(2)
+        );
         
         
         DettagliBusCompletiDTO dettagliCompleti = new DettagliBusCompletiDTO();

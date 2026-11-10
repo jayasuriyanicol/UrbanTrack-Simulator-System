@@ -63,6 +63,7 @@ public interface AnagraficaBusMapper {
 	
 	@Mapping(target = "codiceLinea", source = "linea.codiceLinea")
 	@Mapping(target = "nomeLinea", source = "linea.nomeLinea")
+	@Mapping(target = "idLinea", source = "linea.idLinea")
 	@Mapping(target = "fermate", ignore = true) 
 	TurnoServizioDTO toTurnoDTO(TurnoServizio entity);
 

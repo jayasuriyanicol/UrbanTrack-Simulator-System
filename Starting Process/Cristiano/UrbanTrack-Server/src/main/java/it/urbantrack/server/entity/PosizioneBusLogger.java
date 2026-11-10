@@ -23,6 +23,8 @@ public class PosizioneBusLogger {
 	@Enumerated(EnumType.STRING)
 	private StatoServizio statoServizio;
 
+	private LocalDateTime oraCapolinea;
+
 	@OneToOne
 	@JoinColumn(name = "id_bus")
 	private AnagraficaBus bus;

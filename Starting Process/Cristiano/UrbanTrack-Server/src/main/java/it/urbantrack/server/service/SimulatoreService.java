@@ -9,6 +9,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -21,8 +23,7 @@ import lombok.RequiredArgsConstructor;
 public class SimulatoreService {
 
     private final CorsaAttivaService corsaAttivaService;
-    private Process processoSimulatore = null;
-    private List<Integer> busAttivi = List.of();
+    private final Map<Long, ProcessoCorsa> processiAttivi = new HashMap<>();
 
     // *STATUS: Keep track of the last output lines from the simulator process, up to a maximum buffer size.
     private final List<String> ultimeRighe = new CopyOnWriteArrayList<>();
@@ -35,16 +36,16 @@ public class SimulatoreService {
     // ?GRACE: Time in milliseconds to wait after starting the process before checking if it's still alive.
     private static final long GRACE_PERIOD_MS = 700;
 
-    public boolean isRunning() {
-        if (processoSimulatore != null && processoSimulatore.isAlive()) {
-            return true;
-        }
-        if (processoSimulatore != null) {
-            processoSimulatore = null;
-            // A naturally completed trip keeps its last GPS position and active line at the terminus.
-            busAttivi = List.of();
-        }
-        return false;
+    private record ProcessoCorsa(Process processo, List<Integer> idsBus) {}
+
+    public synchronized boolean isRunning() {
+        processiAttivi.entrySet().removeIf(entry -> !entry.getValue().processo().isAlive());
+        return !processiAttivi.isEmpty();
+    }
+
+    public synchronized boolean isBusRunning(Integer idBus) {
+        isRunning();
+        return processiAttivi.values().stream().anyMatch(run -> run.idsBus().contains(idBus));
     }
 
     public List<String> ultimoOutput() {
@@ -60,8 +61,16 @@ public class SimulatoreService {
         return new File(workingDir, "../../Nicol/build").getAbsoluteFile();
     }
 
-    public String avviaSimulatore(String busIds, String percorsoFile, Integer idLinea) {
-        if (isRunning()) {
+    public synchronized String avviaSimulatore(String busIds, String percorsoFile, Integer idLinea) {
+        return avviaSimulatore(busIds, percorsoFile, idLinea, false);
+    }
+
+    public synchronized String avviaTurnoProgrammato(String busIds, String percorsoFile, Integer idLinea) {
+        return avviaSimulatore(busIds, percorsoFile, idLinea, true);
+    }
+
+    private String avviaSimulatore(String busIds, String percorsoFile, Integer idLinea, boolean avvioProgrammato) {
+        if (!avvioProgrammato && isRunning()) {
             return "Il simulatore è già in esecuzione.";
         }
 
@@ -80,6 +89,14 @@ public class SimulatoreService {
         }
         if (idsBus.isEmpty() || idLinea == null) {
             return "ERRORE ! Seleziona un bus e una linea validi.";
+        }
+        List<Integer> busGiaInEsecuzione = processiAttivi.values().stream()
+                .flatMap(run -> run.idsBus().stream())
+                .filter(idsBus::contains)
+                .distinct()
+                .toList();
+        if (!busGiaInEsecuzione.isEmpty()) {
+            return "ERRORE ! Il bus " + busGiaInEsecuzione + " ha già una corsa in esecuzione.";
         }
 
         File cartellaSimulatore = risolviCartellaSimulatore();
@@ -140,9 +157,7 @@ public class SimulatoreService {
                 return msg;
             }
 
-            processoSimulatore = builder.start();
-            Process processoAvviato = processoSimulatore;
-            busAttivi = List.copyOf(idsBus);
+            Process processoAvviato = builder.start();
 
             Thread threadLettura = new Thread(() -> {
                 try (BufferedReader reader = new BufferedReader(
@@ -155,8 +170,10 @@ public class SimulatoreService {
                             ultimeRighe.remove(0);
                         }
                     }
-                } catch (IOException ignored) {
-                  
+                } catch (IOException e) {
+                    if (processoAvviato.isAlive()) {
+                        System.err.println("[UrbanTrackSim] Lettura output non riuscita: " + e.getMessage());
+                    }
                 }
             }, "simulatore-output-reader");
             threadLettura.setDaemon(true);
@@ -168,34 +185,35 @@ public class SimulatoreService {
                 Thread.currentThread().interrupt();
             }
 
-            if (!processoSimulatore.isAlive()) {
-                int codice = processoSimulatore.exitValue();
+            if (!processoAvviato.isAlive()) {
+                int codice = processoAvviato.exitValue();
                 String dettaglio = String.join(" | ", ultimeRighe);
-                processoSimulatore = null;
-                corsaAttivaService.rimuoviPercorso(busAttivi);
-                busAttivi = List.of();
+                corsaAttivaService.rimuoviPercorso(idsBus);
                 return "ERRORE ! Il simulatore si è arrestato subito dopo l'avvio (codice uscita " + codice + "). "
                         + (dettaglio.isEmpty() ? "Nessun output catturato." : dettaglio);
             }
 
+            processiAttivi.put(processoAvviato.pid(), new ProcessoCorsa(processoAvviato, List.copyOf(idsBus)));
             return "SUCCESSO ! Simulatore avviato con i parametri: Bus [" + targetBuses + "] su [" + targetRoute + "] — cartella: " + cartellaSimulatore.getAbsolutePath();
 
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("[UrbanTrackSim] Avvio del processo non riuscito: " + e.getMessage());
             corsaAttivaService.rimuoviPercorso(idsBus);
-            busAttivi = List.of();
             return "ERRORE ! " + e.getMessage();
         }
     }
 
-    public String fermaSimulatore() {
-        if (!isRunning()) {
+    public synchronized String fermaSimulatore() {
+        isRunning();
+        if (processiAttivi.isEmpty()) {
             return "ERRORE ! Il simulatore è già fermo.";
         }
-        processoSimulatore.destroyForcibly();
-        processoSimulatore = null;
-        corsaAttivaService.rimuoviPercorso(busAttivi);
-        busAttivi = List.of();
-        return "SUCCESSO ! Simulatore è stato arrestato correttamente.";
+        List<ProcessoCorsa> attivi = List.copyOf(processiAttivi.values());
+        processiAttivi.clear();
+        attivi.forEach(run -> {
+            run.processo().destroyForcibly();
+            corsaAttivaService.rimuoviPercorso(run.idsBus());
+        });
+        return "SUCCESSO ! Simulatori arrestati correttamente.";
     }
 }

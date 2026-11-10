@@ -35,7 +35,7 @@ public class TurnoServizioService {
     // *Metodo per il recupero dati fi programmazione per le prossime tot ore: in questo caso 3
     public List<TurnoServizioDTO> getProgrammazioneProssimeOre(Integer idBus) {
         LocalDateTime oraAttuale = LocalDateTime.now();
-        LocalDateTime oraLimite = oraAttuale.plusHours(3);
+        LocalDateTime oraLimite = oraAttuale.plusDays(2);
 
         List<TurnoServizio> turni = turnoServizioRepository.findProgrammazioneProssimeOre(idBus, oraAttuale, oraLimite);
         List<TurnoServizioDTO> dtos = new ArrayList<>();
@@ -43,9 +43,10 @@ public class TurnoServizioService {
         for (TurnoServizio turno : turni) {
             TurnoServizioDTO dto = new TurnoServizioDTO();
             dto.setIdTurno(turno.getIdTurno());
+            dto.setIdLinea(turno.getLinea().getIdLinea());
             dto.setOraInizio(turno.getOraInizio());
             dto.setOraFine(turno.getOraFine());
-            
+            dto.setAvviato(Boolean.TRUE.equals(turno.getAvviato()));
             if (turno.getLinea() != null) {
                 dto.setCodiceLinea(turno.getLinea().getCodiceLinea());
                 dto.setNomeLinea(turno.getLinea().getNomeLinea());
@@ -80,6 +81,9 @@ public class TurnoServizioService {
         
         if (!req.getOraFine().isAfter(req.getOraInizio())) {
             throw new IllegalArgumentException("L'orario di fine deve essere successivo all'orario di inizio.");
+        }
+        if (!req.getOraInizio().isAfter(LocalDateTime.now())) {
+            throw new IllegalArgumentException("L'orario di inizio deve essere nel futuro.");
         }
 
         LocalDate dataInizio = req.getOraInizio().toLocalDate();
@@ -127,5 +131,82 @@ public class TurnoServizioService {
         nuovoTurno.setOraFine(req.getOraFine());
 
         return turnoServizioRepository.save(nuovoTurno);
+    }
+
+    @Transactional
+    public List<Integer> preparaAvvioManuale(List<Integer> idsBus, Integer idLinea, LocalDateTime oraAttuale) {
+        List<Integer> turniDaAvviare = new ArrayList<>();
+        for (Integer idBus : idsBus) {
+            List<TurnoServizio> turni = turnoServizioRepository
+                    .findByBus_IdBusAndOraFineAfterOrderByOraInizioAsc(idBus, oraAttuale);
+            if (turni.isEmpty()) continue;
+
+            TurnoServizio prossimo = turni.get(0);
+            if (Boolean.TRUE.equals(prossimo.getAvviato())) {
+                throw new IllegalStateException("Il turno programmato del bus " + idBus + " è già stato avviato.");
+            }
+            if (oraAttuale.isBefore(prossimo.getOraInizio())) {
+                throw new IllegalStateException("Il bus " + idBus + " è riservato fino alle "
+                        + prossimo.getOraInizio() + " e non può partire prima dell'orario programmato.");
+            }
+            if (!prossimo.getLinea().getIdLinea().equals(idLinea)) {
+                throw new IllegalStateException("Per il bus " + idBus + " è programmata la linea "
+                        + prossimo.getLinea().getCodiceLinea() + ". Seleziona la linea del turno salvato.");
+            }
+            turniDaAvviare.add(prossimo.getIdTurno());
+        }
+
+        for (Integer idTurno : turniDaAvviare) {
+            if (turnoServizioRepository.marcaAvvio(idTurno, oraAttuale) != 1) {
+                throw new IllegalStateException("Il turno è già stato preso in carico per l'avvio.");
+            }
+        }
+        return turniDaAvviare;
+    }
+
+    @Transactional
+    public void annullaTentativoAvvio(List<Integer> idTurni) {
+        idTurni.forEach(turnoServizioRepository::annullaAvvio);
+    }
+
+    @Transactional
+    public List<TurnoServizio> acquisisciTurniDaAvviare(LocalDateTime oraAttuale) {
+        List<TurnoServizio> turniAvviabili = turnoServizioRepository.findAvviiProgrammabili(oraAttuale);
+        List<TurnoServizio> acquisiti = new ArrayList<>();
+        for (TurnoServizio turno : turniAvviabili) {
+            if (turnoServizioRepository.marcaAvvio(turno.getIdTurno(), oraAttuale) == 1) {
+                turno.setAvviato(true);
+                acquisiti.add(turno);
+            }
+        }
+        return acquisiti;
+    }
+
+    @Transactional
+    public void annullaTentativoAvvio(Integer idTurno) {
+        turnoServizioRepository.annullaAvvio(idTurno);
+    }
+
+    @Transactional
+    public void cancellaTurni(List<Integer> idTurni) {
+        if (idTurni == null || idTurni.isEmpty()) {
+            throw new IllegalArgumentException("Seleziona almeno un turno da cancellare.");
+        }
+
+        List<Integer> idsUnici = idTurni.stream().distinct().toList();
+        List<TurnoServizio> turni = turnoServizioRepository.findAllById(idsUnici);
+        if (turni.size() != idsUnici.size()) {
+            throw new IllegalArgumentException("Uno o più turni selezionati non esistono più.");
+        }
+
+        int cancellati = turnoServizioRepository.cancellaTurniFuturiNonAvviati(idsUnici, LocalDateTime.now());
+        if (cancellati != idsUnici.size()) {
+            throw new IllegalStateException("Non è possibile cancellare un turno già avviato o arrivato all'orario di partenza.");
+        }
+    }
+
+    @Transactional
+    public int eliminaTurniScaduti(LocalDateTime oraAttuale) {
+        return turnoServizioRepository.eliminaTurniScaduti(oraAttuale);
     }
 }

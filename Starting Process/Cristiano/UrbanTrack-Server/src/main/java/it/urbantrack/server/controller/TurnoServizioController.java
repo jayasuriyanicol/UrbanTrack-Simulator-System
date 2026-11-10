@@ -46,4 +46,17 @@ public class TurnoServizioController {
             return ResponseEntity.status(status).body(e.getMessage());
         }
     }
+
+    @DeleteMapping("/cancella")
+    public ResponseEntity<?> cancellaTurni(@RequestBody List<Integer> idTurni) {
+        try {
+            turnoServizioService.cancellaTurni(idTurni);
+            return ResponseEntity.ok(Map.of("message", "Turno programmato cancellato."));
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            HttpStatus status = e instanceof IllegalStateException
+                    ? HttpStatus.CONFLICT
+                    : HttpStatus.BAD_REQUEST;
+            return ResponseEntity.status(status).body(e.getMessage());
+        }
+    }
 }

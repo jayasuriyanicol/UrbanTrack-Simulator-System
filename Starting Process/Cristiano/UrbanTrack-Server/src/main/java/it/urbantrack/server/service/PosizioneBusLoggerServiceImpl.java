@@ -8,6 +8,8 @@ import org.springframework.stereotype.Service;
 
 import it.urbantrack.server.dto.PosizioneBusLoggerDTO;
 import it.urbantrack.server.dto.PosizioneDTO;
+import it.urbantrack.server.domain.RealGEZ;
+import it.urbantrack.server.domain.StatoServizio;
 import it.urbantrack.server.entity.Linea;
 import it.urbantrack.server.entity.PosizioneBusLogger;
 
@@ -46,6 +48,14 @@ public class PosizioneBusLoggerServiceImpl implements PosizioneBusLoggerService 
 		
 		PosizioneBusLogger trovata = find.posizioneOrThrow(idBus);
 
+		LocalDateTime oraAggiornamento = LocalDateTime.now();
+		if (nuovaPosizione.getStatoServizio() == StatoServizio.CAPOLINEA
+				&& trovata.getStatoServizio() != StatoServizio.CAPOLINEA) {
+			trovata.setOraCapolinea(oraAggiornamento);
+		} else if (nuovaPosizione.getStatoServizio() != null
+				&& nuovaPosizione.getStatoServizio() != StatoServizio.CAPOLINEA) {
+			trovata.setOraCapolinea(null);
+		}
 		mapper.update(nuovaPosizione, trovata);
 		if (nuovaPosizione.getIdLineaAttiva() != null) {
 			Linea lineaAttiva = lineaRepository.findById(nuovaPosizione.getIdLineaAttiva())
@@ -54,7 +64,7 @@ public class PosizioneBusLoggerServiceImpl implements PosizioneBusLoggerService 
 			trovata.setLineaAttiva(lineaAttiva);
 		}
 
-		trovata.setReceived(LocalDateTime.now());
+		trovata.setReceived(oraAggiornamento);
 
 		PosizioneBusLoggerDTO dati = mapper.toDTO(trovata);
 
@@ -96,5 +106,57 @@ public class PosizioneBusLoggerServiceImpl implements PosizioneBusLoggerService 
 	@Override
 	public PosizioneBusLoggerDTO cercaPosizioneAttuale(Integer idBus) {
 		return mapper.toDTO(find.posizioneOrThrow(idBus));
+	}
+
+	@Override
+	public int azzeraVelocitaDopoCapolinea(LocalDateTime limite) {
+		var capolineaSenzaOra = repoLogger.findByStatoServizioAndOraCapolineaIsNull(StatoServizio.CAPOLINEA);
+		capolineaSenzaOra.forEach(posizione -> posizione.setOraCapolinea(
+				posizione.getReceived() != null ? posizione.getReceived() : LocalDateTime.now()
+		));
+		repoLogger.flush();
+
+		var daFermare = repoLogger.findByStatoServizioScaduto(StatoServizio.CAPOLINEA, limite);
+		var aggiornate = daFermare.stream()
+				.filter(posizione -> posizione.getVelocitaMezzo() == null
+						|| posizione.getVelocitaMezzo().value() > 0)
+				.toList();
+		for (PosizioneBusLogger posizione : aggiornate) {
+			posizione.setVelocitaMezzo(new RealGEZ(0.0));
+			posizione.setReceived(LocalDateTime.now());
+		}
+		repoLogger.flush();
+
+		for (PosizioneBusLogger posizione : aggiornate) {
+			PosizioneBusLoggerDTO dati = mapper.toDTO(posizione);
+			socket.convertAndSend("/info/bus/posizione", dati);
+			socket.convertAndSend("/info/bus/dettagli", busService.cercaBus(posizione.getBus().getIdBus()));
+		}
+		return aggiornate.size();
+	}
+
+	@Override
+	public int impostaFuoriServizioDopoCapolinea(LocalDateTime limite) {
+		var capolineaSenzaOra = repoLogger.findByStatoServizioAndOraCapolineaIsNull(StatoServizio.CAPOLINEA);
+		capolineaSenzaOra.forEach(posizione -> posizione.setOraCapolinea(
+				posizione.getReceived() != null ? posizione.getReceived() : LocalDateTime.now()
+		));
+		repoLogger.flush();
+
+		var scadute = repoLogger.findByStatoServizioScaduto(StatoServizio.CAPOLINEA, limite);
+		for (PosizioneBusLogger posizione : scadute) {
+			posizione.setStatoServizio(StatoServizio.FUORI_SERVIZIO);
+			posizione.setLineaAttiva(null);
+			posizione.setReceived(LocalDateTime.now());
+			posizione.setOraCapolinea(null);
+		}
+		repoLogger.flush();
+
+		for (PosizioneBusLogger posizione : scadute) {
+			PosizioneBusLoggerDTO dati = mapper.toDTO(posizione);
+			socket.convertAndSend("/info/bus/posizione", dati);
+			socket.convertAndSend("/info/bus/dettagli", busService.cercaBus(posizione.getBus().getIdBus()));
+		}
+		return scadute.size();
 	}
 }

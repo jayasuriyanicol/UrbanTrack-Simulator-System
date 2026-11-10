@@ -1,6 +1,10 @@
 package it.urbantrack.server.controller;
 
 import java.util.Map;
+import java.util.Arrays;
+import java.util.List;
+import java.time.LocalDateTime;
+import java.util.stream.Collectors;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -14,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 import jakarta.persistence.EntityManager; 
 
 import it.urbantrack.server.service.SimulatoreService;
+import it.urbantrack.server.service.TurnoServizioService;
 import it.urbantrack.server.domain.StatoMezzo;
 import it.urbantrack.server.domain.StatoServizio;
 
@@ -30,6 +35,7 @@ import lombok.RequiredArgsConstructor;
 public class SimulatoreController {
 
     private final SimulatoreService simulatoreService;
+    private final TurnoServizioService turnoServizioService;
     private final EntityManager entityManager;
 
     @Data  
@@ -50,21 +56,44 @@ public class SimulatoreController {
 
     @PostMapping("/start")  
     public ResponseEntity<?> start(@RequestBody(required = false) StartSimulatoreRequest req) {
-        
-        // *EXTRACTION: params of the request body, with default values if null or empty
-        String busIds = (req != null) ? req.getBusIds() : "1";  
-        String percorsoFile = (req != null) ? req.getPercorsoFile() : "data/percorsoRebibbiaPM.txt";
-        Integer idLinea = (req != null) ? req.getIdLinea() : null;
-        
-        System.out.println("\n[DEBUG JAVA] Dati ricevuti da React -> Bus: " + busIds + " | File: " + percorsoFile + "\n");
-        // *LINK: call the service to start the simulator and get the result message
-        String risultato = simulatoreService.avviaSimulatore(busIds, percorsoFile, idLinea);
-        boolean inEsecuzione = simulatoreService.isRunning();
-        
-        return ResponseEntity.ok(Map.of(  
-            "message", risultato,   
-            "isRunning", inEsecuzione  
-        ));  
+        if (req == null || req.getBusIds() == null || req.getIdLinea() == null) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "message", "Seleziona un bus e una linea validi.",
+                    "isRunning", simulatoreService.isRunning()
+            ));
+        }
+
+        try {
+            String busIds = req.getBusIds();
+            List<Integer> idsBus = Arrays.stream(busIds.split(","))
+                    .map(String::trim)
+                    .filter(id -> !id.isEmpty())
+                    .map(Integer::parseInt)
+                    .distinct()
+                    .collect(Collectors.toList());
+            if (idsBus.isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of(
+                        "message", "Seleziona almeno un bus.",
+                        "isRunning", simulatoreService.isRunning()
+                ));
+            }
+
+            List<Integer> turniPresiInCarico = turnoServizioService.preparaAvvioManuale(
+                    idsBus, req.getIdLinea(), LocalDateTime.now());
+            String risultato = simulatoreService.avviaSimulatore(
+                    busIds, req.getPercorsoFile(), req.getIdLinea());
+            boolean inEsecuzione = simulatoreService.isRunning();
+            if (risultato.startsWith("SUCCESSO")) {
+                return ResponseEntity.ok(Map.of("message", risultato, "isRunning", inEsecuzione));
+            }
+            turnoServizioService.annullaTentativoAvvio(turniPresiInCarico);
+            return ResponseEntity.status(409).body(Map.of("message", risultato, "isRunning", inEsecuzione));
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            return ResponseEntity.status(409).body(Map.of(
+                    "message", e.getMessage(),
+                    "isRunning", simulatoreService.isRunning()
+            ));
+        }
     }
 
     @PostMapping("/stop")  
