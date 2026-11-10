@@ -4,7 +4,7 @@ import { useBus } from '../context/BusContext';
 import { useLines } from '../context/LinesContext';
 import { getCurrentTrip, getOrderedStops, getStopPassageTime, isGpsFresh, latestPosition, projectPositionOnRoute } from '../utils/realtime';
 
-export default function ItinerarioCorsa({ idLinea, idBus, onClose }) {
+export default function ItinerarioCorsa({ idLinea, idBus, idFermataSelezionata, onClose }) {
     const { buses, positionHistory } = useBus();
     const { lines, loadingLines } = useLines();
     const [now, setNow] = useState(0);
@@ -165,7 +165,8 @@ export default function ItinerarioCorsa({ idLinea, idBus, onClose }) {
                         )}
                         {fermate.map((fermata, index) => {
                             const transitata = avanzamento && index < indiceFermataAttuale;
-                            const corrente = gpsDisponibile && avanzamento && index === indiceFermataAttuale;
+                            const fermataSelezionata = idFermataSelezionata != null
+                                && String(fermata.id) === String(idFermataSelezionata);
                             const passataAlle = transitata
                                 ? getStopPassageTime(positionHistory?.[idBus] || [], fermate, index)
                                 : null;
@@ -175,14 +176,14 @@ export default function ItinerarioCorsa({ idLinea, idBus, onClose }) {
                                     <div style={styles.lineaTimeline}>
                                         <span style={{
                                             ...styles.pallino,
-                                            background: corrente ? '#16a34a' : index === 0 || index === fermate.length - 1 ? '#003366' : '#fff',
-                                            borderColor: corrente ? '#16a34a' : '#003366'
+                                            background: fermataSelezionata ? '#16a34a' : index === 0 || index === fermate.length - 1 ? '#003366' : '#fff',
+                                            borderColor: fermataSelezionata ? '#16a34a' : '#003366'
                                         }} />
                                         {index < fermate.length - 1 && <span style={styles.connettore} />}
                                     </div>
                                     <div style={{ ...styles.fermata, opacity: transitata ? 0.45 : 1 }}>
-                                        <strong style={{ color: corrente ? '#15803d' : '#1e293b' }}>{fermata.nome}</strong>
-                                        {corrente && <span style={styles.tagCorrente}>BUS QUI</span>}
+                                        <strong style={{ color: fermataSelezionata ? '#15803d' : '#1e293b' }}>{fermata.nome}</strong>
+                                        {fermataSelezionata && <span style={styles.tagCorrente}>SEI QUI</span>}
                                         {transitata && (
                                             <span style={styles.tagTransitata}>
                                                 Transitata{passataAlle

@@ -29,6 +29,7 @@ const MapView = () => {
     const [fermataSelezionata, setFermataSelezionata] = useState(null);
     const [corsaSelezionataId, setCorsaSelezionataId] = useState(null);
     const [itinerarioBusRealeId, setItinerarioBusRealeId] = useState(null); // idBus per l'itinerario guidato da GPS reale
+    const [fermataItinerarioId, setFermataItinerarioId] = useState(null);
     const [tutteLeFermate, setTutteLeFermate] = useState([]);
     const [loadingFermate, setLoadingFermate] = useState(true);
     const [idBusCardChiusa, setIdBusCardChiusa] = useState(null);
@@ -114,6 +115,7 @@ const MapView = () => {
                                         setFermataSelezionata(fermata);
                                         setCorsaSelezionataId(null);
                                         setItinerarioBusRealeId(null);
+                                        setFermataItinerarioId(null);
                                         setIdBusCardChiusa(selectedBusId);
                                     },
                                 }}
@@ -138,6 +140,7 @@ const MapView = () => {
                                     setFermataSelezionata(null);
                                     setCorsaSelezionataId(null);
                                     setItinerarioBusRealeId(null);
+                                    setFermataItinerarioId(null);
                                 },
                             }}
                         >
@@ -160,6 +163,7 @@ const MapView = () => {
                         setItinerarioBusRealeId(idBus);
                         setCorsaSelezionataId(null);
                         setFermataSelezionata(null);
+                        setFermataItinerarioId(null);
                         setIdBusCardChiusa(selectedBusId);
                     }}
                 />
@@ -176,6 +180,7 @@ const MapView = () => {
                         if (!idBus) return;
                         setItinerarioBusRealeId(idBus);
                         setCorsaSelezionataId(selezionato?.idLinea || null);
+                        setFermataItinerarioId(fermataSelezionata.idFermata);
                         setFermataSelezionata(null);
                         setIdBusCardChiusa(selectedBusId);
                     }}
@@ -187,7 +192,12 @@ const MapView = () => {
                 <ItinerarioCorsa
                     idLinea={corsaSelezionataId}
                     idBus={itinerarioBusRealeId}
-                    onClose={() => { setCorsaSelezionataId(null); setItinerarioBusRealeId(null); }}
+                    idFermataSelezionata={fermataItinerarioId}
+                    onClose={() => {
+                        setCorsaSelezionataId(null);
+                        setItinerarioBusRealeId(null);
+                        setFermataItinerarioId(null);
+                    }}
                 />
             )}
         </div>
