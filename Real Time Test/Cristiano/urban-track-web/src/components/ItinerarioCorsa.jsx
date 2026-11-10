@@ -7,6 +7,7 @@ import { getCurrentTrip, getOrderedStops, getStopPassageTime, isGpsFresh, latest
 export default function ItinerarioCorsa({ idLinea, idBus, onClose }) {
     const { buses, positionHistory } = useBus();
     const { lines, loadingLines } = useLines();
+    const [now, setNow] = useState(0);
     const chiaveCaricamento = `${idBus ?? ''}:${idLinea ?? ''}`;
     const [risultato, setRisultato] = useState({
         chiave: null,
@@ -16,34 +17,35 @@ export default function ItinerarioCorsa({ idLinea, idBus, onClose }) {
     });
 
     useEffect(() => {
+        const timer = setInterval(() => setNow(Date.now()), 1000);
+        return () => clearInterval(timer);
+    }, []);
+
+    useEffect(() => {
         let attivo = true;
 
         const carica = async () => {
             try {
-                if (idBus) {
-                    const response = await fetch(`${API_BUS_URL}/${idBus}/dettagli`);
-                    if (!response.ok) throw new Error(`Errore Server: ${response.status}`);
-                    const data = await response.json();
-                    if (attivo) setRisultato({
-                        chiave: chiaveCaricamento,
-                        dettagliBus: data,
-                        lineaRichiesta: null,
-                        errore: null
-                    });
-                    return;
-                }
-
-                if (idLinea) {
-                    const response = await fetch(`${API_LINES_URL}/${idLinea}`);
-                    if (!response.ok) throw new Error(`Errore Server: ${response.status}`);
-                    const data = await response.json();
-                    if (attivo) setRisultato({
-                        chiave: chiaveCaricamento,
-                        dettagliBus: null,
-                        lineaRichiesta: data,
-                        errore: null
-                    });
-                }
+                const [dettagliBus, lineaRichiesta] = await Promise.all([
+                    idBus
+                        ? fetch(`${API_BUS_URL}/${idBus}/dettagli`).then(response => {
+                            if (!response.ok) throw new Error(`Errore Server: ${response.status}`);
+                            return response.json();
+                        })
+                        : Promise.resolve(null),
+                    idLinea
+                        ? fetch(`${API_LINES_URL}/${idLinea}`).then(response => {
+                            if (!response.ok) throw new Error(`Errore Server: ${response.status}`);
+                            return response.json();
+                        })
+                        : Promise.resolve(null)
+                ]);
+                if (attivo) setRisultato({
+                    chiave: chiaveCaricamento,
+                    dettagliBus,
+                    lineaRichiesta,
+                    errore: null
+                });
             } catch {
                 if (attivo) setRisultato({
                     chiave: chiaveCaricamento,
@@ -70,7 +72,8 @@ export default function ItinerarioCorsa({ idLinea, idBus, onClose }) {
     ) || lines.find(item =>
         item.codiceLinea && item.codiceLinea === posizione?.codiceLineaAttiva
     ) || null;
-    const turnoAttuale = (lineaAttiva ? {
+    const turnoRichiesto = turni.find(turno => String(turno.idLinea) === String(idLinea)) || null;
+    const turnoAttuale = turnoRichiesto || (lineaAttiva ? {
         codiceLinea: lineaAttiva.codiceLinea,
         nomeLinea: lineaAttiva.nomeLinea
     } : null) || getCurrentTrip(turni) ||
@@ -79,8 +82,12 @@ export default function ItinerarioCorsa({ idLinea, idBus, onClose }) {
         item.codiceLinea && item.codiceLinea === turnoAttuale?.codiceLinea
     ) || null;
     const fermate = getOrderedStops(linea);
-    const gpsDisponibile = isGpsFresh(posizione);
-    const avanzamento = gpsDisponibile
+    const lineaGpsCorrispondente = !idLinea
+        || String(posizione?.idLineaAttiva) === String(idLinea)
+        || lines.some(item => String(item.idLinea) === String(idLinea)
+            && item.codiceLinea === posizione?.codiceLineaAttiva);
+    const gpsDisponibile = lineaGpsCorrispondente && isGpsFresh(posizione, now);
+    const avanzamento = lineaGpsCorrispondente
         ? projectPositionOnRoute(posizione, fermate)
         : null;
     const errorePercorso = error || (!loading && !loadingLines && !linea
@@ -134,7 +141,11 @@ export default function ItinerarioCorsa({ idLinea, idBus, onClose }) {
                 }} />
                 {gpsDisponibile && avanzamento
                     ? `In tempo reale · ${fermate[indiceFermataAttuale]?.nome || 'in percorso'}`
-                    : 'Posizione GPS non aggiornata'}
+                    : avanzamento
+                        ? `Ultima posizione · ${fermate[indiceFermataAttuale]?.nome || 'in percorso'}`
+                    : turnoAttuale && new Date(turnoAttuale.oraInizio).getTime() > now
+                        ? `Programmato · partenza ${new Date(turnoAttuale.oraInizio).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
+                        : 'Posizione GPS non aggiornata'}
             </div>
 
             <div style={styles.timeline}>
@@ -143,7 +154,7 @@ export default function ItinerarioCorsa({ idLinea, idBus, onClose }) {
                 ) : (
                     <div style={styles.timelineInner}>
                         {yBus !== null && (
-                            <div style={{ ...styles.busMarker, top: `${yBus}px` }} aria-label="Posizione GPS del bus">
+                            <div style={{ ...styles.busMarker, top: `${yBus}px`, opacity: gpsDisponibile ? 1 : 0.55 }} aria-label={gpsDisponibile ? 'Posizione GPS del bus' : 'Ultima posizione GPS nota del bus'}>
                                 <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
                                     <path d="M6 20V7a6 6 0 0 1 12 0v13" fill="#fff" stroke="#003366" strokeWidth="1.8" strokeLinejoin="round" />
                                     <path d="M8 7h8v5H8zM8 15h2m4 0h2M8 20v1m8-1v1" fill="none" stroke="#003366" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
@@ -153,7 +164,7 @@ export default function ItinerarioCorsa({ idLinea, idBus, onClose }) {
                             </div>
                         )}
                         {fermate.map((fermata, index) => {
-                            const transitata = gpsDisponibile && avanzamento && index < indiceFermataAttuale;
+                            const transitata = avanzamento && index < indiceFermataAttuale;
                             const corrente = gpsDisponibile && avanzamento && index === indiceFermataAttuale;
                             const passataAlle = transitata
                                 ? getStopPassageTime(positionHistory?.[idBus] || [], fermate, index)

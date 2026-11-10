@@ -175,7 +175,7 @@ const MapView = () => {
                         const idBus = selezionato?.idBus;
                         if (!idBus) return;
                         setItinerarioBusRealeId(idBus);
-                        setCorsaSelezionataId(null);
+                        setCorsaSelezionataId(selezionato?.idLinea || null);
                         setFermataSelezionata(null);
                         setIdBusCardChiusa(selectedBusId);
                     }}

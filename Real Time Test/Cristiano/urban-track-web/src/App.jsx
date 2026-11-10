@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { AppLayout } from './layouts/AppLayout';
 import MapView from './components/MapView';
 import FleetSidebar from './components/FleetSidebar';
@@ -37,6 +37,8 @@ function App() {
   const [simulatoreRunning, setSimulatoreRunning] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [erroreSimulatore, setErroreSimulatore] = useState('');
+  const [turniSalvati, setTurniSalvati] = useState([]);
+  const [oraAttualeMs, setOraAttualeMs] = useState(0);
 
   // ?DATA: Options for buses and routes
   const [opzioniBus, setOpzioniBus] = useState([]);
@@ -74,6 +76,19 @@ function App() {
     inizio: orarioInizioTurno,
     fine: orarioFineTurno
   });
+  const chiaveBusSelezionati = [...busSelezionati].sort().join(',');
+  const inizioTurnoSelezionato = orarioInizioTurno
+    ? new Date(`${dataTurno}T${orarioInizioTurno}:00`).getTime()
+    : null;
+  const fineTurnoSelezionato = orarioFineTurno
+    ? new Date(`${dataTurno}T${orarioFineTurno}:00`).getTime()
+    : null;
+  const turnoEsattoSalvato = busSelezionati.length > 0 && busSelezionati.every(idBus =>
+    turniSalvati.some(turno => Number(turno.idBus) === Number(idBus)
+      && String(turno.idLinea) === String(lineaSelezionata?.idLinea)
+      && new Date(turno.oraInizio).getTime() === inizioTurnoSelezionato
+      && new Date(turno.oraFine).getTime() === fineTurnoSelezionato)
+  );
 
   useEffect(() => {
     const token = localStorage.getItem('jwt_token');
@@ -152,6 +167,29 @@ function App() {
     }
   };
 
+  const caricaTurniSalvati = useCallback(async (idsBus = busSelezionati) => {
+    if (idsBus.length === 0) {
+      setTurniSalvati([]);
+      return [];
+    }
+
+    const token = localStorage.getItem('jwt_token');
+    const risultati = await Promise.all(idsBus.map(async idBus => {
+      const response = await fetch(`http://localhost:8080/api/bus/${idBus}/dettagli`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (!response.ok) throw new Error(`Non è stato possibile recuperare i turni del bus ${idBus}.`);
+      const dettagli = await response.json();
+      return (dettagli?.programmazioneProssimeOre || []).map(turno => ({
+        ...turno,
+        idBus: Number(idBus)
+      }));
+    }));
+    const turni = risultati.flat();
+    setTurniSalvati(turni);
+    return turni;
+  }, [busSelezionati]);
+
   useEffect(() => {
     if (pannelloOperativoAperto) {
       const tokenStatus = localStorage.getItem('jwt_token');
@@ -166,6 +204,51 @@ function App() {
     }
   }, [pannelloOperativoAperto]);
 
+  useEffect(() => {
+    if (!pannelloOperativoAperto) return undefined;
+    let attivo = true;
+    const aggiornaStato = async () => {
+      try {
+        const token = localStorage.getItem('jwt_token');
+        const response = await fetch('http://localhost:8080/api/simulatore/status', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (!response.ok) throw new Error(`Stato simulatore: ${response.status}`);
+        const data = await response.json();
+        if (attivo) setSimulatoreRunning(data.isRunning);
+      } catch (error) {
+        console.error('Errore controllo stato simulatore:', error);
+      }
+    };
+
+    aggiornaStato();
+    const timerStato = setInterval(aggiornaStato, 3000);
+    const timerOrario = setInterval(() => setOraAttualeMs(Date.now()), 1000);
+    return () => {
+      attivo = false;
+      clearInterval(timerStato);
+      clearInterval(timerOrario);
+    };
+  }, [pannelloOperativoAperto]);
+
+  useEffect(() => {
+    if (!pannelloOperativoAperto || !chiaveBusSelezionati) return undefined;
+    caricaTurniSalvati().catch(error => {
+      console.error('Errore nel recupero dei turni salvati:', error);
+    });
+    return undefined;
+  }, [pannelloOperativoAperto, chiaveBusSelezionati, caricaTurniSalvati]);
+
+  useEffect(() => {
+    if (!pannelloOperativoAperto || !chiaveBusSelezionati) return undefined;
+    const timer = setInterval(() => {
+      caricaTurniSalvati().catch(error => {
+        console.error('Aggiornamento dei turni salvati non riuscito:', error);
+      });
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [pannelloOperativoAperto, chiaveBusSelezionati, caricaTurniSalvati]);
+
   const validaPianificazioneTurno = () => {
     if (busSelezionati.length === 0 || !lineaSelezionata?.idLinea) {
       setAvvisoPianificazione({ title: 'Selezione incompleta', message: 'Seleziona almeno un autobus e un tracciato prima di programmare il turno.' });
@@ -177,8 +260,8 @@ function App() {
     }
     const inizioTurno = new Date(`${dataTurno}T${orarioInizioTurno}:00`);
     const fineTurno = new Date(`${dataTurno}T${orarioFineTurno}:00`);
-    if (Number.isNaN(inizioTurno.getTime()) || Number.isNaN(fineTurno.getTime()) || fineTurno <= inizioTurno || dataTurno < oggiIso || dataTurno > domaniIso) {
-      setAvvisoPianificazione({ title: 'Orari non validi', message: 'Seleziona oggi o domani e imposta un orario di fine successivo all’inizio.' });
+    if (Number.isNaN(inizioTurno.getTime()) || Number.isNaN(fineTurno.getTime()) || inizioTurno.getTime() <= Date.now() || fineTurno <= inizioTurno || dataTurno < oggiIso || dataTurno > domaniIso) {
+      setAvvisoPianificazione({ title: 'Orari non validi', message: 'Seleziona oggi o domani e imposta un inizio futuro e una fine successiva.' });
       return false;
     }
     return true;
@@ -207,8 +290,13 @@ function App() {
           throw new Error(response.status === 409 ? 'È già programmato un turno per il bus selezionato negli orari scelti.' : (detail || 'Impossibile salvare il turno nel database.'));
         }
       }
+      try {
+        await caricaTurniSalvati(busSelezionati);
+      } catch (error) {
+        console.error('Turno salvato ma aggiornamento elenco non riuscito:', error);
+      }
       setTurnoProgrammato(fingerprintTurno);
-      setAvvisoPianificazione({ title: 'Turno programmato', message: 'Il turno di servizio è stato salvato. Puoi avviare la corsa separatamente.' });
+      setAvvisoPianificazione({ title: 'Turno programmato', message: 'Il turno è visibile alle fermate e il bus partirà automaticamente all’orario impostato.' });
     } catch (error) {
       setAvvisoPianificazione({ title: 'Errore di pianificazione', message: error.message || 'Impossibile salvare il turno nel database.' });
     } finally {
@@ -241,9 +329,7 @@ function App() {
     }
   };
 
-  const haTurnoProgrammazioneSalvato = async () => {
-    if (turnoProgrammato === fingerprintTurno) return true;
-
+  const verificaTurniSelezionati = async () => {
     try {
       const token = localStorage.getItem('jwt_token');
       const dettagli = await Promise.all(busSelezionati.map(async busId => {
@@ -255,25 +341,50 @@ function App() {
         }
         return response.json();
       }));
-      const oraAttuale = Date.now();
-
-      return dettagli.every(bus => {
-        const turni = bus?.programmazioneProssimeOre || [];
-        return turni.some(turno => {
-          if (turno.codiceLinea !== lineaSelezionata?.codiceLinea) return false;
-          const inizio = new Date(turno.oraInizio).getTime();
-          const fine = new Date(turno.oraFine).getTime();
-          if (!Number.isFinite(inizio) || !Number.isFinite(fine)) return false;
-
-          if (orarioInizioTurno && orarioFineTurno) {
-            return inizio === new Date(`${dataTurno}T${orarioInizioTurno}:00`).getTime()
-              && fine === new Date(`${dataTurno}T${orarioFineTurno}:00`).getTime();
-          }
-          return inizio <= oraAttuale && oraAttuale <= fine;
-        });
-      });
+      const inizioRichiesto = new Date(`${dataTurno}T${orarioInizioTurno}:00`).getTime();
+      const fineRichiesta = new Date(`${dataTurno}T${orarioFineTurno}:00`).getTime();
+      const turni = dettagli.flatMap((bus, index) => (bus?.programmazioneProssimeOre || [])
+        .map(turno => ({ ...turno, idBus: Number(busSelezionati[index]) })));
+      const corrispondenze = dettagli.map((bus, index) =>
+        (bus?.programmazioneProssimeOre || []).some(turno =>
+          String(turno.idLinea) === String(lineaSelezionata?.idLinea)
+          && new Date(turno.oraInizio).getTime() === inizioRichiesto
+          && new Date(turno.oraFine).getTime() === fineRichiesta
+        ) ? Number(busSelezionati[index]) : null
+      ).filter(idBus => idBus !== null);
+      const riservazione = turni
+        .filter(turno => new Date(turno.oraFine).getTime() > Date.now())
+        .sort((a, b) => new Date(a.oraInizio) - new Date(b.oraInizio))[0] || null;
+      return {
+        corrisponde: corrispondenze.length === busSelezionati.length,
+        inizio: corrispondenze.length === busSelezionati.length ? inizioRichiesto : null,
+        riservazione
+      };
     } catch (error) {
       throw new Error(error.message || 'Verifica della programmazione non riuscita.', { cause: error });
+    }
+  };
+
+  const cancellaTurno = async (idTurno) => {
+    setIsProcessing(true);
+    try {
+      const token = localStorage.getItem('jwt_token');
+      const response = await fetch('http://localhost:8080/api/turni/cancella', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify([idTurno])
+      });
+      if (!response.ok) {
+        const dettaglio = await response.text();
+        throw new Error(dettaglio || 'Impossibile cancellare il turno programmato.');
+      }
+      await caricaTurniSalvati();
+      setTurnoProgrammato('');
+      setAvvisoPianificazione({ title: 'Turno cancellato', message: 'La corsa programmata è stata annullata.' });
+    } catch (error) {
+      setAvvisoPianificazione({ title: 'Cancellazione non riuscita', message: error.message || 'Impossibile cancellare il turno.' });
+    } finally {
+      setIsProcessing(false);
     }
   };
 
@@ -283,9 +394,9 @@ function App() {
         setAvvisoPianificazione({ title: 'Selezione incompleta', message: 'Seleziona almeno un autobus e un tracciato prima di avviare la corsa.' });
         return;
       }
-      let turnoSalvato;
+      let verifica;
       try {
-        turnoSalvato = await haTurnoProgrammazioneSalvato();
+        verifica = await verificaTurniSelezionati();
       } catch (error) {
         setAvvisoPianificazione({
           title: 'Verifica non riuscita',
@@ -293,7 +404,21 @@ function App() {
         });
         return;
       }
-      if (!turnoSalvato) {
+      if (verifica.corrisponde && verifica.inizio > Date.now()) {
+        setAvvisoPianificazione({
+          title: 'Turno non ancora iniziato',
+          message: `Il bus partirà automaticamente alle ${new Date(verifica.inizio).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. Puoi avviarlo manualmente da quell’orario.`
+        });
+        return;
+      }
+      if (!verifica.corrisponde && verifica.riservazione) {
+        setAvvisoPianificazione({
+          title: 'Bus già programmato',
+          message: `Il bus ${verifica.riservazione.idBus} è riservato alla linea ${verifica.riservazione.codiceLinea} dalle ${new Date(verifica.riservazione.oraInizio).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. Seleziona i dati del turno salvato.`
+        });
+        return;
+      }
+      if (!verifica.corrisponde) {
         setConfermaAvvioSenzaTurno(true);
         return;
       }
@@ -667,14 +792,35 @@ function App() {
                     </div>
                     <Button
                       fullWidth
-                      variant={turnoProgrammato === fingerprintTurno ? 'light' : 'filled'}
+                      variant={turnoEsattoSalvato || turnoProgrammato === fingerprintTurno ? 'light' : 'filled'}
                       color="#002147"
                       onClick={programmaTurno}
                       disabled={simulatoreRunning || isProcessing || isLoadingDati}
                       loading={isProcessing}
                     >
-                      {turnoProgrammato === fingerprintTurno ? 'Turno programmato' : 'Programma turno'}
+                      {turnoEsattoSalvato || turnoProgrammato === fingerprintTurno ? 'Turno programmato' : 'Programma turno'}
                     </Button>
+                    {turniSalvati
+                      .filter(turno => busSelezionati.includes(String(turno.idBus))
+                        && new Date(turno.oraFine).getTime() > oraAttualeMs)
+                      .map(turno => (
+                        <Paper key={turno.idTurno} p="xs" radius="sm" withBorder>
+                          <Group justify="space-between" wrap="nowrap" gap="xs">
+                            <Text size="xs" c="#495057">
+                              Bus {turno.idBus} · {turno.codiceLinea} · {new Date(turno.oraInizio).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })}
+                            </Text>
+                            <Button
+                              size="xs"
+                              color="red"
+                              variant="light"
+                              disabled={isProcessing || turno.avviato || new Date(turno.oraInizio).getTime() <= oraAttualeMs}
+                              onClick={() => cancellaTurno(turno.idTurno)}
+                            >
+                              Cancella Turno
+                            </Button>
+                          </Group>
+                        </Paper>
+                      ))}
                   </div>
                 </Stack>
               </Paper>

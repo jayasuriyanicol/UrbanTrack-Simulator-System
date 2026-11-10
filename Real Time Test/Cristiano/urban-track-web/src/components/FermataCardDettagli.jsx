@@ -2,14 +2,14 @@ import { useEffect, useMemo, useState } from 'react';
 import { useBus } from '../context/BusContext';
 import { useLines } from '../context/LinesContext';
 import { API_BUS_URL, FERMATA_TICK_MS } from '../constants/appConstants';
-import { estimateArrival, getCurrentTrip, getOrderedStops, isGpsFresh, latestPosition, projectPositionOnRoute } from '../utils/realtime';
+import { estimateArrival, getOrderedStops, getStopPassageTime, isGpsFresh, latestPosition, projectPositionOnRoute } from '../utils/realtime';
 
 function formatTime(date) {
     return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
 
 export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, onSelectCorsa }) {
-    const { buses } = useBus();
+    const { buses, positionHistory } = useBus();
     const { lines } = useLines();
     const [caricamento, setCaricamento] = useState({ chiave: null, dettagli: {}, errore: false });
     const [now, setNow] = useState(0);
@@ -27,23 +27,30 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, o
         const richieste = chiaveIds ? chiaveIds.split(',') : [];
         if (richieste.length === 0) return () => { attivo = false; };
 
-        Promise.allSettled(richieste.map(async idBus => {
-            const response = await fetch(`${API_BUS_URL}/${idBus}/dettagli`);
-            if (!response.ok) throw new Error(`Dettagli bus ${idBus}: ${response.status}`);
-            return [idBus, await response.json()];
-        })).then(results => {
-            if (!attivo) return;
-            const disponibili = results
-                .filter(result => result.status === 'fulfilled')
-                .map(result => result.value);
-            setCaricamento({
-                chiave: chiaveRichiesta,
-                dettagli: Object.fromEntries(disponibili),
-                errore: disponibili.length === 0
+        const caricaDettagli = () => {
+            Promise.allSettled(richieste.map(async idBus => {
+                const response = await fetch(`${API_BUS_URL}/${idBus}/dettagli`);
+                if (!response.ok) throw new Error(`Dettagli bus ${idBus}: ${response.status}`);
+                return [idBus, await response.json()];
+            })).then(results => {
+                if (!attivo) return;
+                const disponibili = results
+                    .filter(result => result.status === 'fulfilled')
+                    .map(result => result.value);
+                setCaricamento({
+                    chiave: chiaveRichiesta,
+                    dettagli: Object.fromEntries(disponibili),
+                    errore: disponibili.length === 0
+                });
             });
-        });
+        };
+        caricaDettagli();
+        const timerDettagli = setInterval(caricaDettagli, 5000);
 
-        return () => { attivo = false; };
+        return () => {
+            attivo = false;
+            clearInterval(timerDettagli);
+        };
     }, [chiaveIds, chiaveRichiesta]);
 
     const loading = chiaveIds !== '' && caricamento.chiave !== chiaveRichiesta;
@@ -61,53 +68,109 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, o
 
             const posizione = latestPosition(bus.posizione, dettaglio.infoBus?.posizione);
             const stato = posizione?.statoServizio?.toUpperCase();
-            if (stato !== 'TRAGITTO' || !isGpsFresh(posizione, now)) return [];
-
             const lineaAttiva = lines.find(linea =>
                 String(linea.idLinea) === String(posizione?.idLineaAttiva)
             ) || lines.find(linea =>
                 linea.codiceLinea && linea.codiceLinea === posizione?.codiceLineaAttiva
             );
-            const turno = (lineaAttiva ? {
-                codiceLinea: lineaAttiva.codiceLinea,
-                nomeLinea: lineaAttiva.nomeLinea
-            } : null) || getCurrentTrip(dettaglio.programmazioneProssimeOre) ||
-                (dettaglio.programmazioneProssimeOre?.length === 1
-                    ? dettaglio.programmazioneProssimeOre[0]
-                    : null);
-            if (!turno?.codiceLinea) return [];
+            const matricola = bus.matricolaBus || dettaglio.infoBus?.matricolaBus || `#${bus.idBus}`;
+            const modello = bus.modello || dettaglio.infoBus?.modello || 'Modello non disponibile';
+            const gpsInTempoReale = stato === 'TRAGITTO' && isGpsFresh(posizione, now);
 
-            const linea = lineaAttiva || lines.find(item => item.codiceLinea === turno.codiceLinea);
-            if (!linea) return [];
+            let arrivoGps = null;
+            if (gpsInTempoReale && lineaAttiva) {
+                const fermate = getOrderedStops(lineaAttiva);
+                const indiceFermata = fermate.findIndex(fermata => String(fermata.id) === String(idFermata));
+                const proiezione = projectPositionOnRoute(posizione, fermate);
+                const stima = indiceFermata >= 0 && proiezione
+                    ? estimateArrival(posizione, fermate, indiceFermata, proiezione)
+                    : null;
+                if (stima) {
+                    const passataAlle = stima.passed
+                        ? getStopPassageTime(positionHistory?.[bus.idBus] || [], fermate, indiceFermata)
+                        : null;
+                    arrivoGps = {
+                        idBus: bus.idBus,
+                        matricola,
+                        modello,
+                        codiceLinea: lineaAttiva.codiceLinea,
+                        idLinea: lineaAttiva.idLinea,
+                        direzione: (lineaAttiva.nomeLinea || '').split(' - ').at(-1),
+                        posizione,
+                        stima,
+                        orario: stima.passed
+                            ? passataAlle ? new Date(passataAlle) : null
+                            : stima.minutes === null ? null : new Date(now + stima.minutes * 60000)
+                    };
+                }
+            }
 
-            const fermate = getOrderedStops(linea);
-            const indiceFermata = fermate.findIndex(fermata => String(fermata.id) === String(idFermata));
-            if (indiceFermata < 0 || fermate.length < 2) return [];
+            const turniVisibili = (dettaglio.programmazioneProssimeOre || []).flatMap(turno => {
+                const orarioInizio = new Date(turno.oraInizio);
+                const orarioFine = new Date(turno.oraFine);
+                if (!Number.isFinite(orarioInizio.getTime()) || !Number.isFinite(orarioFine.getTime())
+                    || orarioFine.getTime() <= now) return [];
 
-            const proiezione = projectPositionOnRoute(posizione, fermate);
-            if (!proiezione) return [];
+                const linea = lines.find(item => String(item.idLinea) === String(turno.idLinea))
+                    || lines.find(item => item.codiceLinea === turno.codiceLinea);
+                if (!linea) return [];
+                const fermate = getOrderedStops(linea);
+                const indiceFermata = fermate.findIndex(fermata => String(fermata.id) === String(idFermata));
+                if (indiceFermata < 0) return [];
 
-            const stima = estimateArrival(posizione, fermate, indiceFermata, proiezione);
-            if (!stima) return [];
+                const turnoInCorso = Boolean(turno.avviato) || orarioInizio.getTime() <= now;
+                const posizioneSullaLinea = String(lineaAttiva?.idLinea) === String(turno.idLinea)
+                    && isGpsFresh(posizione, now);
+                const proiezione = turnoInCorso && posizioneSullaLinea
+                    ? projectPositionOnRoute(posizione, fermate)
+                    : null;
+                const stima = proiezione
+                    ? estimateArrival(posizione, fermate, indiceFermata, proiezione)
+                    : null;
+                const corsaConclusa = Boolean(turno.avviato)
+                    && ['CAPOLINEA', 'FUORI_SERVIZIO'].includes(stato)
+                    && isGpsFresh(posizione, now);
+                const passataAlle = stima?.passed
+                    ? getStopPassageTime(positionHistory?.[bus.idBus] || [], fermate, indiceFermata)
+                    : null;
 
-            const minuti = stima.minutes;
-            return [{
-                idBus: bus.idBus,
-                matricola: bus.matricolaBus || dettaglio.infoBus?.matricolaBus || `#${bus.idBus}`,
-                modello: bus.modello || dettaglio.infoBus?.modello || 'Modello non disponibile',
-                codiceLinea: turno.codiceLinea,
-                direzione: (turno.nomeLinea || linea.nomeLinea || '').split(' - ').at(-1),
-                posizione,
-                stima,
-                orario: minuti === null ? null : new Date(now + minuti * 60000)
-            }];
+                return [{
+                    idBus: bus.idBus,
+                    matricola,
+                    modello,
+                    codiceLinea: turno.codiceLinea,
+                    idLinea: turno.idLinea,
+                    idTurno: turno.idTurno,
+                    oraFine: orarioFine,
+                    direzione: (turno.nomeLinea || linea.nomeLinea || '').split(' - ').at(-1),
+                    programmato: true,
+                    avviato: turnoInCorso,
+                    corsaConclusa,
+                    posizione: proiezione ? posizione : arrivoGps?.posizione,
+                    stima,
+                    orario: stima?.passed
+                        ? passataAlle ? new Date(passataAlle) : null
+                        : stima?.minutes === null || stima?.minutes === undefined
+                            ? turnoInCorso ? null : orarioInizio
+                            : new Date(now + stima.minutes * 60000)
+                }];
+            });
+
+            const corsaLiveGiaInclusa = turniVisibili.some(turno =>
+                String(turno.idLinea) === String(arrivoGps?.idLinea) && turno.avviato
+            );
+            if (arrivoGps && !corsaLiveGiaInclusa) turniVisibili.push(arrivoGps);
+            if (turniVisibili.length > 0) return turniVisibili;
+            return arrivoGps ? [arrivoGps] : [];
         }).sort((a, b) => {
-            if (a.stima.passed !== b.stima.passed) return a.stima.passed ? 1 : -1;
+            if (a.programmato !== b.programmato) return a.programmato ? 1 : -1;
+            if (a.stima?.passed !== b.stima?.passed) return a.stima?.passed ? 1 : -1;
+            if (!a.stima || !b.stima) return (a.orario?.getTime() || 0) - (b.orario?.getTime() || 0);
             if (a.stima.minutes === null) return b.stima.minutes === null ? 0 : 1;
             if (b.stima.minutes === null) return -1;
             return a.stima.minutes - b.stima.minutes;
         });
-    }, [buses, dettagli, idFermata, lines, now]);
+    }, [buses, dettagli, idFermata, lines, now, positionHistory]);
 
     return (
         <section style={styles.card} aria-label={`Arrivi alla fermata ${nomeFermata}`}>
@@ -120,7 +183,7 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, o
             </header>
             <div style={styles.liveLabel}>
                 <span style={styles.liveDot} />
-                Stime aggiornate dalla posizione GPS
+                Tempo reale GPS e corse programmate
             </div>
 
             <div style={styles.listaContainer}>
@@ -129,11 +192,24 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, o
                 ) : errore ? (
                     <p style={styles.messaggioErrore}>Non è stato possibile recuperare i dati dei mezzi.</p>
                 ) : arrivi.length === 0 ? (
-                    <p style={styles.messaggio}>Nessun autobus in tempo reale diretto a questa fermata.</p>
+                    <p style={styles.messaggio}>Nessun autobus in tempo reale o turno programmato per questa fermata.</p>
                 ) : arrivi.map(arrivo => {
                     const { stima } = arrivo;
                     const orario = arrivo.orario ? formatTime(arrivo.orario) : '—';
-                    const countdown = stima.passed
+                    const passato = Boolean(stima?.passed);
+                    const countdown = arrivo.programmato
+                        ? arrivo.stima?.passed
+                            ? 'Fermata transitata'
+                            : arrivo.corsaConclusa
+                                ? `Corsa conclusa · servizio fino alle ${formatTime(arrivo.oraFine)}`
+                                : arrivo.avviato
+                                    ? arrivo.stima?.atStop
+                                        ? 'In fermata'
+                                        : arrivo.stima
+                                            ? arrivo.stima.minutes === 0 ? 'In arrivo' : `tra ${arrivo.stima.minutes} min`
+                                            : 'Corsa avviata · attesa GPS'
+                                    : `Partenza programmata · ${orario}`
+                        : stima.passed
                         ? 'Fermata transitata'
                         : stima.atStop
                             ? 'In fermata'
@@ -146,15 +222,14 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, o
                     return (
                         <button
                             type="button"
-                            key={arrivo.idBus}
-                            onClick={() => onSelectCorsa?.({ idBus: arrivo.idBus })}
+                            key={`${arrivo.idBus}-${arrivo.idLinea}-${arrivo.orario?.getTime() || 'live'}`}
+                            onClick={() => onSelectCorsa?.({ idBus: arrivo.idBus, idLinea: arrivo.idLinea })}
                             style={{
                                 ...styles.arrivo,
-                                opacity: stima.passed ? 0.45 : 1,
-                                cursor: stima.passed ? 'default' : 'pointer'
+                                opacity: passato ? 0.55 : 1,
+                                cursor: 'pointer'
                             }}
-                            disabled={stima.passed}
-                            aria-label={`Bus ${arrivo.matricola}, linea ${arrivo.codiceLinea}, ${countdown}. Mostra posizione`}
+                            aria-label={`Bus ${arrivo.matricola}, linea ${arrivo.codiceLinea}, ${countdown}. Mostra percorso`}
                         >
                             <div style={styles.orario}>
                                 <strong style={styles.orarioOra}>{orario}</strong>
@@ -168,12 +243,12 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, o
                                 <strong style={styles.direzione}>{arrivo.direzione || 'Direzione non disponibile'}</strong>
                                 <span style={styles.modello}>{arrivo.modello}</span>
                             </div>
-                            {!stima.passed && <span style={styles.freccia} aria-hidden="true">›</span>}
+                            <span style={styles.freccia} aria-hidden="true">›</span>
                         </button>
                     );
                 })}
             </div>
-            <p style={styles.nota}>Stima calcolata dalla distanza sul percorso e dalla velocità GPS corrente.</p>
+            <p style={styles.nota}>Gli orari di arrivo sono stimati dal GPS; i turni senza posizione disponibile restano visibili con l’orario programmato.</p>
         </section>
     );
 }

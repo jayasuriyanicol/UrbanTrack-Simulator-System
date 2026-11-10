@@ -22,7 +22,13 @@ const aggiungiPosizioniStoriche = (storico, bus) => {
     const precedenti = storico[bus.idBus] || [];
     if (precedenti.some(item => item.received === posizione.received)) return storico;
 
-    const aggiornate = [...precedenti, posizione]
+    const ultimaPosizione = precedenti.at(-1);
+    const nuovaCorsa = posizione.statoServizio?.toUpperCase() === 'TRAGITTO'
+        && ultimaPosizione
+        && (ultimaPosizione.statoServizio?.toUpperCase() !== 'TRAGITTO'
+            || (posizione.idLineaAttiva && ultimaPosizione.idLineaAttiva
+                && String(posizione.idLineaAttiva) !== String(ultimaPosizione.idLineaAttiva)));
+    const aggiornate = [...(nuovaCorsa ? [] : precedenti), posizione]
         .sort((a, b) => timestampPosizione(a) - timestampPosizione(b))
         .slice(-500);
 
