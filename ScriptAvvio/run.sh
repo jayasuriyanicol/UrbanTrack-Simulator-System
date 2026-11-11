@@ -42,7 +42,18 @@ fi
 echo "[1/5] [DOCKER] Avvio del database PostgreSQL..."
 cd "$BASE_DIR/docker"
 docker compose up -d
-sleep 3
+
+echo "[INFO] Attendo che PostgreSQL sia pronto..."
+for attempt in $(seq 1 30); do
+  if docker exec urbantrack-postgres pg_isready -U postgres -d urbantrack_db >/dev/null 2>&1; then
+    break
+  fi
+  if [ "$attempt" -eq 30 ]; then
+    echo "[ERROR] PostgreSQL non è diventato disponibile entro 30 secondi."
+    exit 1
+  fi
+  sleep 1
+done
 
 # ==============================================================================
 # 2. AVVIO BACKEND (Singola Invocazione e Attesa dello Startup)
@@ -119,7 +130,7 @@ cat "$PIPE_FILE" >&${stdout_copy} &
 echo "[3/5] [C++] Compilazione del simulatore..."
 cd "$BASE_DIR/Starting Process/Nicol"
 cmake -S . -B "$SIM_BUILD_DIR"
-cmake --build "$SIM_BUILD_DIR"
+cmake --build "$SIM_BUILD_DIR" --parallel "$(nproc)"
 mkdir -p "$SIM_BUILD_DIR/data"
 cp "$BASE_DIR/Starting Process/Nicol"/data/*.txt "$SIM_BUILD_DIR/data/"
 
