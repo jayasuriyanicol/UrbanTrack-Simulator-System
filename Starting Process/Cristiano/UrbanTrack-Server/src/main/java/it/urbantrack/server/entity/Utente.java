@@ -27,4 +27,7 @@ public class Utente {
 
     @Column(nullable = false)
     private String ruolo;
+
+    @Column(nullable = false, columnDefinition = "boolean default true")
+    private boolean emailVerificata = true;
 }
