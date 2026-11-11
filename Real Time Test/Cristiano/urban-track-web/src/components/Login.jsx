@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import { TextInput, PasswordInput, Button, Text, Stack, Title, Anchor, Paper, Loader } from '@mantine/core';
 import logoNavy from '../assets/logo-bus/urbantrack-logo-navy.png';
@@ -7,6 +7,7 @@ export default function Login({ onLoginSuccess }) {
   
   const [formMode, setFormMode] = useState('login'); 
   const [resetToken, setResetToken] = useState(null); 
+  const verificationStarted = useRef(false);
 
   // *Form Fields
   const [nome, setNome] = useState('');
@@ -26,6 +27,26 @@ export default function Login({ onLoginSuccess }) {
     if (tokenFromUrl && window.location.pathname.includes('/reset-password')) {
       setResetToken(tokenFromUrl);
       setFormMode('reset-password');
+    } else if (tokenFromUrl
+        && window.location.pathname.includes('/verify-email')
+        && !verificationStarted.current) {
+      verificationStarted.current = true;
+      setFormMode('verify-email-result');
+      setStatus('loading');
+      axios.post('http://localhost:8080/api/auth/verify-email', { token: tokenFromUrl })
+        .then((response) => {
+          setSuccessText(response.data);
+          setStatus('success');
+          window.history.replaceState({}, document.title, '/');
+        })
+        .catch((err) => {
+          const serverMsg = err.response?.data;
+          setErrorMessage(typeof serverMsg === 'string'
+            ? serverMsg
+            : 'Impossibile verificare il link. Puoi richiederne uno nuovo.');
+          setFormMode('resend-verification');
+          setStatus('error');
+        });
     }
   }, []);
 
@@ -40,16 +61,16 @@ export default function Login({ onLoginSuccess }) {
        
       // *CASE A: Registration
       if (formMode === 'register') {
-        await axios.post('http://localhost:8080/api/auth/register', { nome, email, password });
+        const response = await axios.post('http://localhost:8080/api/auth/register', { nome, email, password });
         setTimeout(() => {
-          setSuccessText('Registrazione completata! Ora puoi accedere.');
+          setSuccessText(response.data);
           setStatus('success');
           setTimeout(() => {
             setFormMode('login');
             setStatus('form');
             setPassword('');
             setNome('');
-          }, 2000);
+          }, 4000);
         }, 800);
       } 
       
@@ -75,7 +96,7 @@ export default function Login({ onLoginSuccess }) {
       else if (formMode === 'forgot-password') {
         await axios.post('http://localhost:8080/api/auth/forgot-password', { email });
         setTimeout(() => {
-          setSuccessText('Controlla la tua email! Ti abbiamo inviato il link per il ripristino.');
+          setSuccessText('Se l’indirizzo è associato a un account, riceverai un link per reimpostare la password. Controlla anche la cartella spam.');
           setStatus('success');
           setTimeout(() => {
             setFormMode('login');
@@ -84,6 +105,17 @@ export default function Login({ onLoginSuccess }) {
           }, 3500);
         }, 800);
       } 
+
+      else if (formMode === 'resend-verification') {
+        const response = await axios.post(
+          'http://localhost:8080/api/auth/resend-verification', { email });
+        setSuccessText(response.data);
+        setStatus('success');
+        setTimeout(() => {
+          setFormMode('login');
+          setStatus('form');
+        }, 3500);
+      }
       
       // *CASE D: Reset Password
       else if (formMode === 'reset-password') {
@@ -109,6 +141,10 @@ export default function Login({ onLoginSuccess }) {
       setTimeout(() => {
         const serverMsg = err.response?.data;
         let readableError = typeof serverMsg === 'string' ? serverMsg : 'Si è verificato un errore.';
+
+        if (formMode === 'register' && err.response?.status === 503) {
+          setFormMode('resend-verification');
+        }
         
         if (!serverMsg) {
             readableError = 'Errore di connessione al server.';
@@ -192,13 +228,17 @@ export default function Login({ onLoginSuccess }) {
               {formMode === 'login' && 'Bentornato'}
               {formMode === 'register' && 'Crea account'}
               {formMode === 'forgot-password' && 'Password Dimenticata'}
+              {formMode === 'resend-verification' && 'Verifica email'}
               {formMode === 'reset-password' && 'Nuova Password'}
+              {formMode === 'verify-email-result' && 'Verifica email'}
             </Title>
             <Text size="xs" c="dimmed" maw={260}>
               {formMode === 'login' && 'Accedi al pannello di controllo e gestione flotta.'}
               {formMode === 'register' && 'Inserisci i tuoi dati per abilitare i permessi operativi.'}
               {formMode === 'forgot-password' && 'Inserisci la tua email. Ti invieremo un link sicuro per reimpostare la password.'}
+              {formMode === 'resend-verification' && 'Inserisci l’email usata per la registrazione e ti invieremo un nuovo link di verifica.'}
               {formMode === 'reset-password' && 'Inserisci la tua nuova password sicura per questo account.'}
+              {formMode === 'verify-email-result' && 'Stiamo verificando il tuo indirizzo email.'}
             </Text>
           </Stack>
 
@@ -215,7 +255,7 @@ export default function Login({ onLoginSuccess }) {
               )}
 
               {/*Email*/}
-              {formMode !== 'reset-password' && (
+              {formMode !== 'reset-password' && formMode !== 'verify-email-result' && (
                 <TextInput
                   placeholder="nome@urbantrack.it"
                   type="email"
@@ -225,10 +265,11 @@ export default function Login({ onLoginSuccess }) {
               )}
 
               {/*Password*/}
-              {formMode !== 'forgot-password' && (
+              {(formMode === 'login' || formMode === 'register' || formMode === 'reset-password') && (
                 <PasswordInput
                   placeholder={formMode === 'reset-password' ? "Nuova Password" : "Password"}
                   value={password} onChange={(e) => setPassword(e.target.value)}
+                  minLength={formMode === 'reset-password' || formMode === 'register' ? 8 : undefined}
                   required size="sm" radius="sm" variant="filled"
                 />
               )}
@@ -240,6 +281,7 @@ export default function Login({ onLoginSuccess }) {
                 {formMode === 'login' && 'Accedi'}
                 {formMode === 'register' && 'Registrati'}
                 {formMode === 'forgot-password' && 'Invia Link di Ripristino'}
+                {formMode === 'resend-verification' && 'Invia Link di Verifica'}
                 {formMode === 'reset-password' && 'Salva Password'}
               </Button>
             </Stack>
@@ -254,13 +296,19 @@ export default function Login({ onLoginSuccess }) {
                 Hai dimenticato la password?
               </Anchor>
             )}
+            {formMode === 'login' && (
+              <Anchor component="button" type="button" c="dimmed" size="xs" onClick={() => setFormMode('resend-verification')}>
+                Non hai ricevuto il link di verifica?
+              </Anchor>
+            )}
 
             <Text size="xs" c="dimmed" ta="center">
               {formMode === 'register' && 'Hai già un account? '}
               {formMode === 'login' && 'Non hai un account? '}
               {formMode === 'forgot-password' && 'Ti sei ricordato la password? '}
+              {formMode === 'resend-verification' && 'Hai già verificato la tua email? '}
               
-              {formMode !== 'reset-password' && (
+              {formMode !== 'reset-password' && formMode !== 'verify-email-result' && (
                 <Anchor 
                   component="button" type="button" c="#002147" fw={500} size="xs"
                   onClick={() => {
