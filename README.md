@@ -135,7 +135,7 @@ Nella parte pre-finale, procedo io per questo mese nell'abbellimento dell'interf
 
 * - [x] **UI/UX & Icone:** Rifiniture della Control Room, Modale Warning, Bus Dettagli e grafica generale.
 
-* - [ ] **Login & Mail:** Gestione di funzionamento SMPT dell'area di login, registrazione e reset della password. Ultime verifiche pre-rilascio
+* - [x] **Login & Mail:** Gestione di funzionamento e abbellimento con Brevo tramite API dell'area di login, verifica email, registrazione e reset della password. Ultime verifiche pre-rilascio.
 
 Successivamente sia lato **BE che FE**:
 
