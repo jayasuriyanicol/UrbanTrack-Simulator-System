@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { Modal } from '@mantine/core';
 import { useBusDettagli } from '../hooks/useBusDettagli';
 
 // * Bus card ICON 
@@ -30,6 +32,7 @@ function formattaFasciaServizio(turno) {
 
 export default function BusCardDettagli({ idBus, onClose }) {
   const { loading, error, datiElaborati } = useBusDettagli(idBus);
+  const [turniAperti, setTurniAperti] = useState(false);
 
   if (loading) return <div style={{ ...styles.card, ...styles.messaggio }}>Recupero dati in tempo reale...</div>;
   if (error) return <div style={{ ...styles.card, ...styles.messaggio, ...styles.erroreBox }}>⚠️ ATTENZIONE ! Errore nel caricamento di UrbanTrack !</div>;
@@ -213,31 +216,62 @@ export default function BusCardDettagli({ idBus, onClose }) {
 
       <hr style={styles.divider} />
 
-      {/* PROSSIME CORSE PROGRAMMATE PER IL MEZZO */}
-      <div style={styles.sezioneTurni}>
-        <div style={styles.headerTurniCentrato}>
-          <img src={timeIcon} alt="Orario" style={styles.iconaTurniTitle} />
-          <h4 style={styles.titoloSezioneCentrato}>Programmazione Turni</h4>
-          <p style={styles.sottoTestoOre}>Pianificazione riferita alle prossime 3 ore di servizio</p>
-        </div>
-        
+      <button type="button" onClick={() => setTurniAperti(true)} style={styles.apriTurni}>
+        <img src={timeIcon} alt="" style={styles.iconaTurniTitle} />
+        <span>Visualizza turni</span>
+        <span style={styles.conteggioTurni}>{programmazioneProssimeOre.length}</span>
+      </button>
+
+      <Modal
+        opened={turniAperti}
+        onClose={() => setTurniAperti(false)}
+        centered
+        zIndex={10000}
+        size="sm"
+        radius="lg"
+        overlayProps={{ backgroundOpacity: 0.45, blur: 3, zIndex: 10000 }}
+        title={
+          <div style={styles.modalTitolo}>
+            <img src={timeIcon} alt="" style={styles.iconaTurniTitle} />
+            <div>
+              <h2 style={styles.modalHeading}>Programmazione turni</h2>
+              <p style={styles.sottoTestoOre}>Pianificazione nelle prossime 3 ore di servizio</p>
+            </div>
+          </div>
+        }
+        styles={{
+          content: { borderRadius: '20px', padding: '8px' },
+          header: { padding: '18px 18px 10px' },
+          body: { padding: '8px 18px 20px' },
+          title: { width: '100%' }
+        }}
+      >
         {programmazioneProssimeOre.length === 0 ? (
-          <p style={styles.noTurni}>Nessun servizio programmato a breve termine per questo mezzo.</p>
+          <div style={styles.emptyTurni}>
+            <span style={styles.emptyIcon} aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+            </span>
+            <p style={styles.noTurni}>Nessun servizio programmato a breve termine per questo mezzo.</p>
+          </div>
         ) : (
           <div style={styles.timelineContainer}>
             {programmazioneProssimeOre.map((turno, index) => (
-              <div key={index} style={styles.turnoCardMini}>
+              <div key={`${turno.idTurno ?? turno.idLinea}-${turno.oraInizio}-${index}`} style={styles.turnoCardMini}>
                 <span style={styles.orarioTurno}>
                   {formattaFasciaServizio(turno)}
                 </span>
                 <span style={styles.lineaDettaglio}>
-                  <strong>{turno.codiceLinea || 'Linea'}</strong> — {turno.nomeLinea || 'Direzione'}
+                  <strong>{turno.codiceLinea || 'Linea'}</strong>
+                  <span style={styles.direzioneTurno}>{turno.nomeLinea || 'Direzione non disponibile'}</span>
                 </span>
               </div>
             ))}
           </div>
         )}
-      </div>
+      </Modal>
     </div>
   );
 }
@@ -459,30 +493,73 @@ const styles = {
   etichettaFermata: { fontSize: '0.75rem', color: '#8e8e93', fontWeight: '500', textTransform: 'uppercase', letterSpacing: '0.2px' },
   nomeFermataTesto: { fontSize: '0.9rem', color: '#1c1c1e', fontWeight: '700' },
   divider: { border: 0, borderTop: '1px solid #e5e5ea', margin: '18px 0' },
-  sezioneTurni: { textAlign: 'center' },
-  headerTurniCentrato: {
+  apriTurni: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: '9px',
+    width: '100%',
+    minHeight: '44px',
+    border: '1px solid #dce5ef',
+    borderRadius: '12px',
+    background: '#f8fafc',
+    color: '#17324f',
+    fontSize: '0.85rem',
+    fontWeight: 700,
+    cursor: 'pointer',
+    transition: 'background 160ms ease, border-color 160ms ease'
+  },
+  conteggioTurni: {
+    minWidth: '22px',
+    height: '22px',
+    padding: '0 6px',
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: '11px',
+    background: '#e8f1fa',
+    color: '#315b82',
+    fontSize: '0.72rem',
+    fontWeight: 700
+  },
+  modalTitolo: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '11px'
+  },
+  modalHeading: {
+    margin: 0,
+    color: '#0f2744',
+    fontSize: '1rem',
+    fontWeight: 700
+  },
+  emptyTurni: {
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
-    marginBottom: '14px'
+    gap: '12px',
+    padding: '16px 10px 8px',
+    textAlign: 'center'
+  },
+  emptyIcon: {
+    width: '42px',
+    height: '42px',
+    display: 'grid',
+    placeItems: 'center',
+    borderRadius: '50%',
+    background: '#f1f5f9',
+    color: '#718096'
   },
   iconaTurniTitle: {
-    width: '20px',
-    height: '20px',
-    marginBottom: '4px',
+    width: '22px',
+    height: '22px',
     objectFit: 'contain'
   },
-  titoloSezioneCentrato: {
-    margin: '0 0 2px 0',
-    fontSize: '0.95rem',
-    fontWeight: '700',
-    color: '#1c1c1e'
-  },
   sottoTestoOre: {
-    margin: 0,
-    fontSize: '0.78rem',
-    color: '#8e8e93',
-    fontWeight: '400'
+    margin: '4px 0 0',
+    fontSize: '0.76rem',
+    color: '#718096',
+    fontWeight: 400
   },
   noTurni: {
     fontSize: '0.82rem',
@@ -499,16 +576,18 @@ const styles = {
   },
   turnoCardMini: {
     display: 'flex',
-    alignItems: 'center',
-    gap: '10px',
-    padding: '10px',
+    alignItems: 'flex-start',
+    gap: '12px',
+    padding: '12px',
     backgroundColor: '#f8f9fa',
-    borderRadius: '10px',
+    border: '1px solid #e8edf3',
+    borderRadius: '12px',
     fontSize: '0.82rem',
-    borderLeft: '3px solid #34c759'
+    borderLeft: '3px solid #2588d9'
   },
-  orarioTurno: { fontWeight: '700', color: '#1c1c1e', minWidth: '45px' },
-  lineaDettaglio: { color: '#2c3e50' },
+  orarioTurno: { fontWeight: 700, color: '#17324f', minWidth: '96px' },
+  lineaDettaglio: { display: 'grid', gap: '3px', color: '#2c3e50', lineHeight: 1.4 },
+  direzioneTurno: { color: '#64748b', fontSize: '0.76rem' },
   messaggio: { display: 'flex', alignItems: 'center', justifyContent: 'center', height: '200px', fontWeight: '500', color: '#8e8e93' },
   erroreBox: { color: '#b71c1c', backgroundColor: '#ffebee', padding: '16px', borderRadius: '16px', textAlign: 'center', fontSize: '0.9rem' }
 };
