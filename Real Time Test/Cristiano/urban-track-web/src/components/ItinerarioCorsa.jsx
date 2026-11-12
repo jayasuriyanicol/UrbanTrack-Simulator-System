@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { API_BUS_URL, API_LINES_URL } from '../constants/appConstants';
+import { API_BUS_URL, API_LINES_URL, BUS_MARKER_ICON_URL } from '../constants/appConstants';
 import { useBus } from '../context/BusContext';
 import { useLines } from '../context/LinesContext';
 import { getCurrentTrip, getOrderedStops, getStopPassageTime, isGpsFresh, latestPosition, projectPositionOnRoute } from '../utils/realtime';
@@ -155,12 +155,7 @@ export default function ItinerarioCorsa({ idLinea, idBus, idFermataSelezionata, 
                     <div style={styles.timelineInner}>
                         {yBus !== null && (
                             <div style={{ ...styles.busMarker, top: `${yBus}px`, opacity: gpsDisponibile ? 1 : 0.55 }} aria-label={gpsDisponibile ? 'Posizione GPS del bus' : 'Ultima posizione GPS nota del bus'}>
-                                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-                                    <path d="M6 20V7a6 6 0 0 1 12 0v13" fill="#fff" stroke="#003366" strokeWidth="1.8" strokeLinejoin="round" />
-                                    <path d="M8 7h8v5H8zM8 15h2m4 0h2M8 20v1m8-1v1" fill="none" stroke="#003366" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
-                                    <circle cx="8.5" cy="18" r="1.2" fill="#003366" />
-                                    <circle cx="15.5" cy="18" r="1.2" fill="#003366" />
-                                </svg>
+                                <img src={BUS_MARKER_ICON_URL} width="22" height="22" alt="" />
                             </div>
                         )}
                         {fermate.map((fermata, index) => {

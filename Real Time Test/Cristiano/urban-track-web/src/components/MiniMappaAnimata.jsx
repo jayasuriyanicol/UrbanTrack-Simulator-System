@@ -1,5 +1,3 @@
-import React from 'react';
-
 //  ?Route path for the mini-map animation, with a few stops (bus stops) along the way. The buses will follow this path in a loop, with a small delay between them to simulate real-time movement.
 const PATH_D = "M20,150 C 60,95 65,55 95,60 S 155,145 185,105 S 235,25 270,45";
 
@@ -13,6 +11,7 @@ const FERMATE_STILIZZATE = [
 export default function MiniMappaAnimata() {
     return (
         <div style={styles.card}>
+            <span className="utrack-flow-number" aria-label="Fase 2 di 4">02</span>
             <div style={styles.badge}>
                 <span style={styles.badgeDot} />
                 LIVE
@@ -69,8 +68,12 @@ const styles = {
         border: '1px solid #e2e8f0',
         borderRadius: '14px',
         padding: '10px',
-        width: '210px',
-        flexShrink: 0,
+        width: '100%',
+        height: '100%',
+        boxSizing: 'border-box',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
         boxShadow: '0 4px 16px rgba(0,0,0,0.05)'
     },
     badge: {

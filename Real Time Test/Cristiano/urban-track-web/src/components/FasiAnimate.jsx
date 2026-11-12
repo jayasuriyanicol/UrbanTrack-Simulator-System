@@ -1,4 +1,3 @@
-import React from 'react';
 import MiniMappaAnimata from './MiniMappaAnimata';
 
 const RIGHE_FILE = ['41.9027, 12.4963', '41.9031, 12.4969', '41.9038, 12.4972', '41.9044, 12.4978'];
@@ -8,6 +7,7 @@ const STRINGA_BINARIA = '01011010010110';
 function FaseFile() {
     return (
         <div style={styles.card}>
+            <span className="utrack-flow-number" aria-label="Fase 1 di 4">01</span>
             <div style={styles.badge}><span style={styles.badgeDot} />FILE</div>
             <div style={styles.fileBox}>
                 {RIGHE_FILE.map((riga, i) => (
@@ -25,6 +25,7 @@ function FaseFile() {
 function FaseBackend() {
     return (
         <div style={styles.card}>
+            <span className="utrack-flow-number" aria-label="Fase 3 di 4">03</span>
             <div style={styles.badge}><span style={styles.badgeDot} />DATI</div>
             <div style={styles.binarioBox}>
                 {STRINGA_BINARIA.split('').map((bit, i) => (
@@ -43,6 +44,7 @@ function FaseBackend() {
 function FaseNotifica() {
     return (
         <div style={styles.card}>
+            <span className="utrack-flow-number" aria-label="Fase 4 di 4">04</span>
             <div style={styles.badge}><span style={styles.badgeDot} />LIVE</div>
             <div style={styles.notificaBox}>
                 <span style={styles.campanella}>🔔</span>
@@ -52,16 +54,6 @@ function FaseNotifica() {
                 </span>
             </div>
             <p style={styles.caption}>Mappa e card aggiornate all'istante</p>
-        </div>
-    );
-}
-
-// ? Animated diagonal arrow that connects one phase to the next
-
-function FrecciaDiagonale({ margin }) {
-    return (
-        <div style={{ ...styles.frecciaWrapper, marginLeft: `${margin}px` }}>
-            <span style={styles.freccia}>↘</span>
         </div>
     );
 }
@@ -101,25 +93,107 @@ export default function FasiAnimate({ altezza, offsetTop = 0 }) {
                     0%, 100% { transform: translate(0, 0);   opacity: 0.55; }
                     50%      { transform: translate(6px, 6px); opacity: 1;    }
                 }
+                @keyframes utrack-number-arrive {
+                    from { opacity: 0; transform: translateY(3px); }
+                    to   { opacity: 1; transform: translateY(0); }
+                }
+                .utrack-flow-number {
+                    position: absolute;
+                    top: 9px;
+                    left: 10px;
+                    display: grid;
+                    place-items: center;
+                    width: 23px;
+                    height: 23px;
+                    border: 1px solid #dbe7f2;
+                    border-radius: 7px;
+                    background: #f4f8fc;
+                    color: #54708e;
+                    font: 600 10px/1 Arial, sans-serif;
+                    letter-spacing: .2px;
+                    animation: utrack-number-arrive .5s ease-out both;
+                }
+                .utrack-flow-file .utrack-flow-number { animation-delay: .05s; }
+                .utrack-flow-map .utrack-flow-number { animation-delay: .2s; }
+                .utrack-flow-backend .utrack-flow-number { animation-delay: .35s; }
+                .utrack-flow-notification .utrack-flow-number { animation-delay: .5s; }
+                .utrack-flow-grid {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr);
+                    grid-template-rows: minmax(170px, 1fr) 36px minmax(170px, 1fr);
+                    gap: 12px;
+                    width: 100%;
+                    height: 100%;
+                }
+                .utrack-flow-file { grid-area: 1 / 1; }
+                .utrack-flow-map { grid-area: 1 / 3; }
+                .utrack-flow-backend { grid-area: 3 / 3; }
+                .utrack-flow-notification { grid-area: 3 / 1; }
+                .utrack-flow-arrow {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: #94a3b8;
+                    font-size: 1.5rem;
+                    font-weight: 500;
+                    animation: utrack-freccia-nudge 1.6s ease-in-out infinite;
+                }
+                .utrack-flow-arrow-right { grid-area: 1 / 2; }
+                .utrack-flow-arrow-down { grid-area: 2 / 3; }
+                .utrack-flow-arrow-left { grid-area: 3 / 2; }
+                .utrack-flow-mobile-arrow { display: none; }
+                @media (max-width: 700px) {
+                    .utrack-flow-grid {
+                        grid-template-columns: minmax(0, 1fr);
+                        grid-template-rows: none;
+                        grid-auto-rows: auto;
+                        gap: 10px;
+                    }
+                    .utrack-flow-file { grid-area: auto; }
+                    .utrack-flow-map { grid-area: auto; }
+                    .utrack-flow-backend { grid-area: auto; }
+                    .utrack-flow-notification { grid-area: auto; }
+                    .utrack-flow-file,
+                    .utrack-flow-map,
+                    .utrack-flow-backend,
+                    .utrack-flow-notification { min-height: 150px; }
+                    .utrack-flow-arrow-right,
+                    .utrack-flow-arrow-down,
+                    .utrack-flow-arrow-left {
+                        grid-area: auto;
+                        min-height: 24px;
+                        animation: none;
+                    }
+                    .utrack-flow-desktop-arrow { display: none; }
+                    .utrack-flow-mobile-arrow { display: inline; }
+                }
             `}</style>
 
-            <div><FaseFile /></div>
-            <FrecciaDiagonale margin={26} />
-            <div style={{ marginLeft: '40px' }}><MiniMappaAnimata /></div>
-            <FrecciaDiagonale margin={66} />
-            <div style={{ marginLeft: '80px' }}><FaseBackend /></div>
-            <FrecciaDiagonale margin={106} />
-            <div style={{ marginLeft: '120px' }}><FaseNotifica /></div>
+            <div className="utrack-flow-grid">
+                <div className="utrack-flow-file"><FaseFile /></div>
+                <div className="utrack-flow-arrow utrack-flow-arrow-right">
+                    <span className="utrack-flow-desktop-arrow">→</span>
+                    <span className="utrack-flow-mobile-arrow">↓</span>
+                </div>
+                <div className="utrack-flow-map"><MiniMappaAnimata /></div>
+                <div className="utrack-flow-arrow utrack-flow-arrow-down">
+                    <span className="utrack-flow-desktop-arrow">↓</span>
+                    <span className="utrack-flow-mobile-arrow">↓</span>
+                </div>
+                <div className="utrack-flow-backend"><FaseBackend /></div>
+                <div className="utrack-flow-arrow utrack-flow-arrow-left">
+                    <span className="utrack-flow-desktop-arrow">←</span>
+                    <span className="utrack-flow-mobile-arrow">↓</span>
+                </div>
+                <div className="utrack-flow-notification"><FaseNotifica /></div>
+            </div>
         </div>
     );
 }
 
 const styles = {
     wrapper: {
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
-        width: 'fit-content',
+        width: '100%',
         boxSizing: 'border-box',
         overflow: 'visible'
     },
@@ -130,7 +204,12 @@ const styles = {
         border: '1px solid #e2e8f0',
         borderRadius: '14px',
         padding: '10px',
-        width: '210px',
+        width: '100%',
+        height: '100%',
+        boxSizing: 'border-box',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
         boxShadow: '0 4px 16px rgba(0,0,0,0.05)'
     },
     badge: {
@@ -216,11 +295,4 @@ const styles = {
     },
 
 
-    frecciaWrapper: { lineHeight: 0 },
-    freccia: {
-        display: 'inline-block',
-        fontSize: '1.1rem',
-        color: '#94a3b8',
-        animation: 'utrack-freccia-nudge 1.6s ease-in-out infinite'
-    }
 };
