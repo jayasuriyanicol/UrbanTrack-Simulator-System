@@ -14,7 +14,7 @@ export const MAP_TILE_URL = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}
 export const MAP_TILE_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
 export const MAP_DEFAULT_CENTER = [41.9028, 12.4964];
 export const MAP_DEFAULT_ZOOM = 13;
-export const BUS_MARKER_ICON_URL = "/assets/bus-marker-icon.png"; // TODO add credits for icon
+export const BUS_MARKER_ICON_URL = "/assets/urbantrack-bus.svg";
 export const BUS_ICON = new L.Icon({
   iconUrl: BUS_MARKER_ICON_URL,
   iconSize: [32, 32],
