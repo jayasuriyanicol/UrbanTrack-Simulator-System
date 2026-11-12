@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useBus } from '../context/BusContext';
 import { useLines } from '../context/LinesContext';
 import FasiAnimate from './FasiAnimate';
@@ -285,11 +285,10 @@ const styles = {
         flexWrap: 'wrap'
     },
     sezioneSpiegazione: { maxWidth: '560px', flex: '1 1 420px' },
-    fasiContainer: { 
-        flex: '1 1 420px', 
-        display: 'flex', 
-        justifyContent: 'center', 
-        paddingRight: '5vw' 
+    fasiContainer: {
+        flex: '1 1 520px',
+        display: 'flex',
+        alignItems: 'stretch'
     },
     titoloSezione: { margin: 0, fontSize: '1.5rem', color: '#003366', fontWeight: 'bold' },
     sottoTitoloSezione: { margin: '6px 0 30px 0', fontSize: '0.9rem', color: '#64748b' },
