@@ -318,8 +318,20 @@ function App() {
           idLinea: Number(lineaSelezionata.idLinea)
         })
       });
-      const data = await response.json();
-      setSimulatoreRunning(data.isRunning);
+
+      const body = await response.text();
+      let data = {};
+      if (body.trim()) {
+        try {
+          data = JSON.parse(body);
+        } catch {
+          throw new Error(`ATTENZIONE ! Risposta non valida dal backend (${response.status}): ${body.slice(0, 300)}`);
+        }
+      }
+      if (!response.ok) {
+        throw new Error(data.message || `ERRORE ! Avvio simulatore fallito (HTTP ${response.status}).`);
+      }
+      setSimulatoreRunning(Boolean(data.isRunning));
       if (!data.isRunning) setErroreSimulatore(data.message || 'Impossibile avviare il simulatore.');
     } catch (error) {
       console.error('Errore durante l’avvio della corsa:', error);
