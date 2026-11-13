@@ -3,12 +3,10 @@ package it.urbantrack.server.dto;
 
 import java.util.List;
 
-// ? Questo DTO che unisce le info di DettagliBusDTO (anagrafica + posizione attuale) con i prossimi turni di servizio
-// ! Infatti viene utilizzato per la generazione della card dei dettagli avanzati del bus (/ bus/{id}/dettagli)
+// *DTO that merge details of anagrafica and position, for generation of details card.
 public class DettagliBusCompletiDTO {
-    private DettagliBusDTO infoBus; 
+    private DettagliBusDTO infoBus;
 
-    // TODO: In implementazione ...
     private List<TurnoServizioDTO> programmazioneProssimeOre;
 
     // Getter e Setter

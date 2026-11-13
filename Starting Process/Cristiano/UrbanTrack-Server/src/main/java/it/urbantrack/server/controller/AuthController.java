@@ -138,6 +138,7 @@ public class AuthController {
         if (utenteOpt.isPresent() && !utenteOpt.get().isEmailVerificata()) {
             Utente utente = utenteOpt.get();
             verificationTokenRepository.deleteByUtenteId(utente.getId());
+            verificationTokenRepository.flush();
             EmailVerificationToken token =
                     new EmailVerificationToken(UUID.randomUUID().toString(), utente);
             verificationTokenRepository.save(token);
@@ -193,6 +194,7 @@ public class AuthController {
 
         // ?CLEAN UP: Delete any existing tokens for this user to avoid multiple valid tokens
         tokenRepository.deleteByUtenteId(utente.getId());
+        tokenRepository.flush();
 
         // *CREATE: Generate a new password reset token and save it to the database
         String resetToken = UUID.randomUUID().toString();

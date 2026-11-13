@@ -33,6 +33,9 @@ public class SimulatoreService {
     @Value("${SIMULATORE_PATH:}")
     private String pathConfigurato;
 
+    @Value("${simulator.secret}")
+    private String secretSimulatore;
+
     // ?GRACE: Time in milliseconds to wait after starting the process before checking if it's still alive.
     private static final long GRACE_PERIOD_MS = 700;
 
@@ -147,6 +150,7 @@ public class SimulatoreService {
             );
             builder.directory(cartellaSimulatore);
             builder.redirectErrorStream(true);
+            builder.environment().put("URBANTRACK_SIMULATOR_SECRET", secretSimulatore);
 
             try {
                 corsaAttivaService.assegnaPercorso(idsBus, idLinea);
