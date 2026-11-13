@@ -68,6 +68,16 @@ if [ -f ".env" ]; then
   set +a
 fi
 
+# Normalize the secret values
+DB_PASSWORD="${DB_PASSWORD%$'\r'}"
+JWT_SECRET="${JWT_SECRET%$'\r'}"
+SIMULATOR_SECRET="${SIMULATOR_SECRET%$'\r'}"
+MAIL_USERNAME="${MAIL_USERNAME%$'\r'}"
+MAIL_FROM="${MAIL_FROM%$'\r'}"
+MAIL_PROVIDER="${MAIL_PROVIDER%$'\r'}"
+BREVO_API_KEY="${BREVO_API_KEY%$'\r'}"
+export DB_PASSWORD JWT_SECRET SIMULATOR_SECRET MAIL_USERNAME MAIL_FROM MAIL_PROVIDER BREVO_API_KEY
+
 SIM_BUILD_DIR="${SIMULATORE_PATH:-/tmp/urbantrack-simulator-$(printf '%s' "$BASE_DIR" | sha256sum | cut -c1-12)}"
 export SIMULATORE_PATH="$SIM_BUILD_DIR"
 

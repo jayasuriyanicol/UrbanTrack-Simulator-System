@@ -29,6 +29,7 @@
  */
 
 #include <iostream>
+#include <cstdlib>
 #include <fstream>
 #include <string>
 #include <vector>
@@ -83,7 +84,7 @@ int main(int argc, char* argv[]) {
     std::cout << "BUS IN PARTENZA: " << busIdsParam << "\n" << std::endl;
     std::cout << "LINEA ATTIVA: " << idLineaAttiva << "\n" << std::endl;
 
-    // Richiamiamo la classe route per leggere dal file le coordinate
+
     route percorso;
   
     if (!percorso.caricaPercorso(nomeFilePercorso)) {
@@ -97,7 +98,7 @@ int main(int argc, char* argv[]) {
         int velocita = percorso.getVelocita(i);
         int idFermata = percorso.getIdFermata(i);
 
-        // Formato data leggibile
+
         auto ora = std::chrono::system_clock::now();
         std::time_t ora_c = std::chrono::system_clock::to_time_t(ora);
         char buffer[20];
@@ -130,7 +131,8 @@ int main(int argc, char* argv[]) {
             
             cpr::Response r = cpr::Put(
                 cpr::Url{BASE_URL}, 
-                cpr::Header{{"Content-Type", "application/json"}},
+                cpr::Header{{"Content-Type", "application/json"},
+                            {"X-Simulator-Secret", std::getenv("URBANTRACK_SIMULATOR_SECRET") ? std::getenv("URBANTRACK_SIMULATOR_SECRET") : ""}},
                 cpr::Body{json_invio}
             );
 
