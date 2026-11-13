@@ -28,7 +28,7 @@ const MapView = () => {
 
     const [fermataSelezionata, setFermataSelezionata] = useState(null);
     const [corsaSelezionataId, setCorsaSelezionataId] = useState(null);
-    const [itinerarioBusRealeId, setItinerarioBusRealeId] = useState(null); // idBus per l'itinerario guidato da GPS reale
+    const [itinerarioBusRealeId, setItinerarioBusRealeId] = useState(null); // Bus ID for GPS-guided itinerary.
     const [fermataItinerarioId, setFermataItinerarioId] = useState(null);
     const [tutteLeFermate, setTutteLeFermate] = useState([]);
     const [loadingFermate, setLoadingFermate] = useState(true);

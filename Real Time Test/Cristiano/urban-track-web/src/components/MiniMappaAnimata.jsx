@@ -18,7 +18,7 @@ export default function MiniMappaAnimata() {
             </div>
 
             <svg viewBox="0 0 290 170" style={styles.svg}>
-                {/* Tracciato stilizzato */}
+                {/* Stylized route */}
                 <path
                     id="utrack-mini-tracciato"
                     d={PATH_D}
@@ -29,7 +29,7 @@ export default function MiniMappaAnimata() {
                     strokeDasharray="1 9"
                 />
 
-                {/* Fermate geolocalizzate, con un piccolo "ping" pulsante */}
+                {/* Geolocated stops with a small pulsing marker */}
                 {FERMATE_STILIZZATE.map((f, i) => (
                     <g key={i}>
                         <circle cx={f.x} cy={f.y} r="5" fill="none" stroke="#003366" strokeWidth="1.4" opacity="0.5">
@@ -40,7 +40,7 @@ export default function MiniMappaAnimata() {
                     </g>
                 ))}
 
-                {/* Bus animati: seguono il tracciato tramite animateMotion, stesso sistema di
+                {/* Animated buses follow the route through animateMotion, using the same system as
                     coordinate del path -> nessun disallineamento possibile */}
                 <text fontSize="16" textAnchor="middle" dominantBaseline="central">
                     🚌

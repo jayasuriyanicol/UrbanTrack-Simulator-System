@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Modal } from '@mantine/core';
 import { useBusDettagli } from '../hooks/useBusDettagli';
 
-// * Bus card ICON 
+// *Bus card ICON
 import crowdIcon from '../assets/card-bus/crowd.png';
 import handicapIcon from '../assets/card-bus/handicap.png';
 import timeIcon from '../assets/card-bus/time.png';
@@ -82,7 +82,7 @@ export default function BusCardDettagli({ idBus, onClose }) {
 
       <button onClick={onClose} style={styles.btnClose}>&times;</button>
 
-      {/* SEZIONE FOTO MEZZO */}
+      {/* Vehicle photo section */}
       <div style={styles.wrapperFluttuante}>
         <div style={styles.containerImmagine}>
           <img src={fotoBus} alt={infoBus.modello} style={styles.fotoBusMezzo} />
@@ -90,7 +90,7 @@ export default function BusCardDettagli({ idBus, onClose }) {
         </div>
       </div>
 
-      {/* ANAGRAFICA MEZZO */}
+      {/* Vehicle registry data */}
       <div style={styles.infoMezzoContainer}>
         <h2 style={styles.matricolaTitolo}>
           {infoBus.matricolaBus || '7045'} / <span style={styles.targaEvidenziata}>{infoBus.targa || 'GJ214BH'}</span>
@@ -107,7 +107,7 @@ export default function BusCardDettagli({ idBus, onClose }) {
         )}
       </div>
 
-      {/* ♿ CARATTERISTICHE TECNICHE ED ACCESSIBILITÀ */}
+      {/* Technical and accessibility features */}
       <div style={styles.caratteristicheContainer}>
         <div style={styles.infoPillolaTech}>
            <img src={crowdIcon} alt="Capienza" style={styles.iconaPillola} />
@@ -153,7 +153,7 @@ export default function BusCardDettagli({ idBus, onClose }) {
         </div>
       </div>
 
-      {/* INFO BUS - STATO */}
+      {/* Bus status information */}
       <div style={styles.badgeRow}>
         <span style={{ 
           ...styles.badgeStato, 
@@ -164,7 +164,7 @@ export default function BusCardDettagli({ idBus, onClose }) {
         </span>
       </div>
 
-      {/* MESSAGGIO DEFAULT in FUORI SERVIZIO */}
+      {/* Default out-of-service message */}
       <div style={styles.sezioneDinamica}>
         {!isStatoAttivo ? (
           <div style={styles.warningBox}>

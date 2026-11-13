@@ -40,7 +40,7 @@ function FaseBackend() {
 }
 
 // ?Small card "notification" with a bell and a phone with a red dot, animated to give the idea of a real-time notification via WebSocket
-//   per dare l'idea dell'aggiornamento istantaneo via WebSocket
+//  to represent instant updates through WebSocket.
 function FaseNotifica() {
     return (
         <div style={styles.card}>
@@ -233,7 +233,7 @@ const styles = {
     },
     caption: { margin: '6px 0 0 0', fontSize: '0.66rem', color: '#94a3b8', textAlign: 'center' },
 
-    // Fase 1: file di coordinate
+    // *Phase 1: coordinate file.
     fileBox: {
         marginTop: '16px',
         backgroundColor: '#f8fafc',
@@ -249,7 +249,7 @@ const styles = {
         animation: 'utrack-file-scan 2s ease-in-out infinite'
     },
 
-    // Fase 3: dati binari
+    // *Phase 3: binary data.
     binarioBox: {
         marginTop: '16px',
         backgroundColor: '#0f172a',
@@ -266,7 +266,7 @@ const styles = {
         animation: 'utrack-bit-pulse 1.4s ease-in-out infinite'
     },
 
-    // Fase 4: notifica
+    // *Phase 4: notification.
     notificaBox: {
         marginTop: '16px',
         display: 'flex',

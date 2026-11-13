@@ -152,7 +152,7 @@ function App() {
           const opzioniL = lineeDb.map(l => {
               const code = l.codiceLinea || 'N/D';
               const name = l.nomeLinea || 'Tratta Sconosciuta';
-              const val = FILE_TRACCIATO_PER_LINEA[code] || 'data/percorsoRebibbiaPM.txt'; // Fallback per evitare crash
+              const val = FILE_TRACCIATO_PER_LINEA[code] || 'data/percorsoRebibbiaPM.txt'; // Safe fallback route.
               return { value: val, label: `[${code}] ${name}`, idLinea: l.idLinea, codiceLinea: code };
             }).filter(Boolean);
 

@@ -127,7 +127,7 @@ export default function Login({ onLoginSuccess }) {
           setSuccessText('Password aggiornata! Verrai reindirizzato al login.');
           setStatus('success');
           setTimeout(() => {
-            // Pulisce l'URL per rimuovere il token
+            // *Clean the URL to remove the token
             window.history.pushState({}, document.title, "/"); 
             setFormMode('login');
             setStatus('form');
@@ -290,7 +290,7 @@ export default function Login({ onLoginSuccess }) {
           {/* Navigation Links */}
           <Stack spacing={4} mt={4} align="center">
             
-            {/* Link "Password Dimenticata?" solo in Login */}
+            {/* Show the forgot-password link only on the login form. */}
             {formMode === 'login' && (
               <Anchor component="button" type="button" c="dimmed" size="xs" onClick={() => setFormMode('forgot-password')}>
                 Hai dimenticato la password?

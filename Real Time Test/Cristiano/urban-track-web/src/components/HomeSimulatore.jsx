@@ -79,7 +79,7 @@ export default function HomeSimulatore({ onVaiAllaMappa, isLoggedIn, userName, o
         <Paper p="xl" radius="md" withBorder shadow="sm" style={styles.pannelloSbloccato}>
             <Group justify="space-between" align="center" wrap="nowrap" style={{ height: '100%' }}>
                 <Group wrap="nowrap" spacing="md">
-                    {/* ICONA OPERATORE */}
+                    {/* Operator icon */}
                     <div style={{
                         width: '54px', height: '54px', borderRadius: '50%',
                         backgroundColor: '#e6f0fa', display: 'flex', alignItems: 'center',
@@ -177,11 +177,11 @@ export default function HomeSimulatore({ onVaiAllaMappa, isLoggedIn, userName, o
             {/* Operational Control Panel */}
             <div style={styles.sezionePannello}>
                 <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap' }}>
-                    {/* Blocco Principale (Sinistra - 70%) */}
+                    {/* Main panel (left - 70%) */}
                     <div style={{ flex: '2 1 600px' }}>
                         {isLoggedIn ? <PannelloOperativo /> : <PannelloBloccato />}
                     </div>
-                    {/* Blocco Secondario (Destra - 30%) */}
+                    {/* Secondary panel (right - 30%) */}
                     <div style={{ flex: '1 1 300px' }}>
                         <StatoServerWidget />
                     </div>
@@ -202,7 +202,7 @@ export default function HomeSimulatore({ onVaiAllaMappa, isLoggedIn, userName, o
                         {FASI_SIMULATORE.map((fase, index) => (
                             <div key={index} style={styles.stepRow}>
                                 <div style={styles.stepIndicatore}>
-                                    {/* Icone SVG al posto delle emoji */}
+                        {/* SVG icons instead of emojis */}
                                     <span style={styles.stepEmoji}>
                                         {fase.icona}
                                     </span>

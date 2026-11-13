@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 
 const ETICHETTE_FOTO = ['Vista esterna', 'Interno — vista 1', 'Interno — vista 2', 'Interno — vista 3'];
-const SLIDE_WIDTH = 760;  // larghezza fissa di una slide, in px (foto più grandi)
-const SLIDE_GAP = 28;     // spazio fra una slide e l'altra, in px
+const SLIDE_WIDTH = 760;
+const SLIDE_GAP = 28;
 
 export default function DettaglioMezzo({ modello, onIndietro }) {
     const [immagineZoom, setImmagineZoom] = useState(null);
@@ -54,7 +54,7 @@ export default function DettaglioMezzo({ modello, onIndietro }) {
                 }
             `}</style>
 
-            {/*PAGINA INIZIALE CON HERO */}
+            {/* Initial hero section */}
             <div style={styles.hero}>
                 <div style={styles.heroPattern} />
 
@@ -103,7 +103,7 @@ export default function DettaglioMezzo({ modello, onIndietro }) {
                 </div>
             </div>
 
-            {/* GALLERIA IMMAGINI*/}
+            {/* Image gallery */}
             <div id="utrack-galleria-mezzo" style={styles.sezioneGalleria}>
                 <div style={styles.galleriaHeader}>
                     <div>
