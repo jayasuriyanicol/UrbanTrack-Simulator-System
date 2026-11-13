@@ -230,13 +230,13 @@ public class AuthController {
 
         // ?VERIFY: Check if the token has expired and delete it if so
         if (passToken.getExpiryDate().before(new Date())) {
-            tokenRepository.delete(passToken); // Lo eliminiamo perché inutile
+            tokenRepository.delete(passToken);
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Il token è scaduto. Richiedi un nuovo reset.");
         }
 
         // ?UPDATE: The token is valid: update the user's password
         Utente utente = passToken.getUtente();
-        utente.setPassword(passwordEncoder.encode(request.newPassword())); // Mi raccomando l'encode!
+        utente.setPassword(passwordEncoder.encode(request.newPassword()));
         utenteRepository.save(utente);
 
         // ?CLEAN UP: Delete the used token so it cannot be reused

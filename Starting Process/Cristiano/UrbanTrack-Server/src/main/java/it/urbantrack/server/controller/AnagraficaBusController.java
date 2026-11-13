@@ -49,7 +49,7 @@ public class AnagraficaBusController {
 
 	@GetMapping(path="/{idBus}/dettagli", produces = json)
     public ResponseEntity<DettagliBusCompletiDTO> cercaDettagliServizioBus(@PathVariable Integer idBus) {
-        // Richiama il nuovo metodo del Service che unisce Anagrafica + Logger + Turni
+        // ?Calls the service method that combines registry data, logger data, and shifts.
         DettagliBusCompletiDTO dettagli = busService.cercaDettagliAvanzatiBus(idBus);
         return ResponseEntity.ok(dettagli);
     }

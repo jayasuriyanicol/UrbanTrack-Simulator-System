@@ -1,6 +1,6 @@
 package it.urbantrack.server.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties; // <-- Assicurati che ci sia questo import
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 

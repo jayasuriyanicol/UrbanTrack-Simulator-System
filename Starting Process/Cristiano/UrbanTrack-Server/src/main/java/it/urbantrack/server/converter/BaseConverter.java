@@ -4,9 +4,9 @@ import jakarta.persistence.AttributeConverter;
 import java.util.function.Function;
 
 /**
- * Convertitore generico per i Value Objects (Record).
- * X = Tipo del Record (es. IntGZ)
- * Y = Tipo del Database (es. Integer)  
+ * Generic converter for value objects (records).
+ * X = Record type (for example, IntGZ).
+ * Y = Database type (for example, Integer).
  */
 public abstract class BaseConverter<X, Y> implements AttributeConverter<X, Y> {
 

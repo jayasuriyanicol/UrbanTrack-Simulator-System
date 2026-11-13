@@ -11,7 +11,7 @@ import it.urbantrack.server.entity.TurnoServizio;
 
 public interface TurnoServizioRepository extends JpaRepository<TurnoServizio, Integer> {
 
-    //? Query per mostrare su 'BusDettagliCard.jsx', la programmazione delle prossime corse di un determinato idBus
+    // ?Query used by BusDettagliCard.jsx to show the next trips for a bus.
     @Query("SELECT t FROM TurnoServizio t WHERE t.bus.idBus = :idBus " +
            "AND t.oraInizio <= :oraLimite " +
            "AND t.oraFine > :oraAttuale " +
@@ -22,7 +22,7 @@ public interface TurnoServizioRepository extends JpaRepository<TurnoServizio, In
         @Param("oraLimite") LocalDateTime oraLimite
     );
 
-     //? Query di controllo per evitare sovrapposizioni/incongrunzse negli orari, ritorna un booleano    
+     // *Checks for overlapping or inconsistent schedules.
     @Query("SELECT COUNT(t) > 0 FROM TurnoServizio t WHERE t.bus.idBus = :idBus " +
            "AND (:nuovoInizio < t.oraFine AND :nuovoFine > t.oraInizio)")
     boolean existsSovrapposizioni(

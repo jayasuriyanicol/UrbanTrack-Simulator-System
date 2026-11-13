@@ -9,7 +9,7 @@ public class DettagliBusCompletiDTO {
 
     private List<TurnoServizioDTO> programmazioneProssimeOre;
 
-    // Getter e Setter
+    // Getters and Setters
     public DettagliBusDTO getInfoBus() { return infoBus; }
     public void setInfoBus(DettagliBusDTO infoBus) { this.infoBus = infoBus; }
 

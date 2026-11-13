@@ -6,13 +6,13 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import it.urbantrack.server.exception.DomainValidationException;
 
 /**
- * Reale maggiore o uguale a 0
+ * Real number greater than or equal to 0.
  * <p>
- * Tipo di dato usato per tipi reali che hanno un dominio maggiore o uguale a
+ * Value object for real numbers greater than or equal to
  * 0.
  * </p>
  * 
- * @throws DomainValidationException se il valore è nullo o < 0
+ * @throws DomainValidationException if the value is null or less than 0.
  **/
 
 public record RealGEZ(Double value) {

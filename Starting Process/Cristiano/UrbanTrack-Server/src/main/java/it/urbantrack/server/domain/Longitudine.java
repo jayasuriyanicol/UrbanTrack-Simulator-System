@@ -6,12 +6,12 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import it.urbantrack.server.exception.DomainValidationException;
 
 /**
- * Rappresenta la coordinata geografica di longitudine.
+ * Represents a geographic longitude coordinate.
  * <p>
- * Valida che il valore sia compreso nell'intervallo tra -180.0 e 180.0.
+ * Ensures that the value is between -180.0 and 180.0.
  * </p>
- * @param value Il valore decimale della latitudine
- * @throws DomainValidationException se il valore è nullo o fuori dal range [-180, 180]
+ * @param value Decimal longitude value.
+ * @throws DomainValidationException if the value is null or outside [-180, 180].
  */
 public record Longitudine(Double value) {
 	@JsonCreator

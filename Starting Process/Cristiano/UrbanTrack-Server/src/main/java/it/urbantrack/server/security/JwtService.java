@@ -31,7 +31,7 @@ public class JwtService {
                 .compact();
     }
 
-    // ?Process extraction,validation and claim step on EMAIL
+    // *Extract, validate, and read the email claim.
     public String extractEmail(String token) {
         return parseClaims(token).getSubject();
     }

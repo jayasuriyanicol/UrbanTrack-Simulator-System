@@ -6,13 +6,13 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import it.urbantrack.server.exception.DomainValidationException;
 
 /**
- * Rappresenta l'identificatore aziendale univoco del mezzo (Matricola).
+ * Represents the vehicle's unique company identifier.
  * <p>
- * Il sistema accetta esclusivamente stringhe composte da esattamente 4 cifre numeriche.
- * Esempio valido: "9085", "1234".
+ * The value must contain exactly four numeric digits.
+ * Valid examples: "9085", "1234".
  * </p>
- * @param value La stringa di 4 cifre che identifica il bus
- * @throws DomainValidationException se il valore è nullo o non ha 4 cifre-
+ * @param value Four-digit bus identifier.
+ * @throws DomainValidationException if the value is null or does not contain four digits.
  */
 public record IdentificatoreAziendale(String value) {
 	@JsonCreator

@@ -26,7 +26,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor 
 public class PosizioneBusLoggerServiceImpl implements PosizioneBusLoggerService {
 
-	// * communication injection via WebSocket(Publisher/Subscriber), here the SimpMessagingTemplate rapresent the effective phase of trasmission
+	// *Inject communication through WebSocket; SimpMessagingTemplate handles message delivery.
 	
 	final SimpMessagingTemplate socket;		
 

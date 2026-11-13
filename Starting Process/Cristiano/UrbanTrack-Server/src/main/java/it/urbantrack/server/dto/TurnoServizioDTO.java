@@ -1,7 +1,7 @@
 package it.urbantrack.server.dto;
 
 import java.time.LocalDateTime;
-import java.util.List; // 👈 Aggiungi questo import
+import java.util.List;
 
 public class TurnoServizioDTO {
     

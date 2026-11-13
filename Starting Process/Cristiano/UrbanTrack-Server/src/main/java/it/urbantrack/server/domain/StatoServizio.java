@@ -1,7 +1,7 @@
 package it.urbantrack.server.domain;
 
 /**
- * Tipo enumerativo per identificare lo stato attuale di un mezzo
+ * Enumeration identifying the current service status of a vehicle.
  **/
 
 public enum StatoServizio {

@@ -32,7 +32,7 @@ public class TurnoServizioService {
     private final LineaRepository lineaRepository;
 
     
-    // *Metodo per il recupero dati fi programmazione per le prossime tot ore: in questo caso 3
+    // *Retrieves the schedule for the next three hours.
     public List<TurnoServizioDTO> getProgrammazioneProssimeOre(Integer idBus) {
         LocalDateTime oraAttuale = LocalDateTime.now();
         LocalDateTime oraLimite = oraAttuale.plusDays(2);
@@ -57,7 +57,7 @@ public class TurnoServizioService {
         return dtos;
     }
 
-   // ? Saves a shift only after validating its dates and checking the bus schedule.
+   // ?Saves a shift only after validating its dates and checking the bus schedule.
     @Transactional
     public TurnoServizio salvaTurno(NuovoTurnoRequest req) {
      
@@ -105,7 +105,7 @@ public class TurnoServizioService {
         AnagraficaBus bus = busRepository.findByIdForUpdate(req.getIdBus())
                 .orElseThrow(() -> new IllegalArgumentException("ERRORE: Bus NON trovato nel sistema con ID: " + req.getIdBus()));
 
-        //? Controlla se tutto è corente per la creazione dell'OBJ
+        // *Validate the data before creating the schedule object.
         boolean haConflitti = turnoServizioRepository.existsSovrapposizioni(
                 req.getIdBus(),
                 req.getOraInizio(),
@@ -116,13 +116,13 @@ public class TurnoServizioService {
             throw new IllegalStateException("È già programmato un turno per il bus selezionato in questa fascia oraria.");
         }
 
-       // ! Errori controllati e recupero tramite il DB
+       // *Handle validation errors and recover through the database.
         Linea linea = lineaRepository.findById(req.getIdLinea())
                 .orElseThrow(() -> new IllegalArgumentException("ERRORE: Linea NON trovata nel sistema con ID: " + req.getIdLinea()));
 
         
 
-        // *Creazione del Turno OBJ nel caso di successo nelle validazioni precedenti con salvataggio nel DB
+        // *Create and persist the shift after successful validation.
         TurnoServizio nuovoTurno = new TurnoServizio();
         nuovoTurno.setBus(bus);
         nuovoTurno.setLinea(linea);

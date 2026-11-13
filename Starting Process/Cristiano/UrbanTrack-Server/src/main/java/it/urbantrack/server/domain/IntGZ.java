@@ -6,9 +6,9 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import it.urbantrack.server.exception.DomainValidationException;
 
 /**
- * Intero strettamente maggiore di 0
- * <p>Tipo di dato usato per tipi interi che hanno un dominio maggiore di 0.</p>
- * @throws DomainValidationException se il valore è nullo o <=  0
+ * Integer strictly greater than 0.
+ * <p>Value object for integers greater than 0.</p>
+ * @throws DomainValidationException if the value is null or less than or equal to 0.
 	**/
 
 public record IntGZ(Integer value) {
