@@ -1,4 +1,3 @@
-import React from 'react';
 import { AppShell, Burger, Group, Button, Text } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import logoNavy from '../assets/logo-bus/urbantrack-logo-navy.png';

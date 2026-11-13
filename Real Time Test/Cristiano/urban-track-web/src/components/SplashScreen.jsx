@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SPLASH_DURATA_MS, SPLASH_FADE_MS } from '../constants/appConstants';
 
 import logoSplash from '../assets/logo-bus/urbantrack-logo-navy.png';

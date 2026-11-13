@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Title, Text, Card, Image, Group, Badge } from '@mantine/core';
 import DettaglioMezzo from './DettaglioMezzo';
 

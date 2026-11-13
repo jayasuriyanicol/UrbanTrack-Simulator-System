@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 const ETICHETTE_FOTO = ['Vista esterna', 'Interno — vista 1', 'Interno — vista 2', 'Interno — vista 3'];
 const SLIDE_WIDTH = 760;  // larghezza fissa di una slide, in px (foto più grandi)
@@ -13,8 +13,9 @@ export default function DettaglioMezzo({ modello, onIndietro }) {
 
     const [attivo, setAttivo] = useState(indicePartenza);
 
-    useEffect(() => {
-        setAttivo((modello?.foto?.length ?? 0) > 1 ? 1 : 0);
+    const vaiA = useCallback((i) => {
+        const ultimoIndice = Math.max(0, (modello?.foto?.length ?? 1) - 1);
+        setAttivo(Math.max(0, Math.min(i, ultimoIndice)));
     }, [modello]);
 
     useEffect(() => {
@@ -29,14 +30,9 @@ export default function DettaglioMezzo({ modello, onIndietro }) {
         window.addEventListener('keydown', onKeyDown);
         return () => window.removeEventListener('keydown', onKeyDown);
         
-    }, [attivo, immagineZoom, modello]);
+    }, [attivo, immagineZoom, modello, vaiA]);
 
     if (!modello) return null;
-
-    const vaiA = (i) => {
-        const clampato = Math.max(0, Math.min(i, modello.foto.length - 1));
-        setAttivo(clampato);
-    };
 
     const scorriGalleria = () => {
         document.getElementById('utrack-galleria-mezzo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
