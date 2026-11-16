@@ -23,6 +23,7 @@ if [ "$TARGET_COMMAND" == "stop" ]; then
   fi
   echo "[INFO] Interruzione processi Backend, Frontend e Simulatore..."
   pkill -f "UrbanTrack-Server" || true
+  pkill -f "spring-boot:run" || true
   pkill -f "UrbanTrackSim" || true
   pkill -f "simulatore_app" || true
   killall -9 java 2>/dev/null || true
@@ -81,17 +82,33 @@ export DB_PASSWORD JWT_SECRET SIMULATOR_SECRET MAIL_USERNAME MAIL_FROM MAIL_PROV
 SIM_BUILD_DIR="${SIMULATORE_PATH:-/tmp/urbantrack-simulator-$(printf '%s' "$BASE_DIR" | sha256sum | cut -c1-12)}"
 export SIMULATORE_PATH="$SIM_BUILD_DIR"
 
-# Compilazione
-mvn package -DskipTests
-
 # Avvio del server reindirizzando stdout/stderr su una Named Pipe (FIFO)
 PIPE_FILE="/tmp/urbantrack_backend.pipe"
 rm -f "$PIPE_FILE"
 mkfifo "$PIPE_FILE"
 
 # Lancio di Java UNA SOLA VOLTA in background
-java -Dsun.net.inetaddr.negative.ttl=0 -jar target/*.jar > "$PIPE_FILE" 2>&1 &
+mvn spring-boot:run -Dspring-boot.run.fork=false -DskipTests > "$PIPE_FILE" 2>&1 &
 SPRING_PID=$!
+
+# Ricompila automaticamente il backend quando cambiano sorgenti o configurazione.
+(
+  snapshot="$(find src/main -type f \( -name '*.java' -o -name '*.properties' -o -name '*.yml' -o -name '*.yaml' \) -printf '%T@ %p\n' 2>/dev/null | sort)"
+  while kill -0 "$SPRING_PID" 2>/dev/null; do
+    current_snapshot="$(find src/main -type f \( -name '*.java' -o -name '*.properties' -o -name '*.yml' -o -name '*.yaml' \) -printf '%T@ %p\n' 2>/dev/null | sort)"
+    if [ "$current_snapshot" != "$snapshot" ]; then
+      echo "[DEV] Backend change detected: recompiling..."
+      if mvn compile -DskipTests; then
+        echo "[DEV] Backend recompiled; Spring Boot DevTools will reload it."
+      else
+        echo "[WARN] Backend compilation failed; keeping the last valid version."
+      fi
+      snapshot="$current_snapshot"
+    fi
+    sleep 1
+  done
+) &
+BACKEND_WATCHER_PID=$!
 
 # Lettura live della Pipe per attendere il completamento dell'avvio
 exec {stdout_copy}>&1
@@ -108,6 +125,7 @@ done < "$PIPE_FILE"
 
 if [ "$BACKEND_STARTED" -ne 1 ]; then
   echo "[ERROR] Il backend si è arrestato prima di completare l'avvio." >&${stdout_copy}
+  kill "$BACKEND_WATCHER_PID" 2>/dev/null || true
   if wait "$SPRING_PID"; then
     :
   fi
@@ -139,7 +157,9 @@ cat "$PIPE_FILE" >&${stdout_copy} &
 # ==============================================================================
 echo "[3/5] [C++] Compilazione del simulatore..."
 cd "$BASE_DIR/Starting Process/Nicol"
-cmake -S . -B "$SIM_BUILD_DIR"
+if [ ! -f "$SIM_BUILD_DIR/CMakeCache.txt" ]; then
+  cmake -S . -B "$SIM_BUILD_DIR"
+fi
 cmake --build "$SIM_BUILD_DIR" --parallel "$(nproc)"
 mkdir -p "$SIM_BUILD_DIR/data"
 cp "$BASE_DIR/Starting Process/Nicol"/data/*.txt "$SIM_BUILD_DIR/data/"
@@ -175,6 +195,7 @@ done
 if [ "$FRONTEND_READY" -ne 1 ]; then
   echo "[ERROR] Vite non si è avviato o non risponde su http://localhost:5173."
   kill "$SPRING_PID" 2>/dev/null || true
+  kill "$BACKEND_WATCHER_PID" 2>/dev/null || true
   exit 1
 fi
 
