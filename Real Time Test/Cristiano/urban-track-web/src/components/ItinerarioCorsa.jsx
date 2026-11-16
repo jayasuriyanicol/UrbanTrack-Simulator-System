@@ -122,6 +122,36 @@ export default function ItinerarioCorsa({ idLinea, idBus, idFermataSelezionata, 
 
     return (
         <section style={styles.card} aria-label="Percorso della corsa">
+            <style>{`
+                @keyframes itinerarioBusBlink {
+                    0%, 100% { opacity: 1; }
+                    50% { opacity: 0.28; }
+                }
+
+                @keyframes itinerarioBusBeacon {
+                    0%, 100% {
+                        box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2), 0 1px 2px rgba(15, 23, 42, 0.28);
+                    }
+                    50% {
+                        box-shadow: 0 0 0 9px rgba(22, 163, 74, 0.04), 0 1px 3px rgba(15, 23, 42, 0.3);
+                    }
+                }
+
+                .itinerario-bus-marker {
+                    animation: itinerarioBusBlink 1s ease-in-out infinite;
+                }
+
+                .itinerario-bus-marker-transit {
+                    border-radius: 50%;
+                    background: rgba(22, 163, 74, 0.12);
+                    animation: itinerarioBusBeacon 1.2s ease-in-out infinite;
+                }
+
+                @media (prefers-reduced-motion: reduce) {
+                    .itinerario-bus-marker,
+                    .itinerario-bus-marker-transit { animation: none !important; }
+                }
+            `}</style>
             <header style={styles.header}>
                 <div>
                     <span style={styles.eyebrow}>LINEA {linea.codiceLinea || linea.idLinea}</span>
@@ -154,7 +184,7 @@ export default function ItinerarioCorsa({ idLinea, idBus, idFermataSelezionata, 
                 ) : (
                     <div style={styles.timelineInner}>
                         {yBus !== null && (
-                            <div style={{ ...styles.busMarker, top: `${yBus}px`, opacity: gpsDisponibile ? 1 : 0.55 }} aria-label={gpsDisponibile ? 'Posizione GPS del bus' : 'Ultima posizione GPS nota del bus'}>
+                            <div className={posizione?.statoServizio?.toUpperCase() === 'TRAGITTO' ? 'itinerario-bus-marker-transit' : 'itinerario-bus-marker'} style={{ ...styles.busMarker, top: `${yBus}px`, opacity: gpsDisponibile ? 1 : 0.55 }} aria-label={gpsDisponibile ? 'Posizione GPS del bus' : 'Ultima posizione GPS nota del bus'}>
                                 <img src={BUS_MARKER_ICON_URL} width="22" height="22" alt="" />
                             </div>
                         )}

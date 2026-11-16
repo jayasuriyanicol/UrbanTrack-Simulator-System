@@ -15,11 +15,6 @@ export const MAP_TILE_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.o
 export const MAP_DEFAULT_CENTER = [41.9028, 12.4964];
 export const MAP_DEFAULT_ZOOM = 13;
 export const BUS_MARKER_ICON_URL = "/assets/urbantrack-bus.svg";
-export const BUS_ICON = new L.Icon({
-  iconUrl: BUS_MARKER_ICON_URL,
-  iconSize: [32, 32],
-  iconAnchor: [16, 16],
-});
 export const DRIFT_INTERVAL_MS = 2500;
 
 // *Layout
@@ -27,7 +22,7 @@ export const LAYOUT_DRAWER_SIZE = "400px";
 
 // *Splash Screen (initialization applicativo)
 export const SPLASH_LOGO_URL = "/assets/logo-bus/urbantrack-logo-navy.png";
-export const SPLASH_DURATA_MS = 5000; // ?Time after which the splash screen will start fading out, before the main app is shown
+export const SPLASH_DURATA_MS = 1800; // Time before the splash screen starts fading out
 export const SPLASH_FADE_MS = 500;    // ?Exit fade duration for the splash screen, before the main app is shown
 
 // *Logo

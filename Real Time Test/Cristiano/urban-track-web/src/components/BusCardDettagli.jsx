@@ -56,6 +56,8 @@ export default function BusCardDettagli({ idBus, onClose }) {
     coloreIconaCrowd
   } = datiElaborati;
 
+  const nomeTratta = turnoAttuale?.nomeLinea || 'Tratta non disponibile';
+
   return (
     <div style={styles.card}>
       {/* ANIMAZIONI CSS OTTIMIZZATE */}
@@ -102,7 +104,7 @@ export default function BusCardDettagli({ idBus, onClose }) {
             <span style={styles.badgeCodiceLinea}>
               {codiceLinea}
             </span>
-            <span style={styles.testoTratta}>{turnoAttuale.nomeLinea}</span>
+            <span style={styles.testoTratta}>{nomeTratta}</span>
           </div>
         )}
       </div>
@@ -371,32 +373,44 @@ const styles = {
     fontWeight: '500'
   },
   trattaBox: {
-    backgroundColor: '#f2f2f7',
-    padding: '6px 12px',
+    width: '100%',
+    boxSizing: 'border-box',
+    backgroundColor: '#f1f3f8',
+    padding: '10px 12px',
     borderRadius: '12px',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: '7px',
+    marginTop: '10px',
+    textAlign: 'center'
+  },
+  badgeCodiceLinea: {
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
-    flexWrap: 'wrap',
-    gap: '8px',
-    marginTop: '6px',
-    maxWidth: '95%'
-  },
-  badgeCodiceLinea: {
-    backgroundColor: '#002147',
+    minWidth: '48px',
+    minHeight: '28px',
+    boxSizing: 'border-box',
+    backgroundColor: '#0f3d68',
     color: '#ffffff',
-    padding: '2px 8px',
-    borderRadius: '6px',
-    fontWeight: '700',
-    fontSize: '0.8rem',
+    padding: '3px 10px',
+    borderRadius: '7px',
+    fontWeight: '800',
+    fontSize: '0.82rem',
+    letterSpacing: '0.03em',
     flexShrink: 0
   },
   testoTratta: {
-    fontSize: '0.85rem',
-    color: '#1c1c1e',
-    textAlign: 'left',
-    wordBreak: 'break-word',
-    lineHeight: '1.2'
+    display: 'block',
+    width: '100%',
+    fontSize: '0.82rem',
+    color: '#243247',
+    fontWeight: '600',
+    textAlign: 'center',
+    overflowWrap: 'anywhere',
+    lineHeight: '1.35'
   },
   caratteristicheContainer: {
     display: 'flex',

@@ -1,4 +1,4 @@
-import { useState, useEffect, createContext, useContext, useCallback } from 'react';
+import { useState, useEffect, createContext, useContext, useCallback, useRef } from 'react';
 import { useBusWebSocket } from '../hooks/useBusWebSocket';
 import axios from 'axios';
 
@@ -44,7 +44,8 @@ export const BusContext = createContext({
     itinerarioCorsa: [],
     loadingItinerario: false,
     changeSelectedBus: () => { },
-    selezionaCorsa: () => { }
+    selezionaCorsa: () => { },
+    setCrowdLevel: () => { }
 });
 
 export const useBus = () => useContext(BusContext);
@@ -57,6 +58,34 @@ export const BusProvider = ({ children }) => {
     const [corsaSelezionata, setCorsaSelezionata] = useState(null);
     const [itinerarioCorsa, setItinerarioCorsa] = useState([]);
     const [loadingItinerario, setLoadingItinerario] = useState(false);
+    const [, setCrowdOverrides] = useState({});
+    const crowdOverridesRef = useRef({});
+
+    const applicaAffollamento = useCallback((bus, overrides = crowdOverridesRef.current) => {
+        const livello = overrides[bus?.idBus];
+        if (!livello || !bus?.posizione) return bus;
+        const capienza = Number(bus.capienzaMassima || bus.posizione.capienzaMassima || 90);
+        const passeggeriCorrenti = livello === 'rosso'
+            ? Math.ceil(capienza * 0.9)
+            : livello === 'giallo'
+                ? Math.ceil(capienza * 0.65)
+                : Math.ceil(capienza * 0.2);
+        return { ...bus, posizione: { ...bus.posizione, passeggeriCorrenti } };
+    }, []);
+
+    const setCrowdLevel = useCallback((busIds, livello) => {
+        const ids = new Set((Array.isArray(busIds) ? busIds : [busIds]).map(Number));
+        crowdOverridesRef.current = { ...crowdOverridesRef.current };
+        ids.forEach(id => { crowdOverridesRef.current[id] = livello; });
+        setCrowdOverrides(previous => {
+            const next = { ...previous };
+            ids.forEach(id => { next[id] = livello; });
+            return next;
+        });
+        setBuses(previous => previous.map(bus => ids.has(Number(bus.idBus))
+            ? applicaAffollamento(bus, { [bus.idBus]: livello })
+            : bus));
+    }, [applicaAffollamento]);
 
     // *Refresh from the API as a fallback so map positions stay live if the socket drops updates.
     useEffect(() => {
@@ -72,7 +101,10 @@ export const BusProvider = ({ children }) => {
                 setBuses(previous => {
                     const ricevuti = Array.isArray(res.data) ? res.data : [];
                     const perId = new Map(previous.map(bus => [bus.idBus, bus]));
-                    ricevuti.forEach(bus => perId.set(bus.idBus, unisciBus(perId.get(bus.idBus), bus)));
+                    ricevuti.forEach(bus => {
+                        const aggiornato = unisciBus(perId.get(bus.idBus), bus);
+                        perId.set(bus.idBus, applicaAffollamento(aggiornato));
+                    });
                     return [...perId.values()];
                 });
                 setPositionHistory(previous => (Array.isArray(res.data) ? res.data : [])
@@ -102,7 +134,7 @@ export const BusProvider = ({ children }) => {
                 return [...prevBuses, busAggiornato];
             }
             const copia = [...prevBuses];
-            copia[idx] = unisciBus(copia[idx], busAggiornato);
+            copia[idx] = applicaAffollamento(unisciBus(copia[idx], busAggiornato));
             return copia;
         });
     }, []);
@@ -145,7 +177,8 @@ export const BusProvider = ({ children }) => {
             itinerarioCorsa, 
             loadingItinerario, 
             changeSelectedBus: selezionaCorsa,
-            selezionaCorsa 
+            selezionaCorsa,
+            setCrowdLevel
         }}>
             {children}
         </BusContext.Provider>
