@@ -8,6 +8,7 @@ import HomeSimulatore from './components/HomeSimulatore';
 import Login from './components/Login';
 import { MantineProvider, Modal, Loader, Stack, Text, Paper, Title, Drawer, Button, Group, Badge, MultiSelect, Select, Tooltip } from '@mantine/core';
 import { BusProvider } from './context/BusContext';
+import { useBus } from './context/BusContext';
 import { LinesProvider } from './context/LinesContext';
 import logoNavy from './assets/logo-bus/urbantrack-logo-navy.png';
 import '@mantine/core/styles.css';
@@ -22,7 +23,8 @@ const FILE_TRACCIATO_PER_LINEA = {
   'FM01': 'data/percorsoFiumicinoLidoCentro.txt'   
 };
 
-function App() {
+function AppContent() {
+  const { setCrowdLevel } = useBus();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [userEmail, setUserEmail] = useState('');
   const [userName, setUserName] = useState(''); 
@@ -37,8 +39,18 @@ function App() {
   const [simulatoreRunning, setSimulatoreRunning] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [erroreSimulatore, setErroreSimulatore] = useState('');
+  const [livelloAffollamento, setLivelloAffollamento] = useState(null);
   const [turniSalvati, setTurniSalvati] = useState([]);
   const [oraAttualeMs, setOraAttualeMs] = useState(0);
+
+  const handleSplashFinished = useCallback(() => {
+    setSplashVisibile(false);
+  }, []);
+
+  const aggiornaAffollamento = (livello) => {
+    setLivelloAffollamento(livello);
+    setCrowdLevel(busSelezionati, livello);
+  };
 
   // ?DATA: Options for buses and routes
   const [opzioniBus, setOpzioniBus] = useState([]);
@@ -446,7 +458,14 @@ function App() {
       });
       const data = await response.json();
       setSimulatoreRunning(data.isRunning);
-      if (!data.isRunning) setErroreSimulatore(data.message || 'Impossibile arrestare il simulatore.');
+      if (data.isRunning) {
+        setErroreSimulatore(data.message || 'Impossibile arrestare il simulatore.');
+      } else {
+        setAvvisoPianificazione({
+          title: 'Simulatore arrestato',
+          message: 'Il simulatore è stato arrestato correttamente.'
+        });
+      }
     } catch (error) {
       console.error('Errore durante l’arresto del simulatore:', error);
       setErroreSimulatore(error.message || 'Errore di comunicazione con il server.');
@@ -472,15 +491,17 @@ function App() {
       const responseData = await response.json();
       console.log("[DEBUG REACT] Risposta ricevuta dal backend:", responseData);
 
-     
       sessionStorage.setItem('ripristino_flotta', 'true');
-      
-      // *RELOAD: Refresh the page to reflect the reset state
-      window.location.reload(); 
+      setAvvisoPianificazione({
+        title: 'Stato flotta ripristinato',
+        message: 'La flotta è stata riportata allo stato iniziale. La pagina verrà aggiornata.'
+      });
+      window.setTimeout(() => window.location.reload(), 1200);
       
     } catch (error) {
       console.error("[ERRORE REACT] Impossibile chiamare l'API di reset:", error);
-      setIsProcessing(false); 
+      setIsProcessing(false);
+      setErroreSimulatore(error.message || 'Impossibile ripristinare lo stato della flotta.');
     }
   }
 
@@ -561,9 +582,7 @@ function App() {
   );
 
   return (
-    <LinesProvider>
-      <BusProvider>
-        <MantineProvider defaultColorScheme="light">
+    <MantineProvider defaultColorScheme="light">
           <AppLayout
             sezioneAttiva={sezioneAttiva}
             onCambiaSezione={setSezioneAttiva}
@@ -620,6 +639,29 @@ function App() {
                 <Button fullWidth size="xs" radius="sm" style={{ backgroundColor: '#002147', marginTop: '8px' }} onClick={() => setAvvisoPianificazione(null)}>
                   Ho capito
                 </Button>
+              </Stack>
+            </Paper>
+          </Modal>
+
+          <Modal
+            opened={Boolean(erroreSimulatore)}
+            onClose={() => setErroreSimulatore('')}
+            centered
+            withCloseButton={false}
+            zIndex={100001}
+            overlayProps={{ backgroundOpacity: 0.7, blur: 5 }}
+            styles={{
+              content: { backgroundColor: '#ffffff' },
+              body: { backgroundColor: '#ffffff' }
+            }}
+          >
+            <Paper p="xl" radius="md" style={{ textAlign: 'center' }}>
+              <Stack align="center" gap="md">
+                <img src={logoNavy} alt="UrbanTrack" style={{ height: '46px', width: 'auto' }} />
+                <div style={{ width: '44px', height: '44px', borderRadius: '50%', backgroundColor: '#fee2e2', color: '#b91c1c', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', fontWeight: 800 }}>!</div>
+                <Title order={4} c="#8f1d1d">Operazione non riuscita</Title>
+                <Text size="sm" c="dimmed" ta="center" maw={320}>{erroreSimulatore}</Text>
+                <Button fullWidth radius="sm" color="red" onClick={() => setErroreSimulatore('')}>Chiudi</Button>
               </Stack>
             </Paper>
           </Modal>
@@ -760,6 +802,44 @@ function App() {
                     comboboxProps={{ zIndex: 2000, withinPortal: true }}
                   />
 
+                  <div>
+                    <Text size="sm" fw={600} c="#002147" mb={6}>Livello di affollamento</Text>
+                    <Group grow gap="xs">
+                      <Button
+                        size="xs"
+                        color="green"
+                        variant={livelloAffollamento === 'verde' ? 'filled' : 'light'}
+                        disabled={busSelezionati.length === 0 || isProcessing}
+                        onClick={() => aggiornaAffollamento('verde')}
+                      >
+                        Non affollato
+                      </Button>
+                      <Button
+                        size="xs"
+                        color="yellow"
+                        variant={livelloAffollamento === 'giallo' ? 'filled' : 'light'}
+                        disabled={busSelezionati.length === 0 || isProcessing}
+                        onClick={() => aggiornaAffollamento('giallo')}
+                      >
+                        Affollato
+                      </Button>
+                      <Button
+                        size="xs"
+                        color="red"
+                        variant={livelloAffollamento === 'rosso' ? 'filled' : 'light'}
+                        disabled={busSelezionati.length === 0 || isProcessing}
+                        onClick={() => aggiornaAffollamento('rosso')}
+                      >
+                        Molto affollato
+                      </Button>
+                    </Group>
+                    {livelloAffollamento && (
+                      <Text size="xs" c="dimmed" mt={6} ta="center">
+                        Livello selezionato: <strong>{livelloAffollamento === 'verde' ? 'Non affollato' : livelloAffollamento === 'giallo' ? 'Affollato' : 'Molto affollato'}</strong>
+                      </Text>
+                    )}
+                  </div>
+
                   <Select
                     label="Tracciato Operativo"
                     placeholder={isLoadingDati ? "Caricamento in corso ..." : "Seleziona il percorso sorgente"}
@@ -838,12 +918,6 @@ function App() {
               </Paper>
 
               <div>
-                {erroreSimulatore && (
-                  <Text size="xs" c="red" mb="sm" ta="center" style={{ whiteSpace: 'pre-wrap', lineHeight: 1.4 }}>
-                    {erroreSimulatore}
-                  </Text>
-                )}
-
                 <Group grow>
                   <Button 
                     color="red" 
@@ -898,7 +972,9 @@ function App() {
                 )}
 
                 {(busSelezionati.length === 0 || !percorsoSelezionato) && !simulatoreRunning && !isLoadingDati && (
-                   <Text size="xs" c="red" mt="xs" ta="center">Seleziona almeno un bus e un tracciato per avviare</Text>
+                   <Text size="xs" mt="xs" ta="center" style={{ color: '#9a6700', background: '#fff8db', border: '1px solid #f2d675', borderRadius: 8, padding: '8px 10px', lineHeight: 1.35 }}>
+                     Seleziona almeno un bus e un tracciato per avviare.
+                   </Text>
                 )}
               </div>
 
@@ -906,9 +982,17 @@ function App() {
           </Drawer>
 
           {splashVisibile && (
-            <SplashScreen onFinished={() => setSplashVisibile(false)} />
+            <SplashScreen onFinished={handleSplashFinished} />
           )}
-        </MantineProvider>
+    </MantineProvider>
+  );
+}
+
+function App() {
+  return (
+    <LinesProvider>
+      <BusProvider>
+        <AppContent />
       </BusProvider>
     </LinesProvider>
   );
