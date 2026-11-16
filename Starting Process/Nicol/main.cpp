@@ -148,7 +148,7 @@ int main(int argc, char* argv[]) {
     for (size_t i = 0; i < percorso.totalePunti(); ++i) {
         inviaPunto(i);
         if (i + 1 < percorso.totalePunti()) {
-            std::this_thread::sleep_for(std::chrono::seconds(5));
+            std::this_thread::sleep_for(std::chrono::seconds(15));
         }
     }
 
