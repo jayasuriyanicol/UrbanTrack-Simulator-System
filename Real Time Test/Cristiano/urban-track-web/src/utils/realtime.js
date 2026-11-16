@@ -116,17 +116,12 @@ export function projectPositionOnRoute(position, stops, previousDistance = 0) {
             index < stops.length - 1 && routeDistance <= cumulative[index + 1]
         ));
     const segmentLength = cumulative[segmentIndex + 1] - cumulative[segmentIndex];
-    const distanceToNextStop = distanceMeters(
-        { latitudine, longitudine },
-        stops[segmentIndex + 1]
-    );
-
     return {
         ...best,
         segmentIndex,
         routeDistance,
         fraction: segmentLength > 0 ? (routeDistance - cumulative[segmentIndex]) / segmentLength : 0,
-        currentStopIndex: routeDistance - cumulative[segmentIndex + 1] >= 30 || distanceToNextStop <= 30
+        currentStopIndex: routeDistance >= cumulative[segmentIndex + 1]
             ? segmentIndex + 1
             : segmentIndex
     };
@@ -141,7 +136,7 @@ export function getStopPassageTime(positionHistory, stops, stopIndex) {
         if (!projection) continue;
 
         previousDistance = projection.routeDistance;
-        if (projection.routeDistance > projection.cumulative[stopIndex] + 30) {
+        if (projection.routeDistance >= projection.cumulative[stopIndex]) {
             return position.received || null;
         }
     }
