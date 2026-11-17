@@ -123,7 +123,7 @@ export const BusProvider = ({ children }) => {
             attivo = false;
             clearInterval(timer);
         };
-    }, []);
+    }, [applicaAffollamento]);
 
     // ?Update a single bus in the state when a message is received from the WebSocket
     const aggiornaBusSingolo = useCallback((busAggiornato) => {
@@ -137,7 +137,7 @@ export const BusProvider = ({ children }) => {
             copia[idx] = applicaAffollamento(unisciBus(copia[idx], busAggiornato));
             return copia;
         });
-    }, []);
+    }, [applicaAffollamento]);
 
     useBusWebSocket(aggiornaBusSingolo);
 
