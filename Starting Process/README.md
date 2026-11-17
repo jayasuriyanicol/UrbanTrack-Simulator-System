@@ -6,22 +6,21 @@ Come procederemo in questa prima fase, nella seguente maniera:
 - Definizione schema tabelle SQL  
 - Struttura del pacchetto JSON (BusID, Lat, Lon)  
 - Creazione delle coordinate con file e configurazione ambiente C++  
-- Coordinamento C++ con HTTP per inizio della fase 2 -> REAL TIME  
+- Coordinamento C++ con HTTP per inizio della fase 2 -> REAL TIME TEST
 
-## TEST
 
-## Panoramica Sistema
+> ## Panoramica Sistema
 
-Di seguito la panoramica del progetto che andremo ad svolgere e come tutto comunicherà in maniera armoniosa ahahah:
+Di seguito la panoramica del progetto che andremo ad svolgere e come tutto comunicherà in maniera armoniosa:
 
-1. **Simulatore (C++)**: Genera e invia le coordinate.  
+1. **Simulatore (C++)**: Genera e invia le coordinate. 
 2. **Backend (Java Spring Boot)**: Riceve, salva e smista i dati.  
 3. **Database (SQL)**: Memorizza anagrafica e storico.  
-4. **Frontend (React/Leaflet)**: Visualizza il bus sulla mappa.  
+4. **Frontend (React/Leaflet)**: Visualizza il bus sulla mappa.
 
 ---
 
-## TASK per il STARTING PROCESS di Marzo - Aprile
+> ## TASK per il STARTING PROCESS di Marzo - Aprile
 
 Tengo a precisare come scritto nel Workflow che il tutto rappresenta una stima e cerca di bilanciare il lavoro che avremo in azienda (stage) e vita privata.  
 
@@ -29,7 +28,7 @@ Ho messo il caso peggiore nel caso fossimo molto occupati. Ma questa roba come p
 
 ---
 
-## Task Cristiano
+> ## Task Cristiano
 
 Il tuo compito è costruire il “motore” centrale del sistema, ovvero tutta quella parte che riguarda il Backend. Anche se specificato che te lavori sulla parte del Fronted ho scritto che in queste fasi ci alterniamo, proprio per il fatto che qualcuno è più ferrato su un argomento.
 
@@ -43,24 +42,26 @@ Per rendere il sistema UrbanTrack professionale e paragonabile a una piattaforma
 
 ---
 
-## Database (SQL)
+> ## Database (SQL)
 
 Un sistema reale separa i dati statici (i mezzi e le linee) dai dati dinamici (i movimenti). Utilizzeremo un approccio relazionale (RDBMS come MySQL o PostgreSQL).
+
+> *INTEGRAZIONE*: Nei mesi successivi, per integrazioni dell'applicativo sono state inserite anche le seguenti tabelle: **email_verification_token, password_reset_token, turni_servizio, utenti**.
 
 ### 1. Tabella AnagraficaBus
 
 Questa tabella contiene le informazioni fisse di ogni veicolo.
 
 - **idBus (PK)**: Numero univoco interno (**UNIQUE**), tipologia INTEGER  
-- **matricolaBus**: Codice identificativo aziendale (es. “9085”)  
-- **targa**: Identificativo legale del mezzo (es. “HA893RM”)  
-- **annoImmatricolazione**: (es. 2024)  
-- **modello**: (es. Solaris InterUrbino, Iveco Crossway Mild Hybrid, ecc.)  
+- **matricolaBus**: Codice identificativo aziendale (es. `9085`)  
+- **targa**: Identificativo legale del mezzo (es. `HA893RM`)  
+- **annoImmatricolazione**: (es. `2024`)  
+- **modello**: (es. `Solaris InterUrbino, Iveco Crossway Mild Hybrid, ecc.`)  
 - **capienzaMassima**: Numero massimo passeggeri  
-- **depositoAppartenenza**: (es. Roma Laurentina, Ostia Lido)  
+- **depositoAppartenenza**: (es. `Roma Laurentina, Ostia Lido`)  
 
-- **statoMezzo**: value enum **{SERVIZIO, MANUTENZIONE, FUORI SERVIZIO}**
-- *DEFAULT ENUM* -> **FUORI SERVIZIO**. 
+- **statoMezzo**: value enum `{SERVIZIO, MANUTENZIONE, FUORI SERVIZIO}`
+- *DEFAULT ENUM* -> `FUORI SERVIZIO`.
 
 ---
 
@@ -69,15 +70,15 @@ Questa tabella contiene le informazioni fisse di ogni veicolo.
 Per avere un sistema serio, i bus devono essere assegnati a un percorso specifico.
 
 - **idLinea (PK)**: Identificativo univoco per la linea (**UNIQUE**)
-- **nomeLinea**: (es. “Roma Ponte Mammolo - Tivoli”)  
+- **nomeLinea**: (es. `Roma Ponte Mammolo - Tivoli`)  
 - **capolineaPartenza / capolineaArrivo**  
 
 ---
 
 ### 3. Tabella Fermate
 
-- **idFermata (PK)**: Codice univoco per la fermata (es. 14234) (**UNIQUE**) 
-- **nomeFermata**: (es. “FIUMICINO | Via delle Attinie”)  
+- **idFermata (PK)**: Codice univoco per la fermata (es. `14234`) (**UNIQUE**) 
+- **nomeFermata**: (es. `FIUMICINO | Via delle Attinie`)  
 - **latitudine / longitudine**  
 - **comuneAppartenenza**  
 
@@ -102,7 +103,7 @@ Contiene i log dello spostamento simulato.
 - **lat / long**  
 - **received**: timestamp  
 - **velocitaMezzo** -> *DEFAULT VALUE* -> **0.0 km/h**. 
-- **statoServizio**: value enum **{TRAGITTO, FUORI SERVIZIO, CAPOLINEA, NON DISPONIBILE}**
+- **statoServizio**: value enum `{TRAGITTO, FUORI SERVIZIO, CAPOLINEA, NON DISPONIBILE}`
 - *DEFAULT ENUM* -> **CAPOLINEA**. 
 
 ---
@@ -145,7 +146,7 @@ Simulatore del sistema (livello basso):
 
 ---
 
-# Dataset di Esempio
+># Dataset di Esempio
 
 ## AnagraficaBus.json
 
@@ -229,7 +230,3 @@ Simulatore del sistema (livello basso):
   }
 ]
 ```
-
-```
-
-
