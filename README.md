@@ -139,11 +139,11 @@ Nella parte pre-finale, procedo io per questo mese nell'abbellimento dell'interf
 
 Successivamente sia lato **BE che FE**:
 
-* - [ ] **Gestione Errori & Logica:** Debug dei processi e implementazione della logica per il calcolo dei ritardi o la gestione dei log storici.
+* - [] **Gestione Errori & Logica:** Processo di verifica di eventuali problematiche, navigando sull'applicativo e risoluzione di essi.
 
-* - [ ] **TODO e Commenti** Controllo degli eventuali TODO rimanenti e sistemazione del codice pre-rilascio, con eventuali ***ng lint*** per verifica della quality the codice
+* - [x] **TODO e Commenti** Controllo degli eventuali TODO rimanenti e sistemazione del codice pre-rilascio, con eventuali ***ng lint*** per verifica della quality the codice
 
-* - [ ] **Quality Check e Warning Resolution**: Ultima fase prima del rilascio del progetto verifica di eventuali:
+* - [x] **Quality Check e Warning Resolution**: Ultima fase prima del rilascio del progetto verifica di eventuali:
 
       
       1. ***DEPRECATION*** -> Sostituzione allineata alla versione corrente.
