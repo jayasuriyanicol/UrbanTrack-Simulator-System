@@ -127,7 +127,7 @@ Nella parte pre-finale, procedo io per questo mese nell'abbellimento dell'interf
     
 ---
 ---
-> ## 🏁 FINAL TEST ~~(Settembre)~~  
+> ## FINAL TEST ~~(Settembre)~~  
 > ## Novembre /Dicembre  
 
 **NOVEMBRE**
@@ -139,7 +139,7 @@ Nella parte pre-finale, procedo io per questo mese nell'abbellimento dell'interf
 
 Successivamente sia lato **BE che FE**:
 
-* - [] **Gestione Errori & Logica:** Processo di verifica di eventuali problematiche, navigando sull'applicativo e risoluzione di essi.
+* - [x] **Gestione Errori & Logica:** Processo di verifica di eventuali problematiche, navigando sull'applicativo e risoluzione di essi.
 
 * - [x] **TODO e Commenti** Controllo degli eventuali TODO rimanenti e sistemazione del codice pre-rilascio, con eventuali ***ng lint*** per verifica della quality the codice
 
@@ -157,12 +157,12 @@ Successivamente sia lato **BE che FE**:
 
 Fase finale, con rilascio definitivo del progetto con cartella dedicata alla versione finale e distinzione con quella di lavoro. Con stila della documentazione professionale in ITA e ENG per pubblicazione su ***LinkedIn e GitHub.***
 
-* - [ ] ***Documentazione & PPT:***: Stesura della documentazione sull'utilizzo dell'applicativo in maniera professionale, pubblicazione e presentazione del progetto dall'orale dell'esame finale. Annessa anche la creazione di un PPT per l'applicativo come presentazione.
+* - [ ] ***Documentazione & PPT:*** Stesura della documentazione sull'utilizzo dell'applicativo in maniera professionale, pubblicazione e presentazione del progetto dall'orale dell'esame finale. Annessa anche la creazione di un PPT per l'applicativo come presentazione.
 
 
-* - [ ] ***Release versionated***: Rilascio in cartella dedicata alla versione corrrente come concordato, ***README*** dedicato e conclusione progetto con apertura per eventuali modifiche. Cartella del Workflow a parte con eventuali modifiche per il rilascio.
+* - [ ] ***Release versionated:*** Rilascio in cartella dedicata alla versione corrrente come concordato, ***README*** dedicato e conclusione progetto con apertura per eventuali modifiche. Cartella del Workflow a parte con eventuali modifiche per il rilascio.
 
-* - [ ] ***Public Repository***: Rilascio dell'intera repository al pubblico per la visione del lavoro versionato e definitivo, avviso su eventuali piattaforme.
+* - [ ] ***Public Repository:*** Rilascio dell'intera repository al pubblico per la visione del lavoro versionato e definitivo, avviso su eventuali piattaforme.
 
 
 
