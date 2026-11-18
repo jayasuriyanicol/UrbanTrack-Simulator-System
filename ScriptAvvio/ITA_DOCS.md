@@ -1,4 +1,4 @@
-# 🚀 UrbanTrack - Guida Rapida Avvio Ambiente
+# UrbanTrack - Guida Rapida Avvio Ambiente
 
 ## Descrizione
 
@@ -14,7 +14,7 @@ Lo script gestisce in sequenza:
 
 ---
 
-# 📋 Prerequisiti
+# Prerequisiti
 
 Verificare di avere installato:
 
@@ -32,11 +32,12 @@ java -version
 mvn -version
 node -v
 npm -v
+
 ```
 
 ---
 
-# ▶️ Avvio Completo dell'Ambiente
+# Avvio Completo dell'Ambiente
 
 ## 1. Posizionarsi nella cartella dello script
 
@@ -44,6 +45,7 @@ Aprire un terminale ed entrare nella cartella contenente lo script:
 
 ```bash
 cd Scripts
+
 ```
 
 ## 2. Avviare l'intero ecosistema
@@ -52,6 +54,7 @@ Eseguire:
 
 ```bash
 bash run.sh start
+
 ```
 
 Lo script eseguirà automaticamente:
@@ -65,7 +68,7 @@ Lo script eseguirà automaticamente:
 
 ---
 
-# 📊 Log Generati
+# Log Generati
 
 Durante l'esecuzione vengono creati automaticamente i seguenti file:
 
@@ -73,18 +76,20 @@ Durante l'esecuzione vengono creati automaticamente i seguenti file:
 backend.log
 frontend.log
 simulatore.log
+
 ```
 
 Utili per attività di debug e troubleshooting.
 
 ---
 
-# 🛑 Arresto dell'Ambiente
+# Arresto dell'Ambiente
 
 Per spegnere completamente UrbanTrack eseguire:
 
 ```bash
 bash run.sh stop
+
 ```
 
 Lo script provvederà a:
@@ -99,11 +104,12 @@ Output atteso:
 
 ```text
 [SUCCESS] Tutto spento correttamente!
+
 ```
 
 ---
 
-# ⚠️ Note Importanti
+# Note Importanti
 
 ## CTRL + C
 
@@ -111,6 +117,7 @@ Durante la visualizzazione dei log del simulatore, premendo:
 
 ```bash
 CTRL + C
+
 ```
 
 si interrompe solamente la visualizzazione nel terminale.
@@ -119,11 +126,12 @@ Per spegnere realmente tutti i servizi è necessario eseguire:
 
 ```bash
 bash run.sh stop
+
 ```
 
 ---
 
-# 🧪 Test di Singoli Componenti
+# Test di Singoli Componenti
 
 Lo script `run.sh start` avvia **tutto l'ecosistema UrbanTrack**.
 
@@ -133,35 +141,40 @@ Se devi lavorare o fare debug su un singolo componente, **non utilizzare lo scri
 
 ```bash
 mvn spring-boot:run
+
 ```
 
 oppure
 
 ```bash
 java -jar target/*.jar
+
 ```
 
 ### Solo Frontend
 
 ```bash
 npm run dev
+
 ```
 
 ### Solo Simulatore
 
 ```bash
 ./UrbanTrackSim
+
 ```
 
 ### Solo Database
 
 ```bash
 docker compose up -d
+
 ```
 
 ---
 
-# 💡 Quando Utilizzarlo
+# Quando Utilizzarlo
 
 Utilizzare `bash run.sh start` quando:
 
@@ -174,16 +187,18 @@ Per attività di sviluppo quotidiano è consigliato avviare esclusivamente il co
 
 ---
 
-# ✅ Comandi Principali
+# Comandi Principali
 
 Avvio completo:
 
 ```bash
 bash run.sh start
+
 ```
 
 Arresto completo:
 
 ```bash
 bash run.sh stop
+
 ```

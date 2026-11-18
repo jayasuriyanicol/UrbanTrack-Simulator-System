@@ -1,4 +1,4 @@
-# 🚀 UrbanTrack Environment Launcher
+# UrbanTrack Environment Launcher
 
 ## Overview
 
@@ -17,7 +17,7 @@ The script manages:
 
 ---
 
-# 📋 Prerequisites
+# Prerequisites
 
 Before executing the script, ensure that the following software is installed and correctly configured on your machine:
 
@@ -38,11 +38,12 @@ java -version
 mvn -version
 node -v
 npm -v
+
 ```
 
 ---
 
-# 📂 Project Structure
+# Project Structure
 
 The launcher expects the following project structure:
 
@@ -65,11 +66,12 @@ UrbanTrack/
 └── Real Time Test/
     └── Cristiano/
         └── urban-track-web
+
 ```
 
 ---
 
-# ▶️ Starting the Environment
+# Starting the Environment
 
 ## Step 1 - Open a Terminal
 
@@ -79,6 +81,7 @@ Example:
 
 ```bash
 cd UrbanTrack/Scripts
+
 ```
 
 ---
@@ -89,6 +92,7 @@ Launch the complete environment:
 
 ```bash
 bash run.sh start
+
 ```
 
 ---
@@ -97,22 +101,24 @@ bash run.sh start
 
 The script will automatically execute the following operations:
 
-### 1️⃣ Database Startup
+### 1. Database Startup
 
 The PostgreSQL container is started through Docker Compose.
 
 ```text
 [1/4] [DOCKER] Starting PostgreSQL database...
+
 ```
 
 ---
 
-### 2️⃣ Backend Compilation and Startup
+### 2. Backend Compilation and Startup
 
 The Spring Boot application is compiled using Maven and then executed.
 
 ```text
 [2/4] [BACKEND] Building and starting Spring Boot...
+
 ```
 
 The script continuously monitors the backend logs and waits until the application is fully available.
@@ -121,38 +127,43 @@ Startup completion is detected when the following message appears:
 
 ```text
 Started UrbanTrackServerApplication
+
 ```
 
 Example:
 
 ```text
 [SUCCESS] Backend started successfully!
+
 ```
 
 ---
 
-### 3️⃣ Frontend Startup
+### 3. Frontend Startup
 
 The Vite development server is started in background mode.
 
 ```text
 [3/4] [FRONTEND] Starting Vite...
+
 ```
 
 After startup, the application automatically opens the browser:
 
 ```text
 http://localhost:5173
+
 ```
 
 ---
 
-### 4️⃣ C++ Simulator Startup
+### 4. C++ Simulator Startup
 
 The UrbanTrack GPS simulator is launched.
 
 ```text
 [4/4] [C++] Starting UrbanTrackSim...
+
 ```
 
 The simulator output is streamed live directly inside the terminal.
@@ -162,11 +173,12 @@ Example:
 ```text
 Vehicle #1 -> Lat: 45.1234 Lon: 9.1234
 Vehicle #2 -> Lat: 45.1238 Lon: 9.1240
+
 ```
 
 ---
 
-# 📊 Runtime Logs
+# Runtime Logs
 
 The script automatically generates centralized log files in the project root directory:
 
@@ -174,18 +186,20 @@ The script automatically generates centralized log files in the project root dir
 backend.log
 frontend.log
 simulatore.log
+
 ```
 
 These logs can be inspected for troubleshooting and debugging purposes.
 
 ---
 
-# 🛑 Stopping the Environment
+# Stopping the Environment
 
 To stop the entire UrbanTrack ecosystem, execute:
 
 ```bash
 bash run.sh stop
+
 ```
 
 The shutdown procedure performs the following operations:
@@ -201,11 +215,12 @@ Expected output:
 
 ```text
 [SUCCESS] Everything stopped successfully!
+
 ```
 
 ---
 
-# ⚠️ Important Notes
+# Important Notes
 
 ## CTRL + C Behavior
 
@@ -213,6 +228,7 @@ While the simulator logs are being displayed, pressing:
 
 ```bash
 CTRL + C
+
 ```
 
 will stop only the log visualization in the current terminal.
@@ -223,11 +239,12 @@ To correctly shut down the environment, always execute:
 
 ```bash
 bash run.sh stop
+
 ```
 
 ---
 
-# 🧪 Testing Specific Components
+# Testing Specific Components
 
 The launcher is designed to start the **entire UrbanTrack ecosystem**.
 
@@ -241,18 +258,21 @@ Instead of launching the entire stack:
 
 ```bash
 bash run.sh start
+
 ```
 
 run only:
 
 ```bash
 mvn spring-boot:run
+
 ```
 
 or
 
 ```bash
 java -jar target/*.jar
+
 ```
 
 ---
@@ -263,6 +283,7 @@ Run only the frontend:
 
 ```bash
 npm run dev
+
 ```
 
 ---
@@ -273,6 +294,7 @@ Run only the simulator:
 
 ```bash
 ./UrbanTrackSim
+
 ```
 
 ---
@@ -283,11 +305,12 @@ Run only the Docker services:
 
 ```bash
 docker compose up -d
+
 ```
 
 ---
 
-# 💡 Recommended Usage
+# Recommended Usage
 
 Use the launcher when:
 
@@ -308,7 +331,7 @@ This approach reduces startup time, resource consumption, and debugging complexi
 
 ---
 
-# ✅ Summary
+# Summary
 
 The `run.sh` launcher provides a fully automated and synchronized startup procedure for the UrbanTrack platform.
 
