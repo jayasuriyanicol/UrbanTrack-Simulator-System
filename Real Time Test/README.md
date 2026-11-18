@@ -1,6 +1,6 @@
 
 # 2. REAL-TIME TEST (Maggio - Giugno)
- 
+
 Il **REAL-TIME TEST** reppresenterà il "sistema nervoso" di **UrbanTrack**. L'obiettivo è trasformare il sistema da quello che abbiamo visto in precendenza come backend, la creazione di un ponte con lo scheletro del frontend.
 
 Quindi passiamo da dei semplici dati ad uno scheletro, tengo a specificare ancora uno scheletro, dove utilizzeremo la *DEMO* del simulatore con una piattaforma di monitoraggio attivo, dove il dato si muove con la mappa React in tot secondi.
