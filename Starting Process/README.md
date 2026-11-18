@@ -112,6 +112,8 @@ Contiene i log dello spostamento simulato.
 
 Quando scriverai le classi Entity Java con Spring Data JPA:
 
+> *INTEGRAZIONE:* Spring Security, per la gestione degli accessi degli utenti, in particolare: *token accesso, gestione timeout e gestione autorizzazioni*
+
 1. **Spring Data JPA**
    - Usa @ManyToOne e @OneToMany
 
