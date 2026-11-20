@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UrbanTrack - Live Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        #map { height: 100vh; width: 100%; }
+        .header-overlay {
+            position: absolute; top: 10px; left: 50px; z-index: 1000;
+            background: white; padding: 10px 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .stop-label { font-weight: bold; color: #2980b9; }
+    </style>
+</head>
+<body>
+    <div class="header-overlay">
+        <h2>🚌 UrbanTrack Live: Linea OSTIA ! Lido Centro - FIUMICINO | Viale Traiano</h2>
+        <p id="status-text">In attesa di dati dal simulatore C++...</p>
+    </div>
+    
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // 1. Inizializzazione Mappa (Centrata su Settecamini per vedere tutto il percorso)
+        const map = L.map('map').setView([41.9450, 12.6100], 13);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; CARTO'
+        }).addTo(map);
+
+        // 2. Icone
+        const busIcon = L.icon({
+            iconUrl: 'https://cdn-icons-png.flaticon.com/512/3448/3448339.png',
+            iconSize: [45, 45], iconAnchor: [22, 22]
+        });
+
+        const stopIcon = L.icon({
+            iconUrl: 'https://cdn-icons-png.flaticon.com/512/3448/3448623.png',
+            iconSize: [25, 25], iconAnchor: [12, 12]
+        });
+
+     
+        const fermate = [
+{ id: 22, nome: "LIDO CENTRO", coords: [41.733167, 12.283556] },
+            { id: 23, nome: "BALENIERE", coords: [41.734361, 12.277333] },
+            { id: 24, nome: "LIDO NORD", coords: [41.740278, 12.284083] },
+            { id: 25, nome: "OSTIA | AREA ARCHEOLOGICA", coords: [41.755417, 12.298417] },
+            { id: 26, nome: "OSTIA | Vico Tor Boacciana", coords: [41.752611, 12.279389] },
+            { id: 27, nome: "FIUMICINO | Ponte della Scafa", coords: [41.754833, 12.276139] },
+            { id: 28, nome: "FIUMICINO | Via della Scafa frt. Via Monte Nozzolo", coords: [41.756528, 12.273694] },
+            { id: 29, nome: "FIUMICINO | Via Scafa Via Valderoa", coords: [41.765667, 12.263528] },
+            { id: 30, nome: "FIUMICINO | Via Scafa Via Monte Solarolo", coords: [41.768500, 12.260444] },
+            { id: 31, nome: "FIUMICINO | Via Scafa Via Coni Zugna", coords: [41.771333, 12.255972] },
+            { id: 32, nome: "FIUMICINO | Via Coni Zugna Via Passo Buole", coords: [41.764917, 12.243694] },
+            { id: 33, nome: "FIUMICINO | Via Coni Zugna Via Rendina", coords: [41.764444, 12.239833] },
+            { id: 34, nome: "FIUMICINO | Via Moschini Via Vistola", coords: [41.761472, 12.234944] },
+            { id: 35, nome: "FIUMICINO | Viale Danubio", coords: [41.756611, 12.232528] },
+            { id: 36, nome: "FIUMICINO | Via del Faro", coords: [41.757667, 12.231528] },
+            { id: 37, nome: "FIUMICINO | Via Giorgis Via Chiglie", coords: [41.759389, 12.231028] },
+            { id: 38, nome: "FIUMICINO | Via Giorgis Via Nasse", coords: [41.761167, 12.230056] },
+            { id: 39, nome: "FIUMICINO | Via Giorgis Via Attinie", coords: [41.764361, 12.228389] },
+            { id: 40, nome: "FIUMICINO | Via Giorgis Via Franchini", coords: [41.766833, 12.227500] },
+            { id: 41, nome: "FIUMICINO | Via Fiumara Tempio della Fortuna", coords: [41.770111, 12.228500] },
+            { id: 42, nome: "FIUMICINO | Via del Faro (f10902)", coords: [41.768250, 12.235361] },
+            { id: 43, nome: "FIUMICINO | Ponte Isola Sacra", coords: [41.771167, 12.234889] },
+            { id: 44, nome: "FIUMICINO | Viale Traiano (Darsena)", coords: [41.770528, 12.227444] },
+        ];
+
+        // Disegno delle fermate sulla mappa
+        fermate.forEach(f => {
+            L.marker(f.coords, {icon: stopIcon})
+             .addTo(map)
+             .bindPopup(`<b class="stop-label">${f.nome}</b>`);
+        });
+
+        // 4. Marker del Bus
+        let busMarker = L.marker([41.920528, 12.564444], {icon: busIcon}).addTo(map);
+
+        async function updatePosition() {
+            try {
+                const response = await fetch('http://localhost:8080/api/bus/1/posizione');
+                if (!response.ok) throw new Error("Backend Offline");
+                
+                const data = await response.json();
+                const newLatLng = [data.latitudine, data.longitudine];
+                
+                // Logica riconoscimento fermata per il popup
+                let infoFermata = "";
+                if (data.id_fermata && data.id_fermata !== 0) {
+                    const fVal = fermate.find(f => f.id === data.id_fermata);
+                    infoFermata = fVal ? `<br><b style="color: #e67e22;">🚏 In fermata a: ${fVal.nome}</b>` : "";
+                }
+
+                busMarker.setLatLng(newLatLng);
+                
+                // Opzionale: centra la mappa sul bus mentre si muove
+                // map.panTo(newLatLng); 
+
+                busMarker.bindPopup(`
+                    <div style="line-height: 1.5; min-width: 150px;">
+                        <b style="color: #2c3e50; font-size: 1.1em;">Bus Matricola #1</b><br>
+                        <hr>
+                        <b>📍 Stato:</b> ${data.statoServizio}<br>
+                        <b>⚡ Velocità:</b> <span style="color: ${data.velocitaMezzo > 0 ? 'green' : 'red'};">${data.velocitaMezzo} km/h</span>
+                        ${infoFermata}
+                        <br><small style="color: #95a5a6;">🕒 ${data.received.split('T')[1].split('.')[0]}</small>
+                    </div>
+                `).openPopup();
+
+                document.getElementById('status-text').innerHTML = 
+                    `<b>Velocità:</b> ${data.velocitaMezzo} km/h | <b>Ultimo Update:</b> ${data.received.split('T')[1].split('.')[0]}`;
+
+            } catch (err) {
+                document.getElementById('status-text').innerText = "🔴 Connessione al server Java persa...";
+            }
+        }
+
+        setInterval(updatePosition, 1000); // Aggiornamento ogni secondo per massima fluidità
+    </script>
+</body>
+</html>
