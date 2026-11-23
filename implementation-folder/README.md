@@ -1,170 +1,133 @@
+## WORKFLOW: UrbanTrack Project
 
-## WORKFLOW: Progetto UrbanTrack
+> ***DELAY:*** The release is delayed until the end of **November** and the beginning of **December**, as explained below.
 
-> ***RITARDO:*** Slittamento del rilascio pervisto per la fine del mese di **Novembre** e l'inizio del mese di **Dicembre**, spiegazioni annesse sotto.
+### Local Startup (WSL)
 
+Start the environment with `bash ScriptAvvio/run.sh start`. At the first startup, if the fleet and route tables are empty, the script loads the demo dataset from `UrbanTrack DB/dump.sql`. If the database already contains data, it keeps the existing records. The map displays stops and vehicles with available coordinates. From the Control Room, **Schedule Shift** saves the service separately. **Start Run** launches the simulator for the selected buses and route. If no shift has been saved, confirmation is requested before starting. During the run, the selected route is associated with the active buses and supplies data for vehicle cards and arrivals at stops.
 
-### Avvio locale (WSL)
+Password reset requires an SMTP account configured in the backend `.env` file. Do not add credentials to the repository:
 
-Avviare l'ambiente con `bash ScriptAvvio/run.sh start`. Al primo avvio, se le tabelle della flotta e dei percorsi sono vuote, lo script carica il dataset demo da `UrbanTrack DB/dump.sql`; se il database contiene già dati, li conserva. La mappa mostra le fermate e i mezzi con coordinate disponibili. Dalla Control Room, **Programma turno** salva separatamente il servizio; **Avvia corsa** lancia il simulatore per i bus e il tracciato selezionati. Senza un turno salvato viene chiesta conferma prima di partire. Durante la corsa il percorso scelto è associato ai bus attivi e alimenta le card del mezzo e degli arrivi alle fermate.
-
-Il reset della password richiede un account SMTP configurato nel file `.env` del backend (non inserire le credenziali nel repository):
 ```dotenv
 MAIL_HOST=smtp.gmail.com
 MAIL_PORT=587
-MAIL_USERNAME=indirizzo-mittente@gmail.com
-MAIL_PASSWORD=password-per-app
-MAIL_FROM=indirizzo-mittente@gmail.com
+MAIL_USERNAME=sender-address@gmail.com
+MAIL_PASSWORD=app-password
+MAIL_FROM=sender-address@gmail.com
 MAIL_SMTP_AUTH=true
 MAIL_SMTP_STARTTLS=true
 ```
-Per Gmail usare una password per le app, non la password normale dell'account. Dopo aver modificato `.env`, riavviare il backend con `bash run.sh stop` e `bash run.sh start`. Senza configurazione SMTP il backend si avvia normalmente, ma il reset restituisce un errore esplicito.
-___
+
+For Gmail, use an app password instead of the normal account password. After changing `.env`, restart the backend with `bash run.sh stop` and `bash run.sh start`. Without SMTP configuration, the backend starts normally, but password reset returns an explicit error.
+
+---
 
 > # WORKFLOW
-Questo è il documento che riguarda le fasi del progetto che avviamo, in queste fasi andremo a costruire passo per passo "**una panoramica**" dei punti di ciò che ci accompagnerà dalla prima settimana di Marzo: **09 Marzo 2026** ad un massimo scadere del **~~28 Settembre 2026~~** -> **21 Dicembre 2026**. 
 
-La mia intenzione era quella di suddividere per prima cosa i ruoli:
+This document describes the project phases. We will build a complete overview step by step, from the first week of March: **March 9, 2026**, to a final deadline of **~~September 28, 2026~~ -> December 21, 2026**.
 
-* **NICOL** -> Backend 
+The project roles were initially divided as follows:
 
+* **NICOL** -> Backend
+* **CRISTIANO** -> Frontend
 
-* **CRISTIANO** -> Frontend 
+This division was mainly for the initial stage. Later, we exchanged roles and helped each other remotely when needed.
 
-
-Naturalmente questo all'inizio, poi successivamente andremo a scambiarci e aiutarci in modalità remoto insieme tutto quanto. 
-
-
-Ho deciso di procedere nella seguente maniera, instaurando delle sorte di "**CAPITOLI**" che dovremo man mano scrivere nei mesi che verranno. Qui i capitoli del Progetto:
-
----
-> ***IMPORTANTE - :*** Slittamento fino a Novembre - Dicembre per la chiusura del progetto, dovuto:
-
->  1. Mancanza di tempo per il lavoro e tirocinio **CURRICULARE e EXTRACURRICULARE**
-
->  2. Gestione/fix del simulatore GPS con **migliorie importanti sul tempo reale**, versionato con più modelli.
-
->  3. Vancanze ESTIVE STOP da **META' LUGLIO a FINE AGOSTO**.
+The project is divided into **chapters** that will be developed over the coming months:
 
 ---
 
-> 1.  ~~**STARTING PROCESS**~~  ✔
+> ***IMPORTANT:*** The project closure was delayed until November-December due to:
+>
+> 1. Limited time caused by **curricular and extracurricular internships** and work commitments.
+> 2. GPS simulator management and fixes, including **important real-time improvements** and support for multiple models.
+> 3. Summer holidays, from **mid-July to the end of August**.
 
->2.  ~~**REAL TIME TEST**~~  ✔
+---
 
->3. ~~**ADAPTEE TO THE REALITY**~~ ✔
-
+> 1. ~~**STARTING PROCESS**~~ ✔
+> 2. ~~**REAL-TIME TEST**~~ ✔
+> 3. ~~**ADAPTED TO REALITY**~~ ✔
 > 4. **FINAL TEST**
 
+The first two chapters were used to build the system skeleton and test whether everything worked. The next stage focused on improving the interface and adapting it as an outer layer over the working system.
 
-I primi due capitoli saranno utilizzati per procedere con la stesura del codice come **scheletro del sistema**, con dei test reali per vedere se tutto funzia. La seconda trance sarà sull'**abbellimento** e cercare di adattare questa bellezza come sorta di cappotto allo scheletro che vi sarà sotto che avremo risolto nella prima trance. 
+Each chapter includes an estimated month in parentheses. These are estimates based on the internship workload and may change.
 
-Vorrei aggiungere che ad ogni capitolo ho aggiunto il mese fra parentesi che rappresenta una **STIMA** dei mesi nella quale andremo a lavorare da remoto, proporzionato comunque al lavoro dello stage. 
-Quindi è possibile che finiremo tutto anche prima di settembre sia chiaro, ciò è sempre una stima che va presa con le pinze.
-
----
-
-> ## 1.  STARTING PROCESS (Marzo - Aprile) ✔
-
-L'obiettivo di questa fase è stabilire le **fondamenta tecnologiche** e il "dialogo" tra i sistemi. 
-
-* **Setup Infrastruttura (NICOL):** Creazione del file di coordinate reali (percorso del bus). Configurazione dell'ambiente **C++** con librerie `cpr/libcurl` per l'invio HTTP e `nlohmann/json` per l'impacchettamento dati. 
-
-
-* **Setup Simulatore & Dataset (CRISTIANO):** Configurazione del database **SQL** (MySQL o PostgreSQL) per l'archiviazione di anagrafica bus, linee e storico movimenti. Nello stesso momento procederai anche con l'inizializzazione del backend **Java** con **Spring Boot** e **Spring Data JPA**, roba che alla fine abbiamo già fatto. 
-
-
-* **Obiettivo | Milestone:** Quello di giungere ad un primo invio di un pacchetto **JSON** dal simulatore C++ (cosa che con Java -> Java sappiamo fare ma non con C++ -> Java) al backend Java con salvataggio su DB. 
-
-
+It is possible that the project could finish before September. These estimates should therefore be treated with flexibility.
 
 ---
 
-> ## 2.  REAL-TIME TEST (Maggio - Giugno) ✔
+> ## 1. STARTING PROCESS (March-April) ✔
 
-In questa parte implementeremo la logica di **aggiornamento in tempo reale**, proprio il cuore di quello che rappresenta il progetto. 
+The goal of this phase was to establish the **technological foundations** and communication between the systems.
 
-* **Implementazione WebSocket (NICOL):** Configurazione di **Spring WebSocket (STOMP)** per creare un canale "push" verso il frontend, quindi creando un ponte tipo JDBC da C++ -> DB -> Java. 
-
-
-* **Integrazione Mappa Leaflet (CRISTIANO):** Siccome sei ferrato con lo sviluppo dell'interfaccia **React/JS** ho deciso di affidarti questa parte utilizzando e mettendoti alla prova con questa nuova: **Maps** o **Leaflet.js** per la mappa interattiva su cui poi dovremo far viaggiare in tempo reale l'icona del bus in tempo reale. 
-
-
-* **Obiettivo:** Quello di avere un collegamento, come una sorta di botta e risposta, tra i dati inviati dal server Java e l'azione che sarà lo **spostamento fluido dell'icona del bus** sulla mappa tramite **SockJS/Stomp.js** (roba che è stata consigliata da Gemini).  Con la conclusione di questa fase saremo finalmente giunti alla realizzazione dello scheletro, così da poter procedere come ti avevo anticipato alla "vestitura" con la sorta di cappotto.
-
-
+* **Infrastructure Setup (NICOL):** Created a file of real coordinates for the bus routes. Configured the **C++** environment with `cpr/libcurl` for HTTP requests and `nlohmann/json` for data packaging.
+* **Simulator and Dataset Setup (CRISTIANO):** Configured the **SQL** database (MySQL or PostgreSQL) to store bus records, routes, and movement history. At the same time, initialized the **Java** backend with **Spring Boot** and **Spring Data JPA**.
+* **Goal | Milestone:** Send the first **JSON** packet from the C++ simulator to the Java backend and save it in the database. This was the first step toward C++-to-Java communication.
 
 ---
 
->## 3.ADAPTEE TO THE REALITY ~~(Luglio/Agosto)~~
-> ## (Settembre / Ottobre / Novembre) ✔
+> ## 2. REAL-TIME TEST (May-June) ✔
 
-**SETTEMBRE - OTTOBRE**
---- 
-Nella parte pre-finale, procedo io per questo mese nell'abbellimento dell'interfaccia grafica, con abbellimento vista FE:
+This phase implemented the **real-time update** logic, which is the core of the project.
 
-1. - [x] Card dedicata per ogni bus con con tutti i dettagli, quindi passando da **id bus, TRAGITTO** ad info precise.
-   
-2. - [x] Abbellimento della card in maniera tale da ottenere per ogni card il bus associato con grafica UrbanTrack
-   
-3. - [x] Aggiunta di funzionalità extra tra cui TEMPO REALE: fermata corrente, fermata successiva, indice tempo reale carico passeggeri.
+* **WebSocket Implementation (NICOL):** Configured **Spring WebSocket (STOMP)** to create a push channel for the frontend and establish a C++ -> DB -> Java communication flow.
+* **Leaflet Map Integration (CRISTIANO):** Used the **React/JavaScript** interface and **Leaflet.js** to create an interactive map for displaying and moving the bus icon in real time.
+* **Goal:** Establish a request-and-response connection between Java server data and the **smooth movement of the bus icon** on the map through **SockJS/STOMP.js**. At the end of this phase, the system skeleton was complete and interface improvements could begin.
 
-**NOVEMBRE**
---- 
-
-
-4. - [x] Per ogni fermata possibilità di consultazione dei bus in tragitto sul percorso tale che ad click sulla card dedicata escano dettagli *
-   
-5. - [x] Dettagli fermata e percorso: avanzamento della corsa, fermata corrente, fermate transitate e stime d'arrivo basati sulla posizione GPS e sulla velocità effettiva del bus.
-
-6. - [x] **EXTRA**: Creazione della Control Room per l'avviamento del simulatore e gestione delle informazioni di gestione turni,ecc.
-
-
-7. - [x] **EXTRA**: Creazione tramite Spring Security e JWT della area login,registrazione e reset della password. Con email dedicata per il reset della password.
-
-
-
-    
----
----
-> ## FINAL TEST ~~(Settembre)~~  
-> ## Novembre /Dicembre  
-
-**NOVEMBRE**
 ---
 
-* - [x] **UI/UX & Icone:** Rifiniture della Control Room, Modale Warning, Bus Dettagli e grafica generale.
+> ## 3. ADAPTED TO REALITY ~~(July-August)~~
+> ## (September / October / November) ✔
 
-* - [x] **Login & Mail:** Gestione di funzionamento e abbellimento con Brevo tramite API dell'area di login, verifica email, registrazione e reset della password. Ultime verifiche pre-rilascio.
+**SEPTEMBER-OCTOBER**
 
-Successivamente sia lato **BE che FE**:
+---
 
-* - [x] **Gestione Errori & Logica:** Processo di verifica di eventuali problematiche, navigando sull'applicativo e risoluzione di essi.
+During the pre-final phase, the frontend graphical interface was improved:
 
-* - [x] **TODO e Commenti** Controllo degli eventuali TODO rimanenti e sistemazione del codice pre-rilascio, con eventuali ***ng lint*** per verifica della quality the codice
+1. [x] Added a dedicated card for each bus with complete details, including **bus ID and route**.
+2. [x] Improved the bus card graphics with UrbanTrack branding.
+3. [x] Added real-time features, including the current stop, next stop, and passenger-load index.
 
-* - [x] **Quality Check e Warning Resolution**: Ultima fase prima del rilascio del progetto verifica di eventuali:
+**NOVEMBER**
 
-      
-      1. ***DEPRECATION*** -> Sostituzione allineata alla versione corrente.
+---
 
-      1. ***WARNINGS*** -> Allineamento completo a good practise eliminando eventuali unsued,ecc.
+4. [x] Added the ability to view buses traveling along each route and open detailed information from the dedicated card.
+5. [x] Added stop and route details: run progress, current stop, passed stops, and arrival estimates based on GPS position and actual bus speed.
+6. [x] **EXTRA:** Created a Control Room for starting the simulator and managing shift information.
+7. [x] **EXTRA:** Created the login, registration, and password reset area using Spring Security and JWT, with a dedicated email service for password reset.
 
-      1. ***AGENT CHECK*** -> Tramite agent locale scovare evenutuali vulnerabilità di sicurezza e dell'applicativo prima del rilascio definitivo.
+---
 
+> ## FINAL TEST ~~(September)~~
+> ## November/December
 
-## DICEMBRE
+**NOVEMBER**
 
-Fase finale, con rilascio definitivo del progetto con cartella dedicata alla versione finale e distinzione con quella di lavoro. Con stila della documentazione professionale in ITA e ENG per pubblicazione su ***LinkedIn e GitHub.***
+---
 
-* - [ ] ***Documentazione & PPT:*** Stesura della documentazione sull'utilizzo dell'applicativo in maniera professionale, pubblicazione e presentazione del progetto dall'orale dell'esame finale. Annessa anche la creazione di un PPT per l'applicativo come presentazione.
+* [x] **UI/UX and Icons:** Refined the Control Room, warning modals, bus details, and general graphics.
+* [x] **Login and Email:** Configured and improved the login area using the Brevo API, including email verification, registration, and password reset. Completed the final checks before release.
 
+Both on the backend and frontend:
 
-* - [ ] ***Release versionated:*** Rilascio in cartella dedicata alla versione corrrente come concordato, ***README*** dedicato e conclusione progetto con apertura per eventuali modifiche. Cartella del Workflow a parte con eventuali modifiche per il rilascio.
+* [x] **Error and Logic Management:** Checked the application for possible problems and resolved them.
+* [x] **TODO and Comments:** Reviewed remaining TODO items and cleaned the code before release. Used lint tools to verify code quality.
+* [x] **Quality Check and Warning Resolution:** Completed the final project verification and addressed:
 
-* - [ ] ***Public Repository:*** Rilascio dell'intera repository al pubblico per la visione del lavoro versionato e definitivo, avviso su eventuali piattaforme.
+  1. ***DEPRECATION*** -> Replaced deprecated components with the current supported versions.
+  2. ***WARNINGS*** -> Followed good practices and removed unused code and warnings.
+  3. ***AGENT CHECK*** -> Used a local agent to identify security and application vulnerabilities before the final release.
 
+## DECEMBER
 
+The final phase includes the definitive project release, with a dedicated folder for the final version and a clear separation from the development folder. Professional Italian and English documentation was prepared for publication on **LinkedIn and GitHub**.
 
+* [ ] ***Documentation and Presentation:*** Write professional application documentation and create a presentation for the final examination. Include a PPT presentation for the application.
+* [ ] ***Versioned Release:*** Publish the current agreed version in a dedicated folder, with a dedicated **README** and the project completed but open to future modifications. Keep the workflow in a separate folder for release modifications.
+* [ ] ***Public Repository:*** Publish the complete repository for public access and announce the release on relevant platforms.
 
 ---
