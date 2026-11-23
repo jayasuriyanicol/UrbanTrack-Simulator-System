@@ -1,8 +1,8 @@
 # UrbanTrack Simulator System
 
-<p align="center">
-  <img src="v1.UrbanTrack-System/FE/urban-track-web/src/assets/logo-bus/urbantrack-logo-navy.png" alt="UrbanTrack logo" width="260">
-</p>
+<div style="text-align: center;">
+  <img src="v1.UrbanTrack-System/FE/urban-track-web/src/assets/logo-bus/urbantrack-logo-navy.png" alt="UrbanTrack logo" style="width: 260px; height: auto;">
+</div>
 
 UrbanTrack is a real-time urban transport monitoring system. It combines a bus simulator, a Java backend, a React frontend, and a MySQL database to visualize routes, stops, and bus positions.
 
@@ -51,16 +51,10 @@ The `v1.UrbanTrack-System` folder should be used as the reference for the curren
 - Docker-based infrastructure.
 
 
-<table align="center">
-  <tr>
-    <td width="50%" align="center">
-      <img src="v1.UrbanTrack-System/FE/urban-track-web/src/assets/application-images/homepage.png" alt="UrbanTrack homepage screenshot" width="600">
-    </td>
-    <td width="50%" align="center">
-      <img src="v1.UrbanTrack-System/FE/urban-track-web/src/assets/application-images/real-time.png" alt="UrbanTrack real-time monitoring screenshot" width="600">
-    </td>
-  </tr>
-</table>
+<div style="display: flex; justify-content: center; gap: 20px;">
+  <img src="v1.UrbanTrack-System/FE/urban-track-web/src/assets/application-images/homepage.png" alt="UrbanTrack homepage screenshot" style="width: 600px; height: auto;">
+  <img src="v1.UrbanTrack-System/FE/urban-track-web/src/assets/application-images/real-time.png" alt="UrbanTrack real-time monitoring screenshot" style="width: 600px; height: auto;">
+</div>
 
 ## Technologies
 
