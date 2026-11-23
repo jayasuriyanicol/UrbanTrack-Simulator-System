@@ -1,6 +1,6 @@
 # UrbanTrack Simulator System
 
-<div style="text-align: center;">
+<div style="text-align: right;">
   <img src="v1.UrbanTrack-System/FE/urban-track-web/src/assets/logo-bus/urbantrack-logo-navy.png" alt="UrbanTrack logo" style="width: 260px; height: auto;">
 </div>
 
