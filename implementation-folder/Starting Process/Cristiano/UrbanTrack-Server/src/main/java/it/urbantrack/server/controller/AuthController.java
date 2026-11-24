@@ -43,9 +43,11 @@ public class AuthController {
     private final EmailVerificationTokenRepository verificationTokenRepository;
     private final EmailService emailService;
 
-    public record RegisterRequest(String nome, String email, String password) {}
+    public record RegisterRequest(String nome, String cognome, String email, String password) {}
     public record LoginRequest(String email, String password) {}
-    public record AuthResponse(String token, String email, String ruolo, String nome) {}
+    public record AuthResponse(String token, String email, String ruolo, String nome, String cognome) {}
+    public record ProfileResponse(String nome, String cognome, String email) {}
+    public record ProfileUpdateRequest(String nome, String cognome, String password) {}
     
     // *Data Reset Password
     public record ForgotPasswordRequest(String email) {}
@@ -70,6 +72,7 @@ public class AuthController {
 
         Utente nuovoUtente = new Utente();
         nuovoUtente.setNome(request.nome().trim());
+        nuovoUtente.setCognome(request.cognome() == null ? "" : request.cognome().trim());
         nuovoUtente.setEmail(normalizedEmail);
         nuovoUtente.setPassword(passwordEncoder.encode(request.password()));
         nuovoUtente.setRuolo("ROLE_ADMIN");
@@ -168,7 +171,7 @@ public class AuthController {
                             .body("Conferma il tuo indirizzo email prima di accedere.");
                 }
                 String token = jwtService.generateToken(utente.getEmail());
-                return ResponseEntity.ok(new AuthResponse(token, utente.getEmail(), utente.getRuolo(), utente.getNome()));
+                return ResponseEntity.ok(new AuthResponse(token, utente.getEmail(), utente.getRuolo(), utente.getNome(), utente.getCognome()));
             } else {
                 // *DEBUG: Log the failed login attempt for debugging purposes
                 System.out.println("ACCESSO NEGATO - Password errata per: " + request.email());
@@ -243,5 +246,51 @@ public class AuthController {
         tokenRepository.delete(passToken);
 
         return ResponseEntity.ok("Password aggiornata con SUCCESSO ! Ora puoi effettuare il login.");
+    }
+    
+    // *Endpoint to get profile
+    @GetMapping("/profile")
+    public ResponseEntity<?> getProfile(@RequestHeader("Authorization") String authHeader) {
+        String email = jwtService.extractEmail(authHeader.substring(7));
+        Optional<Utente> utenteOpt = utenteRepository.findByEmailIgnoreCase(email);
+        if (utenteOpt.isPresent()) {
+            Utente utente = utenteOpt.get();
+            return ResponseEntity.ok(new ProfileResponse(utente.getNome(), utente.getCognome(), utente.getEmail()));
+        }
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Utente non autenticato.");
+    }
+
+    // *Endpoint to update profile
+    @PutMapping("/profile")
+    @Transactional
+    public ResponseEntity<?> updateProfile(@RequestHeader("Authorization") String authHeader,
+                                           @RequestBody ProfileUpdateRequest request) {
+        String email = jwtService.extractEmail(authHeader.substring(7));
+        Optional<Utente> utenteOpt = utenteRepository.findByEmailIgnoreCase(email);
+        if (utenteOpt.isPresent()) {
+            String nuovoNome = request.nome() == null ? "" : request.nome().trim();
+            String nuovoCognome = request.cognome() == null ? "" : request.cognome().trim();
+            if (nuovoNome.isEmpty()) return ResponseEntity.badRequest().body("Il nome è obbligatorio.");
+            if (nuovoCognome.isEmpty()) return ResponseEntity.badRequest().body("Il cognome è obbligatorio.");
+            if (nuovoNome.length() > 50) return ResponseEntity.badRequest().body("Il nome può contenere al massimo 50 caratteri.");
+            if (nuovoCognome.length() > 60) return ResponseEntity.badRequest().body("Il cognome può contenere al massimo 60 caratteri.");
+
+            Utente utente = utenteOpt.get();
+            boolean passwordInserita = request.password() != null && !request.password().isBlank();
+            String cognomeAttuale = utente.getCognome() == null ? "" : utente.getCognome().trim();
+            if (nuovoNome.equals(utente.getNome().trim()) && nuovoCognome.equals(cognomeAttuale) && !passwordInserita) {
+                return ResponseEntity.badRequest().body("Non è stata effettuata alcuna modifica.");
+            }
+            if (passwordInserita && request.password().length() < 8) {
+                return ResponseEntity.badRequest().body("La password deve contenere almeno 8 caratteri.");
+            }
+
+            utente.setNome(nuovoNome);
+            utente.setCognome(nuovoCognome);
+            if (passwordInserita) utente.setPassword(passwordEncoder.encode(request.password()));
+            utenteRepository.save(utente);
+            return ResponseEntity.ok("Profilo aggiornato con successo.");
+        }
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Utente non autenticato.");
     }
 }
