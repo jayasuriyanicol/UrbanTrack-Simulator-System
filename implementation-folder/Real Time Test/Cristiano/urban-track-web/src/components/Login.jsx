@@ -78,16 +78,17 @@ export default function Login({ onLoginSuccess }) {
       else if (formMode === 'login') {
         const response = await axios.post('http://localhost:8080/api/auth/login', { email, password });
         setTimeout(() => {
-          const { token, email: userEmail, ruolo, nome: userName } = response.data;
+          const { token, email: userEmail, ruolo, nome: userName, cognome: userSurname } = response.data;
           localStorage.setItem('jwt_token', token);
           localStorage.setItem('user_email', userEmail);
           localStorage.setItem('user_role', ruolo);
           if (userName) localStorage.setItem('user_name', userName);
+          if (userSurname) localStorage.setItem('user_surname', userSurname);
 
           setSuccessText('Accesso eseguito con SUCCESSO!');
           setStatus('success');
           setTimeout(() => {
-            if (onLoginSuccess) onLoginSuccess(token, userEmail, userName);
+            if (onLoginSuccess) onLoginSuccess(token, userEmail, userName, userSurname);
           }, 1000);
         }, 800);
       } 

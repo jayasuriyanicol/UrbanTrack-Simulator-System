@@ -5,7 +5,7 @@ import logoNavy from '../assets/logo-bus/urbantrack-logo-navy.png';
 export function AppLayout({ sezioneAttiva, onCambiaSezione, navbarContent, mainContent, authProps }) {
     const [opened, { toggle }] = useDisclosure();
 
-    const { isAuthenticated, userEmail, userName, onOpenLogin, onLogout } = authProps || {}; 
+    const { isAuthenticated, userEmail, userName, userSurname, onOpenLogin, onLogout, onOpenProfile } = authProps || {}; 
 
     return (
         <AppShell
@@ -82,12 +82,14 @@ export function AppLayout({ sezioneAttiva, onCambiaSezione, navbarContent, mainC
                                 Accedi
                             </Button>
                         ) : (
-                            <Group gap="xs">
-                                {/* Display user name or email */}
+                            <Group gap="xs" wrap="nowrap">
                                 <Text size="sm" fw={600} c="#002147" visibleFrom="md">
-                                    {userName ? `Ciao, ${userName}` : userEmail}
+                                    Ciao, {[userName, userSurname].filter(Boolean).join(' ') || userEmail}
                                 </Text>
-                                <Button variant="outline" color="red" size="xs" onClick={onLogout}>
+                                <Button variant="subtle" color="#003366" size="sm" onClick={onOpenProfile} aria-label="Apri profilo">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+                                </Button>
+                                <Button variant="subtle" color="red" size="sm" onClick={onLogout}>
                                     Esci
                                 </Button>
                             </Group>
