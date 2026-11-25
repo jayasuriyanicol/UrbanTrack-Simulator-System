@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+﻿import { useState, useEffect, useCallback } from 'react';
 import { AppLayout } from './layouts/AppLayout';
 import MapView from './components/MapView';
 import FleetSidebar from './components/FleetSidebar';
@@ -6,7 +6,7 @@ import SplashScreen from './components/SplashScreen';
 import FleetGallery from './components/FleetGallery';
 import HomeSimulatore from './components/HomeSimulatore';
 import Login from './components/Login';
-import { MantineProvider, Modal, Loader, Stack, Text, Paper, Title, Drawer, Button, Group, Badge, MultiSelect, Select, Tooltip } from '@mantine/core';
+import { MantineProvider, Modal, Loader, Stack, Text, Paper, Title, Drawer, Button, Group, Badge, MultiSelect, Select, Tooltip, TextInput, PasswordInput } from '@mantine/core';
 import { BusProvider } from './context/BusContext';
 import { useBus } from './context/BusContext';
 import { LinesProvider } from './context/LinesContext';
@@ -23,6 +23,20 @@ const FILE_TRACCIATO_PER_LINEA = {
   'FM01': 'data/percorsoFiumicinoLidoCentro.txt'
 };
 
+const MinimalIcon = ({ type, size = 16 }) => {
+  const common = { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: '#002147', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true };
+  if (type === 'identity') return <svg {...common}><circle cx="12" cy="8" r="3.25" /><path d="M5.5 20c.8-4.1 3-6.1 6.5-6.1s5.7 2 6.5 6.1" /></svg>;
+  if (type === 'password') return <svg {...common}><rect x="4.5" y="10" width="15" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>;
+  return <svg {...common}><path d="M5 3.5h12l2 2V20H5z" /><path d="M8 3.5v5h8v-5M8.5 20v-6h7v6" /></svg>;
+};
+
+const ProfileMinimalItem = ({ type, label }) => (
+  <Group gap="xs" wrap="nowrap" style={{ color: '#002147' }}>
+    <MinimalIcon type={type} />
+    <Text size="xs" fw={600}>{label}</Text>
+  </Group>
+);
+
 function AppContent() {
   const { setCrowdLevel } = useBus();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -33,6 +47,16 @@ function AppContent() {
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [splashVisibile, setSplashVisibile] = useState(true);
   const [sezioneAttiva, setSezioneAttiva] = useState('simulatore');
+  const [userSurname, setUserSurname] = useState('');
+  const [profileModalOpened, setProfileModalOpened] = useState(false);
+  const [profileName, setProfileName] = useState('');
+  const [profileSurname, setProfileSurname] = useState('');
+  const [profilePassword, setProfilePassword] = useState('');
+  const [profileSaving, setProfileSaving] = useState(false);
+  const [originalProfileName, setOriginalProfileName] = useState('');
+  const [originalProfileSurname, setOriginalProfileSurname] = useState('');
+  const [profileConfirmOpened, setProfileConfirmOpened] = useState(false);
+  const [profileSuccessOpened, setProfileSuccessOpened] = useState(false);
 
   // ?STATUS: Indicates the control panel state
   const [pannelloOperativoAperto, setPannelloOperativoAperto] = useState(false);
@@ -110,20 +134,25 @@ function AppContent() {
       localStorage.removeItem('user_email');
       localStorage.removeItem('user_role');
       localStorage.removeItem('user_name');
+      localStorage.removeItem('user_surname');
+      setUserSurname('');
     }
 
     const token = localStorage.getItem('jwt_token');
     const email = localStorage.getItem('user_email');
     const name = localStorage.getItem('user_name');
+    const surname = localStorage.getItem('user_surname');
 
     if (token) {
       setIsAuthenticated(true);
       setUserEmail(email || '');
       setUserName(name || '');
+      setUserSurname(surname || '');
     } else {
       setIsAuthenticated(false);
       setUserEmail('');
       setUserName('');
+      setUserSurname('');
     }
 
     if (window.location.pathname.includes('/reset-password')) {
@@ -203,7 +232,7 @@ function AppContent() {
       const response = await fetch(`http://localhost:8080/api/bus/${idBus}/dettagli`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
-      if (!response.ok) throw new Error(`Non è stato possibile recuperare i turni del bus ${idBus}.`);
+      if (!response.ok) throw new Error(`Non Ã¨ stato possibile recuperare i turni del bus ${idBus}.`);
       const dettagli = await response.json();
       return (dettagli?.programmazioneProssimeOre || []).map(turno => ({
         ...turno,
@@ -280,7 +309,7 @@ function AppContent() {
       return false;
     }
     if (!dataTurno || !orarioInizioTurno || !orarioFineTurno) {
-      setAvvisoPianificazione({ title: 'Orari incompleti', message: 'Inserisci la data, l’orario di inizio e l’orario di fine del turno.' });
+      setAvvisoPianificazione({ title: 'Orari incompleti', message: 'Inserisci la data, lâ€™orario di inizio e lâ€™orario di fine del turno.' });
       return false;
     }
     const inizioTurno = new Date(`${dataTurno}T${orarioInizioTurno}:00`);
@@ -312,7 +341,7 @@ function AppContent() {
         });
         if (!response.ok) {
           const detail = await response.text();
-          throw new Error(response.status === 409 ? 'È già programmato un turno per il bus selezionato negli orari scelti.' : (detail || 'Impossibile salvare il turno nel database.'));
+          throw new Error(response.status === 409 ? 'Ãˆ giÃ  programmato un turno per il bus selezionato negli orari scelti.' : (detail || 'Impossibile salvare il turno nel database.'));
         }
       }
       try {
@@ -321,7 +350,7 @@ function AppContent() {
         console.error('Turno salvato ma aggiornamento elenco non riuscito:', error);
       }
       setTurnoProgrammato(fingerprintTurno);
-      setAvvisoPianificazione({ title: 'Turno programmato', message: 'Il turno è visibile alle fermate e il bus partirà automaticamente all’orario impostato.' });
+      setAvvisoPianificazione({ title: 'Turno programmato', message: 'Il turno Ã¨ visibile alle fermate e il bus partirÃ  automaticamente allâ€™orario impostato.' });
     } catch (error) {
       setAvvisoPianificazione({ title: 'Errore di pianificazione', message: error.message || 'Impossibile salvare il turno nel database.' });
     } finally {
@@ -359,7 +388,7 @@ function AppContent() {
       setSimulatoreRunning(Boolean(data.isRunning));
       if (!data.isRunning) setErroreSimulatore(data.message || 'Impossibile avviare il simulatore.');
     } catch (error) {
-      console.error('Errore durante l’avvio della corsa:', error);
+      console.error('Errore durante lâ€™avvio della corsa:', error);
       setErroreSimulatore(error.message || 'Errore di comunicazione con il server.');
     } finally {
       setIsProcessing(false);
@@ -374,7 +403,7 @@ function AppContent() {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (!response.ok) {
-          throw new Error(`Non è stato possibile verificare la programmazione del bus ${busId}.`);
+          throw new Error(`Non Ã¨ stato possibile verificare la programmazione del bus ${busId}.`);
         }
         return response.json();
       }));
@@ -417,7 +446,7 @@ function AppContent() {
       }
       await caricaTurniSalvati();
       setTurnoProgrammato('');
-      setAvvisoPianificazione({ title: 'Turno cancellato', message: 'La corsa programmata è stata annullata.' });
+      setAvvisoPianificazione({ title: 'Turno cancellato', message: 'La corsa programmata Ã¨ stata annullata.' });
     } catch (error) {
       setAvvisoPianificazione({ title: 'Cancellazione non riuscita', message: error.message || 'Impossibile cancellare il turno.' });
     } finally {
@@ -437,21 +466,21 @@ function AppContent() {
       } catch (error) {
         setAvvisoPianificazione({
           title: 'Verifica non riuscita',
-          message: error.message || 'Non è stato possibile verificare i turni salvati. Riprova prima di avviare.'
+          message: error.message || 'Non Ã¨ stato possibile verificare i turni salvati. Riprova prima di avviare.'
         });
         return;
       }
       if (verifica.corrisponde && verifica.inizio > Date.now()) {
         setAvvisoPianificazione({
           title: 'Turno non ancora iniziato',
-          message: `Il bus partirà automaticamente alle ${new Date(verifica.inizio).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. Puoi avviarlo manualmente da quell’orario.`
+          message: `Il bus partirÃ  automaticamente alle ${new Date(verifica.inizio).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. Puoi avviarlo manualmente da quellâ€™orario.`
         });
         return;
       }
       if (!verifica.corrisponde && verifica.riservazione) {
         setAvvisoPianificazione({
-          title: 'Bus già programmato',
-          message: `Il bus ${verifica.riservazione.idBus} è riservato alla linea ${verifica.riservazione.codiceLinea} dalle ${new Date(verifica.riservazione.oraInizio).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. Seleziona i dati del turno salvato.`
+          title: 'Bus giÃ  programmato',
+          message: `Il bus ${verifica.riservazione.idBus} Ã¨ riservato alla linea ${verifica.riservazione.codiceLinea} dalle ${new Date(verifica.riservazione.oraInizio).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. Seleziona i dati del turno salvato.`
         });
         return;
       }
@@ -476,11 +505,11 @@ function AppContent() {
       } else {
         setAvvisoPianificazione({
           title: 'Simulatore arrestato',
-          message: 'Il simulatore è stato arrestato correttamente.'
+          message: 'Il simulatore Ã¨ stato arrestato correttamente.'
         });
       }
     } catch (error) {
-      console.error('Errore durante l’arresto del simulatore:', error);
+      console.error('Errore durante lâ€™arresto del simulatore:', error);
       setErroreSimulatore(error.message || 'Errore di comunicazione con il server.');
     } finally {
       setIsProcessing(false);
@@ -507,7 +536,7 @@ function AppContent() {
       sessionStorage.setItem('ripristino_flotta', 'true');
       setAvvisoPianificazione({
         title: 'Stato flotta ripristinato',
-        message: 'La flotta è stata riportata allo stato iniziale. La pagina verrà aggiornata.'
+        message: 'La flotta Ã¨ stata riportata allo stato iniziale. La pagina verrÃ  aggiornata.'
       });
       window.setTimeout(() => window.location.reload(), 1200);
 
@@ -534,9 +563,11 @@ function AppContent() {
       localStorage.removeItem('user_email');
       localStorage.removeItem('user_role');
       localStorage.removeItem('user_name');
+      localStorage.removeItem('user_surname');
       setIsAuthenticated(false);
       setUserEmail('');
       setUserName('');
+      setUserSurname('');
       setIsLoggingOut(false);
       setSezioneAttiva('simulatore');
     }, 1800);
@@ -547,6 +578,118 @@ function AppContent() {
     setTimeout(() => {
       setPannelloOperativoAperto(true);
     }, 300);
+  };
+
+  // *Profile info modal
+  const handleApriProfilo = async () => {
+    setProfileName(userName || '');
+    setProfilePassword('');
+    const token = localStorage.getItem('jwt_token');
+    try {
+      const response = await fetch('http://localhost:8080/api/auth/profile', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (response.ok) {
+        const profile = await response.json();
+        setProfileName(profile.nome || '');
+        setProfileSurname(profile.cognome || '');
+        setUserName(profile.nome || '');
+        setUserSurname(profile.cognome || '');
+        setOriginalProfileName(profile.nome || '');
+        setOriginalProfileSurname(profile.cognome || '');
+      }
+    } catch (error) {
+      console.error('ATTENZIONE ! Impossibile caricare il profilo:', error);
+    }
+    setProfileModalOpened(true);
+  };
+
+  const handleSalvaProfilo = () => {
+    const nome = profileName.trim();
+    const cognome = profileSurname.trim();
+
+    if (!nome && !cognome) {
+      setAvvisoPianificazione({
+        title: 'Modifica non consentita',
+        messageBold: 'Nome e cognome sono obbligatori.',
+        message: 'Inserisci almeno un carattere valido in entrambi i campi.'
+      });
+      return;
+    }
+    if (!nome) {
+      setAvvisoPianificazione({
+        title: 'Modifica non consentita',
+        messageBold: 'Il nome Ã¨ obbligatorio.',
+        message: 'Lo spazio vuoto o una stringa composta solo da spazi non Ã¨ valida.'
+      });
+      return;
+    }
+    if (!cognome) {
+      setAvvisoPianificazione({
+        title: 'Modifica non consentita',
+        messageBold: 'Il cognome Ã¨ obbligatorio.',
+        message: 'Lo spazio vuoto o una stringa composta solo da spazi non Ã¨ valida.'
+      });
+      return;
+    }
+    if (profilePassword && profilePassword.length < 8) {
+      setAvvisoPianificazione({ title: 'Password non valida', messageBold: 'La password deve contenere almeno 8 caratteri.', message: '' });
+      return;
+    }
+    if (profilePassword && profilePassword.length > 30) {
+      setAvvisoPianificazione({ title: 'Password troppo lunga', messageBold: 'La password può contenere al massimo 30 caratteri.', message: '' });
+      return;
+    }
+    if (nome.length > 50) {
+      setAvvisoPianificazione({ title: 'Nome troppo lungo', messageBold: 'Il nome puÃ² contenere al massimo 50 caratteri.', message: '' });
+      return;
+    }
+    if (cognome.length > 60) {
+      setAvvisoPianificazione({ title: 'Cognome troppo lungo', messageBold: 'Il cognome puÃ² contenere al massimo 60 caratteri.', message: '' });
+      return;
+    }
+
+    const nessunaModifica = nome === originalProfileName.trim()
+      && cognome === originalProfileSurname.trim()
+      && !profilePassword;
+
+    if (nessunaModifica) {
+      setAvvisoPianificazione({
+        title: 'Nessuna modifica rilevata',
+        messageBold: 'Non è stata effettuata alcuna modifica.',
+        message: 'Modifica nome, cognome o password prima di procedere.'
+      });
+      return;
+    }
+
+    setProfileConfirmOpened(true);
+  };
+
+  const confermaSalvaProfilo = async () => {
+    setProfileSaving(true);
+    try {
+      const token = localStorage.getItem('jwt_token');
+      const response = await fetch('http://localhost:8080/api/auth/profile', {
+        method: 'PUT',
+        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nome: profileName.trim(), cognome: profileSurname.trim(), password: profilePassword || null })
+      });
+      if (!response.ok) throw new Error(await response.text());
+
+      localStorage.setItem('user_name', profileName.trim());
+      localStorage.setItem('user_surname', profileSurname.trim());
+      setProfileConfirmOpened(false);
+      setProfileModalOpened(false);
+      localStorage.removeItem('jwt_token');
+      localStorage.removeItem('user_role');
+      setIsAuthenticated(false);
+      setProfileSuccessOpened(true);
+    } catch (error) {
+      setProfileConfirmOpened(false);
+      setAvvisoPianificazione({ title: 'Aggiornamento non riuscito', message: error.message || 'Impossibile aggiornare il profilo.' });
+    } finally {
+      setProfileSaving(false);
+    }
   };
 
   const renderContenutoPrincipale = () => (
@@ -605,7 +748,9 @@ function AppContent() {
               isAuthenticated,
               userEmail,
               userName,
+              userSurname,
               onOpenLogin: () => setLoginModalOpened(true),
+              onOpenProfile: handleApriProfilo,
               onLogout: handleLogout
             }}
         />
@@ -621,10 +766,12 @@ function AppContent() {
               body: { backgroundColor: '#ffffff', opacity: 1 }
             }}
         >
-          <Login onLoginSuccess={(token, email, name) => {
+          <Login onLoginSuccess={(token, email, name, surname) => {
             setIsAuthenticated(true);
             setUserEmail(email);
             setUserName(name || '');
+            setUserSurname(surname || '');
+
             setLoginModalOpened(false);
           }} />
         </Modal>
@@ -647,7 +794,9 @@ function AppContent() {
               <div style={{ width: '44px', height: '44px', borderRadius: '50%', backgroundColor: '#e8eef5', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#002147', fontSize: '22px', fontWeight: 'bold' }}>!</div>
               <Title order={4} c="#002147" fw={600}>{avvisoPianificazione?.title}</Title>
               <Text size="xs" c="dimmed" ta="center" maw={300} style={{ lineHeight: '1.4' }}>
-                {avvisoPianificazione?.message}
+                {avvisoPianificazione?.messageBold ? (
+                  <><strong>{avvisoPianificazione.messageBold}</strong>{avvisoPianificazione.message ? ` ${avvisoPianificazione.message}` : ''}</>
+                ) : avvisoPianificazione?.message}
               </Text>
               <Button fullWidth size="xs" radius="sm" style={{ backgroundColor: '#002147', marginTop: '8px' }} onClick={() => setAvvisoPianificazione(null)}>
                 Ho capito
@@ -712,7 +861,7 @@ function AppContent() {
                       avviaCorsa();
                     }}
                 >
-                  Sì, avvia la corsa
+                  SÃ¬, avvia la corsa
                 </Button>
               </Group>
             </Stack>
@@ -912,7 +1061,7 @@ function AppContent() {
                           <Paper key={turno.idTurno} p="xs" radius="sm" withBorder>
                             <Group justify="space-between" wrap="nowrap" gap="xs">
                               <Text size="xs" c="#495057">
-                                Bus {turno.idBus} · {turno.codiceLinea} · {new Date(turno.oraInizio).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })}
+                                Bus {turno.idBus} Â· {turno.codiceLinea} Â· {new Date(turno.oraInizio).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })}
                               </Text>
                               <Button
                                   size="xs"
@@ -997,6 +1146,159 @@ function AppContent() {
         {splashVisibile && (
             <SplashScreen onFinished={handleSplashFinished} />
         )}
+
+
+        <Modal
+            opened={profileModalOpened}
+            onClose={() => setProfileModalOpened(false)}
+            centered
+            size="680"
+            withCloseButton
+            zIndex={99999}
+            overlayProps={{ backgroundOpacity: 0.7, color: '#000000', blur: 5 }}
+            styles={{
+              content: { backgroundColor: '#ffffff', borderRadius: '14px' },
+              header: { backgroundColor: '#ffffff' },
+              body: { backgroundColor: '#ffffff' }
+            }}
+        >
+          <Paper p="xl" radius="md" style={{ backgroundColor: '#ffffff' }}>
+            <Group align="flex-start" grow wrap="nowrap" gap="xl">
+              <Stack align="flex-start" justify="space-between" style={{ minWidth: '210px', maxWidth: '220px', minHeight: '390px' }}>
+                <Stack align="flex-start" gap="sm">
+                  <img src={logoNavy} alt="UrbanTrack" style={{ height: '46px', width: 'auto', objectFit: 'contain' }} />
+                  <Title order={4} c="#002147" fw={700}>{`Benvenuto ${userName || ''}, sul tuo profilo!`}</Title>
+                  <Text size="sm" c="dimmed" style={{ lineHeight: 1.5 }}>
+                    Gestisci le informazioni del tuo profilo e le impostazioni di accesso.
+                  </Text>
+                </Stack>
+                <Stack gap="sm" align="flex-start">
+                  <ProfileMinimalItem type="identity" label="Identità" />
+                  <ProfileMinimalItem type="password" label="Password" />
+                  <ProfileMinimalItem type="save" label="Salva" />
+                </Stack>
+                <Text size="xs" c="dimmed" style={{ lineHeight: 1.5 }}>
+                  Le modifiche verranno applicate <strong>immediatamente</strong> dopo la conferma.
+                </Text>
+              </Stack>
+
+              <Stack style={{ flex: 1 }} gap="md">
+                <TextInput
+                    label="Nome"
+                    placeholder="Inserisci il tuo nome"
+                    value={profileName}
+                    onChange={(e) => setProfileName(e.currentTarget.value)}
+                    maxLength={50}
+                    description={`${50 - profileName.length} caratteri rimanenti`}
+                    required
+                    size="md"
+                />
+                <TextInput
+                    label="Cognome"
+                    placeholder="Inserisci il tuo cognome"
+                    value={profileSurname}
+                    onChange={(e) => setProfileSurname(e.currentTarget.value)}
+                    maxLength={60}
+                    description={`${60 - profileSurname.length} caratteri rimanenti`}
+                    required
+                    size="md"
+                />
+                <PasswordInput
+                    label="Nuova password (opzionale)"
+                    placeholder="Inserisci una nuova password"
+                    value={profilePassword}
+                    onChange={(e) => setProfilePassword(e.currentTarget.value)}
+                    maxLength={30}
+                    description={profilePassword ? `${30 - profilePassword.length} caratteri rimanenti` : 'Da 8 a 30 caratteri'}
+                    size="md"
+                />
+
+                <Group grow mt="sm">
+                  <Button variant="default" radius="sm" size="md" onClick={() => setProfileModalOpened(false)}>
+                    Annulla
+                  </Button>
+                  <Button
+                    radius="sm"
+                    size="md"
+                    style={{ backgroundColor: '#002147', minWidth: '145px', whiteSpace: 'nowrap' }}
+                    onClick={handleSalvaProfilo}
+                    loading={profileSaving}
+                  >
+                    {profileSaving ? 'Salva' : 'Salva'}
+                  </Button>
+                </Group>
+              </Stack>
+            </Group>
+          </Paper>
+        </Modal>
+
+        <Modal
+            opened={profileConfirmOpened}
+            onClose={() => setProfileConfirmOpened(false)}
+            centered
+            zIndex={99999}
+            overlayProps={{ backgroundOpacity: 0.7, color: '#000000', blur: 5 }}
+            styles={{
+              content: { backgroundColor: '#ffffff', opacity: 1, backdropFilter: 'none' },
+              body: { backgroundColor: '#ffffff', opacity: 1 }
+            }}
+        >
+          <Paper p="xl" radius="md" style={{ backgroundColor: '#ffffff', textAlign: 'center' }}>
+            <Stack align="center" spacing="md" py="md">
+              <img src={logoNavy} alt="UrbanTrack" style={{ height: '46px', width: 'auto', objectFit: 'contain', display: 'block' }} />
+              <Title order={4} c="#002147" fw={600}>Conferma modifica profilo</Title>
+              <Text size="xs" c="dimmed" ta="center" maw={300} style={{ lineHeight: '1.4' }}>
+                Sei sicuro di voler aggiornare le informazioni del profilo? Le modifiche verranno applicate <strong>immediatamente</strong>. Verrai <strong>disconnesso</strong> e dovrai <strong>riconnetterti</strong> per visualizzarle.
+              </Text>
+              <Group grow w="100%" mt="xs">
+                <Button size="xs" radius="sm" variant="default" onClick={() => setProfileConfirmOpened(false)}>
+                  Annulla
+                </Button>
+                <Button
+                    size="xs"
+                    radius="sm"
+                    style={{ backgroundColor: '#002147' }}
+                    onClick={confermaSalvaProfilo}
+                >
+                  Conferma
+                </Button>
+              </Group>
+            </Stack>
+          </Paper>
+        </Modal>
+
+        <Modal
+            opened={profileSuccessOpened}
+            onClose={() => setProfileSuccessOpened(false)}
+            centered
+            zIndex={99999}
+            overlayProps={{ backgroundOpacity: 0.7, color: '#000000', blur: 5 }}
+            styles={{
+              content: { backgroundColor: '#ffffff', opacity: 1, backdropFilter: 'none' },
+              body: { backgroundColor: '#ffffff', opacity: 1 }
+            }}
+        >
+          <Paper p="xl" radius="md" style={{ textAlign: 'center' }}>
+            <Stack align="center" spacing="md">
+              <img src={logoNavy} alt="UrbanTrack" style={{ height: '46px', width: 'auto' }} />
+              <div style={{ width: '44px', height: '44px', borderRadius: '50%', backgroundColor: '#d1e7dd', color: '#0f5132', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f5132" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
+              <Title order={4} c="#0f5132">Profilo aggiornato</Title>
+              <Text size="sm" c="dimmed" ta="center" maw={320}>
+                Le modifiche sono state effettuate con successo. Adesso puoi riaccedere.
+              </Text>
+              <Button fullWidth radius="sm" style={{ backgroundColor: '#002147' }} onClick={() => {
+                setProfileSuccessOpened(false);
+                setLoginModalOpened(true);
+              }}>
+                Riaccedi
+              </Button>
+            </Stack>
+          </Paper>
+        </Modal>
       </MantineProvider>
   );
 }
@@ -1012,3 +1314,4 @@ function App() {
 }
 
 export default App;
+

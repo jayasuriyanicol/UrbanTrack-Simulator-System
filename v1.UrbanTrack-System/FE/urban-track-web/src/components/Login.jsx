@@ -11,6 +11,7 @@ export default function Login({ onLoginSuccess }) {
 
   // *Form Fields
   const [nome, setNome] = useState('');
+  const [cognome, setCognome] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   
@@ -61,7 +62,24 @@ export default function Login({ onLoginSuccess }) {
        
       // *CASE A: Registration
       if (formMode === 'register') {
-        const response = await axios.post('http://localhost:8080/api/auth/register', { nome, email, password });
+        const nomeTrim = nome.trim();
+        const cognomeTrim = cognome.trim();
+        if (!nomeTrim || !cognomeTrim) {
+          setErrorMessage('Nome e cognome sono obbligatori.');
+          setStatus('error');
+          return;
+        }
+        if (nomeTrim.length > 50 || cognomeTrim.length > 60) {
+          setErrorMessage('Nome: massimo 50 caratteri. Cognome: massimo 60 caratteri.');
+          setStatus('error');
+          return;
+        }
+        if (password.length < 8 || password.length > 30) {
+          setErrorMessage('La password deve contenere da 8 a 30 caratteri.');
+          setStatus('error');
+          return;
+        }
+        const response = await axios.post('http://localhost:8080/api/auth/register', { nome: nomeTrim, cognome: cognomeTrim, email, password });
         setTimeout(() => {
           setSuccessText(response.data);
           setStatus('success');
@@ -70,6 +88,7 @@ export default function Login({ onLoginSuccess }) {
             setStatus('form');
             setPassword('');
             setNome('');
+            setCognome('');
           }, 4000);
         }, 800);
       } 
@@ -78,16 +97,17 @@ export default function Login({ onLoginSuccess }) {
       else if (formMode === 'login') {
         const response = await axios.post('http://localhost:8080/api/auth/login', { email, password });
         setTimeout(() => {
-          const { token, email: userEmail, ruolo, nome: userName } = response.data;
+          const { token, email: userEmail, ruolo, nome: userName, cognome: userSurname } = response.data;
           localStorage.setItem('jwt_token', token);
           localStorage.setItem('user_email', userEmail);
           localStorage.setItem('user_role', ruolo);
           if (userName) localStorage.setItem('user_name', userName);
+          if (userSurname) localStorage.setItem('user_surname', userSurname);
 
           setSuccessText('Accesso eseguito con SUCCESSO!');
           setStatus('success');
           setTimeout(() => {
-            if (onLoginSuccess) onLoginSuccess(token, userEmail, userName);
+            if (onLoginSuccess) onLoginSuccess(token, userEmail, userName, userSurname);
           }, 1000);
         }, 800);
       } 
@@ -119,6 +139,11 @@ export default function Login({ onLoginSuccess }) {
       
       // *CASE D: Reset Password
       else if (formMode === 'reset-password') {
+        if (password.length < 8 || password.length > 30) {
+          setErrorMessage('La password deve contenere da 8 a 30 caratteri.');
+          setStatus('error');
+          return;
+        }
         await axios.post('http://localhost:8080/api/auth/reset-password', { 
           token: resetToken, 
           newPassword: password 
@@ -248,8 +273,20 @@ export default function Login({ onLoginSuccess }) {
               {/* Name */}
               {formMode === 'register' && (
                 <TextInput
-                  placeholder="Nome e Cognome"
+                  placeholder="Nome"
                   value={nome} onChange={(e) => setNome(e.target.value)}
+                  maxLength={50}
+                  description={`${50 - nome.length} caratteri rimanenti`}
+                  required size="sm" radius="sm" variant="filled"
+                />
+              )}
+
+              {formMode === 'register' && (
+                <TextInput
+                  placeholder="Cognome"
+                  value={cognome} onChange={(e) => setCognome(e.target.value)}
+                  maxLength={60}
+                  description={`${60 - cognome.length} caratteri rimanenti`}
                   required size="sm" radius="sm" variant="filled"
                 />
               )}
@@ -270,6 +307,8 @@ export default function Login({ onLoginSuccess }) {
                   placeholder={formMode === 'reset-password' ? "Nuova Password" : "Password"}
                   value={password} onChange={(e) => setPassword(e.target.value)}
                   minLength={formMode === 'reset-password' || formMode === 'register' ? 8 : undefined}
+                  maxLength={30}
+                  description={formMode === 'register' || formMode === 'reset-password' ? `${30 - password.length} caratteri rimanenti` : undefined}
                   required size="sm" radius="sm" variant="filled"
                 />
               )}
