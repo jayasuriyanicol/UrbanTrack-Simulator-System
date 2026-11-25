@@ -378,7 +378,12 @@ function AppContent() {
         ) ? Number(busSelezionati[index]) : null
       ).filter(idBus => idBus !== null);
       const riservazione = turni
-        .filter(turno => new Date(turno.oraFine).getTime() > Date.now())
+        .filter(turno => {
+          const inizioTurno = new Date(turno.oraInizio).getTime();
+          const fineTurno = new Date(turno.oraFine).getTime();
+          const oraAttuale = Date.now();
+          return inizioTurno <= oraAttuale && fineTurno > oraAttuale;
+        })
         .sort((a, b) => new Date(a.oraInizio) - new Date(b.oraInizio))[0] || null;
       return {
         corrisponde: corrispondenze.length === busSelezionati.length,
@@ -439,7 +444,7 @@ function AppContent() {
       if (!verifica.corrisponde && verifica.riservazione) {
         setAvvisoPianificazione({
           title: 'Bus già programmato',
-          message: `Il bus ${verifica.riservazione.idBus} è riservato alla linea ${verifica.riservazione.codiceLinea} dalle ${new Date(verifica.riservazione.oraInizio).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. Seleziona i dati del turno salvato.`
+          message: `Il bus ${verifica.riservazione.idBus} è riservato alla linea ${verifica.riservazione.codiceLinea} dalle ${new Date(verifica.riservazione.oraInizio).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} alle ${new Date(verifica.riservazione.oraFine).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. Seleziona la linea o un orario compatibile fuori dalla fascia prenotata.`
         });
         return;
       }

@@ -139,21 +139,23 @@ public class TurnoServizioService {
         for (Integer idBus : idsBus) {
             List<TurnoServizio> turni = turnoServizioRepository
                     .findByBus_IdBusAndOraFineAfterOrderByOraInizioAsc(idBus, oraAttuale);
-            if (turni.isEmpty()) continue;
 
-            TurnoServizio prossimo = turni.get(0);
-            if (Boolean.TRUE.equals(prossimo.getAvviato())) {
+            TurnoServizio turnoAttivo = turni.stream()
+                    .filter(turno -> !oraAttuale.isBefore(turno.getOraInizio())
+                            && oraAttuale.isBefore(turno.getOraFine()))
+                    .findFirst()
+                    .orElse(null);
+
+            if (turnoAttivo == null) continue;
+
+            if (Boolean.TRUE.equals(turnoAttivo.getAvviato())) {
                 throw new IllegalStateException("Il turno programmato del bus " + idBus + " è già stato avviato.");
             }
-            if (oraAttuale.isBefore(prossimo.getOraInizio())) {
-                throw new IllegalStateException("Il bus " + idBus + " è riservato fino alle "
-                        + prossimo.getOraInizio() + " e non può partire prima dell'orario programmato.");
-            }
-            if (!prossimo.getLinea().getIdLinea().equals(idLinea)) {
+            if (!turnoAttivo.getLinea().getIdLinea().equals(idLinea)) {
                 throw new IllegalStateException("Per il bus " + idBus + " è programmata la linea "
-                        + prossimo.getLinea().getCodiceLinea() + ". Seleziona la linea del turno salvato.");
+                        + turnoAttivo.getLinea().getCodiceLinea() + ". Seleziona la linea del turno salvato.");
             }
-            turniDaAvviare.add(prossimo.getIdTurno());
+            turniDaAvviare.add(turnoAttivo.getIdTurno());
         }
 
         for (Integer idTurno : turniDaAvviare) {
