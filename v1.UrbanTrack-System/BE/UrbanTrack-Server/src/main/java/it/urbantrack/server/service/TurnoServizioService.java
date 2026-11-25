@@ -139,21 +139,23 @@ public class TurnoServizioService {
         for (Integer idBus : idsBus) {
             List<TurnoServizio> turni = turnoServizioRepository
                     .findByBus_IdBusAndOraFineAfterOrderByOraInizioAsc(idBus, oraAttuale);
-            if (turni.isEmpty()) continue;
 
-            TurnoServizio prossimo = turni.get(0);
-            if (Boolean.TRUE.equals(prossimo.getAvviato())) {
+            TurnoServizio turnoAttivo = turni.stream()
+                    .filter(turno -> !oraAttuale.isBefore(turno.getOraInizio())
+                            && oraAttuale.isBefore(turno.getOraFine()))
+                    .findFirst()
+                    .orElse(null);
+
+            if (turnoAttivo == null) continue;
+
+            if (Boolean.TRUE.equals(turnoAttivo.getAvviato())) {
                 throw new IllegalStateException("Il turno programmato del bus " + idBus + " è già stato avviato.");
             }
-            if (oraAttuale.isBefore(prossimo.getOraInizio())) {
-                throw new IllegalStateException("Il bus " + idBus + " è riservato fino alle "
-                        + prossimo.getOraInizio() + " e non può partire prima dell'orario programmato.");
-            }
-            if (!prossimo.getLinea().getIdLinea().equals(idLinea)) {
+            if (!turnoAttivo.getLinea().getIdLinea().equals(idLinea)) {
                 throw new IllegalStateException("Per il bus " + idBus + " è programmata la linea "
-                        + prossimo.getLinea().getCodiceLinea() + ". Seleziona la linea del turno salvato.");
+                        + turnoAttivo.getLinea().getCodiceLinea() + ". Seleziona la linea del turno salvato.");
             }
-            turniDaAvviare.add(prossimo.getIdTurno());
+            turniDaAvviare.add(turnoAttivo.getIdTurno());
         }
 
         for (Integer idTurno : turniDaAvviare) {
@@ -208,5 +210,39 @@ public class TurnoServizioService {
     @Transactional
     public int eliminaTurniScaduti(LocalDateTime oraAttuale) {
         return turnoServizioRepository.eliminaTurniScaduti(oraAttuale);
+    }
+
+    @Transactional
+    public TurnoServizio modificaTurno(Integer idTurno, NuovoTurnoRequest req) {
+        TurnoServizio turno = turnoServizioRepository.findById(idTurno)
+                .orElseThrow(() -> new IllegalArgumentException("Turno pianificato non trovato."));
+        if (Boolean.TRUE.equals(turno.getAvviato()) || !turno.getOraInizio().isAfter(LocalDateTime.now())) {
+            throw new IllegalStateException("Non è possibile modificare un turno già avviato o iniziato.");
+        }
+        if (req == null || req.getIdBus() == null || req.getIdLinea() == null
+                || req.getOraInizio() == null || req.getOraFine() == null) {
+            throw new IllegalArgumentException("Dati del turno incompleti.");
+        }
+        if (!req.getOraFine().isAfter(req.getOraInizio())) {
+            throw new IllegalArgumentException("L'orario di fine deve essere successivo all'orario di inizio.");
+        }
+        if (!req.getOraInizio().isAfter(LocalDateTime.now())) {
+            throw new IllegalArgumentException("L'orario di inizio deve essere nel futuro.");
+        }
+        if (turnoServizioRepository.existsSovrapposizioniEscludendoTurno(
+                req.getIdBus(), idTurno, req.getOraInizio(), req.getOraFine())) {
+            throw new IllegalStateException("È già programmato un turno per il bus selezionato in questa fascia oraria.");
+        }
+
+        AnagraficaBus bus = busRepository.findById(req.getIdBus())
+                .orElseThrow(() -> new IllegalArgumentException("Bus non trovato."));
+        Linea linea = lineaRepository.findById(req.getIdLinea())
+                .orElseThrow(() -> new IllegalArgumentException("Linea non trovata."));
+        turno.setBus(bus);
+        turno.setLinea(linea);
+        turno.setDataTurno(req.getOraInizio().toLocalDate());
+        turno.setOraInizio(req.getOraInizio());
+        turno.setOraFine(req.getOraFine());
+        return turnoServizioRepository.save(turno);
     }
 }

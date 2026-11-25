@@ -232,7 +232,7 @@ function AppContent() {
       const response = await fetch(`http://localhost:8080/api/bus/${idBus}/dettagli`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
-      if (!response.ok) throw new Error(`Non Ã¨ stato possibile recuperare i turni del bus ${idBus}.`);
+      if (!response.ok) throw new Error(`Non è stato possibile recuperare i turni del bus ${idBus}.`);
       const dettagli = await response.json();
       return (dettagli?.programmazioneProssimeOre || []).map(turno => ({
         ...turno,
@@ -309,7 +309,7 @@ function AppContent() {
       return false;
     }
     if (!dataTurno || !orarioInizioTurno || !orarioFineTurno) {
-      setAvvisoPianificazione({ title: 'Orari incompleti', message: 'Inserisci la data, lâ€™orario di inizio e lâ€™orario di fine del turno.' });
+      setAvvisoPianificazione({ title: 'Orari incompleti', message: 'Inserisci la data, l’orario di inizio e l’orario di fine del turno.' });
       return false;
     }
     const inizioTurno = new Date(`${dataTurno}T${orarioInizioTurno}:00`);
@@ -341,7 +341,7 @@ function AppContent() {
         });
         if (!response.ok) {
           const detail = await response.text();
-          throw new Error(response.status === 409 ? 'Ãˆ giÃ  programmato un turno per il bus selezionato negli orari scelti.' : (detail || 'Impossibile salvare il turno nel database.'));
+          throw new Error(response.status === 409 ? 'È già programmato un turno per il bus selezionato negli orari scelti.' : (detail || 'Impossibile salvare il turno nel database.'));
         }
       }
       try {
@@ -350,7 +350,7 @@ function AppContent() {
         console.error('Turno salvato ma aggiornamento elenco non riuscito:', error);
       }
       setTurnoProgrammato(fingerprintTurno);
-      setAvvisoPianificazione({ title: 'Turno programmato', message: 'Il turno Ã¨ visibile alle fermate e il bus partirÃ  automaticamente allâ€™orario impostato.' });
+      setAvvisoPianificazione({ title: 'Turno programmato', message: 'Il turno è visibile alle fermate e il bus partirà automaticamente all’orario impostato.' });
     } catch (error) {
       setAvvisoPianificazione({ title: 'Errore di pianificazione', message: error.message || 'Impossibile salvare il turno nel database.' });
     } finally {
@@ -388,7 +388,7 @@ function AppContent() {
       setSimulatoreRunning(Boolean(data.isRunning));
       if (!data.isRunning) setErroreSimulatore(data.message || 'Impossibile avviare il simulatore.');
     } catch (error) {
-      console.error('Errore durante lâ€™avvio della corsa:', error);
+      console.error('Errore durante l’avvio della corsa:', error);
       setErroreSimulatore(error.message || 'Errore di comunicazione con il server.');
     } finally {
       setIsProcessing(false);
@@ -403,7 +403,7 @@ function AppContent() {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (!response.ok) {
-          throw new Error(`Non Ã¨ stato possibile verificare la programmazione del bus ${busId}.`);
+          throw new Error(`Non è stato possibile verificare la programmazione del bus ${busId}.`);
         }
         return response.json();
       }));
@@ -446,7 +446,7 @@ function AppContent() {
       }
       await caricaTurniSalvati();
       setTurnoProgrammato('');
-      setAvvisoPianificazione({ title: 'Turno cancellato', message: 'La corsa programmata Ã¨ stata annullata.' });
+      setAvvisoPianificazione({ title: 'Turno cancellato', message: 'La corsa programmata è stata annullata.' });
     } catch (error) {
       setAvvisoPianificazione({ title: 'Cancellazione non riuscita', message: error.message || 'Impossibile cancellare il turno.' });
     } finally {
@@ -466,21 +466,21 @@ function AppContent() {
       } catch (error) {
         setAvvisoPianificazione({
           title: 'Verifica non riuscita',
-          message: error.message || 'Non Ã¨ stato possibile verificare i turni salvati. Riprova prima di avviare.'
+          message: error.message || 'Non è stato possibile verificare i turni salvati. Riprova prima di avviare.'
         });
         return;
       }
       if (verifica.corrisponde && verifica.inizio > Date.now()) {
         setAvvisoPianificazione({
           title: 'Turno non ancora iniziato',
-          message: `Il bus partirÃ  automaticamente alle ${new Date(verifica.inizio).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. Puoi avviarlo manualmente da quellâ€™orario.`
+          message: `Il bus partirà automaticamente alle ${new Date(verifica.inizio).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. Puoi avviarlo manualmente da quell’orario.`
         });
         return;
       }
       if (!verifica.corrisponde && verifica.riservazione) {
         setAvvisoPianificazione({
-          title: 'Bus giÃ  programmato',
-          message: `Il bus ${verifica.riservazione.idBus} Ã¨ riservato alla linea ${verifica.riservazione.codiceLinea} dalle ${new Date(verifica.riservazione.oraInizio).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. Seleziona i dati del turno salvato.`
+          title: 'Bus già programmato',
+          message: `Il bus ${verifica.riservazione.idBus} è riservato alla linea ${verifica.riservazione.codiceLinea} dalle ${new Date(verifica.riservazione.oraInizio).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. Seleziona i dati del turno salvato.`
         });
         return;
       }
@@ -505,11 +505,11 @@ function AppContent() {
       } else {
         setAvvisoPianificazione({
           title: 'Simulatore arrestato',
-          message: 'Il simulatore Ã¨ stato arrestato correttamente.'
+          message: 'Il simulatore è stato arrestato correttamente.'
         });
       }
     } catch (error) {
-      console.error('Errore durante lâ€™arresto del simulatore:', error);
+      console.error('Errore durante l’arresto del simulatore:', error);
       setErroreSimulatore(error.message || 'Errore di comunicazione con il server.');
     } finally {
       setIsProcessing(false);
@@ -536,7 +536,7 @@ function AppContent() {
       sessionStorage.setItem('ripristino_flotta', 'true');
       setAvvisoPianificazione({
         title: 'Stato flotta ripristinato',
-        message: 'La flotta Ã¨ stata riportata allo stato iniziale. La pagina verrÃ  aggiornata.'
+        message: 'La flotta è stata riportata allo stato iniziale. La pagina verrà aggiornata.'
       });
       window.setTimeout(() => window.location.reload(), 1200);
 
@@ -619,16 +619,16 @@ function AppContent() {
     if (!nome) {
       setAvvisoPianificazione({
         title: 'Modifica non consentita',
-        messageBold: 'Il nome Ã¨ obbligatorio.',
-        message: 'Lo spazio vuoto o una stringa composta solo da spazi non Ã¨ valida.'
+        messageBold: 'Il nome è obbligatorio.',
+        message: 'Lo spazio vuoto o una stringa composta solo da spazi non è valida.'
       });
       return;
     }
     if (!cognome) {
       setAvvisoPianificazione({
         title: 'Modifica non consentita',
-        messageBold: 'Il cognome Ã¨ obbligatorio.',
-        message: 'Lo spazio vuoto o una stringa composta solo da spazi non Ã¨ valida.'
+        messageBold: 'Il cognome è obbligatorio.',
+        message: 'Lo spazio vuoto o una stringa composta solo da spazi non è valida.'
       });
       return;
     }
@@ -641,11 +641,11 @@ function AppContent() {
       return;
     }
     if (nome.length > 50) {
-      setAvvisoPianificazione({ title: 'Nome troppo lungo', messageBold: 'Il nome puÃ² contenere al massimo 50 caratteri.', message: '' });
+      setAvvisoPianificazione({ title: 'Nome troppo lungo', messageBold: 'Il nome può contenere al massimo 50 caratteri.', message: '' });
       return;
     }
     if (cognome.length > 60) {
-      setAvvisoPianificazione({ title: 'Cognome troppo lungo', messageBold: 'Il cognome puÃ² contenere al massimo 60 caratteri.', message: '' });
+      setAvvisoPianificazione({ title: 'Cognome troppo lungo', messageBold: 'Il cognome può contenere al massimo 60 caratteri.', message: '' });
       return;
     }
 
@@ -861,7 +861,7 @@ function AppContent() {
                       avviaCorsa();
                     }}
                 >
-                  SÃ¬, avvia la corsa
+                  Sì, avvia la corsa
                 </Button>
               </Group>
             </Stack>
@@ -1061,7 +1061,7 @@ function AppContent() {
                           <Paper key={turno.idTurno} p="xs" radius="sm" withBorder>
                             <Group justify="space-between" wrap="nowrap" gap="xs">
                               <Text size="xs" c="#495057">
-                                Bus {turno.idBus} Â· {turno.codiceLinea} Â· {new Date(turno.oraInizio).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })}
+                                Bus {turno.idBus} · {turno.codiceLinea} · {new Date(turno.oraInizio).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })}
                               </Text>
                               <Button
                                   size="xs"
