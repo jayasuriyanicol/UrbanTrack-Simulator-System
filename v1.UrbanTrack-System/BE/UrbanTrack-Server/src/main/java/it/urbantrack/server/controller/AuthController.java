@@ -12,6 +12,7 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.mail.MailException;
@@ -19,8 +20,10 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Date;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.regex.Pattern;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -33,6 +36,8 @@ public class AuthController {
             "Se l'email esiste, riceverai un link per il reset.";
     private static final String VERIFICATION_REQUEST_MESSAGE =
             "Se l'indirizzo appartiene a un account non verificato, riceverai un nuovo link.";
+    private static final Pattern EMAIL_PATTERN =
+            Pattern.compile("^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$", Pattern.CASE_INSENSITIVE);
 
     private final UtenteRepository utenteRepository;
     private final PasswordEncoder passwordEncoder;
@@ -48,7 +53,7 @@ public class AuthController {
     public record AuthResponse(String token, String email, String ruolo, String nome, String cognome) {}
     public record ProfileResponse(String nome, String cognome, String email) {}
     public record ProfileUpdateRequest(String nome, String cognome, String password) {}
-    
+
     // *Data Reset Password
     public record ForgotPasswordRequest(String email) {}
     public record ResetPasswordRequest(String token, String newPassword) {}
@@ -58,8 +63,11 @@ public class AuthController {
     @PostMapping("/register")
     @Transactional
     public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
+        String normalizedEmail = request != null && request.email() != null
+                ? request.email().trim().toLowerCase(Locale.ROOT)
+                : "";
         if (request == null || request.nome() == null || request.nome().isBlank()
-                || request.email() == null || request.email().isBlank()
+                || normalizedEmail.isBlank() || !isValidEmail(normalizedEmail)
                 || request.password() == null || request.password().length() < 8
                 || request.password().length() > 30
                 || request.nome().trim().length() > 50
@@ -69,7 +77,6 @@ public class AuthController {
                     "Inserisci nome e cognome validi (max 50 e 60 caratteri) e una password di 8-30 caratteri.");
         }
 
-        String normalizedEmail = request.email().trim().toLowerCase(java.util.Locale.ROOT);
         if (utenteRepository.findByEmailIgnoreCase(normalizedEmail).isPresent()) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("ATTENZIONE! L'email risulta GIA' IN USO!");
         }
@@ -81,7 +88,12 @@ public class AuthController {
         nuovoUtente.setPassword(passwordEncoder.encode(request.password()));
         nuovoUtente.setRuolo("ROLE_ADMIN");
         nuovoUtente.setEmailVerificata(false);
-        utenteRepository.save(nuovoUtente);
+        try {
+            utenteRepository.save(nuovoUtente);
+        } catch (DataIntegrityViolationException exception) {
+            // Handles concurrent registrations that bypass the read-before-write duplicate check.
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("ATTENZIONE! L'email risulta GIA' IN USO!");
+        }
 
         EmailVerificationToken verificationToken =
                 new EmailVerificationToken(UUID.randomUUID().toString(), nuovoUtente);
@@ -114,12 +126,20 @@ public class AuthController {
         }
 
         EmailVerificationToken verificationToken = tokenOpt.get();
-        if (verificationToken.getExpiryDate().before(new Date())) {
+        Utente utente = verificationToken.getUtente();
+
+        if (utente.isEmailVerificata()) {
             verificationTokenRepository.delete(verificationToken);
-            return ResponseEntity.badRequest().body("Link di verifica scaduto. Richiedine uno nuovo.");
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body("Questo indirizzo email risulta già verificato.");
         }
 
-        Utente utente = verificationToken.getUtente();
+        if (verificationToken.getExpiryDate().before(new Date())) {
+            verificationTokenRepository.delete(verificationToken);
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body("Il link di verifica è scaduto. Richiedine uno nuovo.");
+        }
+
         utente.setEmailVerificata(true);
         utenteRepository.save(utente);
         verificationTokenRepository.delete(verificationToken);
@@ -136,24 +156,34 @@ public class AuthController {
     @PostMapping("/resend-verification")
     @Transactional
     public ResponseEntity<?> resendVerification(@RequestBody ForgotPasswordRequest request) {
-        if (request == null || request.email() == null || request.email().isBlank()) {
+        String normalizedEmail = request != null && request.email() != null
+                ? request.email().trim().toLowerCase(Locale.ROOT)
+                : "";
+        if (normalizedEmail.isBlank() || !isValidEmail(normalizedEmail)) {
             return ResponseEntity.badRequest().body("Inserisci un indirizzo email valido.");
         }
 
         Optional<Utente> utenteOpt =
-                utenteRepository.findByEmailIgnoreCase(request.email().trim());
-        if (utenteOpt.isPresent() && !utenteOpt.get().isEmailVerificata()) {
-            Utente utente = utenteOpt.get();
-            verificationTokenRepository.deleteByUtenteId(utente.getId());
-            verificationTokenRepository.flush();
-            EmailVerificationToken token =
-                    new EmailVerificationToken(UUID.randomUUID().toString(), utente);
-            verificationTokenRepository.save(token);
-            try {
-                emailService.sendEmailVerification(utente.getEmail(), utente.getNome(), token.getToken());
-            } catch (RuntimeException exception) {
-                log.error("Resent verification email delivery failed.", exception);
-            }
+                utenteRepository.findByEmailIgnoreCase(normalizedEmail);
+        if (utenteOpt.isEmpty()) {
+            return ResponseEntity.ok(VERIFICATION_REQUEST_MESSAGE);
+        }
+
+        Utente utenteDaVerificare = utenteOpt.get();
+        if (utenteDaVerificare.isEmailVerificata()) {
+            return ResponseEntity.ok(VERIFICATION_REQUEST_MESSAGE);
+        }
+
+        Utente utente = utenteDaVerificare;
+        verificationTokenRepository.deleteByUtenteId(utente.getId());
+        verificationTokenRepository.flush();
+        EmailVerificationToken token =
+                new EmailVerificationToken(UUID.randomUUID().toString(), utente);
+        verificationTokenRepository.save(token);
+        try {
+            emailService.sendEmailVerification(utente.getEmail(), utente.getNome(), token.getToken());
+        } catch (RuntimeException exception) {
+            log.error("Resent verification email delivery failed.", exception);
         }
 
         return ResponseEntity.ok(VERIFICATION_REQUEST_MESSAGE);
@@ -161,11 +191,14 @@ public class AuthController {
     // *Endpoint to authenticate a user and generate a JWT token
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest request) {
-        if (request == null || request.email() == null || request.password() == null) {
+        String normalizedEmail = request != null && request.email() != null
+                ? request.email().trim().toLowerCase(Locale.ROOT)
+                : "";
+        if (normalizedEmail.isBlank() || request == null || request.password() == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body("ERRORE! Le credenziali non sono valide o l'utente non esiste.");
         }
-        Optional<Utente> utenteOpt = utenteRepository.findByEmailIgnoreCase(request.email().trim());
+        Optional<Utente> utenteOpt = utenteRepository.findByEmailIgnoreCase(normalizedEmail);
         if (utenteOpt.isPresent()) {
             Utente utente = utenteOpt.get();
              // ?CHECK: Verify the provided password against the hashed password stored in the database
@@ -177,8 +210,7 @@ public class AuthController {
                 String token = jwtService.generateToken(utente.getEmail());
                 return ResponseEntity.ok(new AuthResponse(token, utente.getEmail(), utente.getRuolo(), utente.getNome(), utente.getCognome()));
             } else {
-                // *DEBUG: Log the failed login attempt for debugging purposes
-                System.out.println("ACCESSO NEGATO - Password errata per: " + request.email());
+                log.warn("ACCESSO NEGATO - Credenziali non valide.");
             }
         }
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("ERRORE! Le credenziali non sono valide o l'utente non esiste.");
@@ -188,11 +220,14 @@ public class AuthController {
     @PostMapping("/forgot-password")
     @Transactional
     public ResponseEntity<?> forgotPassword(@RequestBody ForgotPasswordRequest request) {
-        if (request == null || request.email() == null || request.email().isBlank()) {
+        String normalizedEmail = request != null && request.email() != null
+                ? request.email().trim().toLowerCase(Locale.ROOT)
+                : "";
+        if (normalizedEmail.isBlank() || !isValidEmail(normalizedEmail)) {
             return ResponseEntity.badRequest().body("Inserisci un indirizzo email valido.");
         }
-        Optional<Utente> utenteOpt = utenteRepository.findByEmailIgnoreCase(request.email().trim());
-        
+        Optional<Utente> utenteOpt = utenteRepository.findByEmailIgnoreCase(normalizedEmail);
+
         if (utenteOpt.isEmpty()) {
             return ResponseEntity.ok(RESET_REQUEST_MESSAGE);
         }
@@ -244,6 +279,10 @@ public class AuthController {
 
         // ?UPDATE: The token is valid: update the user's password
         Utente utente = passToken.getUtente();
+        if (passwordEncoder.matches(request.newPassword(), utente.getPassword())) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body("La nuova password deve essere diversa dalla password attuale.");
+        }
         utente.setPassword(passwordEncoder.encode(request.newPassword()));
         utenteRepository.save(utente);
 
@@ -258,7 +297,7 @@ public class AuthController {
     public ResponseEntity<?> getProfile(@RequestHeader("Authorization") String authHeader) {
         String email = jwtService.extractEmail(authHeader.substring(7));
         Optional<Utente> utenteOpt = utenteRepository.findByEmailIgnoreCase(email);
-        
+
         if (utenteOpt.isPresent()) {
             Utente utente = utenteOpt.get();
             return ResponseEntity.ok(new ProfileResponse(utente.getNome(), utente.getCognome(), utente.getEmail()));
@@ -273,7 +312,7 @@ public class AuthController {
                                            @RequestBody ProfileUpdateRequest request) {
         String email = jwtService.extractEmail(authHeader.substring(7));
         Optional<Utente> utenteOpt = utenteRepository.findByEmailIgnoreCase(email);
-        
+
         if (utenteOpt.isPresent()) {
             String nuovoNome = request.nome() == null ? "" : request.nome().trim();
             String nuovoCognome = request.cognome() == null ? "" : request.cognome().trim();
@@ -303,18 +342,29 @@ public class AuthController {
                 return ResponseEntity.badRequest().body("La password deve contenere da 8 a 30 caratteri.");
             }
 
+            if (passwordInserita
+                    && passwordEncoder.matches(request.password(), utente.getPassword())) {
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                        .body("La nuova password deve essere diversa dalla password attuale.");
+            }
+
+            if (passwordInserita) {
+                utente.setPassword(passwordEncoder.encode(request.password()));
+            }
+
             if (nuovoNome != null && !nuovoNome.isBlank()) {
                 utente.setNome(nuovoNome);
             }
             if (nuovoCognome != null && !nuovoCognome.isBlank()) {
                 utente.setCognome(nuovoCognome);
             }
-            if (request.password() != null && request.password().length() >= 8) {
-                utente.setPassword(passwordEncoder.encode(request.password()));
-            }
             utenteRepository.save(utente);
             return ResponseEntity.ok("Profilo aggiornato con successo.");
         }
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Utente non autenticato.");
+    }
+
+    private boolean isValidEmail(String email) {
+        return EMAIL_PATTERN.matcher(email).matches();
     }
 }

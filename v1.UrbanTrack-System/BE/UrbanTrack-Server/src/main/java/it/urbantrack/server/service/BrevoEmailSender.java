@@ -8,6 +8,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 @Component
 public class BrevoEmailSender {
@@ -24,7 +25,20 @@ public class BrevoEmailSender {
                 .connectTimeout(Duration.ofSeconds(10))
                 .build();
         this.apiUrl = apiUrl;
-        this.apiKey = apiKey == null ? "" : apiKey.trim();
+        this.apiKey = normalizeApiKey(apiKey);
+    }
+
+    private String normalizeApiKey(String value) {
+        if (value == null) {
+            return "";
+        }
+        String normalized = value.trim();
+        if (normalized.length() >= 2
+                && ((normalized.startsWith("\"") && normalized.endsWith("\""))
+                || (normalized.startsWith("'") && normalized.endsWith("'")))) {
+            normalized = normalized.substring(1, normalized.length() - 1).trim();
+        }
+        return normalized;
     }
 
     public void send(
@@ -56,13 +70,23 @@ public class BrevoEmailSender {
                 .build();
 
         try {
-            HttpResponse<Void> response = httpClient.send(
-                    request, HttpResponse.BodyHandlers.discarding());
+            HttpResponse<String> response = httpClient.send(
+                    request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
             if (response.statusCode() < 200 || response.statusCode() >= 300) {
+                String brevoResponse = redactSensitiveResponse(response.body());
+                if (response.statusCode() == 401) {
+                    throw new IllegalStateException(
+                            "Brevo rejected authentication (HTTP 401). Verify BREVO_API_KEY, and reload the backend after changing .env."
+                                    + (brevoResponse.isBlank() ? "" : " Brevo: " + brevoResponse));
+                }
+                if (response.statusCode() == 403) {
+                    throw new IllegalStateException(
+                            "Brevo denied email sending (HTTP 403). Verify sender authorization and API key permissions."
+                                    + (brevoResponse.isBlank() ? "" : " Brevo: " + brevoResponse));
+                }
                 throw new IllegalStateException(
-                            "Brevo rejected the email request (HTTP "
-                                + response.statusCode() + ")."
-                );
+                        "Brevo rejected the email request (HTTP " + response.statusCode() + ")."
+                                + (brevoResponse.isBlank() ? "" : " Brevo: " + brevoResponse));
             }
         } catch (IOException exception) {
             throw new IllegalStateException("Could not reach the Brevo email API.", exception);
@@ -105,5 +129,13 @@ public class BrevoEmailSender {
             }
         }
         return escaped.toString();
+    }
+
+    private String redactSensitiveResponse(String responseBody) {
+        if (responseBody == null || responseBody.isBlank()) {
+            return "";
+        }
+        String redacted = responseBody.replace(apiKey, "[REDACTED]").replace("\n", " ").trim();
+        return redacted.length() <= 500 ? redacted : redacted.substring(0, 500) + "…";
     }
 }
