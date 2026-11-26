@@ -178,7 +178,6 @@ if ! node --input-type=module -e 'import("vite")' >/dev/null 2>&1; then
   npm ci --include=optional
 fi
 
-export VITE_FORCE_LOGOUT_ON_START="true"
 npm run dev -- --host 0.0.0.0 &
 VITE_PID=$!
 
@@ -203,7 +202,7 @@ if [ "$FRONTEND_READY" -ne 1 ]; then
 fi
 
 echo "[INFO] Apertura della mappa sul browser..."
-xdg-open "http://localhost:5173" 2>/dev/null || true
+xdg-open "http://localhost:5173?urbantrack_launch=1" 2>/dev/null || true
 
 # ==============================================================================
 # 5. AVVIO SIMULATORE C++ (DISABILITATO IN AVVIO AUTOMATICO)
