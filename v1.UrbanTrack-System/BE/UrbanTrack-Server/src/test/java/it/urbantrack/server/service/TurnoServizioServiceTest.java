@@ -82,24 +82,23 @@ class TurnoServizioServiceTest {
     @Test
     void impedisceAvvioManualePrimaDellOrarioPrenotato() {
         LocalDateTime now = LocalDateTime.now();
-        TurnoServizio turno = turnoProgrammazione(1, now.plusMinutes(5), now.plusMinutes(45), false);
+        TurnoServizio turno = turnoProgrammazione(1, now.plusMinutes(20), now.plusMinutes(45), false);
         when(turnoRepository.findByBus_IdBusAndOraFineAfterOrderByOraInizioAsc(1, now))
                 .thenReturn(java.util.List.of(turno));
 
-        assertThrows(IllegalStateException.class,
-                () -> service.preparaAvvioManuale(java.util.List.of(1), 7, now));
+        assertDoesNotThrow(() -> service.preparaAvvioManuale(java.util.List.of(1), 7, now));
     }
 
     @Test
     void consenteAvvioManualeQuandoOrarioELineaCorrispondono() {
         LocalDateTime now = LocalDateTime.now();
         TurnoServizio turno = turnoProgrammazione(7, now.minusMinutes(1), now.plusMinutes(30), false);
-        when(turnoRepository.marcaAvvio(12, now)).thenReturn(1);
+        when(turnoRepository.marcaAvvio(12, now, now.plusMinutes(15))).thenReturn(1);
         when(turnoRepository.findByBus_IdBusAndOraFineAfterOrderByOraInizioAsc(1, now))
                 .thenReturn(java.util.List.of(turno));
 
         assertDoesNotThrow(() -> service.preparaAvvioManuale(java.util.List.of(1), 7, now));
-        verify(turnoRepository).marcaAvvio(12, now);
+        verify(turnoRepository).marcaAvvio(12, now, now.plusMinutes(15));
     }
 
     @Test

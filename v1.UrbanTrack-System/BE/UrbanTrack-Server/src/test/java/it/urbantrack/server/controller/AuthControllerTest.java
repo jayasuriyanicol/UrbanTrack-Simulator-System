@@ -40,14 +40,14 @@ class AuthControllerTest {
         Utente utente = new Utente();
         utente.setId(7L);
         utente.setEmail("utente@example.com");
-        when(utenti.findByEmailIgnoreCase("UTENTE@EXAMPLE.COM")).thenReturn(Optional.of(utente));
+        when(utenti.findByEmailIgnoreCase("utente@example.com")).thenReturn(Optional.of(utente));
 
         var response = controller.forgotPassword(
                 new AuthController.ForgotPasswordRequest("  UTENTE@EXAMPLE.COM  ")
         );
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
-        verify(utenti).findByEmailIgnoreCase("UTENTE@EXAMPLE.COM");
+        verify(utenti).findByEmailIgnoreCase("utente@example.com");
         verify(tokens).deleteByUtenteId(7L);
         verify(emailService).sendPasswordResetEmail(
                 org.mockito.ArgumentMatchers.eq("utente@example.com"),
@@ -100,7 +100,7 @@ class AuthControllerTest {
         );
 
         var response = controller.register(new AuthController.RegisterRequest(
-                "  Mario Rossi ", " Utente@Example.com ", "password123"));
+                "  Mario Rossi ", "Bianchi", " Utente@Example.com ", "password123"));
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         org.mockito.ArgumentCaptor<Utente> userCaptor =
@@ -115,6 +115,53 @@ class AuthControllerTest {
                 org.mockito.ArgumentMatchers.eq("Mario Rossi"),
                 org.mockito.ArgumentMatchers.anyString()
         );
+    }
+
+    @Test
+    void reinvioPerAccountInesistenteRispondeSempreMessaggioGenerico() {
+        UtenteRepository utenti = mock(UtenteRepository.class);
+        when(utenti.findByEmailIgnoreCase("missing@example.com")).thenReturn(Optional.empty());
+
+        AuthController controller = new AuthController(
+                utenti,
+                mock(PasswordEncoder.class),
+                mock(JwtService.class),
+                mock(PasswordResetTokenRepository.class),
+                mock(EmailVerificationTokenRepository.class),
+                mock(EmailService.class)
+        );
+
+        var response = controller.resendVerification(
+                new AuthController.ForgotPasswordRequest("missing@example.com"));
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals("Se l'indirizzo appartiene a un account non verificato, riceverai un nuovo link.",
+                response.getBody());
+    }
+
+    @Test
+    void reinvioPerAccountGiaVerificatoRispondeMessaggioGenerico() {
+        UtenteRepository utenti = mock(UtenteRepository.class);
+        Utente utente = new Utente();
+        utente.setEmail("utente@example.com");
+        utente.setEmailVerificata(true);
+        when(utenti.findByEmailIgnoreCase("utente@example.com")).thenReturn(Optional.of(utente));
+
+        AuthController controller = new AuthController(
+                utenti,
+                mock(PasswordEncoder.class),
+                mock(JwtService.class),
+                mock(PasswordResetTokenRepository.class),
+                mock(EmailVerificationTokenRepository.class),
+                mock(EmailService.class)
+        );
+
+        var response = controller.resendVerification(
+                new AuthController.ForgotPasswordRequest("utente@example.com"));
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals("Se l'indirizzo appartiene a un account non verificato, riceverai un nuovo link.",
+                response.getBody());
     }
 
     @Test
