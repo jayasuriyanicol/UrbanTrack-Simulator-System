@@ -141,7 +141,7 @@ public class TurnoServizioService {
                     .findByBus_IdBusAndOraFineAfterOrderByOraInizioAsc(idBus, oraAttuale);
 
             TurnoServizio turnoAttivo = turni.stream()
-                    .filter(turno -> !oraAttuale.isBefore(turno.getOraInizio())
+                    .filter(turno -> !oraAttuale.isBefore(turno.getOraInizio().minusMinutes(15))
                             && oraAttuale.isBefore(turno.getOraFine()))
                     .findFirst()
                     .orElse(null);
@@ -159,7 +159,7 @@ public class TurnoServizioService {
         }
 
         for (Integer idTurno : turniDaAvviare) {
-            if (turnoServizioRepository.marcaAvvio(idTurno, oraAttuale) != 1) {
+            if (turnoServizioRepository.marcaAvvio(idTurno, oraAttuale, oraAttuale.plusMinutes(15)) != 1) {
                 throw new IllegalStateException("Il turno è già stato preso in carico per l'avvio.");
             }
         }
@@ -173,10 +173,11 @@ public class TurnoServizioService {
 
     @Transactional
     public List<TurnoServizio> acquisisciTurniDaAvviare(LocalDateTime oraAttuale) {
-        List<TurnoServizio> turniAvviabili = turnoServizioRepository.findAvviiProgrammabili(oraAttuale);
+        List<TurnoServizio> turniAvviabili = turnoServizioRepository.findAvviiProgrammabili(
+                oraAttuale, oraAttuale.plusMinutes(15));
         List<TurnoServizio> acquisiti = new ArrayList<>();
         for (TurnoServizio turno : turniAvviabili) {
-            if (turnoServizioRepository.marcaAvvio(turno.getIdTurno(), oraAttuale) == 1) {
+            if (turnoServizioRepository.marcaAvvio(turno.getIdTurno(), oraAttuale, oraAttuale.plusMinutes(15)) == 1) {
                 turno.setAvviato(true);
                 acquisiti.add(turno);
             }
@@ -244,5 +245,11 @@ public class TurnoServizioService {
         turno.setOraInizio(req.getOraInizio());
         turno.setOraFine(req.getOraFine());
         return turnoServizioRepository.save(turno);
+    }
+
+    @Transactional
+    public int eliminaTurniAttiviDiBus(List<Integer> idsBus) {
+        if (idsBus == null || idsBus.isEmpty()) return 0;
+        return turnoServizioRepository.eliminaTurniAttiviDiBus(idsBus, LocalDateTime.now());
     }
 }

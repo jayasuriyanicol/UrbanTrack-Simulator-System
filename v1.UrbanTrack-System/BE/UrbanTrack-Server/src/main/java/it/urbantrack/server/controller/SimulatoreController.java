@@ -45,13 +45,15 @@ public class SimulatoreController {
         private Integer idLinea;
     }
 
-    @GetMapping("/status")  
-    public ResponseEntity<?> getStatus() {  
-        boolean inEsecuzione = simulatoreService.isRunning();  
-        return ResponseEntity.ok(Map.of(  
-            "isRunning", inEsecuzione,  
-            "ultimoOutput", simulatoreService.ultimoOutput()  
-        ));  
+    @GetMapping("/status")
+    public ResponseEntity<?> getStatus() {
+        boolean inEsecuzione = simulatoreService.isRunning();
+        return ResponseEntity.ok(Map.of(
+            "isRunning", inEsecuzione,
+            "activeBusIds", simulatoreService.getBusInEsecuzione(),
+            "pausedBusIds", simulatoreService.getBusInPausa(),
+            "ultimoOutput", simulatoreService.ultimoOutput()
+       ));
     }
 
     @PostMapping("/start")  
@@ -98,7 +100,9 @@ public class SimulatoreController {
 
     @PostMapping("/stop")  
     public ResponseEntity<?> stop() {  
-        String risultato = simulatoreService.fermaSimulatore();  
+        List<Integer> idsTermine = simulatoreService.getBusInEsecuzione();
+        String risultato = simulatoreService.fermaSimulatore();
+        turnoServizioService.eliminaTurniAttiviDiBus(idsTermine);
         boolean inEsecuzione = simulatoreService.isRunning();  
         return ResponseEntity.ok(Map.of(  
             "message", risultato,   
@@ -106,11 +110,79 @@ public class SimulatoreController {
         ));  
     }  
 
+    @PostMapping("/stop-bus")
+    public ResponseEntity<?> stopBus(@RequestBody(required = false) Map<String, Object> request) {
+        Object rawIds = request == null ? null : request.get("busIds");
+        List<Integer> idsBus;
+        try {
+            idsBus = rawIds == null
+                    ? List.of()
+                    : Arrays.stream(String.valueOf(rawIds).split(","))
+                            .map(String::trim).filter(value -> !value.isEmpty())
+                            .map(Integer::parseInt).distinct().collect(Collectors.toList());
+        } catch (NumberFormatException e) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "message", "Identificativo bus non valido.",
+                    "isRunning", simulatoreService.isRunning(),
+                    "activeBusIds", simulatoreService.getBusInEsecuzione()
+            ));
+        }
+
+        String risultato = simulatoreService.fermaBus(idsBus);
+        turnoServizioService.eliminaTurniAttiviDiBus(idsBus);
+        return ResponseEntity.ok(Map.of(
+                "message", risultato,
+                "isRunning", simulatoreService.isRunning(),
+                "activeBusIds", simulatoreService.getBusInEsecuzione(),
+                "pausedBusIds", simulatoreService.getBusInPausa()
+        ));
+    }
+
+    @PostMapping("/pause-bus")
+    public ResponseEntity<?> pauseBus(@RequestBody(required = false) Map<String, Object> request) {
+        return gestisciPausa(request, true);
+    }
+
+    @PostMapping("/resume-bus")
+    public ResponseEntity<?> resumeBus(@RequestBody(required = false) Map<String, Object> request) {
+        Object rawIds = request == null ? null : request.get("busIds");
+        List<Integer> idsBus = parseBusIds(rawIds);
+        if (idsBus.isEmpty()) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Identificativo bus non valido.", "isRunning", simulatoreService.isRunning(), "activeBusIds", simulatoreService.getBusInEsecuzione()));
+        }
+        String risultato = simulatoreService.riprendiBus(idsBus);
+        return ResponseEntity.ok(Map.of("message", risultato, "isRunning", simulatoreService.isRunning(), "activeBusIds", simulatoreService.getBusInEsecuzione(), "pausedBusIds", simulatoreService.getBusInPausa()));
+    }
+
+    private ResponseEntity<?> gestisciPausa(Map<String, Object> request, boolean pausa) {
+        Object rawIds = request == null ? null : request.get("busIds");
+        List<Integer> idsBus = parseBusIds(rawIds);
+        if (idsBus.isEmpty()) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Identificativo bus non valido.", "isRunning", simulatoreService.isRunning(), "activeBusIds", simulatoreService.getBusInEsecuzione()));
+        }
+        String risultato = simulatoreService.pausaBus(idsBus);
+        return ResponseEntity.ok(Map.of("message", risultato, "isRunning", simulatoreService.isRunning(), "activeBusIds", simulatoreService.getBusInEsecuzione(), "pausedBusIds", simulatoreService.getBusInPausa()));
+    }
+
+    private List<Integer> parseBusIds(Object rawIds) {
+        if (rawIds == null) return List.of();
+        try {
+            return Arrays.stream(String.valueOf(rawIds).split(","))
+                    .map(String::trim).filter(value -> !value.isEmpty())
+                    .map(Integer::parseInt).distinct().collect(Collectors.toList());
+        } catch (NumberFormatException e) {
+            return List.of();
+        }
+    }
+
     @PostMapping("/reset-bus")
     @Transactional 
     public ResponseEntity<?> resetStatoBus() {
         System.out.println("\n[DEBUG JAVA] INIZIO RESET TOTALE E RIENTRO IN DEPOSITO...");
         try {
+            List<Integer> idsAttivi = simulatoreService.getBusInEsecuzione();
+            simulatoreService.fermaSimulatore();
+            turnoServizioService.eliminaTurniAttiviDiBus(idsAttivi);
             
             // *RESET: Update the status of all buses and their positions to "FUORI_SERVIZIO" (Out of Service)
             int posizioniAggiornate = entityManager.createQuery("UPDATE PosizioneBusLogger p SET p.statoServizio = :statoServ")

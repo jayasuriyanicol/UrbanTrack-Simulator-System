@@ -59,4 +59,21 @@ public class TurnoServizioController {
             return ResponseEntity.status(status).body(e.getMessage());
         }
     }
+
+    @PutMapping("/{idTurno}")
+    public ResponseEntity<?> modificaTurno(@PathVariable Integer idTurno,
+                                           @RequestBody NuovoTurnoRequest request) {
+        try {
+            TurnoServizio turnoModificato = turnoServizioService.modificaTurno(idTurno, request);
+            return ResponseEntity.ok(Map.of(
+                    "message", "Turno programmato modificato con successo.",
+                    "idTurno", turnoModificato.getIdTurno()
+           ));
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            HttpStatus status = e instanceof IllegalStateException
+                    ? HttpStatus.CONFLICT
+                    : HttpStatus.BAD_REQUEST;
+            return ResponseEntity.status(status).body(e.getMessage());
+        }
+    }
 }

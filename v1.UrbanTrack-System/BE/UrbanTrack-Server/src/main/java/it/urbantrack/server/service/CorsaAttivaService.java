@@ -40,6 +40,11 @@ public class CorsaAttivaService {
     }
 
     @Transactional
+    public void assegnaPercorso(List<Integer> idBus, Integer idLinea, String percorsoFile) {
+        assegnaPercorso(idBus, idLinea);
+    }
+
+    @Transactional
     public void rimuoviPercorso(List<Integer> idBus) {
         for (Integer id : idBus) {
             posizioneRepository.findByBus_IdBus(id).ifPresent(posizione -> {

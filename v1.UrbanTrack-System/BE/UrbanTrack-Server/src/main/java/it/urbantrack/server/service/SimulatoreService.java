@@ -12,6 +12,13 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -39,7 +46,10 @@ public class SimulatoreService {
     // ?GRACE: Time in milliseconds to wait after starting the process before checking if it's still alive.
     private static final long GRACE_PERIOD_MS = 700;
 
-    private record ProcessoCorsa(Process processo, List<Integer> idsBus) {}
+    private record ProcessoCorsa(Process processo, List<Integer> idsBus, Integer idLinea, String percorsoFile) {}
+    private record StatoPausa(Integer idLinea, String percorsoFile, Instant scadenza) {}
+
+    private final ConcurrentHashMap<Integer, StatoPausa> pauseBus = new ConcurrentHashMap<>();
 
     public synchronized boolean isRunning() {
         processiAttivi.entrySet().removeIf(entry -> !entry.getValue().processo().isAlive());
@@ -73,9 +83,7 @@ public class SimulatoreService {
     }
 
     private String avviaSimulatore(String busIds, String percorsoFile, Integer idLinea, boolean avvioProgrammato) {
-        if (!avvioProgrammato && isRunning()) {
-            return "Il simulatore è già in esecuzione.";
-        }
+        // Gli avvii sono consentiti indipendentemente da altre corse, purché i singoli bus siano liberi.
 
         String targetBuses = (busIds != null && !busIds.trim().isEmpty()) ? busIds : "1";
         String targetRoute = (percorsoFile != null && !percorsoFile.trim().isEmpty()) ? percorsoFile : "data/percorsoRebibbiaPM.txt";
@@ -197,7 +205,7 @@ public class SimulatoreService {
                         + (dettaglio.isEmpty() ? "Nessun output catturato." : dettaglio);
             }
 
-            processiAttivi.put(processoAvviato.pid(), new ProcessoCorsa(processoAvviato, List.copyOf(idsBus)));
+            processiAttivi.put(processoAvviato.pid(), new ProcessoCorsa(processoAvviato, List.copyOf(idsBus), idLinea, targetRoute));
             return "SUCCESSO ! Simulatore avviato con i parametri: Bus [" + targetBuses + "] su [" + targetRoute + "] — cartella: " + cartellaSimulatore.getAbsolutePath();
 
         } catch (IOException e) {
@@ -210,6 +218,7 @@ public class SimulatoreService {
     public synchronized String fermaSimulatore() {
         isRunning();
         if (processiAttivi.isEmpty()) {
+            pauseBus.clear();
             return "ERRORE ! Il simulatore è già fermo.";
         }
         List<ProcessoCorsa> attivi = List.copyOf(processiAttivi.values());
@@ -218,6 +227,119 @@ public class SimulatoreService {
             run.processo().destroyForcibly();
             corsaAttivaService.rimuoviPercorso(run.idsBus());
         });
+        pauseBus.clear();
         return "SUCCESSO ! Simulatori arrestati correttamente.";
+    }
+
+    public synchronized List<Integer> getBusInEsecuzione() {
+        isRunning();
+        return processiAttivi.values().stream()
+                .flatMap(run -> run.idsBus().stream())
+                .distinct()
+                .sorted()
+                .toList();
+    }
+
+    public synchronized List<Integer> getBusInPausa() {
+        scadenzaPause();
+        return pauseBus.keySet().stream().distinct().sorted().toList();
+    }
+
+    public synchronized boolean isBusInPausa(Integer idBus) {
+        scadenzaPause();
+        return pauseBus.containsKey(idBus);
+    }
+
+    public synchronized String fermaBus(List<Integer> idsBus) {
+        isRunning();
+        if (idsBus == null || idsBus.isEmpty()) {
+            return "ERRORE ! Seleziona almeno un bus da arrestare.";
+        }
+
+        idsBus.forEach(pauseBus::remove);
+
+        List<Long> pidDaRimuovere = new ArrayList<>();
+        for (Map.Entry<Long, ProcessoCorsa> entry : processiAttivi.entrySet()) {
+            ProcessoCorsa corsa = entry.getValue();
+            List<Integer> busDaArrestare = corsa.idsBus().stream()
+                    .filter(idsBus::contains)
+                    .toList();
+            if (!busDaArrestare.isEmpty()) {
+                corsa.processo().destroyForcibly();
+                corsaAttivaService.rimuoviPercorso(busDaArrestare);
+                pidDaRimuovere.add(entry.getKey());
+            }
+        }
+        pidDaRimuovere.forEach(processiAttivi::remove);
+
+        return pidDaRimuovere.isEmpty()
+                ? "ERRORE ! Nessuna corsa attiva trovata per i bus selezionati."
+                : "SUCCESSO ! Corsa arrestata per i bus selezionati.";
+    }
+
+    private final ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
+
+    public synchronized String pausaBus(List<Integer> idsBus) {
+        isRunning();
+        if (idsBus == null || idsBus.isEmpty()) {
+            return "ERRORE ! Seleziona almeno un bus da mettere in pausa.";
+        }
+
+        int rimossi = 0;
+        List<Long> pidDaRimuovere = new ArrayList<>();
+        for (Map.Entry<Long, ProcessoCorsa> entry : processiAttivi.entrySet()) {
+            ProcessoCorsa corsa = entry.getValue();
+            List<Integer> busDaPausare = corsa.idsBus().stream().filter(idsBus::contains).toList();
+            if (!busDaPausare.isEmpty()) {
+                corsa.processo().destroyForcibly();
+                corsaAttivaService.rimuoviPercorso(busDaPausare);
+                pidDaRimuovere.add(entry.getKey());
+                busDaPausare.forEach(busId -> pauseBus.put(busId,
+                        new StatoPausa(corsa.idLinea(), corsa.percorsoFile(), Instant.now().plusSeconds(600))));
+                rimossi += busDaPausare.size();
+            }
+        }
+        pidDaRimuovere.forEach(processiAttivi::remove);
+
+        if (rimossi == 0) return "ERRORE ! Nessuna corsa attiva trovata per i bus selezionati.";
+        scheduler.schedule(() -> scadenzaPause(), 10, TimeUnit.MINUTES);
+        return "SUCCESSO ! Corsa bloccata all'ultima posizione. Riprendi entro 10 minuti.";
+    }
+
+    public synchronized String riprendiBus(List<Integer> idsBus) {
+        isRunning();
+        if (idsBus == null || idsBus.isEmpty()) {
+            return "ERRORE ! Seleziona almeno un bus da riprendere.";
+        }
+
+        int ripresi = 0;
+        for (Integer busId : idsBus) {
+            StatoPausa stato = pauseBus.remove(busId);
+            if (stato == null) continue;
+            if (Instant.now().isAfter(stato.scadenza())) {
+                corsaAttivaService.rimuoviPercorso(List.of(busId));
+                continue;
+            }
+
+            String esito = avviaSimulatore(String.valueOf(busId), stato.percorsoFile(), stato.idLinea());
+            if (!esito.startsWith("SUCCESSO")) {
+                pauseBus.put(busId, stato);
+                return "ERRORE ! " + esito;
+            }
+            ripresi++;
+        }
+
+        if (ripresi == 0) return "ERRORE ! Nessuna pausa valida da riprendere.";
+        return "SUCCESSO ! Corsa ripresa e messa in movimento.";
+    }
+
+    private synchronized void scadenzaPause() {
+        pauseBus.entrySet().removeIf(entry -> {
+            if (Instant.now().isAfter(entry.getValue().scadenza())) {
+                corsaAttivaService.rimuoviPercorso(List.of(entry.getKey()));
+                return true;
+            }
+            return false;
+        });
     }
 }

@@ -15,6 +15,7 @@ public interface TurnoServizioRepository extends JpaRepository<TurnoServizio, In
     @Query("SELECT t FROM TurnoServizio t WHERE t.bus.idBus = :idBus " +
            "AND t.oraInizio <= :oraLimite " +
            "AND t.oraFine > :oraAttuale " +
+           "AND (t.avviato = false OR t.avviato IS NULL) " +
            "ORDER BY t.oraInizio ASC")
     List<TurnoServizio> findProgrammazioneProssimeOre(
         @Param("idBus") Integer idBus, 
@@ -31,23 +32,37 @@ public interface TurnoServizioRepository extends JpaRepository<TurnoServizio, In
         @Param("nuovoFine") LocalDateTime nuovoFine
     );
 
+    @Query("SELECT COUNT(t) > 0 FROM TurnoServizio t WHERE t.bus.idBus = :idBus " +
+           "AND t.idTurno <> :idTurno " +
+           "AND (:nuovoInizio < t.oraFine AND :nuovoFine > t.oraInizio)")
+    boolean existsSovrapposizioniEscludendoTurno(
+        @Param("idBus") Integer idBus,
+        @Param("idTurno") Integer idTurno,
+        @Param("nuovoInizio") LocalDateTime nuovoInizio,
+        @Param("nuovoFine") LocalDateTime nuovoFine
+    );
+
     List<TurnoServizio> findByBus_IdBusAndOraFineAfterOrderByOraInizioAsc(
             Integer idBus,
             LocalDateTime oraAttuale
     );
 
     @Query("SELECT t FROM TurnoServizio t JOIN FETCH t.bus JOIN FETCH t.linea " +
-            "WHERE t.oraInizio <= :oraAttuale AND t.oraFine > :oraAttuale " +
+            "WHERE t.oraInizio <= :oraLimite AND t.oraFine > :oraAttuale " +
             "AND (t.avviato = false OR t.avviato IS NULL) ORDER BY t.oraInizio ASC")
-    List<TurnoServizio> findAvviiProgrammabili(@Param("oraAttuale") LocalDateTime oraAttuale);
+    List<TurnoServizio> findAvviiProgrammabili(
+            @Param("oraAttuale") LocalDateTime oraAttuale,
+            @Param("oraLimite") LocalDateTime oraLimite
+    );
 
     @Modifying
     @Query("UPDATE TurnoServizio t SET t.avviato = true " +
-            "WHERE t.idTurno = :idTurno AND t.oraInizio <= :oraAttuale AND t.oraFine > :oraAttuale " +
+            "WHERE t.idTurno = :idTurno AND t.oraInizio <= :oraLimite AND t.oraFine > :oraAttuale " +
             "AND (t.avviato = false OR t.avviato IS NULL)")
     int marcaAvvio(
             @Param("idTurno") Integer idTurno,
-            @Param("oraAttuale") LocalDateTime oraAttuale
+            @Param("oraAttuale") LocalDateTime oraAttuale,
+            @Param("oraLimite") LocalDateTime oraLimite
     );
 
     @Modifying
@@ -65,5 +80,13 @@ public interface TurnoServizioRepository extends JpaRepository<TurnoServizio, In
     @Modifying
     @Query("DELETE FROM TurnoServizio t WHERE t.oraFine <= :oraAttuale")
     int eliminaTurniScaduti(@Param("oraAttuale") LocalDateTime oraAttuale);
+
+    @Modifying
+    @Query("DELETE FROM TurnoServizio t WHERE t.bus.idBus IN :idsBus " +
+           "AND t.avviato = true AND t.oraFine > :oraAttuale")
+    int eliminaTurniAttiviDiBus(
+            @Param("idsBus") List<Integer> idsBus,
+            @Param("oraAttuale") LocalDateTime oraAttuale
+    );
 
 }
