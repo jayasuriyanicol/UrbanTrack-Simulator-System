@@ -13,6 +13,7 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, o
     const { lines } = useLines();
     const [caricamento, setCaricamento] = useState({ chiave: null, dettagli: {}, errore: false });
     const [now, setNow] = useState(0);
+    const [pausedBusIds, setPausedBusIds] = useState([]);
     const idsBus = useMemo(() => buses.map(bus => bus?.idBus).filter(Boolean), [buses]);
     const chiaveIds = idsBus.join(',');
     const chiaveRichiesta = `${idFermata}:${chiaveIds}`;
@@ -24,7 +25,28 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, o
 
     useEffect(() => {
         let attivo = true;
+        const caricaPausa = async () => {
+            try {
+                const response = await fetch('http://localhost:8080/api/simulatore/status');
+                if (!response.ok) return;
+                const data = await response.json();
+                if (attivo) setPausedBusIds(Array.isArray(data.pausedBusIds) ? data.pausedBusIds.map(Number) : []);
+            } catch {
+                if (attivo) setPausedBusIds([]);
+            }
+        };
+        caricaPausa();
+        const timerPausa = setInterval(caricaPausa, FERMATA_TICK_MS);
+        return () => {
+            attivo = false;
+            clearInterval(timerPausa);
+        };
+    }, []);
+
+    useEffect(() => {
+        let attivo = true;
         const richieste = chiaveIds ? chiaveIds.split(',') : [];
+
         if (richieste.length === 0) return () => { attivo = false; };
 
         const caricaDettagli = () => {
@@ -106,7 +128,11 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, o
                 }
             }
 
+            const corsaSospesaBus = pausedBusIds.includes(Number(bus.idBus));
+            if (arrivoGps) arrivoGps.corsaSospesa = corsaSospesaBus;
+
             const turniVisibili = (dettaglio.programmazioneProssimeOre || []).flatMap(turno => {
+
                 const orarioInizio = new Date(turno.oraInizio);
                 const orarioFine = new Date(turno.oraFine);
                 if (!Number.isFinite(orarioInizio.getTime()) || !Number.isFinite(orarioFine.getTime())
@@ -147,6 +173,7 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, o
                     programmato: true,
                     avviato: turnoInCorso,
                     corsaConclusa,
+                    corsaSospesa: corsaSospesaBus,
                     posizione: String(lineaAttiva?.idLinea) === String(turno.idLinea)
                         ? posizione
                         : arrivoGps?.posizione,
@@ -234,9 +261,14 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, o
                     const orario = arrivo.orario ? formatTime(arrivo.orario) : '—';
                     const passato = Boolean(stima?.passed);
                     const statoBus = arrivo.posizione?.statoServizio?.toUpperCase();
+                    const corsaSospesa = Boolean(arrivo.corsaSospesa);
+
                     const gpsArrivoAggiornato = isGpsFresh(arrivo.posizione, now);
                     let indicatore = { testo: 'In riconnessione', colore: '#a16207', sfondo: '#fef9c3' };
-                    if (passato) {
+                    if (corsaSospesa) {
+                        indicatore = { testo: 'Corsa sospesa', colore: '#b91c1c', sfondo: '#fee2e2' };
+                    } else if (passato) {
+
                         indicatore = { testo: 'Transitata', colore: '#64748b', sfondo: '#f1f5f9' };
                     } else if (statoBus === 'CAPOLINEA' || arrivo.corsaConclusa) {
                         indicatore = { testo: 'A capolinea', colore: '#b91c1c', sfondo: '#fee2e2' };
@@ -278,11 +310,19 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, o
                             style={{
                                 ...styles.arrivo,
                                 opacity: passato ? 0.55 : 1,
-                                cursor: 'pointer'
+                                cursor: 'pointer',
+                                position: 'relative',
+                                overflow: 'hidden',
+                                borderColor: corsaSospesa ? '#dc2626' : '#e2e8f0',
+                                backgroundColor: corsaSospesa ? '#fff8f8' : '#fff',
+                                opacity: corsaSospesa ? 0.82 : (passato ? 0.55 : 1)
                             }}
+
                             aria-label={`Bus ${arrivo.matricola}, linea ${arrivo.codiceLinea}, ${countdown}. Mostra percorso`}
                         >
+                            {corsaSospesa && <span style={styles.lineaSospensione} aria-hidden="true" />}
                             <div style={styles.orario}>
+
                                 <strong style={styles.orarioOra}>{orario}</strong>
                                 <span style={styles.orarioCountdown}>{testoFermate}</span>
                                 {ultimoAggiornamentoValido && (
@@ -368,7 +408,9 @@ const styles = {
     liveLabel: { display: 'flex', alignItems: 'center', gap: '7px', margin: '14px 0', color: '#16803c', fontSize: '0.78rem', fontWeight: 600 },
     liveDot: { width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#16a34a' },
     listaContainer: { overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '9px' },
-    arrivo: { display: 'flex', alignItems: 'center', width: '100%', textAlign: 'left', border: '1px solid #e2e8f0', borderRadius: '11px', padding: '12px', background: '#fff', color: 'inherit', font: 'inherit', transition: 'border-color 0.2s ease, box-shadow 0.2s ease', gap: '8px' },
+    lineaSospensione: { position: 'absolute', left: '-18%', top: '50%', width: '136%', height: '3px', backgroundColor: '#dc2626', transform: 'rotate(-8deg)', zIndex: 2, pointerEvents: 'none', boxShadow: '0 0 0 1px rgba(185,28,28,.12)' },
+    arrivo: { display:
+ 'flex', alignItems: 'center', width: '100%', textAlign: 'left', border: '1px solid #e2e8f0', borderRadius: '11px', padding: '12px', background: '#fff', color: 'inherit', font: 'inherit', transition: 'border-color 0.2s ease, box-shadow 0.2s ease', gap: '8px' },
     orario: { display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '4px', width: '86px', flexShrink: 0, color: '#0f2744' },
     orarioOra: { fontSize: '1.1rem' },
     orarioCountdown: { fontSize: '0.7rem', color: '#64748b' },

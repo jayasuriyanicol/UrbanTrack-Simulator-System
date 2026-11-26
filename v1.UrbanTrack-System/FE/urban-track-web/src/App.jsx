@@ -6,7 +6,7 @@ import SplashScreen from './components/SplashScreen';
 import FleetGallery from './components/FleetGallery';
 import HomeSimulatore from './components/HomeSimulatore';
 import Login from './components/Login';
-import { MantineProvider, Modal, Loader, Stack, Text, Paper, Title, Drawer, Button, Group, Badge, MultiSelect, Select, Tooltip, TextInput, PasswordInput } from '@mantine/core';
+import { MantineProvider, Modal, Loader, Stack, Text, Paper, Title, Drawer, Button, Group, Badge, MultiSelect, Select, Tooltip, TextInput, PasswordInput, Table } from '@mantine/core';
 import { BusProvider } from './context/BusContext';
 import { useBus } from './context/BusContext';
 import { LinesProvider } from './context/LinesContext';
@@ -38,7 +38,7 @@ const ProfileMinimalItem = ({ type, label }) => (
 );
 
 function AppContent() {
-  const { setCrowdLevel } = useBus();
+  const { setCrowdLevel, buses, changeSelectedBus } = useBus();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [userEmail, setUserEmail] = useState('');
   const [userName, setUserName] = useState('');
@@ -61,6 +61,8 @@ function AppContent() {
   // ?STATUS: Indicates the control panel state
   const [pannelloOperativoAperto, setPannelloOperativoAperto] = useState(false);
   const [simulatoreRunning, setSimulatoreRunning] = useState(false);
+  const [activeBusIds, setActiveBusIds] = useState([]);
+  const [pausedBusIds, setPausedBusIds] = useState([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [erroreSimulatore, setErroreSimulatore] = useState('');
   const [livelloAffollamento, setLivelloAffollamento] = useState(null);
@@ -90,7 +92,14 @@ function AppContent() {
   const [orarioInizioTurno, setOrarioInizioTurno] = useState('');
   const [orarioFineTurno, setOrarioFineTurno] = useState('');
   const [turnoProgrammato, setTurnoProgrammato] = useState('');
+  const [turnoInModificaId, setTurnoInModificaId] = useState(null);
+  const [turnoBusOriginaleId, setTurnoBusOriginaleId] = useState(null);
   const [confermaAvvioSenzaTurno, setConfermaAvvioSenzaTurno] = useState(false);
+  const [modalArrestoBus, setModalArrestoBus] = useState(false);
+  const [tipoArresto, setTipoArresto] = useState('deposito');
+  const [busArrestoTarget, setBusArrestoTarget] = useState([]);
+  const [modalCorse, setModalCorse] = useState(false);
+  const [modalModificaTurno, setModalModificaTurno] = useState(false);
 
 
   const formattaDataLocale = (data) => {
@@ -125,20 +134,82 @@ function AppContent() {
           && new Date(turno.oraInizio).getTime() === inizioTurnoSelezionato
           && new Date(turno.oraFine).getTime() === fineTurnoSelezionato)
   );
+  const adessoMs = oraAttualeMs || Date.now();
+  const turniFuturi = turniSalvati.filter(turno => !turno.avviato && new Date(turno.oraFine).getTime() > adessoMs);
+  const idsMonitoratiTabella = [...new Set([
+    ...busSelezionati.map(id => Number(id)),
+    ...activeBusIds.map(id => Number(id)),
+    ...pausedBusIds.map(id => Number(id))
+  ])].filter(id => Number.isFinite(id));
+  const chiaveMonitoratiTabella = [...idsMonitoratiTabella].sort((a, b) => a - b).join(',');
+  const busLivePerId = new Map((Array.isArray(buses) ? buses : []).map(bus => [Number(bus.idBus), bus]));
+
+  const codiceLineaDaBusLive = (idBus) => {
+    const busLive = busLivePerId.get(Number(idBus));
+    if (!busLive?.posizione) return '';
+    if (busLive.posizione.codiceLineaAttiva) return String(busLive.posizione.codiceLineaAttiva);
+    if (busLive.posizione.idLineaAttiva != null) {
+      const linea = opzioniPercorso.find(item => String(item.idLinea) === String(busLive.posizione.idLineaAttiva));
+      if (linea?.codiceLinea) return linea.codiceLinea;
+    }
+    return '';
+  };
+
+  const apriBusSuMappa = (idBus) => {
+    const idNumerico = Number(idBus);
+    if (!idNumerico) return;
+    setSezioneAttiva('mappa');
+    setPannelloOperativoAperto(false);
+    setModalCorse(false);
+    changeSelectedBus(idNumerico);
+  };
+
+  const apriModalArrestoBus = (idsBus) => {
+    const idsValidi = (Array.isArray(idsBus) ? idsBus : [idsBus])
+      .map(id => Number(id))
+      .filter(id => Number.isFinite(id));
+    if (idsValidi.length === 0) return;
+    setBusArrestoTarget(idsValidi);
+    setTipoArresto('deposito');
+    setModalArrestoBus(true);
+  };
 
   useEffect(() => {
     const isFleetReset = sessionStorage.getItem('ripristino_flotta') === 'true';
+    const launchParams = new URL(window.location.href).searchParams;
+    const isLaunchStart = launchParams.get('urbantrack_launch') === '1';
 
-    if (import.meta.env.VITE_FORCE_LOGOUT_ON_START === 'true' && !isFleetReset) {
+    if (isLaunchStart) {
       localStorage.removeItem('jwt_token');
       localStorage.removeItem('user_email');
       localStorage.removeItem('user_role');
       localStorage.removeItem('user_name');
       localStorage.removeItem('user_surname');
-      setUserSurname('');
+
+      const urlPulita = new URL(window.location.href);
+      urlPulita.searchParams.delete('urbantrack_launch');
+      window.history.replaceState({}, document.title, urlPulita.pathname + urlPulita.search + urlPulita.hash);
     }
 
-    const token = localStorage.getItem('jwt_token');
+    let token = isLaunchStart ? null : localStorage.getItem('jwt_token');
+    if (token) {
+      try {
+        const payloadBase64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+        const payload = JSON.parse(atob(payloadBase64));
+        if (payload.exp && payload.exp * 1000 <= Date.now()) {
+          token = null;
+          localStorage.removeItem('jwt_token');
+          localStorage.removeItem('user_email');
+          localStorage.removeItem('user_role');
+          localStorage.removeItem('user_name');
+          localStorage.removeItem('user_surname');
+        }
+      } catch {
+        token = null;
+        localStorage.removeItem('jwt_token');
+      }
+    }
+
     const email = localStorage.getItem('user_email');
     const name = localStorage.getItem('user_name');
     const surname = localStorage.getItem('user_surname');
@@ -159,15 +230,13 @@ function AppContent() {
       setLoginModalOpened(true);
     }
 
-    //* SESSION: Check if we need to restore the fleet state after a reset
     if (isFleetReset) {
       setSplashVisibile(false);
       setSezioneAttiva('mappa');
       setPannelloOperativoAperto(true);
-      sessionStorage.removeItem('ripristino_flotta');
+      window.setTimeout(() => sessionStorage.removeItem('ripristino_flotta'), 1500);
     }
   }, []);
-
 
   const fetchDatiDalDB = async () => {
     setIsLoadingDati(true);
@@ -244,6 +313,30 @@ function AppContent() {
     return turni;
   }, [busSelezionati]);
 
+  const caricaTuttiTurniSalvati = useCallback(async () => {
+    const token = localStorage.getItem('jwt_token');
+    const responseBus = await fetch('http://localhost:8080/api/bus', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+    if (!responseBus.ok) throw new Error('Impossibile recuperare l’anagrafe bus.');
+    const busDb = await responseBus.json();
+
+    const risultati = await Promise.all(busDb.map(async bus => {
+      const idBus = Number(bus.idBus != null ? bus.idBus : bus.id);
+      if (!Number.isFinite(idBus)) return [];
+      const response = await fetch(`http://localhost:8080/api/bus/${idBus}/dettagli`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (!response.ok) return [];
+      const dettagli = await response.json();
+      return (dettagli?.programmazioneProssimeOre || []).map(turno => ({ ...turno, idBus }));
+    }));
+
+    const turni = risultati.flat();
+    setTurniSalvati(turni);
+    return turni;
+  }, []);
+
   useEffect(() => {
     if (pannelloOperativoAperto) {
       const tokenStatus = localStorage.getItem('jwt_token');
@@ -251,7 +344,11 @@ function AppContent() {
         headers: { 'Authorization': `Bearer ${tokenStatus}` }
       })
           .then(res => res.json())
-          .then(data => setSimulatoreRunning(data.isRunning))
+          .then(data => {
+            setSimulatoreRunning(data.isRunning);
+            setActiveBusIds(Array.isArray(data.activeBusIds) ? data.activeBusIds.map(Number) : []);
+            setPausedBusIds(Array.isArray(data.pausedBusIds) ? data.pausedBusIds.map(Number) : []);
+          })
           .catch(err => console.error("Errore controllo stato simulatore:", err));
 
       fetchDatiDalDB();
@@ -269,7 +366,11 @@ function AppContent() {
         });
         if (!response.ok) throw new Error(`Stato simulatore: ${response.status}`);
         const data = await response.json();
-        if (attivo) setSimulatoreRunning(data.isRunning);
+        if (attivo) {
+          setSimulatoreRunning(data.isRunning);
+          setActiveBusIds(Array.isArray(data.activeBusIds) ? data.activeBusIds.map(Number) : []);
+          setPausedBusIds(Array.isArray(data.pausedBusIds) ? data.pausedBusIds.map(Number) : []);
+        }
       } catch (error) {
         console.error('Errore controllo stato simulatore:', error);
       }
@@ -286,22 +387,22 @@ function AppContent() {
   }, [pannelloOperativoAperto]);
 
   useEffect(() => {
-    if (!pannelloOperativoAperto || !chiaveBusSelezionati) return undefined;
-    caricaTurniSalvati().catch(error => {
+    if (!pannelloOperativoAperto) return undefined;
+    caricaTuttiTurniSalvati().catch(error => {
       console.error('Errore nel recupero dei turni salvati:', error);
     });
     return undefined;
-  }, [pannelloOperativoAperto, chiaveBusSelezionati, caricaTurniSalvati]);
+  }, [pannelloOperativoAperto, caricaTuttiTurniSalvati]);
 
   useEffect(() => {
-    if (!pannelloOperativoAperto || !chiaveBusSelezionati) return undefined;
+    if (!pannelloOperativoAperto || !chiaveMonitoratiTabella) return undefined;
     const timer = setInterval(() => {
-      caricaTurniSalvati().catch(error => {
+      caricaTuttiTurniSalvati().catch(error => {
         console.error('Aggiornamento dei turni salvati non riuscito:', error);
       });
     }, 5000);
     return () => clearInterval(timer);
-  }, [pannelloOperativoAperto, chiaveBusSelezionati, caricaTurniSalvati]);
+  }, [pannelloOperativoAperto, caricaTuttiTurniSalvati]);
 
   const validaPianificazioneTurno = () => {
     if (busSelezionati.length === 0 || !lineaSelezionata?.idLinea) {
@@ -327,32 +428,139 @@ function AppContent() {
     setErroreSimulatore('');
     try {
       const token = localStorage.getItem('jwt_token');
+      const payload = {
+        idBus: Number(busSelezionati[0]),
+        idLinea: lineaSelezionata.idLinea,
+        dataTurno,
+        oraInizio: `${dataTurno}T${orarioInizioTurno}:00`,
+        oraFine: `${dataTurno}T${orarioFineTurno}:00`
+      };
+
       for (const busId of busSelezionati) {
-        const response = await fetch('http://localhost:8080/api/turni/salva', {
-          method: 'POST',
+        const response = await fetch(turnoInModificaId
+          ? `http://localhost:8080/api/turni/${turnoInModificaId}`
+          : 'http://localhost:8080/api/turni/salva', {
+          method: turnoInModificaId ? 'PUT' : 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-          body: JSON.stringify({
-            idBus: Number(busId),
-            idLinea: lineaSelezionata.idLinea,
-            dataTurno,
-            oraInizio: `${dataTurno}T${orarioInizioTurno}:00`,
-            oraFine: `${dataTurno}T${orarioFineTurno}:00`
-          })
+          body: JSON.stringify({ ...payload, idBus: Number(busId) })
         });
         if (!response.ok) {
           const detail = await response.text();
-          throw new Error(response.status === 409 ? 'È già programmato un turno per il bus selezionato negli orari scelti.' : (detail || 'Impossibile salvare il turno nel database.'));
+          throw new Error(response.status === 409
+            ? 'È già programmato un turno per il bus selezionato in questa fascia oraria.'
+            : (detail || 'Impossibile salvare il turno nel database.'));
         }
       }
-      try {
+
+      if (turnoInModificaId) {
+        const idsAggiornamento = [...new Set([
+          Number(busSelezionati[0]),
+          turnoBusOriginaleId ? Number(turnoBusOriginaleId) : null
+        ].filter(Number.isFinite))];
+        await caricaTurniSalvati(idsAggiornamento);
+      } else {
         await caricaTurniSalvati(busSelezionati);
-      } catch (error) {
-        console.error('Turno salvato ma aggiornamento elenco non riuscito:', error);
       }
-      setTurnoProgrammato(fingerprintTurno);
-      setAvvisoPianificazione({ title: 'Turno programmato', message: 'Il turno è visibile alle fermate e il bus partirà automaticamente all’orario impostato.' });
+      setAvvisoPianificazione({
+        title: turnoInModificaId ? 'Turno modificato' : 'Turno programmato',
+        message: turnoInModificaId
+          ? 'La pianificazione è stata aggiornata correttamente.'
+          : 'Il turno è visibile alle fermate e partirà automaticamente all’orario impostato.'
+      });
+      if (turnoInModificaId) {
+        setTurnoInModificaId(null);
+        setTurnoBusOriginaleId(null);
+      } else {
+        resetCampiTurno();
+      }
+      return true;
     } catch (error) {
       setAvvisoPianificazione({ title: 'Errore di pianificazione', message: error.message || 'Impossibile salvare il turno nel database.' });
+      return false;
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const stopBusSelezionati = async () => {
+    if (busSelezionati.length === 0) return;
+    apriModalArrestoBus(busSelezionati);
+  };
+
+  const arrestaBusConfermati = async () => {
+    const target = busArrestoTarget.length > 0 ? busArrestoTarget : busSelezionati.map(id => Number(id));
+    if (target.length === 0) return;
+    setIsProcessing(true);
+    try {
+      const token = localStorage.getItem('jwt_token');
+      const endpoint = tipoArresto === 'deposito'
+        ? 'http://localhost:8080/api/simulatore/stop-bus'
+        : 'http://localhost:8080/api/simulatore/pause-bus';
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ busIds: target.join(',') })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || 'Impossibile arrestare i bus selezionati.');
+      setSimulatoreRunning(Boolean(data.isRunning));
+      setActiveBusIds(Array.isArray(data.activeBusIds) ? data.activeBusIds.map(Number) : []);
+      setPausedBusIds(Array.isArray(data.pausedBusIds) ? data.pausedBusIds.map(Number) : []);
+      setModalArrestoBus(false);
+      setBusArrestoTarget([]);
+      setAvvisoPianificazione({
+        title: tipoArresto === 'deposito' ? 'Bus fermati e fuori servizio' : 'Corsa sospesa',
+        message: tipoArresto === 'deposito'
+          ? 'I bus selezionati sono stati arrestati e riportati fuori servizio.'
+          : 'I bus selezionati sono stati bloccati all’ultima posizione. La ripresa è disponibile entro 10 minuti.'
+      });
+    } catch (error) {
+      setErroreSimulatore(error.message || 'Impossibile arrestare i bus selezionati.');
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const arrestaTutteLeCorse = async () => {
+    setIsProcessing(true);
+    try {
+      const token = localStorage.getItem('jwt_token');
+      const response = await fetch('http://localhost:8080/api/simulatore/stop', {
+        method: 'POST', headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const data = await response.json();
+      setSimulatoreRunning(Boolean(data.isRunning));
+      setActiveBusIds([]);
+      setPausedBusIds([]);
+      setAvvisoPianificazione({ title: 'Corse arrestate', message: 'Tutte le corse attive sono state arrestate.' });
+    } catch (error) {
+      setErroreSimulatore(error.message || 'Impossibile arrestare tutte le corse.');
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const riprendiBusDaTabella = async (idsBus) => {
+    const idsValidi = (Array.isArray(idsBus) ? idsBus : [idsBus]).map(Number).filter(Number.isFinite);
+    if (idsValidi.length === 0) return;
+    setIsProcessing(true);
+    try {
+      const token = localStorage.getItem('jwt_token');
+      const response = await fetch('http://localhost:8080/api/simulatore/resume-bus', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ busIds: idsValidi.join(',') })
+      });
+      const data = await response.json();
+      if (!response.ok || String(data.message || '').startsWith('ERRORE')) {
+        throw new Error(data.message || 'Impossibile riprendere la corsa sospesa.');
+      }
+      setSimulatoreRunning(Boolean(data.isRunning));
+      setActiveBusIds(Array.isArray(data.activeBusIds) ? data.activeBusIds.map(Number) : []);
+      setPausedBusIds(Array.isArray(data.pausedBusIds) ? data.pausedBusIds.map(Number) : []);
+      setAvvisoPianificazione({ title: 'Corsa ripresa', message: 'Il bus sospeso ha ripreso il movimento.' });
+    } catch (error) {
+      setErroreSimulatore(error.message || 'Impossibile riprendere la corsa sospesa.');
     } finally {
       setIsProcessing(false);
     }
@@ -386,7 +594,7 @@ function AppContent() {
         throw new Error(data.message || `ERRORE ! Avvio simulatore fallito (HTTP ${response.status}).`);
       }
       setSimulatoreRunning(Boolean(data.isRunning));
-      if (!data.isRunning) setErroreSimulatore(data.message || 'Impossibile avviare il simulatore.');
+      setActiveBusIds(Array.isArray(data.activeBusIds) ? data.activeBusIds.map(Number) : activeBusIds);
     } catch (error) {
       console.error('Errore durante l’avvio della corsa:', error);
       setErroreSimulatore(error.message || 'Errore di comunicazione con il server.');
@@ -444,7 +652,7 @@ function AppContent() {
         const dettaglio = await response.text();
         throw new Error(dettaglio || 'Impossibile cancellare il turno programmato.');
       }
-      await caricaTurniSalvati();
+      await caricaTurniSalvati(idsMonitoratiTabella.length > 0 ? idsMonitoratiTabella : busSelezionati);
       setTurnoProgrammato('');
       setAvvisoPianificazione({ title: 'Turno cancellato', message: 'La corsa programmata è stata annullata.' });
     } catch (error) {
@@ -456,6 +664,7 @@ function AppContent() {
 
   const toggleSimulatore = async (action) => {
     if (action === 'start') {
+
       if (busSelezionati.length === 0 || !percorsoSelezionato || !lineaSelezionata?.idLinea) {
         setAvvisoPianificazione({ title: 'Selezione incompleta', message: 'Seleziona almeno un autobus e un tracciato prima di avviare la corsa.' });
         return;
@@ -470,10 +679,10 @@ function AppContent() {
         });
         return;
       }
-      if (verifica.corrisponde && verifica.inizio > Date.now()) {
+      if (verifica.corrisponde && verifica.inizio > Date.now() + (15 * 60 * 1000)) {
         setAvvisoPianificazione({
           title: 'Turno non ancora iniziato',
-          message: `Il bus partirà automaticamente alle ${new Date(verifica.inizio).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. Puoi avviarlo manualmente da quell’orario.`
+          message: `Il bus partirà automaticamente alle ${new Date(verifica.inizio).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. L'avvio manuale sarà disponibile entro 15 minuti dall'orario previsto.`
         });
         return;
       }
@@ -692,6 +901,35 @@ function AppContent() {
     }
   };
 
+  const resetCampiTurno = () => {
+    setBusSelezionati([]);
+    setPercorsoSelezionato(null);
+    setOrarioInizioTurno('');
+    setOrarioFineTurno('');
+    setDataTurno(oggiIso);
+    setTurnoInModificaId(null);
+    setTurnoBusOriginaleId(null);
+    setTurnoProgrammato('');
+  };
+
+  const caricaTurnoPerModifica = (turno, apriModale = false) => {
+    if (turno.avviato || new Date(turno.oraInizio).getTime() <= Date.now()) return;
+    setTurnoInModificaId(turno.idTurno);
+    setTurnoBusOriginaleId(Number(turno.idBus));
+    setBusSelezionati([String(turno.idBus)]);
+    const percorso = opzioniPercorso.find(option => String(option.idLinea) === String(turno.idLinea));
+    setPercorsoSelezionato(percorso?.value || null);
+    const inizio = new Date(turno.oraInizio);
+    const fine = new Date(turno.oraFine);
+    setDataTurno(formattaDataLocale(inizio));
+    setOrarioInizioTurno(`${String(inizio.getHours()).padStart(2, '0')}:${String(inizio.getMinutes()).padStart(2, '0')}`);
+    setOrarioFineTurno(`${String(fine.getHours()).padStart(2, '0')}:${String(fine.getMinutes()).padStart(2, '0')}`);
+    if (apriModale) {
+      setModalCorse(false);
+      setModalModificaTurno(true);
+    }
+  };
+
   const renderContenutoPrincipale = () => (
       <div style={{ position: 'relative', height: '100%' }}>
         <div style={{ display: sezioneAttiva === 'mappa' ? 'block' : 'none', height: '100%' }}>
@@ -882,7 +1120,7 @@ function AppContent() {
         >
           <Paper p="xl" radius="md" style={{ backgroundColor: '#ffffff', textAlign: 'center' }}>
             <Stack align="center" spacing="md" py="md">
-              <img src={logoNavy} alt="UrbanTrack" style={{ height: '46px', width: 'auto', objectFit: 'contain', display: 'block' }} />
+              <img src={logoNavy} alt="UrbanTrack" style={{ height: '46px', width: 'auto', objectFit: 'contain' }} />
               <div style={{ width: '44px', height: '44px', borderRadius: '50%', backgroundColor: '#f1f3f5', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#002147', fontSize: '20px', fontWeight: 'bold' }}>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
               </div>
@@ -922,7 +1160,7 @@ function AppContent() {
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2b8a3e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                     <div>
                       <Text size="sm" fw={700} c="#2b8a3e">Trasmissione Attiva</Text>
-                      <Text size="xs" c="#2b8a3e" mt={4} style={{ lineHeight: 1.4 }}>
+                      <Text size="xs" c="#2b8a3e" mt={4} style={{ lineHeight: '1.4' }}>
                         Il motore C++ sta elaborando i tracciati GPS e iniettando le posizioni vettoriali in tempo reale nel database.
                       </Text>
                     </div>
@@ -934,7 +1172,7 @@ function AppContent() {
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#868e96" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                     <div>
                       <Text size="sm" fw={700} c="#495057">Sistema in Standby</Text>
-                      <Text size="xs" c="#868e96" mt={4} style={{ lineHeight: 1.4 }}>
+                      <Text size="xs" c="#868e96" mt={4} style={{ lineHeight: '1.4' }}>
                         Benvenuto nel pannello operativo. Seleziona i bus e il tracciato per avviare la simulazione in tempo reale.
                       </Text>
                     </div>
@@ -947,7 +1185,7 @@ function AppContent() {
               <Stack spacing="md">
                 <Group justify="space-between" mb={-8}>
                   <Text size="sm" fw={600} c="#002147">Parametri di Configurazione</Text>
-                  <Button variant="transparent" size="xs" color="blue" onClick={selezionaBusDisponibili} p={0} disabled={simulatoreRunning || isProcessing}>
+                  <Button variant="transparent" size="xs" color="blue" onClick={selezionaBusDisponibili} p={0} disabled={isProcessing}>
                     Seleziona Bus disponibili
                   </Button>
                 </Group>
@@ -958,7 +1196,7 @@ function AppContent() {
                     data={opzioniBus}
                     value={busSelezionati}
                     onChange={setBusSelezionati}
-                    disabled={simulatoreRunning || isProcessing || isLoadingDati}
+                    disabled={isProcessing || isLoadingDati}
                     clearable
                     searchable
                     comboboxProps={{ zIndex: 2000, withinPortal: true }}
@@ -1008,7 +1246,7 @@ function AppContent() {
                     data={opzioniPercorso}
                     value={percorsoSelezionato}
                     onChange={setPercorsoSelezionato}
-                    disabled={simulatoreRunning || isProcessing || isLoadingDati}
+                    disabled={isProcessing || isLoadingDati}
                     searchable
                     comboboxProps={{ zIndex: 2000, withinPortal: true }}
                 />
@@ -1049,16 +1287,26 @@ function AppContent() {
                       variant={turnoEsattoSalvato || turnoProgrammato === fingerprintTurno ? 'light' : 'filled'}
                       color="#002147"
                       onClick={programmaTurno}
-                      disabled={simulatoreRunning || isProcessing || isLoadingDati}
+                      disabled={isProcessing || isLoadingDati}
                       loading={isProcessing}
                   >
                     {turnoEsattoSalvato || turnoProgrammato === fingerprintTurno ? 'Turno programmato' : 'Programma turno'}
                   </Button>
-                  {turniSalvati
+                  {turniFuturi
                       .filter(turno => busSelezionati.includes(String(turno.idBus))
                           && new Date(turno.oraFine).getTime() > oraAttualeMs)
                       .map(turno => (
-                          <Paper key={turno.idTurno} p="xs" radius="sm" withBorder>
+                          <Paper
+                            key={turno.idTurno}
+                            p="xs"
+                            radius="sm"
+                            withBorder
+                            style={{ cursor: turno.avviato || new Date(turno.oraInizio).getTime() <= oraAttualeMs ? 'default' : 'pointer' }}
+                            onClick={() => {
+                              caricaTurnoPerModifica(turno);
+                              apriBusSuMappa(turno.idBus);
+                            }}
+                          >
                             <Group justify="space-between" wrap="nowrap" gap="xs">
                               <Text size="xs" c="#495057">
                                 Bus {turno.idBus} · {turno.codiceLinea} · {new Date(turno.oraInizio).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })}
@@ -1068,7 +1316,10 @@ function AppContent() {
                                   color="red"
                                   variant="light"
                                   disabled={isProcessing || turno.avviato || new Date(turno.oraInizio).getTime() <= oraAttualeMs}
-                                  onClick={() => cancellaTurno(turno.idTurno)}
+                                   onClick={(event) => {
+                                     event.stopPropagation();
+                                     cancellaTurno(turno.idTurno);
+                                   }}
                               >
                                 Cancella Turno
                               </Button>
@@ -1082,29 +1333,31 @@ function AppContent() {
             <div>
               <Group grow>
                 <Button
-                    color="red"
-                    variant="light"
-                    disabled={!simulatoreRunning || isProcessing}
-                    loading={isProcessing && simulatoreRunning}
-                    onClick={() => toggleSimulatore('stop')}
-                    leftSection={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg>}
-                >
-                  Arresto
-                </Button>
-                <Button
-                    disabled={simulatoreRunning || isProcessing || busSelezionati.length === 0 || !percorsoSelezionato}
-                    loading={isProcessing && !simulatoreRunning}
+                    variant="filled"
+                    color="#002147"
                     onClick={() => toggleSimulatore('start')}
-                    style={{ backgroundColor: (simulatoreRunning || busSelezionati.length === 0 || !percorsoSelezionato) ? '#f1f3f5' : '#002147', color: (simulatoreRunning || busSelezionati.length === 0 || !percorsoSelezionato) ? '#adb5bd' : '#fff' }}
-                    leftSection={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>}
+                    disabled={isProcessing || isLoadingDati || busSelezionati.length === 0 || !percorsoSelezionato}
+                    loading={isProcessing}
+                    leftSection={<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>}
                 >
                   Avvia corsa
                 </Button>
+                <Button variant="light" color="blue" onClick={() => setModalCorse(true)}>Tabella orari</Button>
               </Group>
+              <Button
+                  fullWidth
+                  mt="xs"
+                  variant="filled"
+                  color="red"
+                  onClick={arrestaTutteLeCorse}
+                  disabled={isProcessing}
+                  loading={isProcessing && simulatoreRunning}
+              >
+                Arresta tutte le corse
+              </Button>
 
-              {!simulatoreRunning && (
-                  <div style={{ marginTop: '15px' }}>
-                    <Tooltip
+              <div style={{ marginTop: '15px' }}>
+                  <Tooltip
                         label="Forza tutti i veicoli in 'Fuori Servizio' per sbloccare eventuali anomalie di fine corsa"
                         position="top"
                         withArrow
@@ -1131,9 +1384,8 @@ function AppContent() {
                       </Button>
                     </Tooltip>
                   </div>
-              )}
 
-              {(busSelezionati.length === 0 || !percorsoSelezionato) && !simulatoreRunning && !isLoadingDati && (
+              {(busSelezionati.length === 0 || !percorsoSelezionato) && !isLoadingDati && (
                   <Text size="xs" mt="xs" ta="center" style={{ color: '#9a6700', background: '#fff8db', border: '1px solid #f2d675', borderRadius: 8, padding: '8px 10px', lineHeight: 1.35 }}>
                     Seleziona almeno un bus e un tracciato per avviare.
                   </Text>
@@ -1299,6 +1551,201 @@ function AppContent() {
             </Stack>
           </Paper>
         </Modal>
+
+        <Modal opened={modalArrestoBus} onClose={() => setModalArrestoBus(false)} centered size="md" zIndex={100010} overlayProps={{ backgroundOpacity: 0.7, blur: 5 }}>
+          <Stack gap="md">
+            <Title order={4} c="#002147">Modalità di arresto</Title>
+            <Text size="sm" c="dimmed">Scegli cosa fare con i bus selezionati.</Text>
+            <Paper p="md" withBorder radius="md" style={{ cursor: 'pointer', border: tipoArresto === 'deposito' ? '2px solid #002147' : '1px solid #ced4da' }} onClick={() => setTipoArresto('deposito')}>
+              <Title order={5} c="#002147">Rientro definitivo in deposito</Title>
+              <Text size="xs" c="dimmed">La corsa viene annullata e il bus torna fuori servizio.</Text>
+            </Paper>
+            <Paper p="md" withBorder radius="md" style={{ cursor: 'pointer', border: tipoArresto === 'pausa' ? '2px solid #002147' : '1px solid #ced4da' }} onClick={() => setTipoArresto('pausa')}>
+              <Title order={5} c="#002147">Sospendi corsa temporaneamente</Title>
+              <Text size="xs" c="dimmed">Il bus resta all’ultima posizione per massimo 10 minuti, quindi viene riportato fuori servizio.</Text>
+            </Paper>
+            <Group grow>
+              <Button variant="default" onClick={() => {
+                setModalArrestoBus(false);
+                setBusArrestoTarget([]);
+              }}>Annulla</Button>
+              <Button color="red" onClick={arrestaBusConfermati} loading={isProcessing} disabled={isProcessing}>Procedi</Button>
+            </Group>
+          </Stack>
+        </Modal>
+
+        <Modal
+            opened={modalModificaTurno}
+            onClose={() => setModalModificaTurno(false)}
+            centered
+            size="lg"
+            zIndex={100002}
+            overlayProps={{ backgroundOpacity: 0.7, blur: 5 }}
+            title={<Text fw={700} c="#002147">Modifica corsa programmata</Text>}
+        >
+          <Stack gap="md">
+            <Select
+                label="Bus (modificabile)"
+                data={opzioniBus}
+                value={busSelezionati[0] || null}
+                onChange={(value) => setBusSelezionati(value ? [value] : [])}
+                searchable
+                disabled={isProcessing}
+                comboboxProps={{ zIndex: 100020, withinPortal: true }}
+            />
+            <Select
+                label="Tracciato operativo (modificabile)"
+                data={opzioniPercorso}
+                value={percorsoSelezionato}
+                onChange={setPercorsoSelezionato}
+                searchable
+                disabled={isProcessing}
+                comboboxProps={{ zIndex: 100020, withinPortal: true }}
+            />
+            <Group grow>
+              <div>
+                <Text size="xs" c="dimmed" mb={4}>Data</Text>
+                <input
+                    type="date"
+                    min={oggiIso}
+                    max={domaniIso}
+                    value={dataTurno}
+                    onChange={(e) => setDataTurno(e.target.value)}
+                    style={{ width: '100%', padding: '8px', borderRadius: '6px', border: '1px solid #ced4da' }}
+                />
+              </div>
+              <div>
+                <Text size="xs" c="dimmed" mb={4}>Inizio</Text>
+                <input
+                    type="time"
+                    value={orarioInizioTurno}
+                    onChange={(e) => setOrarioInizioTurno(e.target.value)}
+                    style={{ width: '100%', padding: '8px', borderRadius: '6px', border: '1px solid #ced4da' }}
+                />
+              </div>
+              <div>
+                <Text size="xs" c="dimmed" mb={4}>Fine</Text>
+                <input
+                    type="time"
+                    value={orarioFineTurno}
+                    onChange={(e) => setOrarioFineTurno(e.target.value)}
+                    style={{ width: '100%', padding: '8px', borderRadius: '6px', border: '1px solid #ced4da' }}
+                />
+              </div>
+            </Group>
+            <Group justify="flex-end">
+              <Button variant="default" onClick={() => setModalModificaTurno(false)}>Annulla</Button>
+              <Button
+                  style={{ backgroundColor: '#002147' }}
+                  onClick={async () => {
+                    const ok = await programmaTurno();
+                    if (ok) setModalModificaTurno(false);
+                  }}
+                  loading={isProcessing}
+                  disabled={isProcessing || !turnoInModificaId}
+              >
+                Salva modifiche
+              </Button>
+            </Group>
+          </Stack>
+        </Modal>
+
+        <Modal
+            opened={modalCorse}
+            onClose={() => setModalCorse(false)}
+            centered
+            size="760"
+            radius="lg"
+            zIndex={100002}
+            overlayProps={{ backgroundOpacity: 0.72, blur: 5 }}
+            styles={{
+              content: { background: '#f8fafc', border: '1px solid #e9eef5', boxShadow: '0 24px 80px rgba(0,33,71,.28)' },
+              header: { background: '#f8fafc', borderBottom: '1px solid #e9eef5', padding: '18px 20px' },
+              body: { padding: '20px' }
+            }}
+            title={<Group gap="sm"><div style={{ width: 38, height: 38, borderRadius: 10, background: '#eaf0f6', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#002147' }}><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></div><div><Text fw={800} size="lg" c="#002147">Tabella orari</Text><Text size="xs" c="dimmed">Corse attive e turni pianificati</Text></div></Group>}
+        >
+          <Group mb="md" grow>
+            <Paper p="md" radius="md" style={{ border: '1px solid #dce7df', background: '#f3faf6' }}>
+              <Text size="xs" c="dimmed">In esecuzione</Text>
+              <Text size="xl" fw={800} c="#2b8a3e">{activeBusIds.length}</Text>
+            </Paper>
+            <Paper p="md" radius="md" style={{ border: '1px solid #dde4ec', background: '#f6f8fb' }}>
+              <Text size="xs" c="dimmed">Pianificate</Text>
+              <Text size="xl" fw={800} c="#002147">{turniSalvati.filter(t => new Date(t.oraFine).getTime() > Date.now()).length}</Text>
+            </Paper>
+          </Group>
+
+          <Paper radius="md" withBorder style={{ overflow: 'hidden' }}>
+            <Table striped highlightOnHover verticalSpacing="sm" horizontalSpacing="md">
+              <Table.Thead style={{ background: '#eef2f6' }}>
+                <Table.Tr>
+                  <Table.Th>Bus</Table.Th>
+                  <Table.Th>Linea</Table.Th>
+                  <Table.Th>Orario</Table.Th>
+                  <Table.Th>Stato</Table.Th>
+                  <Table.Th style={{ width: 172 }}>Azioni</Table.Th>
+                </Table.Tr>
+              </Table.Thead>
+              <Table.Tbody>
+                {activeBusIds.map(idBus => {
+                  const turnoAttivo = turniFuturi.find(t => String(t.idBus) === String(idBus));
+                  const codiceLinea = turnoAttivo?.codiceLinea || codiceLineaDaBusLive(idBus) || 'N/D';
+                  return (
+                    <Table.Tr key={`attivo-${idBus}`} style={{ cursor: 'pointer' }} onClick={() => apriBusSuMappa(idBus)}>
+                      <Table.Td><Text fw={700} c="#002147">Bus {idBus}</Text></Table.Td>
+                      <Table.Td>{codiceLinea}</Table.Td>
+                      <Table.Td>{turnoAttivo ? `${new Date(turnoAttivo.oraInizio).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })} – ${new Date(turnoAttivo.oraFine).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}` : 'In corso'}</Table.Td>
+                      <Table.Td><Badge color="green" variant="light">In movimento</Badge></Table.Td>
+                      <Table.Td>
+                        <Button size="xs" color="red" variant="light" leftSection={<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>} onClick={(event) => { event.stopPropagation(); apriModalArrestoBus([idBus]); }}>Stop</Button>
+                      </Table.Td>
+                    </Table.Tr>
+                  );
+                })}
+                {pausedBusIds.map(idBus => {
+                  const turnoSospeso = turniFuturi.find(t => String(t.idBus) === String(idBus));
+                  return (
+                    <Table.Tr key={`sospeso-${idBus}`} style={{ cursor: 'pointer' }} onClick={() => apriBusSuMappa(idBus)}>
+                      <Table.Td><Text fw={700} c="#002147">Bus {idBus}</Text></Table.Td>
+                      <Table.Td>{turnoSospeso?.codiceLinea || codiceLineaDaBusLive(idBus) || 'N/D'}</Table.Td>
+                      <Table.Td>{turnoSospeso ? `${new Date(turnoSospeso.oraInizio).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })} – ${new Date(turnoSospeso.oraFine).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}` : 'Sospesa'}</Table.Td>
+                      <Table.Td><Badge color="orange" variant="light">Sospesa</Badge></Table.Td>
+                      <Table.Td>
+                        <Group gap="xs" wrap="nowrap">
+                          <Button size="xs" color="teal" variant="light" onClick={(event) => { event.stopPropagation(); riprendiBusDaTabella([idBus]); }}>Riprendi</Button>
+                          <Button size="xs" color="red" variant="light" onClick={(event) => { event.stopPropagation(); apriModalArrestoBus([idBus]); }}>Termina</Button>
+                        </Group>
+                      </Table.Td>
+                    </Table.Tr>
+                  );
+                })}
+                {turniFuturi.map(turno => (
+                  <Table.Tr key={`turno-${turno.idTurno}`} style={{ cursor: 'pointer' }} onClick={() => apriBusSuMappa(turno.idBus)}>
+                    <Table.Td><Text fw={700} c="#002147">Bus {turno.idBus}</Text></Table.Td>
+                    <Table.Td>{turno.codiceLinea}</Table.Td>
+                    <Table.Td>{new Date(turno.oraInizio).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })}</Table.Td>
+                    <Table.Td><Badge color="blue" variant="light">Pianificata</Badge></Table.Td>
+                    <Table.Td>
+                      <Group gap="xs" wrap="nowrap">
+                        <Button size="xs" variant="filled" disabled style={{ background: '#e9ecef', color: '#868e96', border: '1px solid #dee2e6', cursor: 'not-allowed' }} title="Ripresa disponibile solo per una corsa sospesa">Riprendi</Button>
+                        <Button size="xs" variant="light" color="blue" leftSection={<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>} onClick={(event) => { event.stopPropagation(); caricaTurnoPerModifica(turno, true); }}>Modifica</Button>
+                        <Button size="xs" color="red" variant="light" onClick={(event) => { event.stopPropagation(); cancellaTurno(turno.idTurno); }}>Cancella</Button>
+                      </Group>
+                    </Table.Td>
+                  </Table.Tr>
+                ))}
+                {activeBusIds.length === 0 && pausedBusIds.length === 0 && turniFuturi.length === 0 && (
+                  <Table.Tr>
+                    <Table.Td colSpan={5} style={{ textAlign: 'center', padding: '32px' }}>
+                      <Text size="sm" c="dimmed">Nessuna corsa attiva, sospesa o pianificata.</Text>
+                    </Table.Td>
+                  </Table.Tr>
+                )}
+              </Table.Tbody>
+            </Table>
+          </Paper>
+        </Modal>
       </MantineProvider>
   );
 }
@@ -1314,4 +1761,3 @@ function App() {
 }
 
 export default App;
-
