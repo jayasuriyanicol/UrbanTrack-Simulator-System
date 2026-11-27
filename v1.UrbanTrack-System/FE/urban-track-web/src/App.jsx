@@ -122,7 +122,6 @@ function AppContent() {
     inizio: orarioInizioTurno,
     fine: orarioFineTurno
   });
-  const chiaveBusSelezionati = [...busSelezionati].sort().join(',');
   const inizioTurnoSelezionato = orarioInizioTurno
       ? new Date(`${dataTurno}T${orarioInizioTurno}:00`).getTime()
       : null;
@@ -135,7 +134,7 @@ function AppContent() {
           && new Date(turno.oraInizio).getTime() === inizioTurnoSelezionato
           && new Date(turno.oraFine).getTime() === fineTurnoSelezionato)
   );
-  const adessoMs = oraAttualeMs || Date.now();
+  const adessoMs = oraAttualeMs || 0;
   const turniFuturi = turniSalvati.filter(turno => !turno.avviato && new Date(turno.oraFine).getTime() > adessoMs);
   const idsMonitoratiTabella = [...new Set([
     ...busSelezionati.map(id => Number(id)),
@@ -291,7 +290,7 @@ function AppContent() {
     }
   };
 
-  const caricaTurniSalvati = useCallback(async (idsBus = busSelezionati) => {
+  const caricaTurniSalvati = async (idsBus = busSelezionati) => {
     if (idsBus.length === 0) {
       setTurniSalvati([]);
       return [];
@@ -312,7 +311,7 @@ function AppContent() {
     const turni = risultati.flat();
     setTurniSalvati(turni);
     return turni;
-  }, [busSelezionati]);
+  };
 
   const caricaTuttiTurniSalvati = useCallback(async () => {
     const token = localStorage.getItem('jwt_token');
@@ -395,7 +394,7 @@ function AppContent() {
       console.error('Errore nel recupero dei turni salvati:', error);
     });
     return undefined;
-  }, [pannelloOperativoAperto, caricaTuttiTurniSalvati]);
+  }, [pannelloOperativoAperto, caricaTuttiTurniSalvati, chiaveMonitoratiTabella]);
 
   useEffect(() => {
     if (!pannelloOperativoAperto || !chiaveMonitoratiTabella) return undefined;
@@ -405,7 +404,7 @@ function AppContent() {
       });
     }, 5000);
     return () => clearInterval(timer);
-  }, [pannelloOperativoAperto, caricaTuttiTurniSalvati]);
+  }, [pannelloOperativoAperto, caricaTuttiTurniSalvati, chiaveMonitoratiTabella]);
 
   const validaPianificazioneTurno = () => {
     if (busSelezionati.length === 0 || !lineaSelezionata?.idLinea) {
@@ -418,7 +417,7 @@ function AppContent() {
     }
     const inizioTurno = new Date(`${dataTurno}T${orarioInizioTurno}:00`);
     const fineTurno = new Date(`${dataTurno}T${orarioFineTurno}:00`);
-    if (Number.isNaN(inizioTurno.getTime()) || Number.isNaN(fineTurno.getTime()) || inizioTurno.getTime() <= Date.now() || fineTurno <= inizioTurno || dataTurno < oggiIso || dataTurno > domaniIso) {
+    if (Number.isNaN(inizioTurno.getTime()) || Number.isNaN(fineTurno.getTime()) || inizioTurno.getTime() <= oraAttualeMs || fineTurno <= inizioTurno || dataTurno < oggiIso || dataTurno > domaniIso) {
       setAvvisoPianificazione({ title: 'Orari non validi', message: 'Seleziona oggi o domani e imposta un inizio futuro e una fine successiva.' });
       return false;
     }
@@ -496,11 +495,6 @@ function AppContent() {
     } finally {
       setIsProcessing(false);
     }
-  };
-
-  const stopBusSelezionati = async () => {
-    if (busSelezionati.length === 0) return;
-    apriModalArrestoBus(busSelezionati);
   };
 
   const arrestaBusConfermati = async () => {
@@ -643,7 +637,7 @@ function AppContent() {
           ) ? Number(busSelezionati[index]) : null
       ).filter(idBus => idBus !== null);
       const riservazione = turni
-          .filter(turno => new Date(turno.oraFine).getTime() > Date.now())
+          .filter(turno => new Date(turno.oraFine).getTime() > oraAttualeMs)
           .sort((a, b) => new Date(a.oraInizio) - new Date(b.oraInizio))[0] || null;
       return {
         corrisponde: corrispondenze.length === busSelezionati.length,
@@ -695,7 +689,7 @@ function AppContent() {
         });
         return;
       }
-      if (verifica.corrisponde && verifica.inizio > Date.now() + (15 * 60 * 1000)) {
+      if (verifica.corrisponde && verifica.inizio > oraAttualeMs + (15 * 60 * 1000)) {
         setAvvisoPianificazione({
           title: 'Turno non ancora iniziato',
           message: `Il bus partirà automaticamente alle ${new Date(verifica.inizio).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. L'avvio manuale sarà disponibile entro 15 minuti dall'orario previsto.`
@@ -929,7 +923,7 @@ function AppContent() {
   };
 
   const caricaTurnoPerModifica = (turno, apriModale = false) => {
-    if (turno.avviato || new Date(turno.oraInizio).getTime() <= Date.now()) return;
+    if (turno.avviato || new Date(turno.oraInizio).getTime() <= oraAttualeMs) return;
     setTurnoInModificaId(turno.idTurno);
     setTurnoBusOriginaleId(Number(turno.idBus));
     setBusSelezionati([String(turno.idBus)]);
@@ -1445,7 +1439,7 @@ function AppContent() {
                   <ProfileMinimalItem type="password" label="Password" />
                   <ProfileMinimalItem type="save" label="Salva" />
                 </Stack>
-                <Text size="xs" c="dimmed" style={{ lineHeight: 1.5 }}>
+                <Text size="xs" c="dimmed" style={{ lineHeight:  '1.5' }}>
                   Le modifiche verranno applicate <strong>immediatamente</strong> dopo la conferma.
                 </Text>
               </Stack>
@@ -1688,7 +1682,7 @@ function AppContent() {
             </Paper>
             <Paper p="md" radius="md" style={{ border: '1px solid #dde4ec', background: '#f6f8fb' }}>
               <Text size="xs" c="dimmed">Pianificate</Text>
-              <Text size="xl" fw={800} c="#002147">{turniSalvati.filter(t => new Date(t.oraFine).getTime() > Date.now()).length}</Text>
+              <Text size="xl" fw={800} c="#002147">{turniSalvati.filter(t => new Date(t.oraFine).getTime() > oraAttualeMs).length}</Text>
             </Paper>
           </Group>
 

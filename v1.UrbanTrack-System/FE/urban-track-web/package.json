@@ -14,7 +14,7 @@
     "@mantine/hooks": "^9.1.1",
     "@stomp/stompjs": "^7.3.0",
     "axios": "^1.21.1",
-    "i18next": "^26.0.8",
+    "i18next": "^26.3.4",
     "leaflet": "^1.9.4",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
