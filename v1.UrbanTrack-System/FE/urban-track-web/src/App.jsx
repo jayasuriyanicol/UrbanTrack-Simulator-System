@@ -68,6 +68,7 @@ function AppContent() {
   const [livelloAffollamento, setLivelloAffollamento] = useState(null);
   const [turniSalvati, setTurniSalvati] = useState([]);
   const [oraAttualeMs, setOraAttualeMs] = useState(0);
+  const [activeBusStarts, setActiveBusStarts] = useState({});
 
   const handleSplashFinished = useCallback(() => {
     setSplashVisibile(false);
@@ -348,6 +349,7 @@ function AppContent() {
             setSimulatoreRunning(data.isRunning);
             setActiveBusIds(Array.isArray(data.activeBusIds) ? data.activeBusIds.map(Number) : []);
             setPausedBusIds(Array.isArray(data.pausedBusIds) ? data.pausedBusIds.map(Number) : []);
+            setActiveBusStarts(data.activeBusStarts && typeof data.activeBusStarts === 'object' ? data.activeBusStarts : {});
           })
           .catch(err => console.error("Errore controllo stato simulatore:", err));
 
@@ -370,6 +372,7 @@ function AppContent() {
           setSimulatoreRunning(data.isRunning);
           setActiveBusIds(Array.isArray(data.activeBusIds) ? data.activeBusIds.map(Number) : []);
           setPausedBusIds(Array.isArray(data.pausedBusIds) ? data.pausedBusIds.map(Number) : []);
+          setActiveBusStarts(data.activeBusStarts && typeof data.activeBusStarts === 'object' ? data.activeBusStarts : {});
         }
       } catch (error) {
         console.error('Errore controllo stato simulatore:', error);
@@ -419,6 +422,21 @@ function AppContent() {
       setAvvisoPianificazione({ title: 'Orari non validi', message: 'Seleziona oggi o domani e imposta un inizio futuro e una fine successiva.' });
       return false;
     }
+
+    for (const busId of busSelezionati) {
+      const avvioIso = activeBusStarts[String(Number(busId))];
+      if (!avvioIso) continue;
+      const primoAvvioConsentito = new Date(avvioIso).getTime() + (15 * 60 * 1000);
+      if (inizioTurno.getTime() < primoAvvioConsentito) {
+        const orarioMinimo = new Date(primoAvvioConsentito).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+        setAvvisoPianificazione({
+          title: 'Pianificazione non disponibile',
+          message: `Il bus ${busId} è già in corsa. Una nuova corsa può partire dalle ${orarioMinimo}, cioè 15 minuti dopo l'avvio effettivo.`
+        });
+        return false;
+      }
+    }
+
     return true;
   };
 
@@ -446,9 +464,7 @@ function AppContent() {
         });
         if (!response.ok) {
           const detail = await response.text();
-          throw new Error(response.status === 409
-            ? 'È già programmato un turno per il bus selezionato in questa fascia oraria.'
-            : (detail || 'Impossibile salvare il turno nel database.'));
+          throw new Error(detail || 'Impossibile salvare il turno nel database.');
         }
       }
 
