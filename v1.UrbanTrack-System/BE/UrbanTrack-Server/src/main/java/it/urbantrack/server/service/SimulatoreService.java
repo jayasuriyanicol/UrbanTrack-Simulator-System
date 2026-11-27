@@ -46,8 +46,9 @@ public class SimulatoreService {
     // ?GRACE: Time in milliseconds to wait after starting the process before checking if it's still alive.
     private static final long GRACE_PERIOD_MS = 700;
 
-    private record ProcessoCorsa(Process processo, List<Integer> idsBus, Integer idLinea, String percorsoFile) {}
-    private record StatoPausa(Integer idLinea, String percorsoFile, Instant scadenza) {}
+    private record ProcessoCorsa(Process processo, List<Integer> idsBus, Integer idLinea, String percorsoFile, Instant avvioEffettivo) {}
+    private record StatoPausa(Integer idLinea, String percorsoFile, Instant scadenza, Instant avvioEffettivo,
+                              Double latitudine, Double longitudine) {}
 
     private final ConcurrentHashMap<Integer, StatoPausa> pauseBus = new ConcurrentHashMap<>();
 
@@ -75,14 +76,15 @@ public class SimulatoreService {
     }
 
     public synchronized String avviaSimulatore(String busIds, String percorsoFile, Integer idLinea) {
-        return avviaSimulatore(busIds, percorsoFile, idLinea, false);
+        return avviaSimulatore(busIds, percorsoFile, idLinea, false, null, null, null);
     }
 
     public synchronized String avviaTurnoProgrammato(String busIds, String percorsoFile, Integer idLinea) {
-        return avviaSimulatore(busIds, percorsoFile, idLinea, true);
+        return avviaSimulatore(busIds, percorsoFile, idLinea, true, null, null, null);
     }
 
-    private String avviaSimulatore(String busIds, String percorsoFile, Integer idLinea, boolean avvioProgrammato) {
+    private String avviaSimulatore(String busIds, String percorsoFile, Integer idLinea, boolean avvioProgrammato,
+                                   Instant avvioEffettivoOverride, Double latitudineRipresa, Double longitudineRipresa) {
         // Gli avvii sono consentiti indipendentemente da altre corse, purché i singoli bus siano liberi.
 
         String targetBuses = (busIds != null && !busIds.trim().isEmpty()) ? busIds : "1";
@@ -150,12 +152,17 @@ public class SimulatoreService {
         try {
             ultimeRighe.clear();
 
-            ProcessBuilder builder = new ProcessBuilder(
-                    "./UrbanTrackSim",
-                    "--bus", targetBuses,
-                    "--percorso", fileRoute.getAbsolutePath(),
-                    "--linea", idLinea.toString()
-            );
+            ArrayList<String> comando = new ArrayList<>(List.of(
+                    "./UrbanTrackSim", "--bus", targetBuses,
+                    "--percorso", fileRoute.getAbsolutePath(), "--linea", idLinea.toString()));
+            if (latitudineRipresa != null && longitudineRipresa != null) {
+                comando.add("--resume-lat");
+                comando.add(latitudineRipresa.toString());
+                comando.add("--resume-lon");
+                comando.add(longitudineRipresa.toString());
+            }
+
+            ProcessBuilder builder = new ProcessBuilder(comando);
             builder.directory(cartellaSimulatore);
             builder.redirectErrorStream(true);
             builder.environment().put("URBANTRACK_SIMULATOR_SECRET", secretSimulatore);
@@ -205,7 +212,8 @@ public class SimulatoreService {
                         + (dettaglio.isEmpty() ? "Nessun output catturato." : dettaglio);
             }
 
-            processiAttivi.put(processoAvviato.pid(), new ProcessoCorsa(processoAvviato, List.copyOf(idsBus), idLinea, targetRoute));
+            Instant avvioEffettivo = avvioEffettivoOverride != null ? avvioEffettivoOverride : Instant.now();
+            processiAttivi.put(processoAvviato.pid(), new ProcessoCorsa(processoAvviato, List.copyOf(idsBus), idLinea, targetRoute, avvioEffettivo));
             return "SUCCESSO ! Simulatore avviato con i parametri: Bus [" + targetBuses + "] su [" + targetRoute + "] — cartella: " + cartellaSimulatore.getAbsolutePath();
 
         } catch (IOException e) {
@@ -294,8 +302,13 @@ public class SimulatoreService {
                 corsa.processo().destroyForcibly();
                 corsaAttivaService.rimuoviPercorso(busDaPausare);
                 pidDaRimuovere.add(entry.getKey());
-                busDaPausare.forEach(busId -> pauseBus.put(busId,
-                        new StatoPausa(corsa.idLinea(), corsa.percorsoFile(), Instant.now().plusSeconds(600))));
+                busDaPausare.forEach(busId -> {
+                    CorsaAttivaService.PosizioneSnapshot snapshot = corsaAttivaService.getPosizioneSnapshot(busId);
+                    Double latitudine = snapshot != null ? snapshot.latitudine() : null;
+                    Double longitudine = snapshot != null ? snapshot.longitudine() : null;
+                    pauseBus.put(busId, new StatoPausa(corsa.idLinea(), corsa.percorsoFile(),
+                            Instant.now().plusSeconds(600), corsa.avvioEffettivo(), latitudine, longitudine));
+                });
                 rimossi += busDaPausare.size();
             }
         }
@@ -321,7 +334,7 @@ public class SimulatoreService {
                 continue;
             }
 
-            String esito = avviaSimulatore(String.valueOf(busId), stato.percorsoFile(), stato.idLinea());
+            String esito = avviaSimulatore(String.valueOf(busId), stato.percorsoFile(), stato.idLinea(), false, stato.avvioEffettivo(), stato.latitudine(), stato.longitudine());
             if (!esito.startsWith("SUCCESSO")) {
                 pauseBus.put(busId, stato);
                 return "ERRORE ! " + esito;
@@ -341,5 +354,29 @@ public class SimulatoreService {
             }
             return false;
         });
+    }
+
+    public synchronized Instant getAvvioEffettivoBus(Integer idBus) {
+        isRunning();
+        Instant avvioAttivo = processiAttivi.values().stream()
+                .filter(run -> run.idsBus().contains(idBus))
+                .map(ProcessoCorsa::avvioEffettivo)
+                .findFirst()
+                .orElse(null);
+        if (avvioAttivo != null) return avvioAttivo;
+
+        scadenzaPause();
+        StatoPausa stato = pauseBus.get(idBus);
+        return stato != null ? stato.avvioEffettivo() : null;
+    }
+
+    public synchronized Map<Integer, String> getAvviiEffettiviBus() {
+        isRunning();
+        scadenzaPause();
+        Map<Integer, String> avvii = new HashMap<>();
+        processiAttivi.values().forEach(run -> run.idsBus().forEach(idBus ->
+                avvii.put(idBus, run.avvioEffettivo().toString())));
+        pauseBus.forEach((idBus, stato) -> avvii.put(idBus, stato.avvioEffettivo().toString()));
+        return avvii;
     }
 }

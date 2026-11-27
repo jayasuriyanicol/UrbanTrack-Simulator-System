@@ -13,8 +13,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,7 +33,8 @@ public class TurnoServizioService {
 
     private final LineaRepository lineaRepository;
 
-    
+    private final SimulatoreService simulatoreService;
+
     // *Retrieves the schedule for the next three hours.
     public List<TurnoServizioDTO> getProgrammazioneProssimeOre(Integer idBus) {
         LocalDateTime oraAttuale = LocalDateTime.now();
@@ -120,7 +123,7 @@ public class TurnoServizioService {
         Linea linea = lineaRepository.findById(req.getIdLinea())
                 .orElseThrow(() -> new IllegalArgumentException("ERRORE: Linea NON trovata nel sistema con ID: " + req.getIdLinea()));
 
-        
+        validaPianificazioneDopoAvvio(req.getIdBus(), req.getOraInizio());
 
         // *Create and persist the shift after successful validation.
         TurnoServizio nuovoTurno = new TurnoServizio();
@@ -132,6 +135,18 @@ public class TurnoServizioService {
 
         return turnoServizioRepository.save(nuovoTurno);
     }
+
+    private void validaPianificazioneDopoAvvio(Integer idBus, LocalDateTime oraInizio) {
+        Instant avvio = simulatoreService.getAvvioEffettivoBus(idBus);
+        if (avvio == null) return;
+
+        LocalDateTime primoAvvioConsentito = LocalDateTime.ofInstant(avvio, ZoneId.systemDefault()).plusMinutes(15);
+        if (oraInizio.isBefore(primoAvvioConsentito)) {
+            throw new IllegalStateException("Il bus " + idBus + " è già in corsa. Una nuova corsa può partire dalle "
+                    + primoAvvioConsentito.toLocalTime().withSecond(0).withNano(0) + ", cioè 15 minuti dopo l'avvio effettivo.");
+        }
+    }
+
 
     @Transactional
     public List<Integer> preparaAvvioManuale(List<Integer> idsBus, Integer idLinea, LocalDateTime oraAttuale) {
@@ -230,6 +245,7 @@ public class TurnoServizioService {
         if (!req.getOraInizio().isAfter(LocalDateTime.now())) {
             throw new IllegalArgumentException("L'orario di inizio deve essere nel futuro.");
         }
+        validaPianificazioneDopoAvvio(req.getIdBus(), req.getOraInizio());
         if (turnoServizioRepository.existsSovrapposizioniEscludendoTurno(
                 req.getIdBus(), idTurno, req.getOraInizio(), req.getOraFine())) {
             throw new IllegalStateException("È già programmato un turno per il bus selezionato in questa fascia oraria.");

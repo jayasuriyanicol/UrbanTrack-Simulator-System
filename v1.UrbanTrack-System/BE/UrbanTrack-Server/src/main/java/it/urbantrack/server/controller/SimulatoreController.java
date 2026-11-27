@@ -52,6 +52,7 @@ public class SimulatoreController {
             "isRunning", inEsecuzione,
             "activeBusIds", simulatoreService.getBusInEsecuzione(),
             "pausedBusIds", simulatoreService.getBusInPausa(),
+            "activeBusStarts", simulatoreService.getAvviiEffettiviBus(),
             "ultimoOutput", simulatoreService.ultimoOutput()
        ));
     }
