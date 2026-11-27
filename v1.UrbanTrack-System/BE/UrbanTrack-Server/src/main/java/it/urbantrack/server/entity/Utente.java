@@ -19,7 +19,7 @@ public class Utente {
     @Column(nullable = false, length = 50)
     private String nome;
 
-    @Column(nullable = false, length = 60, columnDefinition = "varchar(60) default ''")
+    @Column(nullable = false, length = 60)
     private String cognome = "";
 
     @Column(unique = true, nullable = false)
