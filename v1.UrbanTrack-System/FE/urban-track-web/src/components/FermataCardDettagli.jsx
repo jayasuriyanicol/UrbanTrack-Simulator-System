@@ -203,7 +203,7 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, o
             if (b.stima.minutes === null) return -1;
             return a.stima.minutes - b.stima.minutes;
         });
-    }, [buses, dettagli, idFermata, lines, now, positionHistory]);
+    }, [buses, dettagli, idFermata, lines, now, pausedBusIds, positionHistory]);
 
     return (
         <section style={styles.card} aria-label={`Arrivi alla fermata ${nomeFermata}`}>
@@ -309,7 +309,6 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, o
                             onClick={() => onSelectCorsa?.({ idBus: arrivo.idBus, idLinea: arrivo.idLinea })}
                             style={{
                                 ...styles.arrivo,
-                                opacity: passato ? 0.55 : 1,
                                 cursor: 'pointer',
                                 position: 'relative',
                                 overflow: 'hidden',
