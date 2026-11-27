@@ -36,7 +36,7 @@
 #include <sstream>
 #include <chrono>
 #include <thread>
-
+#include <limits>
 
 #include "route.hpp"
 #include <nlohmann/json.hpp>
@@ -64,6 +64,10 @@ int main(int argc, char* argv[]) {
     std::string nomeFilePercorso = "data/percorsoRebibbiaPM.txt";
     int idLineaAttiva = 0;
     
+    double resumeLat = 0.0;
+    double resumeLon = 0.0;
+    bool resumePosition = false;
+
     // *READ: Parse command line arguments for bus IDs and route file
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
@@ -73,6 +77,11 @@ int main(int argc, char* argv[]) {
             nomeFilePercorso = argv[++i];
         } else if (arg == "--linea" && i + 1 < argc) {
             idLineaAttiva = std::stoi(argv[++i]);
+        } else if (arg == "--resume-lat" && i + 1 < argc) {
+            resumeLat = std::stod(argv[++i]);
+            resumePosition = true;
+        } else if (arg == "--resume-lon" && i + 1 < argc) {
+            resumeLon = std::stod(argv[++i]);
         }
     }
 
@@ -90,6 +99,23 @@ int main(int argc, char* argv[]) {
     if (!percorso.caricaPercorso(nomeFilePercorso)) {
         std::cerr << "ATTENZIONE! Errore: non è possibile trovare il file: " << nomeFilePercorso << "!" << std::endl;
         return 1;
+    }
+
+    size_t startIndex = 0;
+    if (resumePosition) {
+        double distanzaMinima = std::numeric_limits<double>::max();
+        for (size_t i = 0; i < percorso.totalePunti(); ++i) {
+            coordinate punto = percorso.getPunto(i);
+            double dLat = (punto.lat - resumeLat) * 111320.0;
+            double dLon = (punto.lon - resumeLon) * 85000.0;
+            double distanza = std::sqrt(dLat * dLat + dLon * dLon);
+            if (distanza < distanzaMinima) {
+                distanzaMinima = distanza;
+                startIndex = i;
+            }
+        }
+        std::cout << "RIPRESA DA POSIZIONE: indice tracciato " << startIndex
+                  << " vicino a " << resumeLat << ", " << resumeLon << std::endl;
     }
 
     auto inviaPunto = [&](size_t i) {
@@ -145,7 +171,7 @@ int main(int argc, char* argv[]) {
 
     };
 
-    for (size_t i = 0; i < percorso.totalePunti(); ++i) {
+    for (size_t i = startIndex; i < percorso.totalePunti(); ++i) {
         inviaPunto(i);
         if (i + 1 < percorso.totalePunti()) {
             std::this_thread::sleep_for(std::chrono::seconds(15));
