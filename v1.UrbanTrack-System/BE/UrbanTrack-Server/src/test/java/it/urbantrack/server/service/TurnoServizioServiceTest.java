@@ -12,6 +12,8 @@ import static org.mockito.ArgumentMatchers.eq;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Optional;
+import java.time.Instant;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -22,6 +24,7 @@ import it.urbantrack.server.entity.TurnoServizio;
 import it.urbantrack.server.repository.AnagraficaBusRepository;
 import it.urbantrack.server.repository.LineaRepository;
 import it.urbantrack.server.repository.TurnoServizioRepository;
+import it.urbantrack.server.entity.AnagraficaBus;
 
 class TurnoServizioServiceTest {
 
@@ -29,13 +32,15 @@ class TurnoServizioServiceTest {
     private AnagraficaBusRepository busRepository;
     private LineaRepository lineaRepository;
     private TurnoServizioService service;
+    private SimulatoreService simulatoreService;
 
     @BeforeEach
     void setUp() {
         turnoRepository = mock(TurnoServizioRepository.class);
         busRepository = mock(AnagraficaBusRepository.class);
         lineaRepository = mock(LineaRepository.class);
-        service = new TurnoServizioService(turnoRepository, busRepository, lineaRepository);
+        simulatoreService = mock(SimulatoreService.class);
+        service = new TurnoServizioService(turnoRepository, busRepository, lineaRepository, simulatoreService);
     }
 
     @Test
@@ -137,6 +142,23 @@ class TurnoServizioServiceTest {
         assertEquals(2, service.eliminaTurniScaduti(oraAttuale));
 
         verify(turnoRepository).eliminaTurniScaduti(oraAttuale);
+    }
+
+    @Test
+    void impediscePianificazioneEntro15MinutiDallAvvioEffettivo() {
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime inizio = now.plusMinutes(10);
+        AnagraficaBus bus = new AnagraficaBus();
+        Linea linea = new Linea();
+        linea.setIdLinea(1);
+        when(busRepository.findByIdForUpdate(1)).thenReturn(Optional.of(bus));
+        when(lineaRepository.findById(1)).thenReturn(Optional.of(linea));
+        when(turnoRepository.existsSovrapposizioni(any(Integer.class), any(LocalDateTime.class), any(LocalDateTime.class)))
+                .thenReturn(false);
+        when(simulatoreService.getAvvioEffettivoBus(1)).thenReturn(Instant.now());
+
+        assertThrows(IllegalStateException.class,
+                () -> service.salvaTurno(richiesta(inizio, inizio.plusHours(1), inizio.toLocalDate())));
     }
 
     private NuovoTurnoRequest richiesta(LocalDateTime inizio, LocalDateTime fine, LocalDate dataTurno) {

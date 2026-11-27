@@ -57,4 +57,15 @@ public class CorsaAttivaService {
                     socket.convertAndSend("/info/bus/dettagli", busMapper.toDettagliDTO(posizione.getBus(), posizione)));
         }
     }
+
+    public record PosizioneSnapshot(Double latitudine, Double longitudine) {}
+
+    public PosizioneSnapshot getPosizioneSnapshot(Integer idBus) {
+        return posizioneRepository.findByBus_IdBus(idBus)
+                .map(posizione -> new PosizioneSnapshot(
+                        posizione.getLatitudine() != null ? posizione.getLatitudine().value() : null,
+                        posizione.getLongitudine() != null ? posizione.getLongitudine().value() : null))
+                .orElse(null);
+    }
+
 }
