@@ -48,22 +48,22 @@ public interface TurnoServizioRepository extends JpaRepository<TurnoServizio, In
     );
 
     @Query("SELECT t FROM TurnoServizio t JOIN FETCH t.bus JOIN FETCH t.linea " +
-            "WHERE t.oraInizio <= :oraLimite AND t.oraFine > :oraAttuale " +
-            "AND (t.avviato = false OR t.avviato IS NULL) ORDER BY t.oraInizio ASC")
+            "WHERE t.oraInizio >= :oraAttuale AND t.oraInizio <= :oraLimite " +
+            "AND t.oraFine > :oraAttuale AND (t.avviato = false OR t.avviato IS NULL) " +
+            "ORDER BY t.oraInizio ASC")
     List<TurnoServizio> findAvviiProgrammabili(
             @Param("oraAttuale") LocalDateTime oraAttuale,
-            @Param("oraLimite") LocalDateTime oraLimite
-    );
+            @Param("oraLimite") LocalDateTime oraLimite);
 
     @Modifying
     @Query("UPDATE TurnoServizio t SET t.avviato = true " +
-            "WHERE t.idTurno = :idTurno AND t.oraInizio <= :oraLimite AND t.oraFine > :oraAttuale " +
-            "AND (t.avviato = false OR t.avviato IS NULL)")
+            "WHERE t.idTurno = :idTurno " +
+            "AND t.oraInizio >= :oraAttuale AND t.oraInizio <= :oraLimite " +
+            "AND t.oraFine > :oraAttuale AND (t.avviato = false OR t.avviato IS NULL)")
     int marcaAvvio(
             @Param("idTurno") Integer idTurno,
             @Param("oraAttuale") LocalDateTime oraAttuale,
-            @Param("oraLimite") LocalDateTime oraLimite
-    );
+            @Param("oraLimite") LocalDateTime oraLimite);
 
     @Modifying
     @Query("UPDATE TurnoServizio t SET t.avviato = false WHERE t.idTurno = :idTurno")

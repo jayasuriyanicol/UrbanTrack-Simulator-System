@@ -157,6 +157,7 @@ public class TurnoServizioService {
 
             TurnoServizio turnoAttivo = turni.stream()
                     .filter(turno -> !oraAttuale.isBefore(turno.getOraInizio().minusMinutes(15))
+                            && !oraAttuale.isAfter(turno.getOraInizio().plusMinutes(15))
                             && oraAttuale.isBefore(turno.getOraFine()))
                     .findFirst()
                     .orElse(null);
@@ -174,8 +175,10 @@ public class TurnoServizioService {
         }
 
         for (Integer idTurno : turniDaAvviare) {
-            if (turnoServizioRepository.marcaAvvio(idTurno, oraAttuale, oraAttuale.plusMinutes(15)) != 1) {
-                throw new IllegalStateException("Il turno è già stato preso in carico per l'avvio.");
+            LocalDateTime oraInizioMinima = oraAttuale.minusMinutes(15);
+            LocalDateTime oraInizioMassima = oraAttuale.plusMinutes(15);
+            if (turnoServizioRepository.marcaAvvio(idTurno, oraInizioMinima, oraInizioMassima) != 1) {
+                throw new IllegalStateException("Il turno è già stato preso in carico per l'avvio o fuori dalla finestra consentita.");
             }
         }
         return turniDaAvviare;
@@ -188,11 +191,13 @@ public class TurnoServizioService {
 
     @Transactional
     public List<TurnoServizio> acquisisciTurniDaAvviare(LocalDateTime oraAttuale) {
+        LocalDateTime oraInizioMinima = oraAttuale.minusMinutes(15);
+        LocalDateTime oraInizioMassima = oraAttuale.plusMinutes(15);
         List<TurnoServizio> turniAvviabili = turnoServizioRepository.findAvviiProgrammabili(
-                oraAttuale, oraAttuale.plusMinutes(15));
+                oraInizioMinima, oraInizioMassima);
         List<TurnoServizio> acquisiti = new ArrayList<>();
         for (TurnoServizio turno : turniAvviabili) {
-            if (turnoServizioRepository.marcaAvvio(turno.getIdTurno(), oraAttuale, oraAttuale.plusMinutes(15)) == 1) {
+            if (turnoServizioRepository.marcaAvvio(turno.getIdTurno(), oraInizioMinima, oraInizioMassima) == 1) {
                 turno.setAvviato(true);
                 acquisiti.add(turno);
             }

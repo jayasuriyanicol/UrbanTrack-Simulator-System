@@ -98,12 +98,12 @@ class TurnoServizioServiceTest {
     void consenteAvvioManualeQuandoOrarioELineaCorrispondono() {
         LocalDateTime now = LocalDateTime.now();
         TurnoServizio turno = turnoProgrammazione(7, now.minusMinutes(1), now.plusMinutes(30), false);
-        when(turnoRepository.marcaAvvio(12, now, now.plusMinutes(15))).thenReturn(1);
+        when(turnoRepository.marcaAvvio(12, now.minusMinutes(15), now.plusMinutes(15))).thenReturn(1);
         when(turnoRepository.findByBus_IdBusAndOraFineAfterOrderByOraInizioAsc(1, now))
                 .thenReturn(java.util.List.of(turno));
 
         assertDoesNotThrow(() -> service.preparaAvvioManuale(java.util.List.of(1), 7, now));
-        verify(turnoRepository).marcaAvvio(12, now, now.plusMinutes(15));
+        verify(turnoRepository).marcaAvvio(12, now.minusMinutes(15), now.plusMinutes(15));
     }
 
     @Test
