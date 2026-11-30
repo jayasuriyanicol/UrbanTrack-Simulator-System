@@ -689,10 +689,16 @@ function AppContent() {
         });
         return;
       }
-      if (verifica.corrisponde && verifica.inizio > oraAttualeMs + (15 * 60 * 1000)) {
+      if (verifica.corrisponde && (
+        verifica.inizio > oraAttualeMs + (15 * 60 * 1000)
+        || verifica.inizio < oraAttualeMs - (15 * 60 * 1000)
+      )) {
+        const troppoAnticipato = verifica.inizio > oraAttualeMs + (15 * 60 * 1000);
         setAvvisoPianificazione({
-          title: 'Turno non ancora iniziato',
-          message: `Il bus partirà automaticamente alle ${new Date(verifica.inizio).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. L'avvio manuale sarà disponibile entro 15 minuti dall'orario previsto.`
+          title: troppoAnticipato ? 'Turno non ancora iniziato' : 'Finestra di avvio scaduta',
+          message: troppoAnticipato
+            ? `Il bus partirà automaticamente alle ${new Date(verifica.inizio).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. L'avvio manuale sarà disponibile entro 15 minuti dall'orario previsto.`
+            : `La finestra consentita per avviare questo turno è terminata alle ${new Date(verifica.inizio + (15 * 60 * 1000)).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.`
         });
         return;
       }
@@ -1302,40 +1308,7 @@ function AppContent() {
                   >
                     {turnoEsattoSalvato || turnoProgrammato === fingerprintTurno ? 'Turno programmato' : 'Programma turno'}
                   </Button>
-                  {turniFuturi
-                      .filter(turno => busSelezionati.includes(String(turno.idBus))
-                          && new Date(turno.oraFine).getTime() > oraAttualeMs)
-                      .map(turno => (
-                          <Paper
-                            key={turno.idTurno}
-                            p="xs"
-                            radius="sm"
-                            withBorder
-                            style={{ cursor: turno.avviato || new Date(turno.oraInizio).getTime() <= oraAttualeMs ? 'default' : 'pointer' }}
-                            onClick={() => {
-                              caricaTurnoPerModifica(turno);
-                              apriBusSuMappa(turno.idBus);
-                            }}
-                          >
-                            <Group justify="space-between" wrap="nowrap" gap="xs">
-                              <Text size="xs" c="#495057">
-                                Bus {turno.idBus} · {turno.codiceLinea} · {new Date(turno.oraInizio).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })}
-                              </Text>
-                              <Button
-                                  size="xs"
-                                  color="red"
-                                  variant="light"
-                                  disabled={isProcessing || turno.avviato || new Date(turno.oraInizio).getTime() <= oraAttualeMs}
-                                   onClick={(event) => {
-                                     event.stopPropagation();
-                                     cancellaTurno(turno.idTurno);
-                                   }}
-                              >
-                                Cancella Turno
-                              </Button>
-                            </Group>
-                          </Paper>
-                      ))}
+                  {/* Modifica e cancellazione disponibili esclusivamente nella tabella orari. */}
                 </div>
               </Stack>
             </Paper>
