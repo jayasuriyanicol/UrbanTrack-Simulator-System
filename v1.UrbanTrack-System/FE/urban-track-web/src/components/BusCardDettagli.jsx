@@ -59,7 +59,7 @@ export default function BusCardDettagli({ idBus, onClose }) {
   const nomeTratta = turnoAttuale?.nomeLinea || 'Tratta non disponibile';
 
   return (
-    <div style={styles.card}>
+    <div className="urbantrack-bus-card" style={styles.card}>
       {/* ANIMAZIONI CSS OTTIMIZZATE */}
       <style>
         {`
@@ -78,6 +78,38 @@ export default function BusCardDettagli({ idBus, onClose }) {
           }
           .status-crowd-idle {
             animation: fermoBlink 2s infinite ease-in-out;
+          }
+          .urbantrack-bus-card {
+            width: clamp(300px, 28vw, 360px);
+            max-height: calc(100dvh - 136px);
+            overflow-y: auto;
+            overflow-x: visible;
+            scrollbar-width: thin;
+            scrollbar-color: #b8c2ce transparent;
+          }
+          .urbantrack-bus-card::-webkit-scrollbar { width: 6px; }
+          .urbantrack-bus-card::-webkit-scrollbar-thumb {
+            background: #b8c2ce;
+            border-radius: 6px;
+          }
+          @media (max-width: 900px) {
+            .urbantrack-bus-card {
+              width: min(330px, calc(100vw - 24px));
+              right: 12px;
+            }
+          }
+          @media (max-height: 700px) {
+            .urbantrack-bus-card {
+              max-height: calc(100dvh - 92px);
+            }
+          }
+          @media (max-width: 560px) {
+            .urbantrack-bus-card {
+              width: calc(100vw - 24px);
+              left: 12px;
+              right: 12px;
+              max-height: calc(100dvh - 96px);
+            }
           }
         `}
       </style>
