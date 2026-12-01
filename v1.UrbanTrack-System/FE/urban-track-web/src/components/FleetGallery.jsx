@@ -1,12 +1,11 @@
-import { useState, useEffect } from 'react';
-import { Title, Text, Card, Image, Group, Badge } from '@mantine/core';
+﻿import { useState, useEffect } from 'react';
+import { Group, Badge, Button } from '@mantine/core';
 import DettaglioMezzo from './DettaglioMezzo';
 
 // *Logos of bus manufacturers
 import logoIveco from '../assets/logo-bus/logo-iveco.png';
 import logoSolaris from '../assets/logo-bus/logo-solaris.png';
 import logoNeoplan from '../assets/logo-bus/logo-neoplan.png';
-import logoNavy from '../assets/logo-bus/urbantrack-logo-navy.png';
 
 // *Bus images
 import IvecoCrosswayMildHybrid from '../assets/image-bus/iveco-crossway-mild-hybrid.png';
@@ -85,8 +84,18 @@ const PARCO_MEZZI = [
     }
 ];
 
+// *Dati tecnici sintetici visualizzati nel catalogo
+const DATI_MEZZI = {
+    1: { lunghezza: '12,1 m', piani: 'Piano singolo' },
+    2: { lunghezza: '12,0 m', piani: 'Piano singolo' },
+    3: { lunghezza: '12,0 m', piani: 'Piano singolo' },
+    4: { lunghezza: '13,8 m', piani: 'Due piani' },
+    5: { lunghezza: '12,0 m', piani: 'Piano singolo' }
+};
+
 export default function FleetGallery() {
     const [mezzoSelezionato, setMezzoSelezionato] = useState(null);
+    const [indice, setIndice] = useState(0);
 
     useEffect(() => {
         const azzeraSelezione = () => setMezzoSelezionato(null);
@@ -94,6 +103,17 @@ export default function FleetGallery() {
 
         return () => window.removeEventListener('reset-flotta', azzeraSelezione);
     }, []);
+
+    // Frecce da tastiera per scorrere i mezzi
+    useEffect(() => {
+        if (mezzoSelezionato) return undefined;
+        const onKey = (e) => {
+            if (e.key === 'ArrowRight') setIndice((i) => (i + 1) % PARCO_MEZZI.length);
+            if (e.key === 'ArrowLeft') setIndice((i) => (i - 1 + PARCO_MEZZI.length) % PARCO_MEZZI.length);
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [mezzoSelezionato]);
 
     // ?Redirect to the detail page if a vehicle is selected
     if (mezzoSelezionato) {
@@ -105,69 +125,151 @@ export default function FleetGallery() {
         );
     }
 
-    // ?Redirect to the catalog page if no vehicle is selected
+    const bus = PARCO_MEZZI[indice];
+    const dati = DATI_MEZZI[bus.id];
+    const vaiA = (i) => setIndice((i + PARCO_MEZZI.length) % PARCO_MEZZI.length);
+
+    const stileFreccia = (lato) => ({
+        position: 'absolute',
+        top: '50%',
+        [lato]: '24px',
+        transform: 'translateY(-50%)',
+        width: '60px',
+        height: '60px',
+        borderRadius: '50%',
+        border: '1px solid rgba(125,211,252,0.55)',
+        background: 'rgba(8,20,40,0.65)',
+        backdropFilter: 'blur(6px)',
+        color: '#e0f2fe',
+        fontSize: '34px',
+        lineHeight: '56px',
+        cursor: 'pointer',
+        zIndex: 3,
+        boxShadow: '0 0 24px rgba(56,189,248,0.25)'
+    });
+
+    const dato = (etichetta, valore) => (
+        <div style={{ padding: '12px 14px', borderRadius: '10px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(125,211,252,0.15)' }}>
+            <div style={{ fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#7dd3fc' }}>{etichetta}</div>
+            <div style={{ fontSize: '15px', fontWeight: 600, color: '#f1f5f9', marginTop: '4px' }}>{valore}</div>
+        </div>
+    );
+
+    // ?Catalogo full-page con fotografia del mezzo selezionato
     return (
         <div style={{
+            position: 'relative',
             height: '100%',
-            overflowY: 'auto',
-            padding: '40px 60px',
-            backgroundColor: '#f8fafc',
-            boxSizing: 'border-box'
+            width: '100%',
+            overflow: 'hidden',
+            background: 'radial-gradient(ellipse at 35% 40%, #1d4e89 0%, #0d2647 45%, #061226 100%)',
+            display: 'grid',
+            gridTemplateColumns: 'minmax(0, 1fr) clamp(340px, 30vw, 480px)',
+            gridTemplateRows: 'auto minmax(0, 1fr) auto'
         }}>
-            <Title order={1} style={{ color: '#003366', marginBottom: '8px' }}>Catalogo Flotta</Title>
-            <Text c="dimmed" mb="xl">Consulta i modelli attualmente in servizio, dal più recente al più storico.</Text>
+            {/* Intestazione */}
+            <div style={{ gridColumn: '1 / -1', padding: '24px 40px 0' }}>
+                <div style={{ color: '#ffffff', fontSize: '30px', fontWeight: 800, letterSpacing: '0.02em' }}>Catalogo Flotta</div>
+                <div style={{ color: '#93c5fd', fontSize: '14px', marginTop: '3px' }}>Seleziona un mezzo dalle anteprime oppure usa le frecce per scorrere la flotta.</div>
+            </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', paddingBottom: '40px' }}>
-                {PARCO_MEZZI.map((bus) => (
-                    <Card
-                        key={bus.id}
-                        shadow="sm"
-                        padding="lg"
-                        radius="md"
-                        withBorder
-                        onClick={() => setMezzoSelezionato(bus)}
+            {/* Foto del mezzo */}
+            <div style={{ position: 'relative', minHeight: '360px', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 100px' }}>
+                <div style={{
+                    position: 'absolute', bottom: '16%', width: '72%', height: '22%',
+                    borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(56,189,248,0.42), rgba(56,189,248,0))',
+                    filter: 'blur(4px)'
+                }} />
+                <img
+                    key={bus.id}
+                    src={bus.foto[0]}
+                    alt={bus.nome}
+                    style={{
+                        position: 'relative', zIndex: 1, width: '100%', maxWidth: '900px', maxHeight: '60vh',
+                        objectFit: 'contain', filter: 'drop-shadow(0 28px 22px rgba(0,0,0,0.48))'
+                    }}
+                />
+                <button type="button" aria-label="Mezzo precedente" onClick={() => vaiA(indice - 1)} style={stileFreccia('left')}>‹</button>
+                <button type="button" aria-label="Mezzo successivo" onClick={() => vaiA(indice + 1)} style={stileFreccia('right')}>›</button>
+            </div>
+
+            {/* Pannello dettagli */}
+            <div style={{
+                gridRow: '2 / 4',
+                gridColumn: 2,
+                margin: '20px 32px 24px 0',
+                padding: '28px',
+                borderRadius: '18px',
+                background: 'linear-gradient(180deg, rgba(15,39,74,0.85), rgba(6,18,38,0.9))',
+                border: '1px solid rgba(125,211,252,0.25)',
+                boxShadow: '0 20px 50px rgba(0,0,0,0.45)',
+                color: '#e2e8f0',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '18px',
+                overflowY: 'auto'
+            }}>
+                <Group justify="space-between" wrap="nowrap">
+                    <Badge size="lg" variant="filled" color="cyan">Anno {bus.annoAcquisto}</Badge>
+                    <span style={{ color: '#7dd3fc', fontWeight: 700 }}>{String(indice + 1).padStart(2, '0')} / {String(PARCO_MEZZI.length).padStart(2, '0')}</span>
+                </Group>
+
+                <div style={{ display: 'flex', justifyContent: 'center', minHeight: '92px', alignItems: 'center' }}>
+                    <img
+                        src={bus.logoProduttore}
+                        alt={bus.produttore}
                         style={{
-                            display: 'flex',
-                            flexDirection: 'row',
-                            alignItems: 'center',
-                            gap: '24px',
+                            width: '100%',
+                            maxWidth: bus.produttore === 'NEOPLAN' ? '360px' : '260px',
+                            height: bus.produttore === 'NEOPLAN' ? '112px' : '84px',
+                            transform: bus.produttore === 'NEOPLAN' ? 'scale(1.12)' : 'none',
+                            objectFit: 'contain',
+                            filter: 'brightness(0) invert(1) drop-shadow(0 0 1px rgba(255,255,255,0.9))'
+                        }}
+                    />
+                </div>
+
+                <Button color="cyan" size="lg" radius="md" fullWidth onClick={() => setMezzoSelezionato(bus)}>
+                    Scopri di più e vedi gli interni
+                </Button>
+
+                <div>
+                    <div style={{ fontSize: '30px', fontWeight: 800, color: '#ffffff', lineHeight: 1.15 }}>{bus.nome}</div>
+                    <div style={{ fontSize: '14px', color: '#cbd5e1', marginTop: '10px', lineHeight: 1.55 }}>{bus.descrizione}</div>
+                </div>
+
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                    {dato('Flotta n°', bus.numeroFlotta)}
+                    {dato('Costruttore', bus.produttore)}
+                    {dato('Lunghezza', dati.lunghezza)}
+                    {dato('Piani', dati.piani)}
+                </div>
+                {dato('Capienza', bus.capienza)}
+            </div>
+
+            {/* Selettore mezzi */}
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '14px', padding: '0 24px 20px', overflowX: 'auto' }}>
+                {PARCO_MEZZI.map((m, i) => (
+                    <button
+                        key={m.id}
+                        type="button"
+                        title={m.nome}
+                        onClick={() => vaiA(i)}
+                        style={{
+                            flex: '0 0 auto',
+                            width: '150px',
+                            padding: '8px',
+                            borderRadius: '12px',
                             cursor: 'pointer',
-                            transition: 'transform 0.2s ease, box-shadow 0.2s ease'
-                        }}
-                        onMouseEnter={(e) => {
-                            e.currentTarget.style.transform = 'translateY(-3px)';
-                            e.currentTarget.style.boxShadow = '0 8px 20px rgba(0,0,0,0.08)';
-                        }}
-                        onMouseLeave={(e) => {
-                            e.currentTarget.style.transform = 'none';
-                            e.currentTarget.style.boxShadow = '0 1px 3px rgba(0,0,0,0.05)';
+                            background: i === indice ? 'rgba(56,189,248,0.18)' : 'rgba(255,255,255,0.05)',
+                            border: i === indice ? '2px solid #38bdf8' : '1px solid rgba(125,211,252,0.2)',
+                            boxShadow: i === indice ? '0 0 20px rgba(56,189,248,0.4)' : 'none',
+                            transition: 'all 0.2s ease'
                         }}
                     >
-                        <div style={{ width: '220px', flexShrink: 0, backgroundColor: '#f1f5f9', borderRadius: '8px', padding: '10px', display: 'flex', justifyContent: 'center' }}>
-                            <Image
-                                src={bus.foto[0]}
-                                alt={bus.nome}
-                                onError={(e) => { e.currentTarget.src = logoNavy; }}
-                                style={{ height: '120px', width: 'auto', objectFit: 'contain' }}
-                            />
-                        </div>
-
-                        <div style={{ flexGrow: 1 }}>
-                            <Group justify="space-between" mb="xs">
-                                <Title order={3} style={{ color: '#1e293b' }}>{bus.nome}</Title>
-                                <Badge size="lg" color="#003366" variant="light">Anno {bus.annoAcquisto}</Badge>
-                            </Group>
-
-                            <Text size="sm" c="dimmed" mb="md" lineClamp={2}>
-                                {bus.descrizione}
-                            </Text>
-
-                            <Group gap="xl" align="center">
-                                <img src={bus.logoProduttore} alt={bus.produttore} style={{ height: '40px', objectFit: 'contain' }} />
-                                <Badge variant="dot" color="gray" size="md">Flotta n° {bus.numeroFlotta}</Badge>
-                            </Group>
-                        </div>
-                    </Card>
+                        <img src={m.foto[0]} alt={m.nome} style={{ width: '100%', height: '62px', objectFit: 'contain', display: 'block' }} />
+                        <div style={{ color: '#e2e8f0', fontSize: '11px', fontWeight: 600, marginTop: '4px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{m.nome}</div>
+                    </button>
                 ))}
             </div>
         </div>
