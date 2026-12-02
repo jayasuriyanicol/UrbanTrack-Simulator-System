@@ -68,4 +68,17 @@ public class CorsaAttivaService {
                 .orElse(null);
     }
 
+    public record CorsaPersistita(Integer idBus, Integer idLinea, String codiceLinea) {}
+
+    @Transactional(readOnly = true)
+    public List<CorsaPersistita> getCorsePersistite() {
+        return posizioneRepository.findAll().stream()
+                .filter(posizione -> posizione.getLineaAttiva() != null)
+                .map(posizione -> new CorsaPersistita(
+                        posizione.getBus().getIdBus(),
+                        posizione.getLineaAttiva().getIdLinea(),
+                        posizione.getLineaAttiva().getCodiceLinea()))
+                .toList();
+    }
+
 }

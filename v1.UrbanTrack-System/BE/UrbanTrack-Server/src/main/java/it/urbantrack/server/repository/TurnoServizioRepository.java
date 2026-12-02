@@ -19,7 +19,7 @@ public interface TurnoServizioRepository extends JpaRepository<TurnoServizio, In
            "ORDER BY t.oraInizio ASC")
     List<TurnoServizio> findProgrammazioneProssimeOre(
         @Param("idBus") Integer idBus, 
-        @Param("oraAttuale") LocalDateTime oraAttuale, 
+        @Param("oraAttuale" ) LocalDateTime oraAttuale, 
         @Param("oraLimite") LocalDateTime oraLimite
     );
 
@@ -88,5 +88,9 @@ public interface TurnoServizioRepository extends JpaRepository<TurnoServizio, In
             @Param("idsBus") List<Integer> idsBus,
             @Param("oraAttuale") LocalDateTime oraAttuale
     );
+
+    @Query("SELECT t FROM TurnoServizio t JOIN FETCH t.bus JOIN FETCH t.linea " +
+            "WHERE t.avviato = true AND t.oraFine > :oraAttuale ORDER BY t.oraInizio ASC")
+    List<TurnoServizio> findTurniAttivi(@Param("oraAttuale") LocalDateTime oraAttuale);
 
 }
