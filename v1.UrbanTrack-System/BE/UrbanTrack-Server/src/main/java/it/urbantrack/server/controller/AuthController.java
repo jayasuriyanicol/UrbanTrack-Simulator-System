@@ -28,7 +28,6 @@ import java.util.regex.Pattern;
 @RestController
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "http://localhost:5173")
 public class AuthController {
 
     private static final Logger log = LoggerFactory.getLogger(AuthController.class);
@@ -86,7 +85,7 @@ public class AuthController {
         nuovoUtente.setCognome(request.cognome() == null ? "" : request.cognome().trim());
         nuovoUtente.setEmail(normalizedEmail);
         nuovoUtente.setPassword(passwordEncoder.encode(request.password()));
-        nuovoUtente.setRuolo("ROLE_ADMIN");
+        nuovoUtente.setRuolo("ROLE_USER");
         nuovoUtente.setEmailVerificata(false);
         try {
             utenteRepository.save(nuovoUtente);
@@ -141,6 +140,7 @@ public class AuthController {
         }
 
         utente.setEmailVerificata(true);
+        utente.setRuolo("ROLE_ADMIN");
         utenteRepository.save(utente);
         verificationTokenRepository.delete(verificationToken);
 

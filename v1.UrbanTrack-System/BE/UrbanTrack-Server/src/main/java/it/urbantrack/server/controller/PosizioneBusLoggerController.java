@@ -15,7 +15,6 @@ import java.security.MessageDigest;
 
 @RestController
 @RequestMapping("/api/bus/{idBus}/posizione")
-@CrossOrigin(origins = "*")
 @RequiredArgsConstructor 
 public class PosizioneBusLoggerController {
 
@@ -26,8 +25,8 @@ public class PosizioneBusLoggerController {
 	private String simulatorSecret;
 
 	private void autorizzaSimulatore(String secret) {
-		if (secret == null || simulatorSecret == null || !MessageDigest.isEqual(
-				secret.getBytes(StandardCharsets.UTF_8), simulatorSecret.getBytes(StandardCharsets.UTF_8))) {
+		if (secret == null || simulatorSecret == null || simulatorSecret.isBlank()
+				|| !MessageDigest.isEqual(secret.getBytes(StandardCharsets.UTF_8), simulatorSecret.getBytes(StandardCharsets.UTF_8))) {
 			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Secret simulatore non valido.");
 		}
 	}
