@@ -6,6 +6,9 @@ import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import it.urbantrack.server.domain.RealGEZ;
+import it.urbantrack.server.domain.StatoMezzo;
+import it.urbantrack.server.domain.StatoServizio;
 import it.urbantrack.server.entity.Linea;
 import it.urbantrack.server.entity.PosizioneBusLogger;
 import it.urbantrack.server.repository.LineaRepository;
@@ -49,6 +52,11 @@ public class CorsaAttivaService {
         for (Integer id : idBus) {
             posizioneRepository.findByBus_IdBus(id).ifPresent(posizione -> {
                 posizione.setLineaAttiva(null);
+                posizione.setStatoServizio(StatoServizio.FUORI_SERVIZIO);
+                posizione.getBus().setStato(StatoMezzo.FUORI_SERVIZIO);
+                if (posizione.getVelocitaMezzo() != null) {
+                    posizione.setVelocitaMezzo(new RealGEZ(0.0));
+                }
             });
         }
         posizioneRepository.flush();
