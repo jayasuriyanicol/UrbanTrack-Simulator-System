@@ -19,7 +19,11 @@ TARGET_COMMAND=$1
 if [ "$TARGET_COMMAND" == "stop" ]; then
   echo "[INFO] [TEARDOWN] Inizio spegnimento dell'ambiente..."
   if [ -d "$BASE_DIR/docker" ]; then
-    cd "$BASE_DIR/docker" && docker compose down || true
+    if [ -f "$BASE_DIR/.env" ]; then
+      cd "$BASE_DIR/docker" && docker compose --env-file "$BASE_DIR/.env" down || true
+    else
+      cd "$BASE_DIR/docker" && docker compose down || true
+    fi
   fi
   echo "[INFO] Interruzione processi Backend, Frontend e Simulatore..."
   pkill -f "UrbanTrack-Server" || true
@@ -41,7 +45,18 @@ fi
 # ==============================================================================
 echo "[1/5] [DOCKER] Avvio del database PostgreSQL..."
 cd "$BASE_DIR/docker"
-docker compose up -d
+if [ ! -f "$BASE_DIR/.env" ]; then
+  echo "[WARN] $BASE_DIR/.env non trovato: uso i valori predefiniti."
+else
+  set -a
+  source <(tr -d "$(printf '\r')" < "$BASE_DIR/.env")
+  set +a
+fi
+if [ -f "$BASE_DIR/.env" ]; then
+  docker compose --env-file "$BASE_DIR/.env" up -d
+else
+  docker compose up -d
+fi
 sleep 3
 
 # ==============================================================================
@@ -51,11 +66,12 @@ echo "[2/5] [BACKEND] Avvio compilazione ed esecuzione di Spring Boot..."
 cd "$BASE_DIR/Starting Process/Cristiano/UrbanTrack-Server"
 
 # Caricamento variabili d'ambiente da .env 
-if [ -f ".env" ]; then
+if [ -f "$BASE_DIR/.env" ]; then
   set -a
-  source .env
+  source <(tr -d "$(printf '\r')" < "$BASE_DIR/.env")
   set +a
 fi
+export DB_URL="jdbc:postgresql://127.0.0.1:${POSTGRES_HOST_PORT:-5432}/${POSTGRES_DB:-urbantrack_db}"
 
 # Compilazione
 mvn package -DskipTests

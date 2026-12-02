@@ -43,7 +43,7 @@ npm -v
 Aprire un terminale ed entrare nella cartella contenente lo script:
 
 ```bash
-cd Scripts
+cd ScriptAvvio
 ```
 
 ## 2. Avviare l'intero ecosistema
@@ -120,6 +120,16 @@ Per spegnere realmente tutti i servizi è necessario eseguire:
 ```bash
 bash run.sh stop
 ```
+
+## Porta PostgreSQL configurabile
+
+Se la porta `5432` è già occupata, impostare nel file `.env` alla radice del progetto:
+
+```dotenv
+POSTGRES_HOST_PORT=5433
+```
+
+Il launcher e Docker useranno automaticamente questa porta esterna, mantenendo `5432` come porta interna del container.
 
 ---
 

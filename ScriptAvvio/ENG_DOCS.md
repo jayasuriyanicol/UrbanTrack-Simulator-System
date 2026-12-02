@@ -51,7 +51,7 @@ UrbanTrack/
 │
 ├── docker/
 │
-├── Scripts/
+├── ScriptAvvio/
 │   └── run.sh
 │
 ├── Starting Process/
@@ -78,7 +78,7 @@ Open a terminal and navigate to the folder containing the launcher script.
 Example:
 
 ```bash
-cd UrbanTrack/Scripts
+cd ScriptAvvio
 ```
 
 ---
@@ -224,6 +224,16 @@ To correctly shut down the environment, always execute:
 ```bash
 bash run.sh stop
 ```
+
+## Configurable PostgreSQL port
+
+If port `5432` is already in use, add this setting to the project-root `.env` file:
+
+```dotenv
+POSTGRES_HOST_PORT=5433
+```
+
+The launcher and Docker will use this external host port automatically while PostgreSQL inside the container remains on `5432`.
 
 ---
 
