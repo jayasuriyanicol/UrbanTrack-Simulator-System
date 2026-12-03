@@ -1,9 +1,9 @@
-﻿import { useState, useEffect, useCallback } from 'react';
+﻿import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { AppLayout } from './layouts/AppLayout';
 import MapView from './components/MapView';
 import FleetSidebar from './components/FleetSidebar';
 import SplashScreen from './components/SplashScreen';
-import FleetGallery from './components/FleetGallery';
+const FleetGallery = lazy(() => import('./components/FleetGallery'));
 import HomeSimulatore from './components/HomeSimulatore';
 import Login from './components/Login';
 import { MantineProvider, Modal, Loader, Stack, Text, Paper, Title, Drawer, Button, Group, Badge, MultiSelect, Select, Tooltip, TextInput, PasswordInput, Table } from '@mantine/core';
@@ -101,7 +101,9 @@ function AppContent() {
   const [busArrestoTarget, setBusArrestoTarget] = useState([]);
   const [modalCorse, setModalCorse] = useState(false);
   const [modalModificaTurno, setModalModificaTurno] = useState(false);
-
+  const [corseInterrotte, setCorseInterrotte] = useState([]);
+  const [modalRecuperoCorsa, setModalRecuperoCorsa] = useState(false);
+  const [firmaRecuperoGestito, setFirmaRecuperoGestito] = useState('');
 
   const formattaDataLocale = (data) => {
     const anno = data.getFullYear();
@@ -245,7 +247,7 @@ function AppContent() {
       const headers = { 'Authorization': `Bearer ${token}` };
 
       // *Load the buses from the BE
-      const resBus = await fetch('http://localhost:8080/api/bus', { headers });
+      const resBus = await fetch('/api/bus', { headers });
       if (resBus.ok) {
         const busesDb = await resBus.json();
         setTuttiBusDB(busesDb);
@@ -268,7 +270,7 @@ function AppContent() {
       }
 
       // *Load the lines from the BE
-      const resLinee = await fetch('http://localhost:8080/api/linee', { headers });
+      const resLinee = await fetch('/api/linee', { headers });
       if (resLinee.ok) {
         const lineeDb = await resLinee.json();
         if (lineeDb.length > 0) {
@@ -298,7 +300,7 @@ function AppContent() {
 
     const token = localStorage.getItem('jwt_token');
     const risultati = await Promise.all(idsBus.map(async idBus => {
-      const response = await fetch(`http://localhost:8080/api/bus/${idBus}/dettagli`, {
+      const response = await fetch(`/api/bus/${idBus}/dettagli`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (!response.ok) throw new Error(`Non è stato possibile recuperare i turni del bus ${idBus}.`);
@@ -315,7 +317,7 @@ function AppContent() {
 
   const caricaTuttiTurniSalvati = useCallback(async () => {
     const token = localStorage.getItem('jwt_token');
-    const responseBus = await fetch('http://localhost:8080/api/bus', {
+    const responseBus = await fetch('/api/bus', {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     if (!responseBus.ok) throw new Error('Impossibile recuperare l’anagrafe bus.');
@@ -324,7 +326,7 @@ function AppContent() {
     const risultati = await Promise.all(busDb.map(async bus => {
       const idBus = Number(bus.idBus != null ? bus.idBus : bus.id);
       if (!Number.isFinite(idBus)) return [];
-      const response = await fetch(`http://localhost:8080/api/bus/${idBus}/dettagli`, {
+      const response = await fetch(`/api/bus/${idBus}/dettagli`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (!response.ok) return [];
@@ -340,7 +342,7 @@ function AppContent() {
   useEffect(() => {
     if (pannelloOperativoAperto) {
       const tokenStatus = localStorage.getItem('jwt_token');
-      fetch('http://localhost:8080/api/simulatore/status', {
+      fetch('/api/simulatore/status', {
         headers: { 'Authorization': `Bearer ${tokenStatus}` }
       })
           .then(res => res.json())
@@ -362,7 +364,7 @@ function AppContent() {
     const aggiornaStato = async () => {
       try {
         const token = localStorage.getItem('jwt_token');
-        const response = await fetch('http://localhost:8080/api/simulatore/status', {
+        const response = await fetch('/api/simulatore/status', {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (!response.ok) throw new Error(`Stato simulatore: ${response.status}`);
@@ -387,6 +389,35 @@ function AppContent() {
       clearInterval(timerOrario);
     };
   }, [pannelloOperativoAperto]);
+
+  useEffect(() => {
+    if (!isAuthenticated || sezioneAttiva !== 'mappa' || localStorage.getItem('user_role') !== 'ROLE_ADMIN') {
+      return undefined;
+    }
+    let attivo = true;
+    const controllaCorseInterrotte = async () => {
+      try {
+        const token = localStorage.getItem('jwt_token');
+        const response = await fetch('/api/simulatore/status', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (!response.ok) return;
+        const data = await response.json();
+        if (!attivo) return;
+        const ids = Array.isArray(data.interruptedRuns)
+          ? data.interruptedRuns.map(corsa => Number(corsa.idBus)).filter(Number.isFinite)
+          : [];
+        const firma = ids.slice().sort((a, b) => a - b).join(',');
+        setCorseInterrotte(ids);
+        if (firma && firma !== firmaRecuperoGestito) setModalRecuperoCorsa(true);
+      } catch (error) {
+        console.error('Errore controllo corse interrotte:', error);
+      }
+    };
+    controllaCorseInterrotte();
+    const timer = setInterval(controllaCorseInterrotte, 5000);
+    return () => { attivo = false; clearInterval(timer); };
+  }, [isAuthenticated, sezioneAttiva, firmaRecuperoGestito]);
 
   useEffect(() => {
     if (!pannelloOperativoAperto) return undefined;
@@ -455,8 +486,8 @@ function AppContent() {
 
       for (const busId of busSelezionati) {
         const response = await fetch(turnoInModificaId
-          ? `http://localhost:8080/api/turni/${turnoInModificaId}`
-          : 'http://localhost:8080/api/turni/salva', {
+          ? `/api/turni/${turnoInModificaId}`
+          : '/api/turni/salva', {
           method: turnoInModificaId ? 'PUT' : 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
           body: JSON.stringify({ ...payload, idBus: Number(busId) })
@@ -504,8 +535,8 @@ function AppContent() {
     try {
       const token = localStorage.getItem('jwt_token');
       const endpoint = tipoArresto === 'deposito'
-        ? 'http://localhost:8080/api/simulatore/stop-bus'
-        : 'http://localhost:8080/api/simulatore/pause-bus';
+        ? '/api/simulatore/stop-bus'
+        : '/api/simulatore/pause-bus';
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
@@ -535,7 +566,7 @@ function AppContent() {
     setIsProcessing(true);
     try {
       const token = localStorage.getItem('jwt_token');
-      const response = await fetch('http://localhost:8080/api/simulatore/stop', {
+      const response = await fetch('/api/simulatore/stop', {
         method: 'POST', headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await response.json();
@@ -556,7 +587,7 @@ function AppContent() {
     setIsProcessing(true);
     try {
       const token = localStorage.getItem('jwt_token');
-      const response = await fetch('http://localhost:8080/api/simulatore/resume-bus', {
+      const response = await fetch('/api/simulatore/resume-bus', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({ busIds: idsValidi.join(',') })
@@ -581,7 +612,7 @@ function AppContent() {
     setErroreSimulatore('');
     try {
       const token = localStorage.getItem('jwt_token');
-      const response = await fetch('http://localhost:8080/api/simulatore/start', {
+      const response = await fetch('/api/simulatore/start', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({
@@ -617,7 +648,7 @@ function AppContent() {
     try {
       const token = localStorage.getItem('jwt_token');
       const dettagli = await Promise.all(busSelezionati.map(async busId => {
-        const response = await fetch(`http://localhost:8080/api/bus/${busId}/dettagli`, {
+        const response = await fetch(`/api/bus/${busId}/dettagli`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (!response.ok) {
@@ -653,7 +684,7 @@ function AppContent() {
     setIsProcessing(true);
     try {
       const token = localStorage.getItem('jwt_token');
-      const response = await fetch('http://localhost:8080/api/turni/cancella', {
+      const response = await fetch('/api/turni/cancella', {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify([idTurno])
@@ -719,7 +750,7 @@ function AppContent() {
     setIsProcessing(true);
     try {
       const token = localStorage.getItem('jwt_token');
-      const response = await fetch('http://localhost:8080/api/simulatore/stop', {
+      const response = await fetch('/api/simulatore/stop', {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -747,7 +778,7 @@ function AppContent() {
     try {
       const token = localStorage.getItem('jwt_token');
 
-      const response = await fetch('http://localhost:8080/api/simulatore/reset-bus', {
+      const response = await fetch('/api/simulatore/reset-bus', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -799,6 +830,10 @@ function AppContent() {
   };
 
   const handleApriPannello = () => {
+    if (localStorage.getItem('user_role') !== 'ROLE_ADMIN') {
+      setAvvisoPianificazione({ title: 'Accesso riservato', message: 'La Control Room è disponibile solo agli operatori amministratori.' });
+      return;
+    }
     setSezioneAttiva('mappa');
     setTimeout(() => {
       setPannelloOperativoAperto(true);
@@ -811,7 +846,7 @@ function AppContent() {
     setProfilePassword('');
     const token = localStorage.getItem('jwt_token');
     try {
-      const response = await fetch('http://localhost:8080/api/auth/profile', {
+      const response = await fetch('/api/auth/profile', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (response.ok) {
@@ -894,7 +929,7 @@ function AppContent() {
     setProfileSaving(true);
     try {
       const token = localStorage.getItem('jwt_token');
-      const response = await fetch('http://localhost:8080/api/auth/profile', {
+      const response = await fetch('/api/auth/profile', {
         method: 'PUT',
         headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ nome: profileName.trim(), cognome: profileSurname.trim(), password: profilePassword || null })
@@ -953,7 +988,7 @@ function AppContent() {
         </div>
 
         {/* CONTROL ROOM BUTTON */}
-        {isAuthenticated && sezioneAttiva === 'mappa' && !pannelloOperativoAperto && (
+        {isAuthenticated && localStorage.getItem('user_role') === 'ROLE_ADMIN' && sezioneAttiva === 'mappa' && !pannelloOperativoAperto && (
             <Button
                 onClick={() => setPannelloOperativoAperto(true)}
                 style={{
@@ -979,7 +1014,11 @@ function AppContent() {
             </Button>
         )}
 
-        {sezioneAttiva === 'flotta' && <FleetGallery />}
+        {sezioneAttiva === 'flotta' && (
+            <Suspense fallback={<Loader style={{ position: 'absolute', inset: 0, margin: 'auto' }} />}>
+                <FleetGallery />
+            </Suspense>
+        )}
         {sezioneAttiva === 'simulatore' && (
             <HomeSimulatore
                 onVaiAllaMappa={() => setSezioneAttiva('mappa')}
@@ -1535,7 +1574,14 @@ function AppContent() {
           </Paper>
         </Modal>
 
-        <Modal opened={modalArrestoBus} onClose={() => setModalArrestoBus(false)} centered size="md" zIndex={100010} overlayProps={{ backgroundOpacity: 0.7, blur: 5 }}>
+        <Modal
+            opened={modalArrestoBus}
+            onClose={() => setModalArrestoBus(false)}
+            centered
+            size="md"
+            zIndex={100010}
+            overlayProps={{ backgroundOpacity: 0.7, blur: 5 }}
+        >
           <Stack gap="md">
             <Title order={4} c="#002147">Modalità di arresto</Title>
             <Text size="sm" c="dimmed">Scegli cosa fare con i bus selezionati.</Text>
@@ -1729,6 +1775,102 @@ function AppContent() {
             </Table>
           </Paper>
         </Modal>
+
+        <Modal
+            opened={modalRecuperoCorsa}
+            onClose={() => {
+              setModalRecuperoCorsa(false);
+              setFirmaRecuperoGestito([...corseInterrotte].sort((a, b) => a - b).join(','));
+            }}
+            centered
+            withCloseButton={false}
+            size="md"
+            zIndex={100011}
+            overlayProps={{ backgroundOpacity: 0.7, color: '#000000', blur: 5 }}
+            styles={{ content: { backgroundColor: '#ffffff' }, body: { backgroundColor: '#ffffff' } }}
+        >
+          <Paper p="xl" radius="md" style={{ backgroundColor: '#ffffff', textAlign: 'center' }}>
+            <Stack align="center" gap="md" py="md">
+              <img src={logoNavy} alt="UrbanTrack" style={{ height: '46px', width: 'auto', objectFit: 'contain' }} />
+              <div style={{ width: '44px', height: '44px', borderRadius: '50%', backgroundColor: '#fff3bf', color: '#9a6700', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', fontWeight: 800 }}>!</div>
+              <Title order={4} c="#002147" fw={600}>Ops! Il sistema è stato fermato all'improvviso...</Title>
+              <Text size="xs" c="dimmed" ta="center" maw={330} style={{ lineHeight: 1.5 }}>
+                La corsa del bus {corseInterrotte.map(id => `#${id}`).join(', ')} è attualmente ferma all'ultima posizione registrata.
+                Scegli cosa fare con questa corsa.
+              </Text>
+              <Group grow w="100%" mt="xs">
+                <Button
+                    color="red"
+                    variant="light"
+                    size="xs"
+                    radius="sm"
+                    loading={isProcessing}
+                    disabled={isProcessing}
+                    onClick={async () => {
+                      setIsProcessing(true);
+                      setModalRecuperoCorsa(false);
+                      try {
+                        const token = localStorage.getItem('jwt_token');
+                        const response = await fetch('/api/simulatore/stop-bus', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                          body: JSON.stringify({ busIds: corseInterrotte.join(',') })
+                        });
+                        const data = await response.json();
+                        if (!response.ok) throw new Error(data.message || 'Impossibile arrestare i bus.');
+                        setSimulatoreRunning(Boolean(data.isRunning));
+                        setActiveBusIds(Array.isArray(data.activeBusIds) ? data.activeBusIds.map(Number) : []);
+                        setPausedBusIds(Array.isArray(data.pausedBusIds) ? data.pausedBusIds.map(Number) : []);
+                        setFirmaRecuperoGestito([...corseInterrotte].sort((a, b) => a - b).join(','));
+                        setCorseInterrotte([]);
+                        setAvvisoPianificazione({ title: 'Bus fermati', message: 'I bus selezionati sono stati arrestati e riportati fuori servizio.' });
+                      } catch (error) {
+                        setErroreSimulatore(error.message || 'Impossibile arrestare i bus.');
+                      } finally {
+                        setIsProcessing(false);
+                      }
+                    }}
+                >
+                  Riporta in deposito
+                </Button>
+                <Button
+                    size="xs"
+                    radius="sm"
+                    style={{ backgroundColor: '#002147' }}
+                    loading={isProcessing}
+                    disabled={isProcessing}
+                    onClick={async () => {
+                      setIsProcessing(true);
+                      setModalRecuperoCorsa(false);
+                      try {
+                        const token = localStorage.getItem('jwt_token');
+                        const response = await fetch('/api/simulatore/recovery/resume-bus', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                          body: JSON.stringify({ busIds: corseInterrotte.join(',') })
+                        });
+                        const data = await response.json();
+                        if (!response.ok) throw new Error(data.message || 'Impossibile riprendere la corsa.');
+                        setSimulatoreRunning(Boolean(data.isRunning));
+                        setActiveBusIds(Array.isArray(data.activeBusIds) ? data.activeBusIds.map(Number) : []);
+                        setPausedBusIds(Array.isArray(data.pausedBusIds) ? data.pausedBusIds.map(Number) : []);
+                        setFirmaRecuperoGestito([...corseInterrotte].sort((a, b) => a - b).join(','));
+                        setCorseInterrotte([]);
+                        setAvvisoPianificazione({ title: 'Corsa ripresa', message: 'La corsa riprenderà regolarmente dall’ultima posizione registrata.' });
+                      } catch (error) {
+                        setErroreSimulatore(error.message || 'Impossibile riprendere la corsa.');
+                      } finally {
+                        setIsProcessing(false);
+                      }
+                    }}
+                >
+                  Riprendi corsa
+                </Button>
+              </Group>
+            </Stack>
+          </Paper>
+        </Modal>
+
       </MantineProvider>
   );
 }

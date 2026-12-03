@@ -96,7 +96,7 @@ export const BusProvider = ({ children }) => {
             if (richiestaInCorso) return;
             richiestaInCorso = true;
             try {
-                const res = await axios.get('http://localhost:8080/api/bus');
+                const res = await axios.get('/api/bus');
                 if (!attivo) return;
                 setBuses(previous => {
                     const ricevuti = Array.isArray(res.data) ? res.data : [];
@@ -156,7 +156,7 @@ export const BusProvider = ({ children }) => {
         setLoadingItinerario(true);
 
         try {
-            const res = await axios.get(`http://localhost:8080/api/bus/${idBus}/dettagli`);
+            const res = await axios.get(`/api/bus/${idBus}/dettagli`);
             const fermate = res.data.linea?.fermate || res.data.fermate || [];
             setItinerarioCorsa(Array.isArray(fermate) ? fermate : []);
         } catch (err) {

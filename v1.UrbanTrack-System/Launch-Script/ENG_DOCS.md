@@ -52,7 +52,7 @@ UrbanTrack/
 │
 ├── docker/
 │
-├── Scripts/
+├── Launch-Script/
 │   └── run.sh
 │
 ├── Starting Process/
@@ -80,7 +80,7 @@ Open a terminal and navigate to the folder containing the launcher script.
 Example:
 
 ```bash
-cd UrbanTrack/Scripts
+cd v1.UrbanTrack-System/Launch-Script
 
 ```
 
@@ -241,6 +241,16 @@ To correctly shut down the environment, always execute:
 bash run.sh stop
 
 ```
+
+## Configurable PostgreSQL port
+
+If port `5432` is already in use, add this setting to the `.env` file in `v1.UrbanTrack-System`:
+
+```dotenv
+POSTGRES_HOST_PORT=5433
+```
+
+The Docker mapping and the locally started backend will use the configured host port automatically; PostgreSQL inside the container still listens on `5432`.
 
 ---
 

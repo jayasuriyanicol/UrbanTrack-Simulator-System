@@ -38,7 +38,7 @@ public class EmailService {
             BrevoEmailSender brevoEmailSender,
             @Value("${urbantrack.mail.from:}") String senderAddress,
             @Value("${urbantrack.mail.sender-name:UrbanTrack Support Team}") String senderName,
-            @Value("${urbantrack.frontend-url:http://localhost:5173}") String frontendUrl,
+            @Value("${urbantrack.mail.frontend-url:http://localhost:5173}") String frontendUrl,
             @Value("${urbantrack.mail.provider:smtp}") String provider,
             @Value("${spring.mail.host:}") String smtpHost,
             @Value("${spring.mail.username:}") String smtpUsername
@@ -47,7 +47,7 @@ public class EmailService {
         this.brevoEmailSender = brevoEmailSender;
         this.senderAddress = senderAddress;
         this.senderName = senderName;
-        this.frontendUrl = frontendUrl;
+        this.frontendUrl = selectFrontendUrl(frontendUrl);
         this.provider = provider == null ? "smtp" : provider.trim().toLowerCase(Locale.ROOT);
         this.smtpHost = smtpHost;
         this.smtpUsername = smtpUsername;
@@ -117,6 +117,19 @@ public class EmailService {
                                 + "<p>Ora puoi accedere alla piattaforma e scoprire UrbanTrack.</p>",
                         "Apri UrbanTrack", frontendUrl.replaceAll("/+$", ""),
                         "Se non hai completato tu la registrazione, contatta il nostro supporto."));
+    }
+
+    private String selectFrontendUrl(String configuredUrls) {
+        if (configuredUrls == null || configuredUrls.isBlank()) {
+            return "http://localhost:5173";
+        }
+        String[] urls = configuredUrls.split("\\s*,\\s*");
+        for (String url : urls) {
+            if (url.startsWith("https://")) {
+                return url.replaceAll("/+$", "");
+            }
+        }
+        return urls[0].replaceAll("/+$", "");
     }
 
     private String buildFrontendLink(String path, String token) {

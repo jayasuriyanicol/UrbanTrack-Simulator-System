@@ -151,7 +151,9 @@ int main(int argc, char* argv[]) {
 
         // *SEND: Send the JSON data to the server for each bus ID
         for (int idBus : idBuses) {
-            std::string BASE_URL = "http://localhost:8080/api/bus/" + std::to_string(idBus) + "/posizione";
+            const char* backendEnv = std::getenv("URBANTRACK_BACKEND_URL");
+            std::string backendUrl = backendEnv && *backendEnv ? backendEnv : "http://localhost:8080";
+            std::string BASE_URL = backendUrl + "/api/bus/" + std::to_string(idBus) + "/posizione";
             
             std::cout << " -> Aggiornamento Bus [" << idBus << "] | Pos: " << c.lat << ", " << c.lon << std::endl;
             
