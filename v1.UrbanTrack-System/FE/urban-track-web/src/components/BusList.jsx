@@ -27,7 +27,7 @@ const BusList = () => {
             {
                 safeBuses.map(bus => {
                     if (!bus) return null;
-                    const isSelected = selectedBusId === bus.idBus;
+                    const isSelected = Number(selectedBusId) === Number(bus.idBus);
 
                     return (
                         <NavLink

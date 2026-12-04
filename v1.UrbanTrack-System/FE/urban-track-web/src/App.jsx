@@ -38,7 +38,7 @@ const ProfileMinimalItem = ({ type, label }) => (
 );
 
 function AppContent() {
-  const { setCrowdLevel, buses, changeSelectedBus } = useBus();
+  const { setCrowdLevel, buses, changeSelectedBus, clearSelectedBus } = useBus();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [userEmail, setUserEmail] = useState('');
   const [userName, setUserName] = useState('');
@@ -834,6 +834,7 @@ function AppContent() {
       setAvvisoPianificazione({ title: 'Accesso riservato', message: 'La Control Room è disponibile solo agli operatori amministratori.' });
       return;
     }
+    clearSelectedBus();
     setSezioneAttiva('mappa');
     setTimeout(() => {
       setPannelloOperativoAperto(true);
@@ -984,13 +985,16 @@ function AppContent() {
   const renderContenutoPrincipale = () => (
       <div style={{ position: 'relative', height: '100%' }}>
         <div style={{ display: sezioneAttiva === 'mappa' ? 'block' : 'none', height: '100%' }}>
-          <MapView />
+          <MapView isActive={sezioneAttiva === 'mappa' && !pannelloOperativoAperto} />
         </div>
 
         {/* CONTROL ROOM BUTTON */}
         {isAuthenticated && localStorage.getItem('user_role') === 'ROLE_ADMIN' && sezioneAttiva === 'mappa' && !pannelloOperativoAperto && (
             <Button
-                onClick={() => setPannelloOperativoAperto(true)}
+                onClick={() => {
+                  clearSelectedBus();
+                  setPannelloOperativoAperto(true);
+                }}
                 style={{
                   position: 'absolute',
                   right: 0,
@@ -1034,7 +1038,11 @@ function AppContent() {
       <MantineProvider defaultColorScheme="light">
         <AppLayout
             sezioneAttiva={sezioneAttiva}
-            onCambiaSezione={setSezioneAttiva}
+            onCambiaSezione={(sezione) => {
+              clearSelectedBus();
+              setPannelloOperativoAperto(false);
+              setSezioneAttiva(sezione);
+            }}
             navbarContent={<FleetSidebar />}
             mainContent={renderContenutoPrincipale()}
             authProps={{

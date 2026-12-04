@@ -44,6 +44,7 @@ export const BusContext = createContext({
     itinerarioCorsa: [],
     loadingItinerario: false,
     changeSelectedBus: () => { },
+    clearSelectedBus: () => { },
     selezionaCorsa: () => { },
     setCrowdLevel: () => { }
 });
@@ -60,6 +61,7 @@ export const BusProvider = ({ children }) => {
     const [loadingItinerario, setLoadingItinerario] = useState(false);
     const [, setCrowdOverrides] = useState({});
     const crowdOverridesRef = useRef({});
+    const selectionRequestRef = useRef(0);
 
     const applicaAffollamento = useCallback((bus, overrides = crowdOverridesRef.current) => {
         const livello = overrides[bus?.idBus];
@@ -143,28 +145,39 @@ export const BusProvider = ({ children }) => {
 
     // *Selection of a bus and fetching its itinerary
     const selezionaCorsa = useCallback(async (busOrId) => {
-
-        // ? Determine the bus ID based on whether the input is an object or a direct ID
-        const idBus = typeof busOrId === 'object' ? (busOrId?.idBus || busOrId?.id) : busOrId;
-        if (!idBus) return;
+        const rawId = typeof busOrId === 'object' ? (busOrId?.idBus ?? busOrId?.id) : busOrId;
+        const idBus = Number(rawId);
+        if (!Number.isFinite(idBus)) return;
+        const requestId = ++selectionRequestRef.current;
 
         setSelectedBusId(idBus);
-        if (typeof busOrId === 'object') {
-            setCorsaSelezionata(busOrId);
-        }
+        setCorsaSelezionata(typeof busOrId === 'object' ? busOrId : null);
+        setItinerarioCorsa([]);
 
         setLoadingItinerario(true);
 
         try {
             const res = await axios.get(`/api/bus/${idBus}/dettagli`);
+            if (requestId !== selectionRequestRef.current) return;
             const fermate = res.data.linea?.fermate || res.data.fermate || [];
             setItinerarioCorsa(Array.isArray(fermate) ? fermate : []);
         } catch (err) {
+            if (requestId !== selectionRequestRef.current) return;
             console.error("Errore nel recupero dell'itinerario della corsa:", err);
             setItinerarioCorsa([]);
         } finally {
-            setLoadingItinerario(false);
+            if (requestId === selectionRequestRef.current) {
+                setLoadingItinerario(false);
+            }
         }
+    }, []);
+
+    const clearSelectedBus = useCallback(() => {
+        selectionRequestRef.current += 1;
+        setSelectedBusId(null);
+        setCorsaSelezionata(null);
+        setItinerarioCorsa([]);
+        setLoadingItinerario(false);
     }, []);
 
     return (
@@ -177,6 +190,7 @@ export const BusProvider = ({ children }) => {
             itinerarioCorsa, 
             loadingItinerario, 
             changeSelectedBus: selezionaCorsa,
+            clearSelectedBus,
             selezionaCorsa,
             setCrowdLevel
         }}>
