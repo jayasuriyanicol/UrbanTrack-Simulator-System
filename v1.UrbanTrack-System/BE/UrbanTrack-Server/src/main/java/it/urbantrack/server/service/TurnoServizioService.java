@@ -250,6 +250,7 @@ public class TurnoServizioService {
         if (!req.getOraInizio().isAfter(LocalDateTime.now())) {
             throw new IllegalArgumentException("L'orario di inizio deve essere nel futuro.");
         }
+        validaIntervalloDataTurno(req);
         validaPianificazioneDopoAvvio(req.getIdBus(), req.getOraInizio());
         if (turnoServizioRepository.existsSovrapposizioniEscludendoTurno(
                 req.getIdBus(), idTurno, req.getOraInizio(), req.getOraFine())) {
@@ -266,6 +267,19 @@ public class TurnoServizioService {
         turno.setOraInizio(req.getOraInizio());
         turno.setOraFine(req.getOraFine());
         return turnoServizioRepository.save(turno);
+    }
+
+    private void validaIntervalloDataTurno(NuovoTurnoRequest req) {
+        LocalDate dataInizio = req.getOraInizio().toLocalDate();
+        LocalDate oggi = LocalDate.now();
+        LocalDate domani = oggi.plusDays(1);
+        if (dataInizio.isBefore(oggi) || dataInizio.isAfter(domani)) {
+            throw new IllegalArgumentException(
+                    "La data del turno può essere inserita solo per oggi o al massimo per il giorno seguente.");
+        }
+        if (req.getDataTurno() != null && !req.getDataTurno().equals(dataInizio)) {
+            throw new IllegalArgumentException("La data del turno deve coincidere con la data di inizio.");
+        }
     }
 
     @Transactional
