@@ -210,10 +210,13 @@ public class SimulatoreService {
 
             if (!processoAvviato.isAlive()) {
                 int codice = processoAvviato.exitValue();
-                String dettaglio = String.join(" | ", ultimeRighe);
                 corsaAttivaService.rimuoviPercorso(idsBus);
-                return "ERRORE ! Il simulatore si è arrestato subito dopo l'avvio (codice uscita " + codice + "). "
-                        + (dettaglio.isEmpty() ? "Nessun output catturato." : dettaglio);
+                if (codice == 0) {
+                    return "SUCCESSO ! Il tragitto è già completato dall'ultima posizione registrata.";
+                }
+                System.err.println("[UrbanTrackSim] Terminazione anomala per i bus " + idsBus
+                        + " (codice " + codice + "): " + String.join(" | ", ultimeRighe));
+                return "ERRORE ! Il simulatore non è riuscito ad avviare la corsa. Controlla i log del server.";
             }
 
             Instant avvioEffettivo = avvioEffettivoOverride != null ? avvioEffettivoOverride : Instant.now();
