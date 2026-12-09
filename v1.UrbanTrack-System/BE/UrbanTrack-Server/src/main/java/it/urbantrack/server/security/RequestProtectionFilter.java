@@ -21,7 +21,7 @@ public class RequestProtectionFilter extends OncePerRequestFilter {
 
     private static final long WINDOW_MS = 60_000;
     private static final int MAX_PUBLIC_REQUESTS = 30;
-    private static final int MAX_REQUESTS = 120;
+    private static final int MAX_REQUESTS = 600;
     private static final int MAX_BODY_BYTES = 64 * 1024;
     private static final int MAX_BUCKETS = 10_000;
 
