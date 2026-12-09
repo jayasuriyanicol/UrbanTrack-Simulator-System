@@ -457,14 +457,44 @@ function AppContent() {
       setAvvisoPianificazione({ title: 'Selezione incompleta', message: 'Seleziona almeno un autobus e un tracciato prima di programmare il turno.' });
       return false;
     }
-    if (!dataTurno || !orarioInizioTurno || !orarioFineTurno) {
-      setAvvisoPianificazione({ title: 'Orari incompleti', message: 'Inserisci la data, l’orario di inizio e l’orario di fine del turno.' });
+    if (!dataTurno) {
+      setAvvisoPianificazione({
+        title: 'Data mancante',
+        message: 'Seleziona o inserisci la data del turno.'
+      });
+      return false;
+    }
+    if (dataTurno < oggiIso || dataTurno > domaniIso) {
+      setAvvisoPianificazione({
+        title: 'Data non consentita',
+        message: (
+          <>
+            I turni possono essere programmati{' '}
+            <strong>esclusivamente per oggi o per domani.</strong>
+          </>
+        )
+      });
+      return false;
+    }
+    if (!orarioInizioTurno || !orarioFineTurno) {
+      setAvvisoPianificazione({
+        title: 'Orari incompleti',
+        message: 'Inserisci sia l’orario di inizio sia l’orario di fine del turno.'
+      });
       return false;
     }
     const inizioTurno = new Date(`${dataTurno}T${orarioInizioTurno}:00`);
     const fineTurno = new Date(`${dataTurno}T${orarioFineTurno}:00`);
-    if (Number.isNaN(inizioTurno.getTime()) || Number.isNaN(fineTurno.getTime()) || inizioTurno.getTime() <= oraAttualeMs || fineTurno <= inizioTurno || dataTurno < oggiIso || dataTurno > domaniIso) {
-      setAvvisoPianificazione({ title: 'Orari non validi', message: 'Seleziona oggi o domani e imposta un inizio futuro e una fine successiva.' });
+    if (Number.isNaN(inizioTurno.getTime()) || Number.isNaN(fineTurno.getTime())) {
+      setAvvisoPianificazione({ title: 'Orari non validi', message: 'Inserisci orari nel formato corretto.' });
+      return false;
+    }
+    if (inizioTurno.getTime() <= oraAttualeMs) {
+      setAvvisoPianificazione({ title: 'Inizio non valido', message: 'L’orario di inizio deve essere nel futuro.' });
+      return false;
+    }
+    if (fineTurno <= inizioTurno) {
+      setAvvisoPianificazione({ title: 'Fine non valida', message: 'L’orario di fine deve essere successivo all’orario di inizio.' });
       return false;
     }
 
