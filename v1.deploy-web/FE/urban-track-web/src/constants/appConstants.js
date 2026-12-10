@@ -1,0 +1,39 @@
+// *API & WebSocket
+const trimTrailingSlash = (value) => value.replace(/\/+$/, "");
+
+const configuredApiUrl = trimTrailingSlash(import.meta.env.VITE_API_URL || "");
+const configuredWebSocketUrl = trimTrailingSlash(import.meta.env.VITE_WS_URL || "");
+
+export const API_BASE_URL = configuredApiUrl + "/api";
+export const WEBSOCKET_URL = configuredWebSocketUrl + "/socket/bus";
+export const API_BUS_URL = API_BASE_URL + "/bus";
+export const API_BUS_POSITIONS_URL = API_BUS_URL + "/posizioni";
+export const API_LINES_URL = API_BASE_URL + "/linee";
+export const WEBSOCKET_BUS_POSITIONS_TOPIC = "/info/bus/posizioni";
+export const WEBSOCKET_BUS_DETAILS_TOPIC = "/info/bus/dettagli";
+
+// *Leaflet
+export const MAP_TILE_URL = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
+export const MAP_TILE_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
+export const MAP_DEFAULT_CENTER = [41.9028, 12.4964];
+export const MAP_DEFAULT_ZOOM = 13;
+export const BUS_MARKER_ICON_URL = "/assets/urbantrack-bus.svg";
+export const DRIFT_INTERVAL_MS = 2500;
+
+// *Layout
+export const LAYOUT_DRAWER_SIZE = "400px";
+
+// *Splash Screen (initialization applicativo)
+export const SPLASH_LOGO_URL = "/assets/logo-bus/urbantrack-logo-navy.png";
+export const SPLASH_DURATA_MS = 1800; // Time before the splash screen starts fading out
+export const SPLASH_FADE_MS = 500;    // ?Exit fade duration for the splash screen, before the main app is shown
+
+// *Logo
+export const HEADER_LOGO_URL = "/assets/urbantrack-logo-navy.png";
+
+// *Real time simulation constants
+export const SIMULAZIONE_TRATTA_MS = 6000;
+export const SIMULAZIONE_PAUSA_CAPOLINEA_MS = 4000;
+
+// *Update frequency for the countdown of arrivals at stops, in milliseconds
+export const FERMATA_TICK_MS = 1000;
