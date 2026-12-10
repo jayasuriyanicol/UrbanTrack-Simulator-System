@@ -1,0 +1,12 @@
+**/.git
+**/node_modules
+**/dist
+**/target
+**/build
+**/build-*
+**/.idea
+**/.env
+.env.*
+**/.env.*
+DOCS
+implementation-folder
