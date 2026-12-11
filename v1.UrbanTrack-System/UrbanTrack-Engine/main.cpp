@@ -150,6 +150,7 @@ int main(int argc, char* argv[]) {
         std::cout << "\n[DEBUG] Punto " << i << " | ID Fermata: " << idFermata << std::endl;
 
         // *SEND: Send the JSON data to the server for each bus ID
+        bool aggiornamentoRiuscito = true;
         for (int idBus : idBuses) {
             const char* backendEnv = std::getenv("URBANTRACK_BACKEND_URL");
             std::string backendUrl = backendEnv && *backendEnv ? backendEnv : "http://localhost:8080";
@@ -168,13 +169,17 @@ int main(int argc, char* argv[]) {
                 
             } else {
                 std::cerr << "  >> [ERRORE BUS " << idBus << "] Status: " << r.status_code << " | Msg: " << r.text << std::endl;
+                aggiornamentoRiuscito = false;
             }
         }
-
+        return aggiornamentoRiuscito;
     };
 
     for (size_t i = startIndex; i < percorso.totalePunti(); ++i) {
-        inviaPunto(i);
+        if (!inviaPunto(i) && i + 1 == percorso.totalePunti()) {
+            std::cerr << "Aggiornamento terminale non confermato dal backend." << std::endl;
+            return 2;
+        }
         if (i + 1 < percorso.totalePunti()) {
             std::this_thread::sleep_for(std::chrono::seconds(15));
         }
