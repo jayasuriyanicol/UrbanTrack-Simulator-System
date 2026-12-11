@@ -49,13 +49,30 @@ public class SecurityConfig {
             .formLogin(form -> form.disable())
 
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/**").permitAll()
+                .requestMatchers(
+                    "/api/auth/register",
+                    "/api/auth/verify-email",
+                    "/api/auth/resend-verification",
+                    "/api/auth/login",
+                    "/api/auth/forgot-password",
+                    "/api/auth/reset-password"
+                ).permitAll()
+                .requestMatchers("/api/auth/profile").authenticated()
                 .requestMatchers("/actuator/health").permitAll()
-                .requestMatchers("/socket/bus/**").permitAll() 
+                .requestMatchers("/socket/bus/**").permitAll()
                 // *By request construction of the steps
                 .requestMatchers(HttpMethod.GET, "/api/bus/**", "/api/linee/**", "/api/fermate/**").permitAll()
                 .requestMatchers(HttpMethod.PUT, "/api/bus/*/posizione", "/api/bus/*/posizione/**").permitAll()
                 .requestMatchers(HttpMethod.PATCH, "/api/bus/*/posizione", "/api/bus/*/posizione/**").permitAll()
+                .requestMatchers(HttpMethod.POST,
+                    "/api/bus", "/api/comuni", "/api/comuni/*/depositi",
+                    "/api/fermate", "/api/linee", "/api/linee/*/fermate/*"
+                ).hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/api/linee/*/fermate").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE,
+                    "/api/bus/*", "/api/comuni/*", "/api/comuni/*/depositi/*",
+                    "/api/fermate/*", "/api/linee/*"
+                ).hasRole("ADMIN")
                 .requestMatchers("/api/simulatore/**", "/api/turni/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )

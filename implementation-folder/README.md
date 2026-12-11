@@ -1,6 +1,7 @@
 ## WORKFLOW: UrbanTrack Project
 
-> ***DELAY:*** The release is delayed until the end of **November** and the beginning of **December**, as explained below.
+> [!NOTE]
+> UrbanTrack v1.1.0 represents the current production-oriented version of the platform.
 
 ### Local Startup (WSL)
 
@@ -48,7 +49,7 @@ The project is divided into **chapters** that will be developed over the coming 
 > 1. ~~**STARTING PROCESS**~~ ✔
 > 2. ~~**REAL-TIME TEST**~~ ✔
 > 3. ~~**ADAPTED TO REALITY**~~ ✔
-> 4. **FINAL TEST**
+> 4. ~~**FINAL TEST**~~ ✔
 
 The first two chapters were used to build the system skeleton and test whether everything worked. The next stage focused on improving the interface and adapting it as an outer layer over the working system.
 
@@ -102,8 +103,8 @@ During the pre-final phase, the frontend graphical interface was improved:
 
 ---
 
-> ## FINAL TEST ~~(September)~~
-> ## November/December
+> ## FINAL TEST ~~(September)~~ 
+> ## November/December ✔
 
 **NOVEMBER**
 
@@ -122,12 +123,12 @@ Both on the backend and frontend:
   2. ***WARNINGS*** -> Followed good practices and removed unused code and warnings.
   3. ***AGENT CHECK*** -> Used a local agent to identify security and application vulnerabilities before the final release.
 
-## DECEMBER
+## DECEMBER 
 
 The final phase includes the definitive project release, with a dedicated folder for the final version and a clear separation from the development folder. Professional Italian and English documentation was prepared for publication on **LinkedIn and GitHub**.
 
-* [ ] ***Documentation and Presentation:*** Write professional application documentation and create a presentation for the final examination. Include a PPT presentation for the application.
-* [ ] ***Versioned Release:*** Publish the current agreed version in a dedicated folder, with a dedicated **README** and the project completed but open to future modifications. Keep the workflow in a separate folder for release modifications.
-* [ ] ***Public Repository:*** Publish the complete repository for public access and announce the release on relevant platforms.
+* [x] ***Documentation and Presentation:*** Write professional application documentation and create a presentation for the final examination. Include a PPT presentation for the application.
+* [x] ***Versioned Release:*** Publish the current agreed version in a dedicated folder, with a dedicated **README** and the project completed but open to future modifications. Keep the workflow in a separate folder for release modifications.
+* [x] ***Public Repository:*** Publish the complete repository for public access and announce the release on relevant platforms.
 
 ---

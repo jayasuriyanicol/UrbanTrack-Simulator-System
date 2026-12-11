@@ -38,18 +38,15 @@ const getBusMapIcon = (status) => {
     });
 };
 
-const MapView = () => {
+const MapView = ({ isActive = true }) => {
     const { t } = useTranslation();
-    const { buses, loading, selectedBusId, changeSelectedBus } = useBus();
+    const { buses, loading, selectedBusId, changeSelectedBus, clearSelectedBus } = useBus();
     const { selectedLineRoute } = useLines();
 
-    const [fermataSelezionata, setFermataSelezionata] = useState(null);
-    const [corsaSelezionataId, setCorsaSelezionataId] = useState(null);
-    const [itinerarioBusRealeId, setItinerarioBusRealeId] = useState(null); // Bus ID for GPS-guided itinerary.
-    const [fermataItinerarioId, setFermataItinerarioId] = useState(null);
+    const [pannelloAttivo, setPannelloAttivo] = useState(null);
+    const [centraFermata, setCentraFermata] = useState(null);
     const [tutteLeFermate, setTutteLeFermate] = useState([]);
     const [loadingFermate, setLoadingFermate] = useState(true);
-    const [idBusCardChiusa, setIdBusCardChiusa] = useState(null);
 
     useEffect(() => {
         const caricaFermateGlobale = async () => {
@@ -70,16 +67,24 @@ const MapView = () => {
         caricaFermateGlobale();
     }, []);
 
+    useEffect(() => {
+        if (!isActive) {
+            setPannelloAttivo(null);
+            return;
+        }
+        if (selectedBusId != null) {
+            setPannelloAttivo({ tipo: 'bus', idBus: Number(selectedBusId) });
+        }
+    }, [isActive, selectedBusId]);
+
     if (loading || loadingFermate) {
         return <p>{t('loading_map')}</p>;
     }
 
-    const mostraCardBus = selectedBusId != null && idBusCardChiusa !== selectedBusId;
-    const visibleBuses = selectedBusId && mostraCardBus
-        ? buses.filter(bus => bus.idBus === selectedBusId)
-        : buses;
-    const selectedBus = buses.find(bus => bus.idBus === selectedBusId);
-    const busInItinerario = buses.find(bus => bus.idBus === itinerarioBusRealeId);
+    const mostraCardBus = isActive && pannelloAttivo?.tipo === 'bus';
+    const selectedBus = buses.find(bus => Number(bus.idBus) === Number(selectedBusId));
+    const busInItinerario = buses.find(bus =>
+        Number(bus.idBus) === Number(pannelloAttivo?.tipo === 'itinerario' ? pannelloAttivo.idBus : null));
 
     const isValidCoordinate = (val) => coordinateValue(val) !== null;
 
@@ -166,7 +171,14 @@ const MapView = () => {
                     className="mappa"
                 />
 
-                <MapController selectedBus={mostraCardBus ? selectedBus : busInItinerario} />
+                <MapController
+                    selectedBus={isActive && pannelloAttivo?.tipo !== 'fermata'
+                        ? (mostraCardBus ? selectedBus : busInItinerario)
+                        : null}
+                    selectedStop={isActive && pannelloAttivo?.tipo === 'fermata'
+                        ? centraFermata
+                        : null}
+                />
 
                 {/*Route line on the map*/}
                 {selectedLineRoute && selectedLineRoute.length > 0 && (
@@ -196,11 +208,9 @@ const MapView = () => {
                                         if (e && e.originalEvent) {
                                             e.originalEvent.stopPropagation();
                                         }
-                                        setFermataSelezionata(fermata);
-                                        setCorsaSelezionataId(null);
-                                        setItinerarioBusRealeId(null);
-                                        setFermataItinerarioId(null);
-                                        setIdBusCardChiusa(selectedBusId);
+                                        clearSelectedBus();
+                                        setPannelloAttivo({ tipo: 'fermata', fermata });
+                                        setCentraFermata({ ...fermata, nonce: Date.now() });
                                     },
                                 }}
                             />
@@ -209,7 +219,7 @@ const MapView = () => {
                 }
 
                 {/*Bus Markers*/}
-                {visibleBuses
+                {buses
                     .filter(bus => bus.posizione && isValidCoordinate(bus.posizione.latitudine) && isValidCoordinate(bus.posizione.longitudine))
                     .map((bus) => (
                         <DriftMarker
@@ -219,12 +229,8 @@ const MapView = () => {
                             duration={DRIFT_INTERVAL_MS}
                             eventHandlers={{
                                 click: () => {
-                                changeSelectedBus(bus);
-                                setIdBusCardChiusa(null);
-                                    setFermataSelezionata(null);
-                                    setCorsaSelezionataId(null);
-                                    setItinerarioBusRealeId(null);
-                                    setFermataItinerarioId(null);
+                                    setPannelloAttivo(null);
+                                    changeSelectedBus(bus);
                                 },
                             }}
                         >
@@ -239,48 +245,60 @@ const MapView = () => {
             </MapContainer>
 
             {/*Card showing the details of a selected bus*/}
-            {selectedBusId && mostraCardBus && (
+            {mostraCardBus && (
                 <BusCardDettagli
-                    idBus={selectedBusId}
-                    onClose={() => setIdBusCardChiusa(selectedBusId)}
+                    idBus={pannelloAttivo.idBus}
+                    onClose={() => {
+                        setPannelloAttivo(null);
+                        clearSelectedBus();
+                    }}
                     onVediItinerario={(idBus) => {
-                        setItinerarioBusRealeId(idBus);
-                        setCorsaSelezionataId(null);
-                        setFermataSelezionata(null);
-                        setFermataItinerarioId(null);
-                        setIdBusCardChiusa(selectedBusId);
+                        clearSelectedBus();
+                        setPannelloAttivo({ tipo: 'itinerario', idBus, idLinea: null, idFermata: null });
                     }}
                 />
             )}
 
             {/*Card showing the details of a selected stop*/}
-            {fermataSelezionata && !corsaSelezionataId && !itinerarioBusRealeId && (
+            {isActive && pannelloAttivo?.tipo === 'fermata' && (
                 <FermataCardDettagli
-                    idFermata={fermataSelezionata.idFermata}
-                    nomeFermata={fermataSelezionata.nomeFermata}
-                    onClose={() => setFermataSelezionata(null)}
+                    idFermata={pannelloAttivo.fermata.idFermata}
+                    nomeFermata={pannelloAttivo.fermata.nomeFermata}
+                    onClose={() => setPannelloAttivo(null)}
                     onSelectCorsa={(selezionato) => {
                         const idBus = selezionato?.idBus;
                         if (!idBus) return;
-                        setItinerarioBusRealeId(idBus);
-                        setCorsaSelezionataId(selezionato?.idLinea || null);
-                        setFermataItinerarioId(fermataSelezionata.idFermata);
-                        setFermataSelezionata(null);
-                        setIdBusCardChiusa(selectedBusId);
+                        setPannelloAttivo({
+                            tipo: 'itinerario',
+                            idBus,
+                            idLinea: selezionato?.idLinea || null,
+                            idFermata: pannelloAttivo.fermata.idFermata,
+                            fermataOrigine: pannelloAttivo.fermata
+                        });
                     }}
                 />
             )}
 
             {/*Card showing the itinerary of a selected route or the real-time position of a bus*/}
-            {(corsaSelezionataId || itinerarioBusRealeId) && (
+            {isActive && pannelloAttivo?.tipo === 'itinerario' && (
                 <ItinerarioCorsa
-                    idLinea={corsaSelezionataId}
-                    idBus={itinerarioBusRealeId}
-                    idFermataSelezionata={fermataItinerarioId}
+                    idLinea={pannelloAttivo.idLinea}
+                    idBus={pannelloAttivo.idBus}
+                    idFermataSelezionata={pannelloAttivo.idFermata}
                     onClose={() => {
-                        setCorsaSelezionataId(null);
-                        setItinerarioBusRealeId(null);
-                        setFermataItinerarioId(null);
+                        if (pannelloAttivo.fermataOrigine) {
+                            clearSelectedBus();
+                            setPannelloAttivo({
+                                tipo: 'fermata',
+                                fermata: pannelloAttivo.fermataOrigine
+                            });
+                            setCentraFermata({
+                                ...pannelloAttivo.fermataOrigine,
+                                nonce: Date.now()
+                            });
+                            return;
+                        }
+                        setPannelloAttivo(null);
                     }}
                 />
             )}

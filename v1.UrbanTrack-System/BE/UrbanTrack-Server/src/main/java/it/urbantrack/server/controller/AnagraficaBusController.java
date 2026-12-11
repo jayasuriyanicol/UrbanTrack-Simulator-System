@@ -13,7 +13,6 @@ import lombok.RequiredArgsConstructor;
 @RestController
 @RequestMapping("/api/bus")
 @RequiredArgsConstructor 	
-@CrossOrigin(origins = "*")
 public class AnagraficaBusController {
 	private static final String json = "application/json";
 
