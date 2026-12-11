@@ -18,7 +18,10 @@ RUN cmake -S . -B build \
     && cmake --build build --target UrbanTrackSim --parallel
 
 FROM eclipse-temurin:17-jre-jammy
-RUN useradd --system --uid 10001 --gid nogroup urbantrack
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates libcurl4 libssl3 \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --system --uid 10001 --gid nogroup urbantrack
 WORKDIR /app
 COPY --from=backend-build /build/target/UrbanTrack-Server-*.jar ./app.jar
 COPY --from=engine-build /engine/build/UrbanTrackSim /opt/urbantrack-engine/UrbanTrackSim
