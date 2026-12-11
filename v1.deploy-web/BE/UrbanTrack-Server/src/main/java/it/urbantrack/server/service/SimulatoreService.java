@@ -47,21 +47,28 @@ public class SimulatoreService {
     // ?GRACE: Time in milliseconds to wait after starting the process before checking if it's still alive.
     private static final long GRACE_PERIOD_MS = 700;
 
-    private record ProcessoCorsa(Process processo, List<Integer> idsBus, Integer idLinea, String percorsoFile, Instant avvioEffettivo) {}
+    private record ProcessoCorsa(long generazione, Process processo, List<Integer> idsBus, Integer idLinea,
+                                 String percorsoFile, Instant avvioEffettivo) {}
     private record StatoPausa(Integer idLinea, String percorsoFile, Instant scadenza, Instant avvioEffettivo,
                               Double latitudine, Double longitudine) {}
 
     private final ConcurrentHashMap<Integer, StatoPausa> pauseBus = new ConcurrentHashMap<>();
     private final Set<Integer> corseCompletate = ConcurrentHashMap.newKeySet();
+    private final ConcurrentHashMap<Integer, Long> generazioneAttivaPerBus = new ConcurrentHashMap<>();
+    private long generazioneProcesso;
 
     public synchronized boolean isRunning() {
         processiAttivi.entrySet().removeIf(entry -> !entry.getValue().processo().isAlive());
         return !processiAttivi.isEmpty();
     }
 
+    private boolean isBusRunningInternal(Integer idBus) {
+        return processiAttivi.values().stream().anyMatch(run -> run.idsBus().contains(idBus));
+    }
+
     public synchronized boolean isBusRunning(Integer idBus) {
         isRunning();
-        return processiAttivi.values().stream().anyMatch(run -> run.idsBus().contains(idBus));
+        return isBusRunningInternal(idBus);
     }
 
     public List<String> ultimoOutput() {
@@ -223,14 +230,24 @@ public class SimulatoreService {
             }
 
             Instant avvioEffettivo = avvioEffettivoOverride != null ? avvioEffettivoOverride : Instant.now();
-            processiAttivi.put(processoAvviato.pid(), new ProcessoCorsa(processoAvviato, List.copyOf(idsBus), idLinea, targetRoute, avvioEffettivo));
+            long generazione = ++generazioneProcesso;
+            idsBus.forEach(idBus -> generazioneAttivaPerBus.put(idBus, generazione));
+            processiAttivi.put(processoAvviato.pid(), new ProcessoCorsa(
+                    generazione, processoAvviato, List.copyOf(idsBus), idLinea, targetRoute, avvioEffettivo));
             List<Integer> idsCorsa = List.copyOf(idsBus);
             processoAvviato.onExit().thenAccept(processoTerminato -> {
                 synchronized (SimulatoreService.this) {
-                    processiAttivi.remove(processoTerminato.pid());
-                    if (processoTerminato.exitValue() == 0) {
+                    ProcessoCorsa attuale = processiAttivi.get(processoTerminato.pid());
+                    if (attuale != null && attuale.generazione() == generazione) {
+                        processiAttivi.remove(processoTerminato.pid());
+                    }
+                    boolean ancoraAttuale = idsCorsa.stream().allMatch(idBus ->
+                            generazione == generazioneAttivaPerBus.getOrDefault(idBus, -1L));
+                    if (ancoraAttuale && processoTerminato.exitValue() == 0) {
                         corseCompletate.addAll(idsCorsa);
                     }
+                    idsCorsa.forEach(idBus ->
+                            generazioneAttivaPerBus.remove(idBus, generazione));
                 }
             });
             return "SUCCESSO ! Corsa avviata correttamente.";
@@ -247,6 +264,7 @@ public class SimulatoreService {
         if (processiAttivi.isEmpty()) {
             pauseBus.clear();
             corseCompletate.clear();
+            generazioneAttivaPerBus.clear();
             return "ERRORE ! Il simulatore è già fermo.";
         }
         List<ProcessoCorsa> attivi = List.copyOf(processiAttivi.values());
@@ -286,6 +304,7 @@ public class SimulatoreService {
 
         idsBus.forEach(pauseBus::remove);
         idsBus.forEach(corseCompletate::remove);
+        idsBus.forEach(generazioneAttivaPerBus::remove);
 
         int rimossi = 0;
         idsBus.forEach(corseCompletate::remove);
@@ -298,9 +317,9 @@ public class SimulatoreService {
                 List<Integer> busDaRiavviare = corsa.idsBus().stream()
                         .filter(idBus -> !idsBus.contains(idBus))
                         .toList();
-                Map<Integer, CorsaAttivaService.PosizioneSnapshot> posizioni = busDaRiavviare.stream()
-                        .collect(Collectors.toMap(idBus -> idBus,
-                                idBus -> corsaAttivaService.getPosizioneSnapshot(idBus)));
+                Map<Integer, CorsaAttivaService.PosizioneSnapshot> posizioni = new HashMap<>();
+                busDaRiavviare.forEach(idBus -> posizioni.put(
+                        idBus, corsaAttivaService.getPosizioneSnapshot(idBus)));
                 corsa.processo().destroyForcibly();
                 corsaAttivaService.rimuoviPercorso(busDaArrestare);
                 processiAttivi.remove(entry.getKey());
@@ -339,9 +358,9 @@ public class SimulatoreService {
                 List<Integer> busDaRiavviare = corsa.idsBus().stream()
                         .filter(idBus -> !idsBus.contains(idBus))
                         .toList();
-                Map<Integer, CorsaAttivaService.PosizioneSnapshot> posizioni = corsa.idsBus().stream()
-                        .collect(Collectors.toMap(idBus -> idBus,
-                                idBus -> corsaAttivaService.getPosizioneSnapshot(idBus)));
+                Map<Integer, CorsaAttivaService.PosizioneSnapshot> posizioni = new HashMap<>();
+                corsa.idsBus().forEach(idBus -> posizioni.put(
+                        idBus, corsaAttivaService.getPosizioneSnapshot(idBus)));
                 corsa.processo().destroyForcibly();
                 corsaAttivaService.rimuoviPercorso(busDaPausare);
                 busDaPausare.forEach(busId -> {

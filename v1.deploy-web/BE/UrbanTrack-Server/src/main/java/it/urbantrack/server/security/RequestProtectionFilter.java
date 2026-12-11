@@ -48,16 +48,6 @@ public class RequestProtectionFilter extends OncePerRequestFilter {
             return;
         }
 
-        HttpServletRequest requestWithBoundedBody = request;
-        if (request.getContentLengthLong() < 0) {
-            byte[] body = request.getInputStream().readNBytes(MAX_BODY_BYTES + 1);
-            if (body.length > MAX_BODY_BYTES) {
-                payloadTooLarge(response);
-                return;
-            }
-            requestWithBoundedBody = new ReusableBodyRequest(request, body);
-        }
-
         long now = System.currentTimeMillis();
         boolean authRequest = request.getRequestURI().startsWith("/api/auth/");
         String key = request.getRemoteAddr() + (authRequest ? ":auth" : ":api");
@@ -86,6 +76,16 @@ public class RequestProtectionFilter extends OncePerRequestFilter {
             return;
         }
 
+        HttpServletRequest requestWithBoundedBody = request;
+        if (request.getContentLengthLong() < 0) {
+            byte[] body = request.getInputStream().readNBytes(MAX_BODY_BYTES + 1);
+            if (body.length > MAX_BODY_BYTES) {
+                payloadTooLarge(response);
+                return;
+            }
+            requestWithBoundedBody = new ReusableBodyRequest(request, body);
+        }
+
         filterChain.doFilter(requestWithBoundedBody, response);
     }
 
@@ -93,8 +93,15 @@ public class RequestProtectionFilter extends OncePerRequestFilter {
         synchronized (bucketCreationLock) {
             RequestBucket existing = buckets.get(key);
             if (existing != null) return existing;
-            buckets.entrySet().removeIf(entry -> entry.getValue().isExpired(now));
-            if (buckets.size() >= MAX_BUCKETS) return null;
+            if (buckets.size() >= MAX_BUCKETS) {
+                for (Map.Entry<String, RequestBucket> entry : buckets.entrySet()) {
+                    if (entry.getValue().isExpired(now)) {
+                        buckets.remove(entry.getKey(), entry.getValue());
+                    }
+                    if (buckets.size() < MAX_BUCKETS) break;
+                }
+                if (buckets.size() >= MAX_BUCKETS) return null;
+            }
             RequestBucket created = new RequestBucket(now);
             buckets.put(key, created);
             return created;

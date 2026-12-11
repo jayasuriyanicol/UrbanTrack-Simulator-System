@@ -35,4 +35,7 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(nlohmann_json)
 
 add_executable(UrbanTrackSim main.cpp route.hpp)
+if(WIN32)
+    target_compile_definitions(UrbanTrackSim PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+endif()
 target_link_libraries(UrbanTrackSim PRIVATE nlohmann_json::nlohmann_json cpr::cpr)
