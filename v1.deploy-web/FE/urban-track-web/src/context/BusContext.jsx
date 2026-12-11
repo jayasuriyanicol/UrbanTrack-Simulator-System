@@ -2,9 +2,10 @@ import { useState, useEffect, createContext, useContext, useCallback, useRef } f
 import { useBusWebSocket } from '../hooks/useBusWebSocket';
 import axios from 'axios';
 import { API_BUS_URL } from '../constants/appConstants';
+import { receivedTime } from '../utils/realtime';
 
 const timestampPosizione = posizione => {
-    const timestamp = posizione?.received ? new Date(posizione.received).getTime() : 0;
+    const timestamp = receivedTime(posizione?.received);
     return Number.isFinite(timestamp) ? timestamp : 0;
 };
 

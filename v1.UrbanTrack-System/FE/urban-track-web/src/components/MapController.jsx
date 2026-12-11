@@ -7,17 +7,6 @@ const MapController = ({ selectedBus, selectedStop }) => {
     const lastSelectedId = useRef(null);
     
     useEffect(() => {
-        if (selectedStop) {
-            const latitude = Number(selectedStop.latitudine);
-            const longitude = Number(selectedStop.longitudine);
-            if (Number.isFinite(latitude) && Number.isFinite(longitude)) {
-                map.stop();
-                map.setView([latitude, longitude], 17, { animate: false });
-                lastSelectedId.current = null;
-            }
-            return;
-        }
-
         const contenitoreMappa = map.getContainer();
         const resizeObserver = new ResizeObserver(() => {
             map.invalidateSize();
@@ -27,7 +16,17 @@ const MapController = ({ selectedBus, selectedStop }) => {
     }, [map]);
 
     useEffect(() => {
-       
+       if (selectedStop) {
+           const latitude = Number(selectedStop.latitudine);
+           const longitude = Number(selectedStop.longitudine);
+           if (Number.isFinite(latitude) && Number.isFinite(longitude)) {
+               map.stop();
+               map.setView([latitude, longitude], 17, { animate: false });
+               lastSelectedId.current = null;
+           }
+           return;
+       }
+
        // *Managed the fact if the bus is FUORI SERVIZIO check the attributes and show the details in the card
         if (
             !selectedBus || 
