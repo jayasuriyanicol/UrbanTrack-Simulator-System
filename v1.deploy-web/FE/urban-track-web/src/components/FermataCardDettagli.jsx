@@ -27,7 +27,10 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, o
         let attivo = true;
         const caricaPausa = async () => {
             try {
-                const response = await fetch(`${API_BASE_URL}/simulatore/status`);
+                const token = localStorage.getItem('jwt_token');
+                const response = await fetch(`${API_BASE_URL}/simulatore/status`, {
+                    headers: token ? { 'Authorization': `Bearer ${token}` } : {}
+                });
                 if (!response.ok) return;
                 const data = await response.json();
                 if (attivo) setPausedBusIds(Array.isArray(data.pausedBusIds) ? data.pausedBusIds.map(Number) : []);

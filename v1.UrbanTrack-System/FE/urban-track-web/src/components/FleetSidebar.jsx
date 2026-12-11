@@ -16,13 +16,13 @@ const FleetSidebar = () => {
         }}>
             <style>{`
                 .fleet-sidebar-tab[data-active] {
-                    background-color: #003366;
-                    color: #ffffff;
+                    background-color: #003366 !important;
+                    color: #ffffff !important;
                     box-shadow: 0 2px 6px rgba(0, 51, 102, 0.25);
                 }
                 .fleet-sidebar-tab:hover:not([data-active]) {
                     background-color: #e2e8f0;
-                    color: #1e293b;
+                    color: #1e293b !important;
                 }
             `}</style>
             <Tabs 

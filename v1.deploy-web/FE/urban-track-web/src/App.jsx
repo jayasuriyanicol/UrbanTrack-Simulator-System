@@ -248,7 +248,8 @@ function AppContent() {
       setUserSurname('');
     }
 
-    if (window.location.pathname.includes('/reset-password')) {
+    if (window.location.pathname.includes('/reset-password')
+        || window.location.pathname.includes('/verify-email')) {
       setLoginModalOpened(true);
     }
 

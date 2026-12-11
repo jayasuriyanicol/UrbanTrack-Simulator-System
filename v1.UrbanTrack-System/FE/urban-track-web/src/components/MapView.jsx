@@ -229,7 +229,7 @@ const MapView = ({ isActive = true }) => {
                             duration={DRIFT_INTERVAL_MS}
                             eventHandlers={{
                                 click: () => {
-                                    setPannelloAttivo(null);
+                                    setPannelloAttivo({ tipo: 'bus', idBus: Number(bus.idBus) });
                                     changeSelectedBus(bus);
                                 },
                             }}
