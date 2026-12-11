@@ -1,6 +1,8 @@
 package it.urbantrack.server.security;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -11,8 +13,11 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import jakarta.servlet.FilterChain;
+import jakarta.servlet.ReadListener;
+import jakarta.servlet.ServletInputStream;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequestWrapper;
 import jakarta.servlet.http.HttpServletResponse;
 
 @Component
@@ -26,6 +31,7 @@ public class RequestProtectionFilter extends OncePerRequestFilter {
     private static final int MAX_BUCKETS = 10_000;
 
     private final Map<String, RequestBucket> buckets = new ConcurrentHashMap<>();
+    private final Object bucketCreationLock = new Object();
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
@@ -42,15 +48,28 @@ public class RequestProtectionFilter extends OncePerRequestFilter {
             return;
         }
 
-        long now = System.currentTimeMillis();
-        String key = request.getRemoteAddr();
-        if (buckets.size() >= MAX_BUCKETS) {
-            buckets.entrySet().removeIf(entry -> entry.getValue().isExpired(now));
+        HttpServletRequest requestWithBoundedBody = request;
+        if (request.getContentLengthLong() < 0) {
+            byte[] body = request.getInputStream().readNBytes(MAX_BODY_BYTES + 1);
+            if (body.length > MAX_BODY_BYTES) {
+                payloadTooLarge(response);
+                return;
+            }
+            requestWithBoundedBody = new ReusableBodyRequest(request, body);
         }
-        RequestBucket bucket = buckets.computeIfAbsent(key, ignored -> new RequestBucket(now));
-        int limit = request.getRequestURI().startsWith("/api/auth/")
-                ? MAX_PUBLIC_REQUESTS
-                : MAX_REQUESTS;
+
+        long now = System.currentTimeMillis();
+        boolean authRequest = request.getRequestURI().startsWith("/api/auth/");
+        String key = request.getRemoteAddr() + (authRequest ? ":auth" : ":api");
+        RequestBucket bucket = bucketFor(key, now);
+        if (bucket == null) {
+            response.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
+            response.setHeader("Retry-After", "60");
+            response.setContentType("application/json");
+            response.getWriter().write("{\"message\":\"Troppi client simultanei. Riprova tra poco.\"}");
+            return;
+        }
+        int limit = authRequest ? MAX_PUBLIC_REQUESTS : MAX_REQUESTS;
         int remaining = bucket.remaining(now, limit);
         response.setHeader("RateLimit-Limit", String.valueOf(limit));
         response.setHeader("RateLimit-Remaining", String.valueOf(Math.max(0, remaining - 1)));
@@ -67,7 +86,25 @@ public class RequestProtectionFilter extends OncePerRequestFilter {
             return;
         }
 
-        filterChain.doFilter(request, response);
+        filterChain.doFilter(requestWithBoundedBody, response);
+    }
+
+    private RequestBucket bucketFor(String key, long now) {
+        synchronized (bucketCreationLock) {
+            RequestBucket existing = buckets.get(key);
+            if (existing != null) return existing;
+            buckets.entrySet().removeIf(entry -> entry.getValue().isExpired(now));
+            if (buckets.size() >= MAX_BUCKETS) return null;
+            RequestBucket created = new RequestBucket(now);
+            buckets.put(key, created);
+            return created;
+        }
+    }
+
+    private void payloadTooLarge(HttpServletResponse response) throws IOException {
+        response.setStatus(HttpStatus.PAYLOAD_TOO_LARGE.value());
+        response.setContentType("application/json");
+        response.getWriter().write("{\"message\":\"Richiesta troppo grande.\"}");
     }
 
     private static final class RequestBucket {
@@ -99,6 +136,56 @@ public class RequestProtectionFilter extends OncePerRequestFilter {
 
         private synchronized long resetAtMillis() {
             return windowStart + WINDOW_MS;
+        }
+    }
+
+    private static final class ReusableBodyRequest extends HttpServletRequestWrapper {
+            private final byte[] body;
+
+            private ReusableBodyRequest(HttpServletRequest request, byte[] body) {
+                super(request);
+                this.body = body;
+            }
+
+            @Override
+            public ServletInputStream getInputStream() {
+                ByteArrayInputStream input = new ByteArrayInputStream(body);
+                return new ServletInputStream() {
+                    @Override
+                    public int read() {
+                        return input.read();
+                    }
+
+                    @Override
+                    public boolean isFinished() {
+                        return input.available() == 0;
+                    }
+
+                    @Override
+                    public boolean isReady() {
+                        return true;
+                    }
+
+                    @Override
+                    public void setReadListener(ReadListener readListener) {
+                    }
+                };
+            }
+
+            @Override
+            public java.io.BufferedReader getReader() {
+                return new java.io.BufferedReader(
+                        new InputStreamReader(getInputStream(), java.nio.charset.StandardCharsets.UTF_8));
+            }
+
+            @Override
+            public int getContentLength() {
+                return body.length;
+            }
+
+            @Override
+            public long getContentLengthLong() {
+                return body.length;
         }
     }
 }
