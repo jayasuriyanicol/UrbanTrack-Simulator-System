@@ -163,6 +163,19 @@ const MapView = ({ isActive = true }) => {
                     @media (prefers-reduced-motion: reduce) {
                         .bus-map-marker-terminal,
                         .bus-map-marker-transit { animation: none !important; }
+                    }
+                    @media (max-width: 48em) {
+                        .urbantrack-bus-card,
+                        .urbantrack-stop-card,
+                        .urbantrack-itinerary-card {
+                            top: auto !important;
+                            right: 12px !important;
+                            bottom: 12px !important;
+                            left: 12px !important;
+                            width: auto !important;
+                            max-height: 66dvh !important;
+                            transform: none !important;
+                        }
                     }`}</style>
 
                 <TileLayer
