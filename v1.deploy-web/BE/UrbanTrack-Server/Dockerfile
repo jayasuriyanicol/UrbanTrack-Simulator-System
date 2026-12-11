@@ -10,10 +10,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends git cmake g++ m
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /engine
 COPY UrbanTrack-Engine/ .
-RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --target UrbanTrackSim -j "$(nproc)"
+RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
+    && cmake --build build --target UrbanTrackSim -j "$(nproc)"
 
 FROM eclipse-temurin:17-jre-jammy
-RUN useradd -r -u 10001 -g nogroup urbantrack
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates libcurl4 libssl3 \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd -r -u 10001 -g nogroup urbantrack
 WORKDIR /app
 COPY --from=backend-build /build/target/UrbanTrack-Server-*.jar app.jar
 COPY --from=engine-build /engine/build/UrbanTrackSim /opt/urbantrack-engine/UrbanTrackSim
