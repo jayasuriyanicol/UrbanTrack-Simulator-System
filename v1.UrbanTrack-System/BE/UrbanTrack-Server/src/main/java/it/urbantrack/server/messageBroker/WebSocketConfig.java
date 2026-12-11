@@ -1,5 +1,8 @@
 package it.urbantrack.server.messageBroker; 
 
+import java.util.Arrays;
+import org.springframework.beans.factory.annotation.Value;
+
 // ? Due to the large amount of data given in the frontend, we need to use WebSockets to send the data in real-time 
 // ? We can also use the DB connection with the repository but to grow the project and to make it more scalable as a active listener for the bus position.
 
@@ -24,6 +27,9 @@ import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerCo
 @EnableWebSocketMessageBroker
 
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
+
+    @Value("${urbantrack.frontend-url:http://localhost:5173,https://urbantrack.eu}")
+    private String frontendUrl;
 
     // * So as we talked before, we "enable" the two methods to configure the message broker and to register the endpoint for the WebSocket connection.
 
@@ -52,9 +58,9 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
        //  ? Includes CORS policy for Vite (port 5173) and SockJS fallback for connection stability.
 
         registry.addEndpoint("/socket/bus")
-
-        		.setAllowedOriginPatterns("*")
-
+                .setAllowedOrigins(Arrays.stream(frontendUrl.split("\\s*,\\s*"))
+                        .filter(origin -> !origin.isBlank())
+                        .toArray(String[]::new))
                 // ? SockJS
                 .withSockJS(); 
     }
