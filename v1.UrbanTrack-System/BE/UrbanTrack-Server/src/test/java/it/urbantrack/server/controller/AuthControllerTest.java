@@ -200,6 +200,7 @@ class AuthControllerTest {
         utente.setId(12L);
         utente.setEmail("utente@example.com");
         utente.setNome("Mario");
+        utente.setRuolo("ROLE_USER");
         utente.setEmailVerificata(false);
         EmailVerificationToken token = new EmailVerificationToken();
         token.setToken("valid-token");
@@ -220,7 +221,7 @@ class AuthControllerTest {
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         org.junit.jupiter.api.Assertions.assertTrue(utente.isEmailVerificata());
-        assertEquals("ROLE_ADMIN", utente.getRuolo());
+        assertEquals("ROLE_USER", utente.getRuolo());
         verify(utenti).save(utente);
         verify(tokens).delete(token);
         verify(emailService).sendWelcomeEmail(

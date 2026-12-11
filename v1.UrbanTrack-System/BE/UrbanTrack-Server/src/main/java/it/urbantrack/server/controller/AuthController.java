@@ -144,7 +144,6 @@ public class AuthController {
         }
 
         utente.setEmailVerificata(true);
-        utente.setRuolo("ROLE_ADMIN");
         utenteRepository.save(utente);
         verificationTokenRepository.delete(verificationToken);
 
