@@ -1,22 +1,31 @@
 import { useState, useEffect, createContext, useContext } from 'react';
 import { useLineeSelection } from '../hooks/useLineeSelection';
 import { fetchLinee } from '../services/FetchLinee';
-import axios from 'axios';
 import { coordinateValue } from '../utils/realtime';
 
 const ROUTE_WAYPOINTS_PER_REQUEST = 10;
 
 async function fetchRoadGeometry(waypoints) {
-    const coordinates = waypoints
+    const uniqueWaypoints = waypoints.filter((point, index, points) =>
+        index === 0 || point.lat !== points[index - 1].lat || point.lon !== points[index - 1].lon
+    );
+    if (uniqueWaypoints.length < 2) {
+        return uniqueWaypoints.map(point => [point.lat, point.lon]);
+    }
+    const coordinates = uniqueWaypoints
         .map(point => `${point.lon},${point.lat}`)
         .join(';');
 
     try {
-        const response = await axios.get(
+        const response = await fetch(
             `https://router.project-osrm.org/route/v1/driving/${coordinates}?overview=full&geometries=geojson`
         );
-        const geometry = response.data?.code === 'Ok'
-            ? response.data.routes?.[0]?.geometry?.coordinates
+        if (!response.ok) {
+            return uniqueWaypoints.map(point => [point.lat, point.lon]);
+        }
+        const data = await response.json();
+        const geometry = data?.code === 'Ok'
+            ? data.routes?.[0]?.geometry?.coordinates
             : null;
         const route = Array.isArray(geometry)
             ? geometry
@@ -33,19 +42,19 @@ async function fetchRoadGeometry(waypoints) {
             return route;
         }
 
-        if (waypoints.length > 2 && response.data?.code === 'NoRoute') {
+        if (uniqueWaypoints.length > 2 && data?.code === 'NoRoute') {
             throw Object.assign(new Error('No road route found.'), { code: 'NoRoute' });
         }
         throw new Error('Router returned no valid road geometry.');
     } catch (error) {
         const noRoute = error.code === 'NoRoute' || error.response?.data?.code === 'NoRoute';
-        if (!noRoute || waypoints.length <= 2) {
-            throw error;
+        if (!noRoute || uniqueWaypoints.length <= 2) {
+            return uniqueWaypoints.map(point => [point.lat, point.lon]);
         }
 
-        const splitAt = Math.floor(waypoints.length / 2);
-        const firstHalf = await fetchRoadGeometry(waypoints.slice(0, splitAt + 1));
-        const secondHalf = await fetchRoadGeometry(waypoints.slice(splitAt));
+        const splitAt = Math.floor(uniqueWaypoints.length / 2);
+        const firstHalf = await fetchRoadGeometry(uniqueWaypoints.slice(0, splitAt + 1));
+        const secondHalf = await fetchRoadGeometry(uniqueWaypoints.slice(splitAt));
         return [...firstHalf, ...secondHalf.slice(1)];
     }
 }
