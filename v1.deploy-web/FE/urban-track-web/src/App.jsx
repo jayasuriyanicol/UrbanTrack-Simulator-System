@@ -1046,6 +1046,7 @@ function AppContent() {
         {/* CONTROL ROOM BUTTON */}
         {isAuthenticated && localStorage.getItem('user_role') === 'ROLE_ADMIN' && sezioneAttiva === 'mappa' && !pannelloOperativoAperto && (
             <Button
+                className="urbantrack-control-room-button"
                 onClick={() => {
                   clearSelectedBus();
                   setPannelloOperativoAperto(true);
@@ -1072,6 +1073,28 @@ function AppContent() {
               </div>
             </Button>
         )}
+
+        <style>{`
+          @media (max-width: 48em) {
+            .urbantrack-control-room-button {
+              top: auto !important;
+              right: 12px !important;
+              bottom: 16px !important;
+              transform: none !important;
+              width: auto !important;
+              height: 44px !important;
+              border-radius: 22px !important;
+              padding: 0 14px !important;
+            }
+            .urbantrack-control-room-button > div {
+              flex-direction: row !important;
+            }
+            .urbantrack-control-room-button span {
+              writing-mode: horizontal-tb !important;
+              transform: none !important;
+            }
+          }
+        `}</style>
 
         {sezioneAttiva === 'flotta' && (
             <Suspense fallback={<Loader style={{ position: 'absolute', inset: 0, margin: 'auto' }} />}>
