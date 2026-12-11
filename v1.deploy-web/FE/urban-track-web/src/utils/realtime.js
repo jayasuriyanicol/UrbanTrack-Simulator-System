@@ -7,6 +7,13 @@ export function coordinateValue(value) {
     return Number.isFinite(coordinate) ? coordinate : null;
 }
 
+export function receivedTime(value) {
+    if (!value) return NaN;
+    const raw = String(value);
+    const withZone = /(?:Z|[+-]\d{2}:\d{2})$/i.test(raw) ? raw : `${raw}Z`;
+    return new Date(withZone).getTime();
+}
+
 export function getOrderedStops(line) {
     const percorso = line?.percorso || line?.percorsoLinea || line?.fermate || [];
 
@@ -26,15 +33,15 @@ export function getOrderedStops(line) {
 
 export function isGpsFresh(position, now = Date.now()) {
     if (!position?.received) return false;
-    const received = new Date(position.received).getTime();
+    const received = receivedTime(position.received);
     return Number.isFinite(received) && now - received <= 90000 && received - now <= 30000;
 }
 
 export function latestPosition(first, second) {
     if (!first) return second;
     if (!second) return first;
-    const firstTime = first.received ? new Date(first.received).getTime() : 0;
-    const secondTime = second.received ? new Date(second.received).getTime() : 0;
+    const firstTime = receivedTime(first.received);
+    const secondTime = receivedTime(second.received);
     return (Number.isFinite(firstTime) ? firstTime : 0) >= (Number.isFinite(secondTime) ? secondTime : 0)
         ? first
         : second;
