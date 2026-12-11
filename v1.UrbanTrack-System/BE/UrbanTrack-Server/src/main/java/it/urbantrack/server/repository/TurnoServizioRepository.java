@@ -12,7 +12,7 @@ import it.urbantrack.server.entity.TurnoServizio;
 public interface TurnoServizioRepository extends JpaRepository<TurnoServizio, Integer> {
 
     // ?Query used by BusDettagliCard.jsx to show the next trips for a bus.
-    @Query("SELECT t FROM TurnoServizio t WHERE t.bus.idBus = :idBus " +
+    @Query("SELECT t FROM TurnoServizio t JOIN FETCH t.linea WHERE t.bus.idBus = :idBus " +
            "AND t.oraInizio <= :oraLimite " +
            "AND t.oraFine > :oraAttuale " +
            "AND (t.avviato = false OR t.avviato IS NULL) " +

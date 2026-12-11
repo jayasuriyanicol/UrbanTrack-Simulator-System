@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executors;
@@ -51,6 +52,7 @@ public class SimulatoreService {
                               Double latitudine, Double longitudine) {}
 
     private final ConcurrentHashMap<Integer, StatoPausa> pauseBus = new ConcurrentHashMap<>();
+    private final Set<Integer> corseCompletate = ConcurrentHashMap.newKeySet();
 
     public synchronized boolean isRunning() {
         processiAttivi.entrySet().removeIf(entry -> !entry.getValue().processo().isAlive());
@@ -180,6 +182,7 @@ public class SimulatoreService {
             }
 
             Process processoAvviato = builder.start();
+            corseCompletate.removeAll(idsBus);
 
             Thread threadLettura = new Thread(() -> {
                 try (BufferedReader reader = new BufferedReader(
@@ -211,6 +214,7 @@ public class SimulatoreService {
                 int codice = processoAvviato.exitValue();
                 corsaAttivaService.rimuoviPercorso(idsBus);
                 if (codice == 0) {
+                    corseCompletate.addAll(idsBus);
                     return "SUCCESSO ! Il tragitto è già completato dall'ultima posizione registrata.";
                 }
                 System.err.println("[UrbanTrackSim] Terminazione anomala per i bus " + idsBus
@@ -220,6 +224,15 @@ public class SimulatoreService {
 
             Instant avvioEffettivo = avvioEffettivoOverride != null ? avvioEffettivoOverride : Instant.now();
             processiAttivi.put(processoAvviato.pid(), new ProcessoCorsa(processoAvviato, List.copyOf(idsBus), idLinea, targetRoute, avvioEffettivo));
+            List<Integer> idsCorsa = List.copyOf(idsBus);
+            processoAvviato.onExit().thenAccept(processoTerminato -> {
+                synchronized (SimulatoreService.this) {
+                    processiAttivi.remove(processoTerminato.pid());
+                    if (processoTerminato.exitValue() == 0) {
+                        corseCompletate.addAll(idsCorsa);
+                    }
+                }
+            });
             return "SUCCESSO ! Corsa avviata correttamente.";
 
         } catch (IOException e) {
@@ -233,6 +246,7 @@ public class SimulatoreService {
         isRunning();
         if (processiAttivi.isEmpty()) {
             pauseBus.clear();
+            corseCompletate.clear();
             return "ERRORE ! Il simulatore è già fermo.";
         }
         List<ProcessoCorsa> attivi = List.copyOf(processiAttivi.values());
@@ -271,22 +285,37 @@ public class SimulatoreService {
         }
 
         idsBus.forEach(pauseBus::remove);
+        idsBus.forEach(corseCompletate::remove);
 
-        List<Long> pidDaRimuovere = new ArrayList<>();
-        for (Map.Entry<Long, ProcessoCorsa> entry : processiAttivi.entrySet()) {
+        int rimossi = 0;
+        idsBus.forEach(corseCompletate::remove);
+        for (Map.Entry<Long, ProcessoCorsa> entry : List.copyOf(processiAttivi.entrySet())) {
             ProcessoCorsa corsa = entry.getValue();
             List<Integer> busDaArrestare = corsa.idsBus().stream()
                     .filter(idsBus::contains)
                     .toList();
             if (!busDaArrestare.isEmpty()) {
+                List<Integer> busDaRiavviare = corsa.idsBus().stream()
+                        .filter(idBus -> !idsBus.contains(idBus))
+                        .toList();
+                Map<Integer, CorsaAttivaService.PosizioneSnapshot> posizioni = busDaRiavviare.stream()
+                        .collect(Collectors.toMap(idBus -> idBus,
+                                idBus -> corsaAttivaService.getPosizioneSnapshot(idBus)));
                 corsa.processo().destroyForcibly();
                 corsaAttivaService.rimuoviPercorso(busDaArrestare);
-                pidDaRimuovere.add(entry.getKey());
+                processiAttivi.remove(entry.getKey());
+                busDaRiavviare.forEach(idBus -> {
+                    var posizione = posizioni.get(idBus);
+                    avviaSimulatore(String.valueOf(idBus), corsa.percorsoFile(), corsa.idLinea(),
+                            false, corsa.avvioEffettivo(),
+                            posizione == null ? null : posizione.latitudine(),
+                            posizione == null ? null : posizione.longitudine());
+                });
+                rimossi += busDaArrestare.size();
             }
         }
-        pidDaRimuovere.forEach(processiAttivi::remove);
 
-        if (pidDaRimuovere.isEmpty()) {
+        if (rimossi == 0) {
             corsaAttivaService.rimuoviPercorso(idsBus);
             return "SUCCESSO ! Corsa interrotta arrestata per i bus selezionati.";
         }
@@ -303,25 +332,36 @@ public class SimulatoreService {
         }
 
         int rimossi = 0;
-        List<Long> pidDaRimuovere = new ArrayList<>();
-        for (Map.Entry<Long, ProcessoCorsa> entry : processiAttivi.entrySet()) {
+        for (Map.Entry<Long, ProcessoCorsa> entry : List.copyOf(processiAttivi.entrySet())) {
             ProcessoCorsa corsa = entry.getValue();
             List<Integer> busDaPausare = corsa.idsBus().stream().filter(idsBus::contains).toList();
             if (!busDaPausare.isEmpty()) {
+                List<Integer> busDaRiavviare = corsa.idsBus().stream()
+                        .filter(idBus -> !idsBus.contains(idBus))
+                        .toList();
+                Map<Integer, CorsaAttivaService.PosizioneSnapshot> posizioni = corsa.idsBus().stream()
+                        .collect(Collectors.toMap(idBus -> idBus,
+                                idBus -> corsaAttivaService.getPosizioneSnapshot(idBus)));
                 corsa.processo().destroyForcibly();
                 corsaAttivaService.rimuoviPercorso(busDaPausare);
-                pidDaRimuovere.add(entry.getKey());
                 busDaPausare.forEach(busId -> {
-                    CorsaAttivaService.PosizioneSnapshot snapshot = corsaAttivaService.getPosizioneSnapshot(busId);
+                    CorsaAttivaService.PosizioneSnapshot snapshot = posizioni.get(busId);
                     Double latitudine = snapshot != null ? snapshot.latitudine() : null;
                     Double longitudine = snapshot != null ? snapshot.longitudine() : null;
                     pauseBus.put(busId, new StatoPausa(corsa.idLinea(), corsa.percorsoFile(),
                             Instant.now().plusSeconds(600), corsa.avvioEffettivo(), latitudine, longitudine));
                 });
+                processiAttivi.remove(entry.getKey());
+                busDaRiavviare.forEach(idBus -> {
+                    var posizione = posizioni.get(idBus);
+                    avviaSimulatore(String.valueOf(idBus), corsa.percorsoFile(), corsa.idLinea(),
+                            false, corsa.avvioEffettivo(),
+                            posizione == null ? null : posizione.latitudine(),
+                            posizione == null ? null : posizione.longitudine());
+                });
                 rimossi += busDaPausare.size();
             }
         }
-        pidDaRimuovere.forEach(processiAttivi::remove);
 
         if (rimossi == 0) return "ERRORE ! Nessuna corsa attiva trovata per i bus selezionati.";
         scheduler.schedule(() -> scadenzaPause(), 10, TimeUnit.MINUTES);
@@ -403,6 +443,7 @@ public class SimulatoreService {
         return corsaAttivaService.getCorsePersistite().stream()
                 .filter(corsa -> !isBusRunning(corsa.idBus()))
                 .filter(corsa -> !pauseBus.containsKey(corsa.idBus()))
+                .filter(corsa -> !corseCompletate.contains(corsa.idBus()))
                 .toList();
     }
 }

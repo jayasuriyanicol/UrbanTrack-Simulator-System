@@ -36,6 +36,7 @@ public class TurnoServizioService {
     private final SimulatoreService simulatoreService;
 
     // *Retrieves the schedule for the next three hours.
+    @Transactional(readOnly = true)
     public List<TurnoServizioDTO> getProgrammazioneProssimeOre(Integer idBus) {
         LocalDateTime oraAttuale = LocalDateTime.now();
         LocalDateTime oraLimite = oraAttuale.plusDays(2);
@@ -192,7 +193,7 @@ public class TurnoServizioService {
     @Transactional
     public List<TurnoServizio> acquisisciTurniDaAvviare(LocalDateTime oraAttuale) {
         LocalDateTime oraInizioMinima = oraAttuale.minusMinutes(15);
-        LocalDateTime oraInizioMassima = oraAttuale.plusMinutes(15);
+        LocalDateTime oraInizioMassima = oraAttuale;
         List<TurnoServizio> turniAvviabili = turnoServizioRepository.findAvviiProgrammabili(
                 oraInizioMinima, oraInizioMassima);
         List<TurnoServizio> acquisiti = new ArrayList<>();
