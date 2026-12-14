@@ -7,6 +7,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import it.urbantrack.server.domain.RealGEZ;
+import it.urbantrack.server.domain.Latitudine;
+import it.urbantrack.server.domain.Longitudine;
 import it.urbantrack.server.domain.StatoMezzo;
 import it.urbantrack.server.domain.StatoServizio;
 import it.urbantrack.server.entity.Linea;
@@ -19,6 +21,14 @@ import lombok.RequiredArgsConstructor;
 @Service
 @RequiredArgsConstructor
 public class CorsaAttivaService {
+
+    private static final java.util.Map<String, double[]> COORDINATE_DEPOSITO = java.util.Map.of(
+            "OSTIA ANTICA", new double[]{41.736350, 12.281928},
+            "PALOMBARA SABINA", new double[]{42.069728, 12.767968},
+            "ROMA PONTE MAMMOLO", new double[]{41.920435, 12.564280},
+            "ROMA LAURENTINA", new double[]{41.825909, 12.482900},
+            "MONITOLA", new double[]{41.952857, 12.808052}
+    );
 
     private final LineaRepository lineaRepository;
     private final PosizioneBusLoggerRepository posizioneRepository;
@@ -63,6 +73,35 @@ public class CorsaAttivaService {
         for (Integer id : idBus) {
             posizioneRepository.findByBus_IdBus(id).ifPresent(posizione ->
                     socket.convertAndSend("/info/bus/dettagli", busMapper.toDettagliDTO(posizione.getBus(), posizione)));
+        }
+    }
+
+    @Transactional
+    public void riportaInDeposito(List<Integer> idBus) {
+        for (Integer id : idBus) {
+            posizioneRepository.findByBus_IdBus(id).ifPresent(posizione -> {
+                String deposito = posizione.getBus().getDepositoAppartenenza() != null
+                        ? posizione.getBus().getDepositoAppartenenza().getNomeDeposito()
+                        : null;
+                double[] coordinate = COORDINATE_DEPOSITO.get(deposito);
+                if (coordinate == null) {
+                    throw new IllegalStateException(
+                            "Coordinate deposito non configurate per il bus " + id + ".");
+                }
+                posizione.setLineaAttiva(null);
+                posizione.setLatitudine(new Latitudine(coordinate[0]));
+                posizione.setLongitudine(new Longitudine(coordinate[1]));
+                posizione.setStatoServizio(StatoServizio.FUORI_SERVIZIO);
+                posizione.setOraCapolinea(null);
+                posizione.setVelocitaMezzo(new RealGEZ(0.0));
+                posizione.getBus().setStato(StatoMezzo.FUORI_SERVIZIO);
+            });
+        }
+        posizioneRepository.flush();
+        for (Integer id : idBus) {
+            posizioneRepository.findByBus_IdBus(id).ifPresent(posizione ->
+                    socket.convertAndSend("/info/bus/dettagli",
+                            busMapper.toDettagliDTO(posizione.getBus(), posizione)));
         }
     }
 
