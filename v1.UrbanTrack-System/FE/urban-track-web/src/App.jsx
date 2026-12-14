@@ -103,7 +103,6 @@ function AppContent() {
   const [modalArrestoBus, setModalArrestoBus] = useState(false);
   const [tipoArresto, setTipoArresto] = useState('deposito');
   const [riapriPannelloDopoArresto, setRiapriPannelloDopoArresto] = useState(false);
-  const [riapriTabellaDopoArresto, setRiapriTabellaDopoArresto] = useState(false);
   const [busArrestoTarget, setBusArrestoTarget] = useState([]);
   const [modalCorse, setModalCorse] = useState(false);
   const [modalModificaTurno, setModalModificaTurno] = useState(false);
@@ -193,7 +192,6 @@ function AppContent() {
       .filter(id => Number.isFinite(id));
     if (idsValidi.length === 0) return;
     setRiapriPannelloDopoArresto(pannelloOperativoAperto);
-    setRiapriTabellaDopoArresto(modalCorse);
     setModalCorse(false);
     setPannelloOperativoAperto(false);
     setBusArrestoTarget(idsValidi);
@@ -206,10 +204,6 @@ function AppContent() {
     if (riapriPannelloDopoArresto) {
       setPannelloOperativoAperto(true);
       setRiapriPannelloDopoArresto(false);
-    }
-    if (riapriTabellaDopoArresto) {
-      setModalCorse(true);
-      setRiapriTabellaDopoArresto(false);
     }
   };
 
@@ -623,10 +617,6 @@ function AppContent() {
         setPannelloOperativoAperto(true);
         setRiapriPannelloDopoArresto(false);
       }
-      if (riapriTabellaDopoArresto) {
-        setModalCorse(true);
-        setRiapriTabellaDopoArresto(false);
-      }
       setAvvisoPianificazione({
         title: tipoArresto === 'deposito' ? 'Bus fermati e fuori servizio' : 'Corsa sospesa',
         message: tipoArresto === 'deposito'
@@ -638,10 +628,6 @@ function AppContent() {
       if (riapriPannelloDopoArresto) {
         setPannelloOperativoAperto(true);
         setRiapriPannelloDopoArresto(false);
-      }
-      if (riapriTabellaDopoArresto) {
-        setModalCorse(true);
-        setRiapriTabellaDopoArresto(false);
       }
     } finally {
       setIsProcessing(false);
