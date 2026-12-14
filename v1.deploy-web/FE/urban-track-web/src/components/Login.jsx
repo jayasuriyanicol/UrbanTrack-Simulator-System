@@ -298,7 +298,6 @@ export default function Login({ onLoginSuccess }) {
                   placeholder="Nome"
                   value={nome} onChange={(e) => setNome(e.target.value)}
                   maxLength={50}
-                  pattern={"^\\p{L}(?:[\\p{L}\\p{M} .'-]*\\p{L})?$"}
                   description={`${50 - nome.length} caratteri rimanenti`}
                   required size="sm" radius="sm" variant="filled"
                 />
@@ -309,7 +308,6 @@ export default function Login({ onLoginSuccess }) {
                   placeholder="Cognome"
                   value={cognome} onChange={(e) => setCognome(e.target.value)}
                   maxLength={60}
-                  pattern={"^\\p{L}(?:[\\p{L}\\p{M} .'-]*\\p{L})?$"}
                   description={`${60 - cognome.length} caratteri rimanenti`}
                   required size="sm" radius="sm" variant="filled"
                 />

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import { TextInput, PasswordInput, Button, Text, Stack, Title, Anchor, Paper, Loader } from '@mantine/core';
 import logoNavy from '../assets/logo-bus/urbantrack-logo-navy.png';
+import { API_BASE_URL } from '../constants/appConstants';
 
 const NAME_PATTERN = /^\p{L}(?:[\p{L}\p{M} .'-]*\p{L})?$/u;
 const EMAIL_PATTERN = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
@@ -41,7 +42,7 @@ export default function Login({ onLoginSuccess }) {
       verificationStarted.current = true;
       setFormMode('verify-email-result');
       setStatus('loading');
-      axios.post('/api/auth/verify-email', { token: tokenFromUrl })
+      axios.post(`${API_BASE_URL}/auth/verify-email`, { token: tokenFromUrl })
         .then((response) => {
           setSuccessText(response.data);
           setStatus('success');
@@ -95,7 +96,7 @@ export default function Login({ onLoginSuccess }) {
           setStatus('error');
           return;
         }
-        const response = await axios.post('/api/auth/register', {
+        const response = await axios.post(`${API_BASE_URL}/auth/register`, {
           nome: nomeNormalized,
           cognome: cognomeNormalized,
           email: email.trim(),
@@ -116,7 +117,7 @@ export default function Login({ onLoginSuccess }) {
       
       // *CASE B: Login
       else if (formMode === 'login') {
-        const response = await axios.post('/api/auth/login', { email, password });
+        const response = await axios.post(`${API_BASE_URL}/auth/login`, { email, password });
         setTimeout(() => {
           const { token, email: userEmail, ruolo, nome: userName, cognome: userSurname } = response.data;
           localStorage.setItem('jwt_token', token);
@@ -135,7 +136,7 @@ export default function Login({ onLoginSuccess }) {
       
       // *CASE C: Forgot Password
       else if (formMode === 'forgot-password') {
-        await axios.post('/api/auth/forgot-password', { email });
+        await axios.post(`${API_BASE_URL}/auth/forgot-password`, { email });
         setTimeout(() => {
           setSuccessText('Se l’indirizzo è associato a un account, riceverai un link per reimpostare la password. Controlla anche la cartella spam.');
           setStatus('success');
@@ -149,7 +150,7 @@ export default function Login({ onLoginSuccess }) {
 
       else if (formMode === 'resend-verification') {
         const response = await axios.post(
-          '/api/auth/resend-verification', { email });
+          `${API_BASE_URL}/auth/resend-verification`, { email });
         setSuccessText(response.data);
         setStatus('success');
         setTimeout(() => {
@@ -165,7 +166,7 @@ export default function Login({ onLoginSuccess }) {
           setStatus('error');
           return;
         }
-        await axios.post('/api/auth/reset-password', {
+        await axios.post(`${API_BASE_URL}/auth/reset-password`, {
           token: resetToken,
           newPassword: password 
         });
@@ -297,7 +298,6 @@ export default function Login({ onLoginSuccess }) {
                   placeholder="Nome"
                   value={nome} onChange={(e) => setNome(e.target.value)}
                   maxLength={50}
-                  pattern={"^\\p{L}(?:[\\p{L}\\p{M} .'-]*\\p{L})?$"}
                   description={`${50 - nome.length} caratteri rimanenti`}
                   required size="sm" radius="sm" variant="filled"
                 />
@@ -308,7 +308,6 @@ export default function Login({ onLoginSuccess }) {
                   placeholder="Cognome"
                   value={cognome} onChange={(e) => setCognome(e.target.value)}
                   maxLength={60}
-                  pattern={"^\\p{L}(?:[\\p{L}\\p{M} .'-]*\\p{L})?$"}
                   description={`${60 - cognome.length} caratteri rimanenti`}
                   required size="sm" radius="sm" variant="filled"
                 />
