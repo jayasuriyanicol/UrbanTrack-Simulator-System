@@ -197,7 +197,7 @@ function AppContent() {
     setPannelloOperativoAperto(false);
     setBusArrestoTarget(idsValidi);
     setTipoArresto('deposito');
-    setModalArrestoBus(true);
+    requestAnimationFrame(() => requestAnimationFrame(() => setModalArrestoBus(true)));
   };
 
   useEffect(() => {
@@ -1702,6 +1702,8 @@ function AppContent() {
             size="md"
             zIndex={100010}
             withinPortal
+            closeOnClickOutside={false}
+            transitionProps={{ duration: 100 }}
             overlayProps={{ backgroundOpacity: 0.7, blur: 5 }}
         >
           <Stack gap="md">
@@ -1813,6 +1815,7 @@ function AppContent() {
 
         <Modal
             opened={modalCorse}
+            keepMounted={false}
             onClose={() => setModalCorse(false)}
             centered
             size="760"
