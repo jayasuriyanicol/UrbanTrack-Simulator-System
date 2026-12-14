@@ -1700,11 +1700,18 @@ function AppContent() {
             }}
             centered
             size="md"
-            zIndex={100010}
+            zIndex={200010}
             withinPortal
+            portalProps={{ target: document.body }}
             closeOnClickOutside={false}
             transitionProps={{ duration: 100 }}
-            overlayProps={{ backgroundOpacity: 0.7, blur: 5 }}
+            overlayProps={{ backgroundOpacity: 0.8, blur: 6, zIndex: 200009 }}
+            styles={{
+              root: { zIndex: 200010 },
+              overlay: { zIndex: 200009 },
+              inner: { zIndex: 200010, alignItems: 'center' },
+              content: { zIndex: 200010 }
+            }}
         >
           <Stack gap="md">
             <Title order={4} c="#002147">Modalità di arresto</Title>
