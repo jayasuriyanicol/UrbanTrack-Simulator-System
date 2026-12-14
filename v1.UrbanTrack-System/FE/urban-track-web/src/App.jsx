@@ -1,4 +1,5 @@
 ﻿import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import { createPortal } from 'react-dom';
 import { AppLayout } from './layouts/AppLayout';
 import MapView from './components/MapView';
 import FleetSidebar from './components/FleetSidebar';
@@ -198,6 +199,18 @@ function AppContent() {
     setBusArrestoTarget(idsValidi);
     setTipoArresto('deposito');
     requestAnimationFrame(() => requestAnimationFrame(() => setModalArrestoBus(true)));
+  };
+
+  const chiudiModalArresto = () => {
+    setModalArrestoBus(false);
+    if (riapriPannelloDopoArresto) {
+      setPannelloOperativoAperto(true);
+      setRiapriPannelloDopoArresto(false);
+    }
+    if (riapriTabellaDopoArresto) {
+      setModalCorse(true);
+      setRiapriTabellaDopoArresto(false);
+    }
   };
 
   useEffect(() => {
@@ -1685,62 +1698,43 @@ function AppContent() {
           </Paper>
         </Modal>
 
-        <Modal
-            opened={modalArrestoBus}
-            onClose={() => {
-              setModalArrestoBus(false);
-              if (riapriPannelloDopoArresto) {
-                setPannelloOperativoAperto(true);
-                setRiapriPannelloDopoArresto(false);
-              }
-              if (riapriTabellaDopoArresto) {
-                setModalCorse(true);
-                setRiapriTabellaDopoArresto(false);
-              }
-            }}
-            centered
-            size="md"
-            zIndex={200010}
-            withinPortal
-            portalProps={{ target: document.body }}
-            closeOnClickOutside={false}
-            transitionProps={{ duration: 100 }}
-            overlayProps={{ backgroundOpacity: 0.8, blur: 6, zIndex: 200009 }}
-            styles={{
-              root: { zIndex: 200010 },
-              overlay: { zIndex: 200009 },
-              inner: { zIndex: 200010, alignItems: 'center' },
-              content: { zIndex: 200010 }
-            }}
-        >
-          <Stack gap="md">
-            <Title order={4} c="#002147">Modalità di arresto</Title>
-            <Text size="sm" c="dimmed">Scegli cosa fare con i bus selezionati.</Text>
-            <Paper p="md" withBorder radius="md" style={{ cursor: 'pointer', border: tipoArresto === 'deposito' ? '2px solid #002147' : '1px solid #ced4da' }} onClick={() => setTipoArresto('deposito')}>
-              <Title order={5} c="#002147">Rientro definitivo in deposito</Title>
-              <Text size="xs" c="dimmed">La corsa viene annullata e il bus torna fuori servizio.</Text>
-            </Paper>
-            <Paper p="md" withBorder radius="md" style={{ cursor: 'pointer', border: tipoArresto === 'pausa' ? '2px solid #002147' : '1px solid #ced4da' }} onClick={() => setTipoArresto('pausa')}>
-              <Title order={5} c="#002147">Sospendi corsa temporaneamente</Title>
-              <Text size="xs" c="dimmed">Il bus resta all’ultima posizione per massimo 10 minuti, quindi viene riportato fuori servizio.</Text>
-            </Paper>
-            <Group grow>
-              <Button variant="default" onClick={() => {
-                setModalArrestoBus(false);
-                setBusArrestoTarget([]);
-                if (riapriPannelloDopoArresto) {
-                  setPannelloOperativoAperto(true);
-                  setRiapriPannelloDopoArresto(false);
-                }
-                if (riapriTabellaDopoArresto) {
-                  setModalCorse(true);
-                  setRiapriTabellaDopoArresto(false);
-                }
-              }}>Annulla</Button>
-              <Button color="red" onClick={arrestaBusConfermati} loading={isProcessing} disabled={isProcessing}>Procedi</Button>
-            </Group>
-          </Stack>
-        </Modal>
+        {modalArrestoBus && createPortal(
+          <div role="presentation" style={{
+            position: 'fixed', inset: 0, zIndex: 2147483646,
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            padding: 16, background: 'rgba(15, 23, 42, 0.82)',
+            backdropFilter: 'blur(6px)'
+          }}>
+            <div role="dialog" aria-modal="true" aria-labelledby="modalita-arresto-title" style={{
+              width: 'min(520px, calc(100vw - 32px))',
+              maxHeight: 'calc(100dvh - 32px)', overflowY: 'auto',
+              borderRadius: 18, background: '#ffffff',
+              boxShadow: '0 28px 90px rgba(0, 0, 0, 0.45)',
+              padding: 24, boxSizing: 'border-box'
+            }}>
+              <Stack gap="md">
+                <Title id="modalita-arresto-title" order={4} c="#002147">Modalità di arresto</Title>
+                <Text size="sm" c="dimmed">Scegli cosa fare con i bus selezionati.</Text>
+                <Paper p="md" withBorder radius="md" style={{ cursor: 'pointer', border: tipoArresto === 'deposito' ? '2px solid #002147' : '1px solid #ced4da' }} onClick={() => setTipoArresto('deposito')}>
+                  <Title order={5} c="#002147">Rientro definitivo in deposito</Title>
+                  <Text size="xs" c="dimmed">La corsa viene annullata e il bus torna fuori servizio.</Text>
+                </Paper>
+                <Paper p="md" withBorder radius="md" style={{ cursor: 'pointer', border: tipoArresto === 'pausa' ? '2px solid #002147' : '1px solid #ced4da' }} onClick={() => setTipoArresto('pausa')}>
+                  <Title order={5} c="#002147">Sospendi corsa temporaneamente</Title>
+                  <Text size="xs" c="dimmed">Il bus resta all’ultima posizione per massimo 10 minuti, quindi viene riportato fuori servizio.</Text>
+                </Paper>
+                <Group grow>
+                  <Button variant="default" onClick={() => {
+                    setBusArrestoTarget([]);
+                    chiudiModalArresto();
+                  }}>Annulla</Button>
+                  <Button color="red" onClick={arrestaBusConfermati} loading={isProcessing} disabled={isProcessing}>Procedi</Button>
+                </Group>
+              </Stack>
+            </div>
+          </div>,
+          document.body
+        )}
 
         <Modal
             opened={modalModificaTurno}
