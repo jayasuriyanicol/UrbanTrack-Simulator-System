@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useBus } from '../context/BusContext';
 import { useLines } from '../context/LinesContext';
-import { API_BUS_URL, FERMATA_TICK_MS } from '../constants/appConstants';
+import { API_BASE_URL, API_BUS_URL, FERMATA_TICK_MS } from '../constants/appConstants';
 import { estimateArrival, getOrderedStops, getStopPassageTime, isGpsFresh, latestPosition, projectPositionOnRoute } from '../utils/realtime';
 
 function formatTime(date) {
@@ -28,7 +28,7 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, o
         const caricaPausa = async () => {
             try {
                 const token = localStorage.getItem('jwt_token');
-                const response = await fetch('/api/simulatore/status', {
+                const response = await fetch(`${API_BASE_URL}/simulatore/status`, {
                     headers: token ? { 'Authorization': `Bearer ${token}` } : {}
                 });
                 if (!response.ok) return;
@@ -209,7 +209,21 @@ export default function FermataCardDettagli({ idFermata, nomeFermata, onClose, o
     }, [buses, dettagli, idFermata, lines, now, pausedBusIds, positionHistory]);
 
     return (
-        <section style={styles.card} aria-label={`Arrivi alla fermata ${nomeFermata}`}>
+        <section className="urbantrack-stop-card" style={styles.card} aria-label={`Arrivi alla fermata ${nomeFermata}`}>
+            <style>{`
+              @media (max-width: 48em) {
+                .urbantrack-stop-card {
+                  top: auto !important;
+                  right: 12px !important;
+                  bottom: 12px !important;
+                  left: 12px;
+                  width: auto !important;
+                  max-height: min(62dvh, 560px) !important;
+                  padding: 18px !important;
+                  border-radius: 18px !important;
+                }
+              }
+            `}</style>
             <header style={styles.header}>
                 <div>
                     <span style={styles.eyebrow}>FERMATA</span>

@@ -25,7 +25,7 @@ import java.util.List;
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
-    @Value("${urbantrack.frontend-url:http://localhost:5173}")
+    @Value("${urbantrack.frontend-url:http://localhost:5173,https://urbantrack.eu}")
     private String frontendUrl;
 
     public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
@@ -73,7 +73,7 @@ public class SecurityConfig {
                     "/api/bus/*", "/api/comuni/*", "/api/comuni/*/depositi/*",
                     "/api/fermate/*", "/api/linee/*"
                 ).hasRole("ADMIN")
-                .requestMatchers("/api/simulatore/**", "/api/turni/**").hasRole("ADMIN")
+                .requestMatchers("/api/simulatore/**", "/api/turni/**").authenticated()
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
@@ -89,7 +89,8 @@ public class SecurityConfig {
         // *CONFIG: Allow configured production and local development origins
         configuration.setAllowedOrigins(List.of(frontendUrl.split("\\s*,\\s*")));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-        configuration.setAllowedHeaders(List.of("*"));
+        configuration.setAllowedHeaders(List.of(
+                "Authorization", "Content-Type", "Accept", "Origin", "X-Requested-With"));
         configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

@@ -29,7 +29,7 @@ const FASI_SIMULATORE = [
     }
 ];
 
-export default function HomeSimulatore({ onVaiAllaMappa, isLoggedIn, userName, onApriPannello }) {
+export default function HomeSimulatore({ onVaiAllaMappa, isLoggedIn, isAdmin, userName, onApriPannello }) {
     const { buses = [] } = useBus() || {};
     const { lines = [] } = useLines() || {};
 
@@ -67,7 +67,9 @@ export default function HomeSimulatore({ onVaiAllaMappa, isLoggedIn, userName, o
                 </div>
                 <Title order={4} c="#002147">Permessi Insufficienti</Title>
                 <Text size="sm" c="dimmed" ta="center" maw={450}>
-                    L'interazione con i nodi di simulazione richiede privilegi di amministrazione. Effettua l'autenticazione per sbloccare la Control Room.
+                    {isLoggedIn
+                        ? 'Il tuo account è autenticato e abilitato alle funzioni operative.'
+                        : 'Verifica il tuo account ed effettua l’accesso per usare la Control Room.'}
                 </Text>
                 <Badge color="red" variant="light" mt="sm">Accesso Negato</Badge>
             </Stack>
@@ -179,7 +181,7 @@ export default function HomeSimulatore({ onVaiAllaMappa, isLoggedIn, userName, o
                 <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap' }}>
                     {/* Main panel (left - 70%) */}
                     <div style={{ flex: '2 1 600px' }}>
-                        {isLoggedIn ? <PannelloOperativo /> : <PannelloBloccato />}
+                        {isLoggedIn && isAdmin ? <PannelloOperativo /> : <PannelloBloccato />}
                     </div>
                     {/* Secondary panel (right - 30%) */}
                     <div style={{ flex: '1 1 300px' }}>

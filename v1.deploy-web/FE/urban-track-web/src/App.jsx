@@ -101,6 +101,7 @@ function AppContent() {
   const [confermaAvvioSenzaTurno, setConfermaAvvioSenzaTurno] = useState(false);
   const [modalArrestoBus, setModalArrestoBus] = useState(false);
   const [tipoArresto, setTipoArresto] = useState('deposito');
+  const [riapriPannelloDopoArresto, setRiapriPannelloDopoArresto] = useState(false);
   const [busArrestoTarget, setBusArrestoTarget] = useState([]);
   const [modalCorse, setModalCorse] = useState(false);
   const [modalModificaTurno, setModalModificaTurno] = useState(false);
@@ -189,6 +190,8 @@ function AppContent() {
       .map(id => Number(id))
       .filter(id => Number.isFinite(id));
     if (idsValidi.length === 0) return;
+    setRiapriPannelloDopoArresto(pannelloOperativoAperto);
+    setPannelloOperativoAperto(false);
     setBusArrestoTarget(idsValidi);
     setTipoArresto('deposito');
     setModalArrestoBus(true);
@@ -412,7 +415,7 @@ function AppContent() {
   }, [pannelloOperativoAperto]);
 
   useEffect(() => {
-    if (!isAuthenticated || sezioneAttiva !== 'mappa' || localStorage.getItem('user_role') !== 'ROLE_ADMIN') {
+    if (!isAuthenticated || sezioneAttiva !== 'mappa') {
       return undefined;
     }
     let attivo = true;
@@ -600,6 +603,10 @@ function AppContent() {
       setPausedBusIds(Array.isArray(data.pausedBusIds) ? data.pausedBusIds.map(Number) : []);
       setModalArrestoBus(false);
       setBusArrestoTarget([]);
+      if (riapriPannelloDopoArresto) {
+        setPannelloOperativoAperto(true);
+        setRiapriPannelloDopoArresto(false);
+      }
       setAvvisoPianificazione({
         title: tipoArresto === 'deposito' ? 'Bus fermati e fuori servizio' : 'Corsa sospesa',
         message: tipoArresto === 'deposito'
@@ -608,6 +615,10 @@ function AppContent() {
       });
     } catch (error) {
       setErroreSimulatore(error.message || 'Impossibile arrestare i bus selezionati.');
+      if (riapriPannelloDopoArresto) {
+        setPannelloOperativoAperto(true);
+        setRiapriPannelloDopoArresto(false);
+      }
     } finally {
       setIsProcessing(false);
     }
@@ -885,8 +896,8 @@ function AppContent() {
   };
 
   const handleApriPannello = () => {
-    if (localStorage.getItem('user_role') !== 'ROLE_ADMIN') {
-      setAvvisoPianificazione({ title: 'Accesso riservato', message: 'La Control Room è disponibile solo agli operatori amministratori.' });
+    if (!isAuthenticated) {
+      setAvvisoPianificazione({ title: 'Accesso riservato', message: 'Verifica il tuo account ed effettua l’accesso per aprire la Control Room.' });
       return;
     }
     clearSelectedBus();
@@ -1044,7 +1055,7 @@ function AppContent() {
         </div>
 
         {/* CONTROL ROOM BUTTON */}
-        {isAuthenticated && localStorage.getItem('user_role') === 'ROLE_ADMIN' && sezioneAttiva === 'mappa' && !pannelloOperativoAperto && (
+        {isAuthenticated && sezioneAttiva === 'mappa' && !pannelloOperativoAperto && (
             <Button
                 className="urbantrack-control-room-button"
                 onClick={() => {
@@ -1105,6 +1116,7 @@ function AppContent() {
             <HomeSimulatore
                 onVaiAllaMappa={() => setSezioneAttiva('mappa')}
                 isLoggedIn={isAuthenticated}
+                isAdmin={isAuthenticated}
                 userName={userName}
                 onApriPannello={handleApriPannello}
             />
@@ -1292,6 +1304,7 @@ function AppContent() {
             overlayProps={{ backgroundOpacity: 0.2, blur: 2 }}
             size="md"
             zIndex={1000}
+            keepMounted={false}
         >
           <Stack spacing="xl" mt="md">
 
@@ -1663,10 +1676,17 @@ function AppContent() {
 
         <Modal
             opened={modalArrestoBus}
-            onClose={() => setModalArrestoBus(false)}
+            onClose={() => {
+              setModalArrestoBus(false);
+              if (riapriPannelloDopoArresto) {
+                setPannelloOperativoAperto(true);
+                setRiapriPannelloDopoArresto(false);
+              }
+            }}
             centered
             size="md"
             zIndex={100010}
+            withinPortal
             overlayProps={{ backgroundOpacity: 0.7, blur: 5 }}
         >
           <Stack gap="md">
@@ -1684,6 +1704,10 @@ function AppContent() {
               <Button variant="default" onClick={() => {
                 setModalArrestoBus(false);
                 setBusArrestoTarget([]);
+                if (riapriPannelloDopoArresto) {
+                  setPannelloOperativoAperto(true);
+                  setRiapriPannelloDopoArresto(false);
+                }
               }}>Annulla</Button>
               <Button color="red" onClick={arrestaBusConfermati} loading={isProcessing} disabled={isProcessing}>Procedi</Button>
             </Group>
@@ -1696,6 +1720,7 @@ function AppContent() {
             centered
             size="lg"
             zIndex={100002}
+            withinPortal
             overlayProps={{ backgroundOpacity: 0.7, blur: 5 }}
             title={<Text fw={700} c="#002147">Modifica corsa programmata</Text>}
         >
@@ -1774,6 +1799,7 @@ function AppContent() {
             size="760"
             radius="lg"
             zIndex={100002}
+            withinPortal
             overlayProps={{ backgroundOpacity: 0.72, blur: 5 }}
             styles={{
               content: { background: '#f8fafc', border: '1px solid #e9eef5', boxShadow: '0 24px 80px rgba(0,33,71,.28)' },
@@ -1874,6 +1900,7 @@ function AppContent() {
             withCloseButton={false}
             size="md"
             zIndex={100011}
+            withinPortal
             overlayProps={{ backgroundOpacity: 0.7, color: '#000000', blur: 5 }}
             styles={{ content: { backgroundColor: '#ffffff' }, body: { backgroundColor: '#ffffff' } }}
         >
