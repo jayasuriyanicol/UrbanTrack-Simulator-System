@@ -44,7 +44,7 @@ npm -v
 Aprire un terminale ed entrare nella cartella contenente lo script:
 
 ```bash
-cd Scripts
+cd Launch-Script
 
 ```
 
@@ -128,6 +128,16 @@ Per spegnere realmente tutti i servizi è necessario eseguire:
 bash run.sh stop
 
 ```
+
+## Porta PostgreSQL configurabile
+
+Se la porta `5432` è già occupata, impostare nel file `.env` della cartella `v1.UrbanTrack-System`:
+
+```dotenv
+POSTGRES_HOST_PORT=5433
+```
+
+Il mapping Docker e il backend locale useranno automaticamente questa porta; PostgreSQL interno al container continua a utilizzare la porta `5432`.
 
 ---
 

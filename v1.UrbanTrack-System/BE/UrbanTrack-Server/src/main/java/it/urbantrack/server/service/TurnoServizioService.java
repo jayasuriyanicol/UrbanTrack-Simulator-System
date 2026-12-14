@@ -273,4 +273,13 @@ public class TurnoServizioService {
         if (idsBus == null || idsBus.isEmpty()) return 0;
         return turnoServizioRepository.eliminaTurniAttiviDiBus(idsBus, LocalDateTime.now());
     }
+
+    @Transactional(readOnly = true)
+    public List<TurnoServizio> getTurniInterrotti() {
+        return turnoServizioRepository.findTurniAttivi(LocalDateTime.now()).stream()
+                .filter(turno -> !simulatoreService.isBusRunning(turno.getBus().getIdBus()))
+                .filter(turno -> !simulatoreService.isBusInPausa(turno.getBus().getIdBus()))
+                .toList();
+    }
+
 }

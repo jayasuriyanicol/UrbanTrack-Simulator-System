@@ -19,7 +19,7 @@ TARGET_COMMAND=$1
 if [ "$TARGET_COMMAND" == "stop" ]; then
   echo "[INFO] [TEARDOWN] Inizio spegnimento dell'ambiente..."
   if [ -d "$BASE_DIR/docker" ]; then
-    cd "$BASE_DIR/docker" && docker compose down || true
+    cd "$BASE_DIR/docker" && docker compose --env-file "$BASE_DIR/.env" down || true
   fi
   echo "[INFO] Interruzione processi Backend, Frontend e Simulatore..."
   pkill -f "UrbanTrack-Server" || true
@@ -42,11 +42,18 @@ fi
 # ==============================================================================
 echo "[1/5] [DOCKER] Avvio del database PostgreSQL..."
 cd "$BASE_DIR/docker"
-docker compose up -d
+if [ ! -f "$BASE_DIR/.env" ]; then
+  echo "[ERROR] File .env mancante in $BASE_DIR"
+  exit 1
+fi
+set -a
+source <(tr -d "$(printf '\r')" < "$BASE_DIR/.env")
+set +a
+docker compose --env-file "$BASE_DIR/.env" up -d postgres
 
 echo "[INFO] Attendo che PostgreSQL sia pronto..."
 for attempt in $(seq 1 30); do
-  if docker exec urbantrack-postgres pg_isready -U postgres -d urbantrack_db >/dev/null 2>&1; then
+  if docker exec "$(docker compose --env-file "$BASE_DIR/.env" ps -q postgres)" pg_isready -U "${POSTGRES_USER:-postgres}" -d "${POSTGRES_DB:-urbantrack_db}" >/dev/null 2>&1; then
     break
   fi
   if [ "$attempt" -eq 30 ]; then
@@ -63,13 +70,14 @@ echo "[2/5] [BACKEND] Avvio compilazione ed esecuzione di Spring Boot..."
 cd "$BASE_DIR/BE/UrbanTrack-Server"
 
 # Caricamento variabili d'ambiente da .env
-if [ -f ".env" ]; then
+if [ -f "$BASE_DIR/.env" ]; then
   set -a
-  source .env
+  source <(tr -d "$(printf '\r')" < "$BASE_DIR/.env")
   set +a
 fi
 
 # Normalize the secret values
+export DB_URL="jdbc:postgresql://127.0.0.1:${POSTGRES_HOST_PORT:-5432}/${POSTGRES_DB:-urbantrack_db}"
 DB_PASSWORD="${DB_PASSWORD%$'\r'}"
 JWT_SECRET="${JWT_SECRET%$'\r'}"
 SIMULATOR_SECRET="${SIMULATOR_SECRET%$'\r'}"
@@ -133,13 +141,13 @@ if [ "$BACKEND_STARTED" -ne 1 ]; then
 fi
 
 # SEED Data to versionate a demo DB
-SEED_DATA_COUNT=$(docker exec urbantrack-postgres psql -U postgres -d urbantrack_db -tAc \
+SEED_DATA_COUNT=$(docker exec "$(docker compose --env-file "$BASE_DIR/.env" -f "$BASE_DIR/docker/docker-compose.yml" ps -q postgres)" psql -U "${DB_USERNAME:-postgres}" -d "${POSTGRES_DB:-urbantrack_db}" -tAc \
   "SELECT (SELECT COUNT(*) FROM comune) + (SELECT COUNT(*) FROM deposito) + (SELECT COUNT(*) FROM anagrafica_bus) + (SELECT COUNT(*) FROM fermata) + (SELECT COUNT(*) FROM linea) + (SELECT COUNT(*) FROM percorso_linea) + (SELECT COUNT(*) FROM posizione_bus_logger) + (SELECT COUNT(*) FROM turni_servizio)")
 if [ "$SEED_DATA_COUNT" = "0" ]; then
   echo "[INFO] Database vuoto: caricamento del dataset demo..."
-  docker exec -i urbantrack-postgres psql --single-transaction -v ON_ERROR_STOP=1 -U postgres -d urbantrack_db \
+  docker exec -i "$(docker compose --env-file "$BASE_DIR/.env" -f "$BASE_DIR/docker/docker-compose.yml" ps -q postgres)" psql --single-transaction -v ON_ERROR_STOP=1 -U "${DB_USERNAME:-postgres}" -d "${POSTGRES_DB:-urbantrack_db}" \
     < "$BASE_DIR/DB/dump.sql"
-  docker exec urbantrack-postgres psql -v ON_ERROR_STOP=1 -U postgres -d urbantrack_db -c "
+  docker exec "$(docker compose --env-file "$BASE_DIR/.env" -f "$BASE_DIR/docker/docker-compose.yml" ps -q postgres)" psql -v ON_ERROR_STOP=1 -U "${DB_USERNAME:-postgres}" -d "${POSTGRES_DB:-urbantrack_db}" -c "
     SELECT setval(pg_get_serial_sequence('anagrafica_bus', 'id_bus'), COALESCE(MAX(id_bus), 1), MAX(id_bus) IS NOT NULL) FROM anagrafica_bus;
     SELECT setval(pg_get_serial_sequence('fermata', 'id_fermata'), COALESCE(MAX(id_fermata), 1), MAX(id_fermata) IS NOT NULL) FROM fermata;
     SELECT setval(pg_get_serial_sequence('linea', 'id_linea'), COALESCE(MAX(id_linea), 1), MAX(id_linea) IS NOT NULL) FROM linea;

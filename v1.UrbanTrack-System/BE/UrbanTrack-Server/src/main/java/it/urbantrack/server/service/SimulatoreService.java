@@ -123,6 +123,10 @@ public class SimulatoreService {
         }
 
         File eseguibile = new File(cartellaSimulatore, "UrbanTrackSim");
+        if (!eseguibile.isFile() && System.getProperty("os.name").toLowerCase().contains("win")) {
+            File exe = new File(cartellaSimulatore, "UrbanTrackSim.exe");
+            if (exe.isFile()) eseguibile = exe;
+        }
         if (!eseguibile.isFile()) {
             String msg = "ERRORE ! Eseguibile del simulatore non trovato: " + eseguibile.getAbsolutePath()
                     + " — hai eseguito 'cmake --build build' in questa cartella?";
@@ -153,7 +157,7 @@ public class SimulatoreService {
             ultimeRighe.clear();
 
             ArrayList<String> comando = new ArrayList<>(List.of(
-                    "./UrbanTrackSim", "--bus", targetBuses,
+                    eseguibile.getAbsolutePath(), "--bus", targetBuses,
                     "--percorso", fileRoute.getAbsolutePath(), "--linea", idLinea.toString()));
             if (latitudineRipresa != null && longitudineRipresa != null) {
                 comando.add("--resume-lat");
@@ -280,9 +284,12 @@ public class SimulatoreService {
         }
         pidDaRimuovere.forEach(processiAttivi::remove);
 
-        return pidDaRimuovere.isEmpty()
-                ? "ERRORE ! Nessuna corsa attiva trovata per i bus selezionati."
-                : "SUCCESSO ! Corsa arrestata per i bus selezionati.";
+        if (pidDaRimuovere.isEmpty()) {
+            corsaAttivaService.rimuoviPercorso(idsBus);
+            return "SUCCESSO ! Corsa interrotta arrestata per i bus selezionati.";
+        }
+
+        return "SUCCESSO ! Corsa arrestata per i bus selezionati.";
     }
 
     private final ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
@@ -346,6 +353,15 @@ public class SimulatoreService {
         return "SUCCESSO ! Corsa ripresa e messa in movimento.";
     }
 
+    public synchronized String riprendiCorsaInterrotta(Integer idBus, Integer idLinea, String percorsoFile,
+                                                        Instant avvioEffettivo) {
+        CorsaAttivaService.PosizioneSnapshot snapshot = corsaAttivaService.getPosizioneSnapshot(idBus);
+        Double latitudine = snapshot != null ? snapshot.latitudine() : null;
+        Double longitudine = snapshot != null ? snapshot.longitudine() : null;
+        return avviaSimulatore(String.valueOf(idBus), percorsoFile, idLinea, false,
+                avvioEffettivo, latitudine, longitudine);
+    }
+
     private synchronized void scadenzaPause() {
         pauseBus.entrySet().removeIf(entry -> {
             if (Instant.now().isAfter(entry.getValue().scadenza())) {
@@ -378,5 +394,13 @@ public class SimulatoreService {
                 avvii.put(idBus, run.avvioEffettivo().toString())));
         pauseBus.forEach((idBus, stato) -> avvii.put(idBus, stato.avvioEffettivo().toString()));
         return avvii;
+    }
+
+    public synchronized List<CorsaAttivaService.CorsaPersistita> getCorseInterrotte() {
+        getBusInPausa();
+        return corsaAttivaService.getCorsePersistite().stream()
+                .filter(corsa -> !isBusRunning(corsa.idBus()))
+                .filter(corsa -> !pauseBus.containsKey(corsa.idBus()))
+                .toList();
     }
 }

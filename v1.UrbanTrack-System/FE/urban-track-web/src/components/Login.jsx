@@ -34,7 +34,7 @@ export default function Login({ onLoginSuccess }) {
       verificationStarted.current = true;
       setFormMode('verify-email-result');
       setStatus('loading');
-      axios.post('http://localhost:8080/api/auth/verify-email', { token: tokenFromUrl })
+      axios.post('/api/auth/verify-email', { token: tokenFromUrl })
         .then((response) => {
           setSuccessText(response.data);
           setStatus('success');
@@ -79,7 +79,7 @@ export default function Login({ onLoginSuccess }) {
           setStatus('error');
           return;
         }
-        const response = await axios.post('http://localhost:8080/api/auth/register', { nome: nomeTrim, cognome: cognomeTrim, email, password });
+        const response = await axios.post('/api/auth/register', { nome: nomeTrim, cognome: cognomeTrim, email, password });
         setTimeout(() => {
           setSuccessText(response.data);
           setStatus('success');
@@ -95,7 +95,7 @@ export default function Login({ onLoginSuccess }) {
       
       // *CASE B: Login
       else if (formMode === 'login') {
-        const response = await axios.post('http://localhost:8080/api/auth/login', { email, password });
+        const response = await axios.post('/api/auth/login', { email, password });
         setTimeout(() => {
           const { token, email: userEmail, ruolo, nome: userName, cognome: userSurname } = response.data;
           localStorage.setItem('jwt_token', token);
@@ -114,7 +114,7 @@ export default function Login({ onLoginSuccess }) {
       
       // *CASE C: Forgot Password
       else if (formMode === 'forgot-password') {
-        await axios.post('http://localhost:8080/api/auth/forgot-password', { email });
+        await axios.post('/api/auth/forgot-password', { email });
         setTimeout(() => {
           setSuccessText('Se l’indirizzo è associato a un account, riceverai un link per reimpostare la password. Controlla anche la cartella spam.');
           setStatus('success');
@@ -128,7 +128,7 @@ export default function Login({ onLoginSuccess }) {
 
       else if (formMode === 'resend-verification') {
         const response = await axios.post(
-          'http://localhost:8080/api/auth/resend-verification', { email });
+          '/api/auth/resend-verification', { email });
         setSuccessText(response.data);
         setStatus('success');
         setTimeout(() => {
@@ -144,8 +144,8 @@ export default function Login({ onLoginSuccess }) {
           setStatus('error');
           return;
         }
-        await axios.post('http://localhost:8080/api/auth/reset-password', { 
-          token: resetToken, 
+        await axios.post('/api/auth/reset-password', {
+          token: resetToken,
           newPassword: password 
         });
         setTimeout(() => {

@@ -54,7 +54,7 @@ const MapView = () => {
     useEffect(() => {
         const caricaFermateGlobale = async () => {
             try {
-                const res = await fetch('http://localhost:8080/api/fermate');
+                const res = await fetch('/api/fermate');
                 if (!res.ok) throw new Error(`Errore server: ${res.status}`);
 
                 const data = await res.json();

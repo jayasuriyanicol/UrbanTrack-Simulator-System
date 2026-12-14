@@ -4,6 +4,7 @@ import java.util.Map;
 import java.util.Arrays;
 import java.util.List;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.stream.Collectors;
 
 import org.springframework.http.ResponseEntity;
@@ -31,8 +32,16 @@ import lombok.RequiredArgsConstructor;
 @RestController
 @RequestMapping("/api/simulatore")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "http://localhost:5173")
 public class SimulatoreController {
+
+    private static final Map<String, String> TRACCIATI_PER_LINEA = Map.of(
+            "RM01", "data/percorsoPMaRebibbia.txt",
+            "RM02", "data/percorsoPMaMarcoSimone.txt",
+            "RM03", "data/percorsoLidoCentroFiumicino.txt",
+            "RM04", "data/percorsoRebibbiaPM.txt",
+            "GD01", "data/percorsoMarcoSimonePM.txt",
+            "FM01", "data/percorsoFiumicinoLidoCentro.txt"
+    );
 
     private final SimulatoreService simulatoreService;
     private final TurnoServizioService turnoServizioService;
@@ -53,8 +62,12 @@ public class SimulatoreController {
             "activeBusIds", simulatoreService.getBusInEsecuzione(),
             "pausedBusIds", simulatoreService.getBusInPausa(),
             "activeBusStarts", simulatoreService.getAvviiEffettiviBus(),
+            "interruptedRuns", simulatoreService.getCorseInterrotte().stream().map(corsa -> Map.of(
+                    "idBus", corsa.idBus(),
+                    "codiceLinea", corsa.codiceLinea()
+            )).toList(),
             "ultimoOutput", simulatoreService.ultimoOutput()
-       ));
+        ));
     }
 
     @PostMapping("/start")  
@@ -153,6 +166,43 @@ public class SimulatoreController {
         }
         String risultato = simulatoreService.riprendiBus(idsBus);
         return ResponseEntity.ok(Map.of("message", risultato, "isRunning", simulatoreService.isRunning(), "activeBusIds", simulatoreService.getBusInEsecuzione(), "pausedBusIds", simulatoreService.getBusInPausa()));
+    }
+
+    @PostMapping("/recovery/resume-bus")
+    public ResponseEntity<?> resumeBusInterrotti(@RequestBody(required = false) Map<String, Object> request) {
+        List<Integer> idsBus = parseBusIds(request == null ? null : request.get("busIds"));
+        if (idsBus.isEmpty()) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Identificativo bus non valido."));
+        }
+
+        var turni = turnoServizioService.getTurniInterrotti();
+        int ripresi = 0;
+        for (var corsa : simulatoreService.getCorseInterrotte()) {
+            Integer idBus = corsa.idBus();
+            if (!idsBus.contains(idBus)) continue;
+            String percorso = TRACCIATI_PER_LINEA.get(corsa.codiceLinea());
+            if (percorso == null) continue;
+            var turno = turni.stream().filter(item -> item.getBus().getIdBus().equals(idBus)).findFirst().orElse(null);
+            var avvio = turno != null
+                    ? turno.getOraInizio().atZone(ZoneId.systemDefault()).toInstant()
+                    : java.time.Instant.now();
+            String risultato = simulatoreService.riprendiCorsaInterrotta(
+                    idBus, corsa.idLinea(), percorso, avvio);
+
+            if (!risultato.startsWith("SUCCESSO")) {
+                return ResponseEntity.status(409).body(Map.of("message", risultato));
+            }
+            ripresi++;
+        }
+        if (ripresi == 0) {
+            return ResponseEntity.status(404).body(Map.of("message", "Nessuna corsa interrotta da riprendere."));
+        }
+        return ResponseEntity.ok(Map.of(
+                "message", "Corsa ripresa dall'ultima posizione registrata.",
+                "isRunning", simulatoreService.isRunning(),
+                "activeBusIds", simulatoreService.getBusInEsecuzione(),
+                "pausedBusIds", simulatoreService.getBusInPausa()
+        ));
     }
 
     private ResponseEntity<?> gestisciPausa(Map<String, Object> request, boolean pausa) {

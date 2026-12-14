@@ -109,6 +109,7 @@ class AuthControllerTest {
         assertEquals("Mario Rossi", userCaptor.getValue().getNome());
         assertEquals("utente@example.com", userCaptor.getValue().getEmail());
         assertEquals("hashed-password", userCaptor.getValue().getPassword());
+        assertEquals("ROLE_USER", userCaptor.getValue().getRuolo());
         org.junit.jupiter.api.Assertions.assertFalse(userCaptor.getValue().isEmailVerificata());
         verify(emailService).sendEmailVerification(
                 org.mockito.ArgumentMatchers.eq("utente@example.com"),
@@ -219,6 +220,7 @@ class AuthControllerTest {
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         org.junit.jupiter.api.Assertions.assertTrue(utente.isEmailVerificata());
+        assertEquals("ROLE_ADMIN", utente.getRuolo());
         verify(utenti).save(utente);
         verify(tokens).delete(token);
         verify(emailService).sendWelcomeEmail(

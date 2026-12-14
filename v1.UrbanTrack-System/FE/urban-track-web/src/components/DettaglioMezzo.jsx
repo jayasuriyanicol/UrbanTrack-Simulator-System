@@ -68,7 +68,13 @@ export default function DettaglioMezzo({ modello, onIndietro }) {
                             <img
                                 src={modello.logoProduttore}
                                 alt={modello.produttore}
-                                style={{ ...styles.logoProduttoreImg, animationDelay: '0.05s' }}
+                                style={{
+                                    ...styles.logoProduttoreImg,
+                                    maxWidth: modello.produttore === 'NEOPLAN' ? '360px' : '260px',
+                                    height: modello.produttore === 'NEOPLAN' ? '112px' : '84px',
+                                    transform: modello.produttore === 'NEOPLAN' ? 'scale(1.12)' : 'none',
+                                    animationDelay: '0.05s'
+                                }}
                                 loading="eager"
                                 decoding="async"
                             />
@@ -222,11 +228,15 @@ const styles = {
         color: '#ffffff',
         fontWeight: '700',
         fontSize: '0.85rem',
-        padding: '9px 16px',
+        minWidth: '140px',
+        minHeight: '44px',
+        padding: '0 18px',
         borderRadius: '999px',
         cursor: 'pointer',
         marginBottom: '28px',
-        display: 'inline-block'
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center'
     },
     heroGrid: {
         position: 'relative',
@@ -239,11 +249,13 @@ const styles = {
     },
     heroTesto: { maxWidth: '520px', flex: '1 1 380px' },
     logoProduttoreImg: {
-        height: '40px',
+        width: '100%',
+        maxWidth: '260px',
+        height: '84px',
         objectFit: 'contain',
         marginBottom: '18px',
-        filter: 'brightness(0) invert(1)',
-        opacity: 0.92,
+        filter: 'brightness(0) invert(1) drop-shadow(0 0 1px rgba(255,255,255,0.9))',
+        opacity: 1,
         animation: 'utrack-fade-up 0.6s ease both'
     },
     logoProduttoreFallback: {
@@ -290,15 +302,19 @@ const styles = {
         animation: 'utrack-fade-up 0.6s ease both'
     },
     scrollCue: {
-        border: 'none',
-        background: 'transparent',
-        color: 'rgba(255,255,255,0.8)',
-        fontSize: '0.82rem',
+        border: '1px solid rgba(255,255,255,0.3)',
+        background: 'rgba(255,255,255,0.08)',
+        color: '#ffffff',
+        fontSize: '0.85rem',
         fontWeight: '700',
         cursor: 'pointer',
-        padding: 0,
-        display: 'flex',
+        minWidth: '140px',
+        minHeight: '44px',
+        padding: '0 18px',
+        borderRadius: '999px',
+        display: 'inline-flex',
         alignItems: 'center',
+        justifyContent: 'center',
         gap: '6px'
     },
     scrollCueFreccia: { fontSize: '1.1rem', animation: 'utrack-bounce 1.6s ease-in-out infinite' },

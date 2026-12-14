@@ -1,6 +1,6 @@
 export const fetchDettagliServizioBus = async (idBus) => {
   try {
-    const res = await fetch(`http://localhost:8080/api/bus/${idBus}/dettagli`);
+    const res = await fetch(`/api/bus/${idBus}/dettagli`);
     if (!res.ok) {
       throw new Error(`Errore nella risposta del server: ${res.status}`);
     }

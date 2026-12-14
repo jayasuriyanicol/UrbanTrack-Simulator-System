@@ -1,0 +1,36 @@
+# Local environment and secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# IDE and OS files
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Java / Maven
+**/target/
+*.log
+*.out
+
+# Node / frontend
+**/node_modules/
+**/dist/
+**/dist-ssr/
+*.local
+
+# C / C++ / CMake
+**/build/
+**/build-*/
+**/CMakeFiles/
+**/CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.o
+*.obj
+*.exe
+
+# Docker local overrides
+**/docker-compose.override.yml
