@@ -103,6 +103,7 @@ function AppContent() {
   const [modalArrestoBus, setModalArrestoBus] = useState(false);
   const [tipoArresto, setTipoArresto] = useState('deposito');
   const [riapriPannelloDopoArresto, setRiapriPannelloDopoArresto] = useState(false);
+  const [riapriTabellaDopoOperazione, setRiapriTabellaDopoOperazione] = useState(false);
   const [busArrestoTarget, setBusArrestoTarget] = useState([]);
   const [modalCorse, setModalCorse] = useState(false);
   const [modalModificaTurno, setModalModificaTurno] = useState(false);
@@ -191,6 +192,7 @@ function AppContent() {
       .map(id => Number(id))
       .filter(id => Number.isFinite(id));
     if (idsValidi.length === 0) return;
+    setRiapriTabellaDopoOperazione(modalCorse);
     setRiapriPannelloDopoArresto(pannelloOperativoAperto);
     setModalCorse(false);
     setPannelloOperativoAperto(false);
@@ -205,6 +207,12 @@ function AppContent() {
       setPannelloOperativoAperto(true);
       setRiapriPannelloDopoArresto(false);
     }
+  };
+
+  const riapriTabellaQuandoPossibile = () => {
+    if (!riapriTabellaDopoOperazione) return;
+    setRiapriTabellaDopoOperazione(false);
+    requestAnimationFrame(() => requestAnimationFrame(() => setModalCorse(true)));
   };
 
   useEffect(() => {
@@ -656,6 +664,8 @@ function AppContent() {
   const riprendiBusDaTabella = async (idsBus) => {
     const idsValidi = (Array.isArray(idsBus) ? idsBus : [idsBus]).map(Number).filter(Number.isFinite);
     if (idsValidi.length === 0) return;
+    setRiapriTabellaDopoOperazione(modalCorse);
+    setModalCorse(false);
     setIsProcessing(true);
     try {
       const token = localStorage.getItem('jwt_token');
@@ -1179,7 +1189,10 @@ function AppContent() {
 
         <Modal
             opened={Boolean(avvisoPianificazione)}
-            onClose={() => setAvvisoPianificazione(null)}
+            onClose={() => {
+              setAvvisoPianificazione(null);
+              riapriTabellaQuandoPossibile();
+            }}
             centered
             withCloseButton={false}
             zIndex={100000}
@@ -1199,7 +1212,10 @@ function AppContent() {
                   <><strong>{avvisoPianificazione.messageBold}</strong>{avvisoPianificazione.message ? ` ${avvisoPianificazione.message}` : ''}</>
                 ) : avvisoPianificazione?.message}
               </Text>
-              <Button fullWidth size="xs" radius="sm" style={{ backgroundColor: '#002147', marginTop: '8px' }} onClick={() => setAvvisoPianificazione(null)}>
+              <Button fullWidth size="xs" radius="sm" style={{ backgroundColor: '#002147', marginTop: '8px' }} onClick={() => {
+                setAvvisoPianificazione(null);
+                riapriTabellaQuandoPossibile();
+              }}>
                 Ho capito
               </Button>
             </Stack>
@@ -1208,7 +1224,10 @@ function AppContent() {
 
         <Modal
             opened={Boolean(erroreSimulatore)}
-            onClose={() => setErroreSimulatore('')}
+            onClose={() => {
+              setErroreSimulatore('');
+              riapriTabellaQuandoPossibile();
+            }}
             centered
             withCloseButton={false}
             zIndex={100001}
@@ -1224,7 +1243,10 @@ function AppContent() {
               <div style={{ width: '44px', height: '44px', borderRadius: '50%', backgroundColor: '#fee2e2', color: '#b91c1c', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', fontWeight: 800 }}>!</div>
               <Title order={4} c="#8f1d1d">Operazione non riuscita</Title>
               <Text size="sm" c="dimmed" ta="center" maw={320}>{erroreSimulatore}</Text>
-              <Button fullWidth radius="sm" color="red" onClick={() => setErroreSimulatore('')}>Chiudi</Button>
+              <Button fullWidth radius="sm" color="red" onClick={() => {
+                setErroreSimulatore('');
+                riapriTabellaQuandoPossibile();
+              }}>Chiudi</Button>
             </Stack>
           </Paper>
         </Modal>
