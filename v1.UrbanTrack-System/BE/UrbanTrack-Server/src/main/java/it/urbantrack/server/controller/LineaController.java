@@ -14,7 +14,6 @@ import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping(path = "/api/linee")
-@CrossOrigin(origins = "*")
 @RequiredArgsConstructor 
 public class LineaController {
 	

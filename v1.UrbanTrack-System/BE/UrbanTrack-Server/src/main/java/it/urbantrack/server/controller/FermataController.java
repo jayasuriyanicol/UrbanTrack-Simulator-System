@@ -13,7 +13,6 @@ import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping(path = "/api/fermate")
-@CrossOrigin(origins = "*")
 @RequiredArgsConstructor 
 public class FermataController {
 	

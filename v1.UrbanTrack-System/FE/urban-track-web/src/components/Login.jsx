@@ -3,6 +3,13 @@ import axios from 'axios';
 import { TextInput, PasswordInput, Button, Text, Stack, Title, Anchor, Paper, Loader } from '@mantine/core';
 import logoNavy from '../assets/logo-bus/urbantrack-logo-navy.png';
 
+const NAME_PATTERN = /^\p{L}(?:[\p{L}\p{M} .'-]*\p{L})?$/u;
+const EMAIL_PATTERN = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
+const PASSWORD_PATTERN = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9])[!-~]{8,30}$/;
+const isValidEmail = (value) => value.length <= 254 && EMAIL_PATTERN.test(value);
+const isValidPassword = (value) => PASSWORD_PATTERN.test(value);
+const PASSWORD_REQUIREMENT = <>La password deve contenere <strong>8-30 caratteri ASCII</strong>, senza spazi, con almeno una maiuscola, una minuscola, un numero e un simbolo.</>;
+
 export default function Login({ onLoginSuccess }) {
   
   const [formMode, setFormMode] = useState('login'); 
@@ -56,6 +63,12 @@ export default function Login({ onLoginSuccess }) {
     setStatus('loading');
     setErrorMessage('');
 
+    if (formMode !== 'reset-password' && formMode !== 'verify-email-result'
+        && !isValidEmail(email.trim())) {
+      setErrorMessage('Inserisci un indirizzo email valido (massimo 254 caratteri).');
+      setStatus('error');
+      return;
+    }
 
     // *LOGIC: Determine which API endpoint to call based on the form mode
     try {
@@ -69,17 +82,25 @@ export default function Login({ onLoginSuccess }) {
           setStatus('error');
           return;
         }
-        if (nomeTrim.length > 50 || cognomeTrim.length > 60) {
-          setErrorMessage('Nome: massimo 50 caratteri. Cognome: massimo 60 caratteri.');
+        const nomeNormalized = nomeTrim.normalize('NFC');
+        const cognomeNormalized = cognomeTrim.normalize('NFC');
+        if ([...nomeNormalized].length > 50 || [...cognomeNormalized].length > 60
+            || !NAME_PATTERN.test(nomeNormalized) || !NAME_PATTERN.test(cognomeNormalized)) {
+          setErrorMessage(<>I campi di  <strong>NOME e COGNOME</strong> possono contenere solo lettere, spazi, apostrofi, punti e trattini. Per un  <strong>MASSIMO 50 e 60 caratteri </strong>.</>);
           setStatus('error');
           return;
         }
-        if (password.length < 8 || password.length > 30) {
-          setErrorMessage('La password deve contenere da 8 a 30 caratteri.');
+        if (!isValidPassword(password)) {
+          setErrorMessage(PASSWORD_REQUIREMENT);
           setStatus('error');
           return;
         }
-        const response = await axios.post('/api/auth/register', { nome: nomeTrim, cognome: cognomeTrim, email, password });
+        const response = await axios.post('/api/auth/register', {
+          nome: nomeNormalized,
+          cognome: cognomeNormalized,
+          email: email.trim(),
+          password
+        });
         setTimeout(() => {
           setSuccessText(response.data);
           setStatus('success');
@@ -104,7 +125,7 @@ export default function Login({ onLoginSuccess }) {
           if (userName) localStorage.setItem('user_name', userName);
           if (userSurname) localStorage.setItem('user_surname', userSurname);
 
-          setSuccessText('Accesso eseguito con SUCCESSO!');
+          setSuccessText(<>Accesso eseguito con <strong> SUCCESSO !</strong></>);
           setStatus('success');
           setTimeout(() => {
             if (onLoginSuccess) onLoginSuccess(token, userEmail, userName, userSurname);
@@ -139,8 +160,8 @@ export default function Login({ onLoginSuccess }) {
       
       // *CASE D: Reset Password
       else if (formMode === 'reset-password') {
-        if (password.length < 8 || password.length > 30) {
-          setErrorMessage('La password deve contenere da 8 a 30 caratteri.');
+        if (!isValidPassword(password)) {
+          setErrorMessage(PASSWORD_REQUIREMENT);
           setStatus('error');
           return;
         }
@@ -276,6 +297,7 @@ export default function Login({ onLoginSuccess }) {
                   placeholder="Nome"
                   value={nome} onChange={(e) => setNome(e.target.value)}
                   maxLength={50}
+                  pattern={"^\\p{L}(?:[\\p{L}\\p{M} .'-]*\\p{L})?$"}
                   description={`${50 - nome.length} caratteri rimanenti`}
                   required size="sm" radius="sm" variant="filled"
                 />
@@ -286,6 +308,7 @@ export default function Login({ onLoginSuccess }) {
                   placeholder="Cognome"
                   value={cognome} onChange={(e) => setCognome(e.target.value)}
                   maxLength={60}
+                  pattern={"^\\p{L}(?:[\\p{L}\\p{M} .'-]*\\p{L})?$"}
                   description={`${60 - cognome.length} caratteri rimanenti`}
                   required size="sm" radius="sm" variant="filled"
                 />
@@ -297,6 +320,7 @@ export default function Login({ onLoginSuccess }) {
                   placeholder="nome@urbantrack.it"
                   type="email"
                   value={email} onChange={(e) => setEmail(e.target.value)}
+                  maxLength={254}
                   required size="sm" radius="sm" variant="filled"
                 />
               )}

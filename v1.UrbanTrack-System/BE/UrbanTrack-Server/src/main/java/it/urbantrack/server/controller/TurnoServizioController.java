@@ -16,7 +16,6 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/turni")
-@CrossOrigin(origins = "*") 
 @RequiredArgsConstructor
 public class TurnoServizioController {
 

@@ -115,11 +115,12 @@ public class SimulatoreService {
         File cartellaSimulatore = risolviCartellaSimulatore();
 
         if (!cartellaSimulatore.isDirectory()) {
-            String msg = "ERRORE ! Cartella del simulatore non trovata: " + cartellaSimulatore.getAbsolutePath()
-                    + " — se la struttura del tuo repo è diversa dallo standard, imposta SIMULATORE_PATH nel .env del backend.";
+            String dettaglio = "Cartella del simulatore non trovata: "
+                    + cartellaSimulatore.getAbsolutePath();
+            System.err.println("[UrbanTrackSim] " + dettaglio);
             ultimeRighe.clear();
-            ultimeRighe.add(msg);
-            return msg;
+            ultimeRighe.add(dettaglio);
+            return "ERRORE ! Il simulatore non è disponibile. Contatta l'amministratore.";
         }
 
         File eseguibile = new File(cartellaSimulatore, "UrbanTrackSim");
@@ -128,11 +129,11 @@ public class SimulatoreService {
             if (exe.isFile()) eseguibile = exe;
         }
         if (!eseguibile.isFile()) {
-            String msg = "ERRORE ! Eseguibile del simulatore non trovato: " + eseguibile.getAbsolutePath()
-                    + " — hai eseguito 'cmake --build build' in questa cartella?";
+            String dettaglio = "Eseguibile del simulatore non trovato: " + eseguibile.getAbsolutePath();
+            System.err.println("[UrbanTrackSim] " + dettaglio);
             ultimeRighe.clear();
-            ultimeRighe.add(msg);
-            return msg;
+            ultimeRighe.add(dettaglio);
+            return "ERRORE ! Il simulatore non è configurato correttamente. Contatta l'amministratore.";
         }
 
         File fileRoute = new File(cartellaSimulatore, targetRoute);
@@ -144,13 +145,11 @@ public class SimulatoreService {
             fileRoute = new File(cartellaSorgente, targetRoute);
         }
         if (!fileRoute.isFile()) {
-            String msg = "ERRORE ! Il file del percorso non esiste: " + fileRoute.getAbsolutePath()
-                    + " — il percorso non è presente né nella cartella del simulatore "
-                    + cartellaSimulatore.getAbsolutePath() + "/data/ né in "
-                    + new File(System.getProperty("user.dir"), "../../Nicol/data").getAbsolutePath() + ".";
+            String dettaglio = "File del percorso non trovato: " + fileRoute.getAbsolutePath();
+            System.err.println("[UrbanTrackSim] " + dettaglio);
             ultimeRighe.clear();
-            ultimeRighe.add(msg);
-            return msg;
+            ultimeRighe.add(dettaglio);
+            return "ERRORE ! Il percorso selezionato non è disponibile. Scegli un'altra linea.";
         }
 
         try {
@@ -174,10 +173,10 @@ public class SimulatoreService {
             try {
                 corsaAttivaService.assegnaPercorso(idsBus, idLinea);
             } catch (IllegalArgumentException e) {
-                String msg = "ERRORE ! " + e.getMessage();
+                System.err.println("[UrbanTrackSim] Parametri non validi: " + e.getMessage());
                 ultimeRighe.clear();
-                ultimeRighe.add(msg);
-                return msg;
+                ultimeRighe.add(e.getMessage());
+                return "ERRORE ! I parametri della corsa non sono validi.";
             }
 
             Process processoAvviato = builder.start();
@@ -210,20 +209,23 @@ public class SimulatoreService {
 
             if (!processoAvviato.isAlive()) {
                 int codice = processoAvviato.exitValue();
-                String dettaglio = String.join(" | ", ultimeRighe);
                 corsaAttivaService.rimuoviPercorso(idsBus);
-                return "ERRORE ! Il simulatore si è arrestato subito dopo l'avvio (codice uscita " + codice + "). "
-                        + (dettaglio.isEmpty() ? "Nessun output catturato." : dettaglio);
+                if (codice == 0) {
+                    return "SUCCESSO ! Il tragitto è già completato dall'ultima posizione registrata.";
+                }
+                System.err.println("[UrbanTrackSim] Terminazione anomala per i bus " + idsBus
+                        + " (codice " + codice + "): " + String.join(" | ", ultimeRighe));
+                return "ERRORE ! Il simulatore non è riuscito ad avviare la corsa. Controlla i log del server.";
             }
 
             Instant avvioEffettivo = avvioEffettivoOverride != null ? avvioEffettivoOverride : Instant.now();
             processiAttivi.put(processoAvviato.pid(), new ProcessoCorsa(processoAvviato, List.copyOf(idsBus), idLinea, targetRoute, avvioEffettivo));
-            return "SUCCESSO ! Simulatore avviato con i parametri: Bus [" + targetBuses + "] su [" + targetRoute + "] — cartella: " + cartellaSimulatore.getAbsolutePath();
+            return "SUCCESSO ! Corsa avviata correttamente.";
 
         } catch (IOException e) {
             System.err.println("[UrbanTrackSim] Avvio del processo non riuscito: " + e.getMessage());
             corsaAttivaService.rimuoviPercorso(idsBus);
-            return "ERRORE ! " + e.getMessage();
+            return "ERRORE ! Impossibile avviare il simulatore. Contatta l'amministratore.";
         }
     }
 

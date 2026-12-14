@@ -23,6 +23,7 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.UUID;
+import java.text.Normalizer;
 import java.util.regex.Pattern;
 
 @RestController
@@ -37,6 +38,10 @@ public class AuthController {
             "Se l'indirizzo appartiene a un account non verificato, riceverai un nuovo link.";
     private static final Pattern EMAIL_PATTERN =
             Pattern.compile("^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$", Pattern.CASE_INSENSITIVE);
+    private static final Pattern NAME_PATTERN =
+            Pattern.compile("^\\p{L}(?:[\\p{L}\\p{M} .'-]*\\p{L})?$");
+    private static final Pattern PASSWORD_PATTERN =
+            Pattern.compile("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9])[!-~]{8,30}$");
 
     private final UtenteRepository utenteRepository;
     private final PasswordEncoder passwordEncoder;
@@ -65,15 +70,14 @@ public class AuthController {
         String normalizedEmail = request != null && request.email() != null
                 ? request.email().trim().toLowerCase(Locale.ROOT)
                 : "";
-        if (request == null || request.nome() == null || request.nome().isBlank()
+        String normalizedNome = normalizeName(request == null ? null : request.nome());
+        String normalizedCognome = normalizeName(request == null ? null : request.cognome());
+        if (request == null || !isValidName(normalizedNome, 50)
                 || normalizedEmail.isBlank() || !isValidEmail(normalizedEmail)
-                || request.password() == null || request.password().length() < 8
-                || request.password().length() > 30
-                || request.nome().trim().length() > 50
-                || request.cognome() == null || request.cognome().isBlank()
-                || request.cognome().trim().length() > 60) {
+                || !isValidPassword(request.password())
+                || !isValidName(normalizedCognome, 60)) {
             return ResponseEntity.badRequest().body(
-                    "Inserisci nome e cognome validi (max 50 e 60 caratteri) e una password di 8-30 caratteri.");
+                    "ATTENZIONE! Nome e cognome non validi. La password deve contenere 8-30 caratteri ASCII, senza spazi, con maiuscola, minuscola, numero e simbolo.");
         }
 
         if (utenteRepository.findByEmailIgnoreCase(normalizedEmail).isPresent()) {
@@ -81,8 +85,8 @@ public class AuthController {
         }
 
         Utente nuovoUtente = new Utente();
-        nuovoUtente.setNome(request.nome().trim());
-        nuovoUtente.setCognome(request.cognome() == null ? "" : request.cognome().trim());
+        nuovoUtente.setNome(normalizedNome);
+        nuovoUtente.setCognome(normalizedCognome);
         nuovoUtente.setEmail(normalizedEmail);
         nuovoUtente.setPassword(passwordEncoder.encode(request.password()));
         nuovoUtente.setRuolo("ROLE_USER");
@@ -259,9 +263,9 @@ public class AuthController {
         if (request == null || request.token() == null || request.token().isBlank()) {
             return ResponseEntity.badRequest().body("Token non valido o inesistente.");
         }
-        if (request.newPassword() == null || request.newPassword().length() < 8
-                || request.newPassword().length() > 30) {
-            return ResponseEntity.badRequest().body("La nuova password deve contenere da 8 a 30 caratteri.");
+        if (!isValidPassword(request.newPassword())) {
+            return ResponseEntity.badRequest().body(
+                    passwordRequirementMessage());
         }
         Optional<PasswordResetToken> tokenOpt = tokenRepository.findByToken(request.token());
         
@@ -314,20 +318,14 @@ public class AuthController {
         Optional<Utente> utenteOpt = utenteRepository.findByEmailIgnoreCase(email);
 
         if (utenteOpt.isPresent()) {
-            String nuovoNome = request.nome() == null ? "" : request.nome().trim();
-            String nuovoCognome = request.cognome() == null ? "" : request.cognome().trim();
+            String nuovoNome = normalizeName(request.nome());
+            String nuovoCognome = normalizeName(request.cognome());
 
-            if (nuovoNome.isEmpty()) {
-                return ResponseEntity.badRequest().body("Il nome è obbligatorio.");
+            if (!isValidName(nuovoNome, 50)) {
+                return ResponseEntity.badRequest().body("Il nome non è valido o supera 50 caratteri.");
             }
-            if (nuovoCognome.isEmpty()) {
-                return ResponseEntity.badRequest().body("Il cognome è obbligatorio.");
-            }
-            if (nuovoNome.length() > 50) {
-                return ResponseEntity.badRequest().body("Il nome può contenere al massimo 50 caratteri.");
-            }
-            if (nuovoCognome.length() > 60) {
-                return ResponseEntity.badRequest().body("Il cognome può contenere al massimo 60 caratteri.");
+            if (!isValidName(nuovoCognome, 60)) {
+                return ResponseEntity.badRequest().body("Il cognome non è valido o supera 60 caratteri.");
             }
 
             Utente utente = utenteOpt.get();
@@ -338,8 +336,9 @@ public class AuthController {
                 return ResponseEntity.badRequest().body("Non è stata effettuata alcuna modifica.");
             }
 
-            if (passwordInserita && (request.password().length() < 8 || request.password().length() > 30)) {
-                return ResponseEntity.badRequest().body("La password deve contenere da 8 a 30 caratteri.");
+            if (passwordInserita && !isValidPassword(request.password())) {
+                return ResponseEntity.badRequest().body(
+                        passwordRequirementMessage());
             }
 
             if (passwordInserita
@@ -365,6 +364,27 @@ public class AuthController {
     }
 
     private boolean isValidEmail(String email) {
-        return EMAIL_PATTERN.matcher(email).matches();
+        return email.length() <= 254 && EMAIL_PATTERN.matcher(email).matches();
+    }
+
+    private String normalizeName(String value) {
+        if (value == null) {
+            return "";
+        }
+        return Normalizer.normalize(value.trim(), Normalizer.Form.NFC);
+    }
+
+    private boolean isValidName(String value, int maxCodePoints) {
+        return !value.isEmpty()
+                && value.codePointCount(0, value.length()) <= maxCodePoints
+                && NAME_PATTERN.matcher(value).matches();
+    }
+
+    private boolean isValidPassword(String value) {
+        return value != null && PASSWORD_PATTERN.matcher(value).matches();
+    }
+
+    private String passwordRequirementMessage() {
+        return "La password deve contenere 8-30 caratteri ASCII, senza spazi, con almeno una maiuscola, una minuscola, un numero e un simbolo.";
     }
 }

@@ -14,9 +14,21 @@ const FleetSidebar = () => {
             padding: '16px 12px',
             backgroundColor: '#ffffff'
         }}>
+            <style>{`
+                .fleet-sidebar-tab[data-active] {
+                    background-color: #003366;
+                    color: #ffffff;
+                    box-shadow: 0 2px 6px rgba(0, 51, 102, 0.25);
+                }
+                .fleet-sidebar-tab:hover:not([data-active]) {
+                    background-color: #e2e8f0;
+                    color: #1e293b;
+                }
+            `}</style>
             <Tabs 
                 variant="pills" 
                 defaultValue="buses"
+                classNames={{ tab: 'fleet-sidebar-tab' }}
                 styles={{
                     root: {
                         display: 'flex',
@@ -35,16 +47,7 @@ const FleetSidebar = () => {
                         color: '#475569',
                         borderRadius: '8px',
                         padding: '8px 12px',
-                        transition: 'all 200ms ease',
-                        '&[data-active]': {
-                            backgroundColor: '#003366',
-                            color: '#ffffff',
-                            boxShadow: '0 2px 6px rgba(0, 51, 102, 0.25)'
-                        },
-                        '&:hover:not([data-active])': {
-                            backgroundColor: '#e2e8f0',
-                            color: '#1e293b'
-                        }
+                        transition: 'all 200ms ease'
                     },
                     panel: {
                         flexGrow: 1,

@@ -65,8 +65,7 @@ public class SimulatoreController {
             "interruptedRuns", simulatoreService.getCorseInterrotte().stream().map(corsa -> Map.of(
                     "idBus", corsa.idBus(),
                     "codiceLinea", corsa.codiceLinea()
-            )).toList(),
-            "ultimoOutput", simulatoreService.ultimoOutput()
+            )).toList()
         ));
     }
 
@@ -105,8 +104,9 @@ public class SimulatoreController {
             turnoServizioService.annullaTentativoAvvio(turniPresiInCarico);
             return ResponseEntity.status(409).body(Map.of("message", risultato, "isRunning", inEsecuzione));
         } catch (IllegalArgumentException | IllegalStateException e) {
+            System.err.println("[UrbanTrack] Avvio simulatore rifiutato: " + e.getMessage());
             return ResponseEntity.status(409).body(Map.of(
-                    "message", e.getMessage(),
+                    "message", "Impossibile avviare la corsa con i dati selezionati.",
                     "isRunning", simulatoreService.isRunning()
             ));
         }
@@ -279,7 +279,9 @@ public class SimulatoreController {
         } catch (Exception e) {
             System.err.println("\n[ERRORE CRITICO JAVA] Fallimento durante il reset:");
             e.printStackTrace();
-            return ResponseEntity.internalServerError().body(Map.of("message", "Errore durante il reset: " + e.getMessage()));
+            System.err.println("[UrbanTrack] Reset flotta fallito: " + e.getMessage());
+            return ResponseEntity.internalServerError().body(Map.of(
+                    "message", "Impossibile ripristinare lo stato della flotta."));
         }
     }
 }

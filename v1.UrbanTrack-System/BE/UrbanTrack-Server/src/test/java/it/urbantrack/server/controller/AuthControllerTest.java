@@ -84,7 +84,7 @@ class AuthControllerTest {
         EmailVerificationTokenRepository tokens = mock(EmailVerificationTokenRepository.class);
         EmailService emailService = mock(EmailService.class);
         when(utenti.findByEmailIgnoreCase("utente@example.com")).thenReturn(Optional.empty());
-        when(encoder.encode("password123")).thenReturn("hashed-password");
+        when(encoder.encode("Password1!")).thenReturn("hashed-password");
         when(utenti.save(org.mockito.ArgumentMatchers.any(Utente.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
         when(tokens.save(org.mockito.ArgumentMatchers.any()))
@@ -100,7 +100,7 @@ class AuthControllerTest {
         );
 
         var response = controller.register(new AuthController.RegisterRequest(
-                "  Mario Rossi ", "Bianchi", " Utente@Example.com ", "password123"));
+                "  Mario Rossi ", "Bianchi", " Utente@Example.com ", "Password1!"));
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         org.mockito.ArgumentCaptor<Utente> userCaptor =
@@ -263,5 +263,76 @@ class AuthControllerTest {
                 org.mockito.ArgumentMatchers.eq("Mario"),
                 org.mockito.ArgumentMatchers.anyString()
         );
+    }
+
+    @Test
+    void registrazioneRifiutaEmojiECaratteriInvisibiliNelNome() {
+        UtenteRepository utenti = mock(UtenteRepository.class);
+        EmailService emailService = mock(EmailService.class);
+        AuthController controller = new AuthController(
+                utenti,
+                mock(PasswordEncoder.class),
+                mock(JwtService.class),
+                mock(PasswordResetTokenRepository.class),
+                mock(EmailVerificationTokenRepository.class),
+                emailService
+        );
+
+        var emojiResponse = controller.register(new AuthController.RegisterRequest(
+                "Mario\u200dRossi", "Bianchi", "utente@example.com", "password123"));
+        var joinedEmojiResponse = controller.register(new AuthController.RegisterRequest(
+                "Mario 👨‍👩‍👧", "Bianchi", "utente2@example.com", "password123"));
+
+        assertEquals(HttpStatus.BAD_REQUEST, emojiResponse.getStatusCode());
+        assertEquals(HttpStatus.BAD_REQUEST, joinedEmojiResponse.getStatusCode());
+        verifyNoInteractions(utenti, emailService);
+    }
+
+    @Test
+    void registrazioneRifiutaEmailTroppoLungaEPasswordConCaratteriInvisibili() {
+        UtenteRepository utenti = mock(UtenteRepository.class);
+        AuthController controller = new AuthController(
+                utenti,
+                mock(PasswordEncoder.class),
+                mock(JwtService.class),
+                mock(PasswordResetTokenRepository.class),
+                mock(EmailVerificationTokenRepository.class),
+                mock(EmailService.class)
+        );
+        String emailTroppoLunga = "a".repeat(245) + "@example.com";
+
+        var emailResponse = controller.register(new AuthController.RegisterRequest(
+                "Mario", "Rossi", emailTroppoLunga, "password123"));
+        var passwordResponse = controller.register(new AuthController.RegisterRequest(
+                "Mario", "Rossi", "utente@example.com", "password\u200d123"));
+
+        assertEquals(HttpStatus.BAD_REQUEST, emailResponse.getStatusCode());
+        assertEquals(HttpStatus.BAD_REQUEST, passwordResponse.getStatusCode());
+        verifyNoInteractions(utenti);
+    }
+
+    @Test
+    void registrazioneRifiutaPasswordUnicodeOOgiemaiSenzaRequisiti() {
+        UtenteRepository utenti = mock(UtenteRepository.class);
+        AuthController controller = new AuthController(
+                utenti,
+                mock(PasswordEncoder.class),
+                mock(JwtService.class),
+                mock(PasswordResetTokenRepository.class),
+                mock(EmailVerificationTokenRepository.class),
+                mock(EmailService.class)
+        );
+
+        var circled = controller.register(new AuthController.RegisterRequest(
+                "Mario", "Rossi", "utente@example.com", "Ⓗⓔⓛⓛⓞ1A!"));
+        var combining = controller.register(new AuthController.RegisterRequest(
+                "Mario", "Rossi", "utente@example.com", "H̲e̲llo̲1!A"));
+        var weak = controller.register(new AuthController.RegisterRequest(
+                "Mario", "Rossi", "utente@example.com", "password123"));
+
+        assertEquals(HttpStatus.BAD_REQUEST, circled.getStatusCode());
+        assertEquals(HttpStatus.BAD_REQUEST, combining.getStatusCode());
+        assertEquals(HttpStatus.BAD_REQUEST, weak.getStatusCode());
+        verifyNoInteractions(utenti);
     }
 }

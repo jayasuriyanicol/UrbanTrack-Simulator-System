@@ -38,7 +38,7 @@ const ProfileMinimalItem = ({ type, label }) => (
 );
 
 function AppContent() {
-  const { setCrowdLevel, buses, changeSelectedBus } = useBus();
+  const { setCrowdLevel, buses, changeSelectedBus, clearSelectedBus } = useBus();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [userEmail, setUserEmail] = useState('');
   const [userName, setUserName] = useState('');
@@ -116,6 +116,21 @@ function AppContent() {
   domaniObj.setDate(domaniObj.getDate() + 1);
   const domaniIso = formattaDataLocale(domaniObj);
   const [dataTurno, setDataTurno] = useState(oggiIso);
+  const validaDataTurno = () => {
+    if (!dataTurno || dataTurno < oggiIso || dataTurno > domaniIso) {
+      setAvvisoPianificazione({
+        title: 'Data non consentita',
+        message: (
+            <>
+              I turni possono essere programmati{' '}
+              <strong>esclusivamente per oggi o per domani.</strong>
+            </>
+        )
+      });
+      return false;
+    }
+    return true;
+  };
   const lineaSelezionata = opzioniPercorso.find(percorso => percorso.value === percorsoSelezionato);
   const fingerprintTurno = JSON.stringify({
     bus: [...busSelezionati].sort(),
@@ -442,14 +457,44 @@ function AppContent() {
       setAvvisoPianificazione({ title: 'Selezione incompleta', message: 'Seleziona almeno un autobus e un tracciato prima di programmare il turno.' });
       return false;
     }
-    if (!dataTurno || !orarioInizioTurno || !orarioFineTurno) {
-      setAvvisoPianificazione({ title: 'Orari incompleti', message: 'Inserisci la data, l’orario di inizio e l’orario di fine del turno.' });
+    if (!dataTurno) {
+      setAvvisoPianificazione({
+        title: 'Data mancante',
+        message: 'Seleziona o inserisci la data del turno.'
+      });
+      return false;
+    }
+    if (dataTurno < oggiIso || dataTurno > domaniIso) {
+      setAvvisoPianificazione({
+        title: 'Data non consentita',
+        message: (
+          <>
+            I turni possono essere programmati{' '}
+            <strong>esclusivamente per oggi o per domani.</strong>
+          </>
+        )
+      });
+      return false;
+    }
+    if (!orarioInizioTurno || !orarioFineTurno) {
+      setAvvisoPianificazione({
+        title: 'Orari incompleti',
+        message: 'Inserisci sia l’orario di inizio sia l’orario di fine del turno.'
+      });
       return false;
     }
     const inizioTurno = new Date(`${dataTurno}T${orarioInizioTurno}:00`);
     const fineTurno = new Date(`${dataTurno}T${orarioFineTurno}:00`);
-    if (Number.isNaN(inizioTurno.getTime()) || Number.isNaN(fineTurno.getTime()) || inizioTurno.getTime() <= oraAttualeMs || fineTurno <= inizioTurno || dataTurno < oggiIso || dataTurno > domaniIso) {
-      setAvvisoPianificazione({ title: 'Orari non validi', message: 'Seleziona oggi o domani e imposta un inizio futuro e una fine successiva.' });
+    if (Number.isNaN(inizioTurno.getTime()) || Number.isNaN(fineTurno.getTime())) {
+      setAvvisoPianificazione({ title: 'Orari non validi', message: 'Inserisci orari nel formato corretto.' });
+      return false;
+    }
+    if (inizioTurno.getTime() <= oraAttualeMs) {
+      setAvvisoPianificazione({ title: 'Inizio non valido', message: 'L’orario di inizio deve essere nel futuro.' });
+      return false;
+    }
+    if (fineTurno <= inizioTurno) {
+      setAvvisoPianificazione({ title: 'Fine non valida', message: 'L’orario di fine deve essere successivo all’orario di inizio.' });
       return false;
     }
 
@@ -594,14 +639,18 @@ function AppContent() {
       });
       const data = await response.json();
       if (!response.ok || String(data.message || '').startsWith('ERRORE')) {
-        throw new Error(data.message || 'Impossibile riprendere la corsa sospesa.');
+        throw new Error('Impossibile riprendere la corsa sospesa. Controlla i log del server.');
       }
       setSimulatoreRunning(Boolean(data.isRunning));
       setActiveBusIds(Array.isArray(data.activeBusIds) ? data.activeBusIds.map(Number) : []);
       setPausedBusIds(Array.isArray(data.pausedBusIds) ? data.pausedBusIds.map(Number) : []);
-      setAvvisoPianificazione({ title: 'Corsa ripresa', message: 'Il bus sospeso ha ripreso il movimento.' });
+      const corsaAncoraAttiva = (Array.isArray(data.activeBusIds) ? data.activeBusIds : [])
+        .some(idBus => idsValidi.includes(Number(idBus)));
+      setAvvisoPianificazione(corsaAncoraAttiva
+        ? { title: 'Corsa ripresa', message: 'Il bus sospeso ha ripreso il movimento.' }
+        : { title: 'Corsa completata', message: 'Il bus era già arrivato alla fine del tracciato.' });
     } catch (error) {
-      setErroreSimulatore(error.message || 'Impossibile riprendere la corsa sospesa.');
+      setErroreSimulatore('Impossibile riprendere la corsa sospesa. Riprova oppure contatta l’amministratore.');
     } finally {
       setIsProcessing(false);
     }
@@ -834,6 +883,7 @@ function AppContent() {
       setAvvisoPianificazione({ title: 'Accesso riservato', message: 'La Control Room è disponibile solo agli operatori amministratori.' });
       return;
     }
+    clearSelectedBus();
     setSezioneAttiva('mappa');
     setTimeout(() => {
       setPannelloOperativoAperto(true);
@@ -984,13 +1034,16 @@ function AppContent() {
   const renderContenutoPrincipale = () => (
       <div style={{ position: 'relative', height: '100%' }}>
         <div style={{ display: sezioneAttiva === 'mappa' ? 'block' : 'none', height: '100%' }}>
-          <MapView />
+          <MapView isActive={sezioneAttiva === 'mappa' && !pannelloOperativoAperto} />
         </div>
 
         {/* CONTROL ROOM BUTTON */}
         {isAuthenticated && localStorage.getItem('user_role') === 'ROLE_ADMIN' && sezioneAttiva === 'mappa' && !pannelloOperativoAperto && (
             <Button
-                onClick={() => setPannelloOperativoAperto(true)}
+                onClick={() => {
+                  clearSelectedBus();
+                  setPannelloOperativoAperto(true);
+                }}
                 style={{
                   position: 'absolute',
                   right: 0,
@@ -1034,7 +1087,11 @@ function AppContent() {
       <MantineProvider defaultColorScheme="light">
         <AppLayout
             sezioneAttiva={sezioneAttiva}
-            onCambiaSezione={setSezioneAttiva}
+            onCambiaSezione={(sezione) => {
+              clearSelectedBus();
+              setPannelloOperativoAperto(false);
+              setSezioneAttiva(sezione);
+            }}
             navbarContent={<FleetSidebar />}
             mainContent={renderContenutoPrincipale()}
             authProps={{
@@ -1315,6 +1372,7 @@ function AppContent() {
                       max={domaniIso}
                       value={dataTurno}
                       onChange={(e) => setDataTurno(e.target.value)}
+                      onBlur={validaDataTurno}
                       style={{ padding: '6px 8px', borderRadius: '4px', border: '1px solid #ced4da', fontSize: '0.85rem' }}
                   />
                   <div style={{ display: 'flex', gap: '8px' }}>
@@ -1640,6 +1698,7 @@ function AppContent() {
                     max={domaniIso}
                     value={dataTurno}
                     onChange={(e) => setDataTurno(e.target.value)}
+                    onBlur={validaDataTurno}
                     style={{ width: '100%', padding: '8px', borderRadius: '6px', border: '1px solid #ced4da' }}
                 />
               </div>
@@ -1850,15 +1909,20 @@ function AppContent() {
                           body: JSON.stringify({ busIds: corseInterrotte.join(',') })
                         });
                         const data = await response.json();
-                        if (!response.ok) throw new Error(data.message || 'Impossibile riprendere la corsa.');
+                        if (!response.ok) {
+                          throw new Error('Impossibile riprendere la corsa interrotta.');
+                        }
                         setSimulatoreRunning(Boolean(data.isRunning));
                         setActiveBusIds(Array.isArray(data.activeBusIds) ? data.activeBusIds.map(Number) : []);
                         setPausedBusIds(Array.isArray(data.pausedBusIds) ? data.pausedBusIds.map(Number) : []);
                         setFirmaRecuperoGestito([...corseInterrotte].sort((a, b) => a - b).join(','));
                         setCorseInterrotte([]);
-                        setAvvisoPianificazione({ title: 'Corsa ripresa', message: 'La corsa riprenderà regolarmente dall’ultima posizione registrata.' });
+                        const corseAncoraAttive = (Array.isArray(data.activeBusIds) ? data.activeBusIds : []).length > 0;
+                        setAvvisoPianificazione(corseAncoraAttive
+                          ? { title: 'Corsa ripresa', message: 'La corsa riprenderà regolarmente dall’ultima posizione registrata.' }
+                          : { title: 'Corsa completata', message: 'Le corse selezionate erano già al termine del tracciato.' });
                       } catch (error) {
-                        setErroreSimulatore(error.message || 'Impossibile riprendere la corsa.');
+                        setErroreSimulatore('Impossibile riprendere la corsa interrotta. Riprova oppure contatta l’amministratore.');
                       } finally {
                         setIsProcessing(false);
                       }
