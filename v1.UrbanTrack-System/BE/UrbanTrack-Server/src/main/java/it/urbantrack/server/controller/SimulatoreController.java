@@ -19,6 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 import jakarta.persistence.EntityManager; 
 
 import it.urbantrack.server.service.SimulatoreService;
+import it.urbantrack.server.service.CorsaAttivaService;
 import it.urbantrack.server.service.TurnoServizioService;
 import it.urbantrack.server.domain.StatoMezzo;
 import it.urbantrack.server.domain.StatoServizio;
@@ -44,6 +45,7 @@ public class SimulatoreController {
     );
 
     private final SimulatoreService simulatoreService;
+    private final CorsaAttivaService corsaAttivaService;
     private final TurnoServizioService turnoServizioService;
     private final EntityManager entityManager;
 
@@ -143,6 +145,9 @@ public class SimulatoreController {
         }
 
         String risultato = simulatoreService.fermaBus(idsBus);
+        if (risultato.startsWith("SUCCESSO")) {
+            corsaAttivaService.riportaInDeposito(idsBus);
+        }
         turnoServizioService.eliminaTurniAttiviDiBus(idsBus);
         return ResponseEntity.ok(Map.of(
                 "message", risultato,

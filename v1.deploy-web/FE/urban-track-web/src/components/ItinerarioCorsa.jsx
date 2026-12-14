@@ -104,7 +104,7 @@ export default function ItinerarioCorsa({ idLinea, idBus, idFermataSelezionata, 
 
     if (errorePercorso || !linea) {
         return (
-            <section style={styles.card}>
+            <section className="urbantrack-itinerary-card" style={styles.card}>
                 <header style={styles.header}>
                     <h3 style={styles.titolo}>Dettagli corsa</h3>
                     <button onClick={onClose} style={styles.btnClose} aria-label="Chiudi">&times;</button>
@@ -121,7 +121,21 @@ export default function ItinerarioCorsa({ idLinea, idBus, idFermataSelezionata, 
     const direzione = (turnoAttuale?.nomeLinea || linea.nomeLinea || '').split(' - ').at(-1);
 
     return (
-        <section style={styles.card} aria-label="Percorso della corsa">
+        <section className="urbantrack-itinerary-card" style={styles.card} aria-label="Percorso della corsa">
+            <style>{`
+              @media (max-width: 48em) {
+                .urbantrack-itinerary-card {
+                  top: auto !important;
+                  right: 12px !important;
+                  bottom: 12px !important;
+                  left: 12px;
+                  width: auto !important;
+                  max-height: 66dvh !important;
+                  transform: none !important;
+                  padding: 18px !important;
+                }
+              }
+            `}</style>
             <style>{`
                 @keyframes itinerarioBusBlink {
                     0%, 100% { opacity: 1; }

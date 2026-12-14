@@ -1,4 +1,5 @@
 ﻿import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import { createPortal } from 'react-dom';
 import { AppLayout } from './layouts/AppLayout';
 import MapView from './components/MapView';
 import FleetSidebar from './components/FleetSidebar';
@@ -101,6 +102,8 @@ function AppContent() {
   const [confermaAvvioSenzaTurno, setConfermaAvvioSenzaTurno] = useState(false);
   const [modalArrestoBus, setModalArrestoBus] = useState(false);
   const [tipoArresto, setTipoArresto] = useState('deposito');
+  const [riapriPannelloDopoArresto, setRiapriPannelloDopoArresto] = useState(false);
+  const [riapriTabellaDopoOperazione, setRiapriTabellaDopoOperazione] = useState(false);
   const [busArrestoTarget, setBusArrestoTarget] = useState([]);
   const [modalCorse, setModalCorse] = useState(false);
   const [modalModificaTurno, setModalModificaTurno] = useState(false);
@@ -189,9 +192,27 @@ function AppContent() {
       .map(id => Number(id))
       .filter(id => Number.isFinite(id));
     if (idsValidi.length === 0) return;
+    setRiapriTabellaDopoOperazione(modalCorse);
+    setRiapriPannelloDopoArresto(pannelloOperativoAperto);
+    setModalCorse(false);
+    setPannelloOperativoAperto(false);
     setBusArrestoTarget(idsValidi);
     setTipoArresto('deposito');
-    setModalArrestoBus(true);
+    requestAnimationFrame(() => requestAnimationFrame(() => setModalArrestoBus(true)));
+  };
+
+  const chiudiModalArresto = () => {
+    setModalArrestoBus(false);
+    if (riapriPannelloDopoArresto) {
+      setPannelloOperativoAperto(true);
+      setRiapriPannelloDopoArresto(false);
+    }
+  };
+
+  const riapriTabellaQuandoPossibile = () => {
+    if (!riapriTabellaDopoOperazione) return;
+    setRiapriTabellaDopoOperazione(false);
+    requestAnimationFrame(() => requestAnimationFrame(() => setModalCorse(true)));
   };
 
   useEffect(() => {
@@ -248,7 +269,8 @@ function AppContent() {
       setUserSurname('');
     }
 
-    if (window.location.pathname.includes('/reset-password')) {
+    if (window.location.pathname.includes('/reset-password')
+        || window.location.pathname.includes('/verify-email')) {
       setLoginModalOpened(true);
     }
 
@@ -411,7 +433,7 @@ function AppContent() {
   }, [pannelloOperativoAperto]);
 
   useEffect(() => {
-    if (!isAuthenticated || sezioneAttiva !== 'mappa' || localStorage.getItem('user_role') !== 'ROLE_ADMIN') {
+    if (!isAuthenticated || sezioneAttiva !== 'mappa') {
       return undefined;
     }
     let attivo = true;
@@ -599,6 +621,10 @@ function AppContent() {
       setPausedBusIds(Array.isArray(data.pausedBusIds) ? data.pausedBusIds.map(Number) : []);
       setModalArrestoBus(false);
       setBusArrestoTarget([]);
+      if (riapriPannelloDopoArresto) {
+        setPannelloOperativoAperto(true);
+        setRiapriPannelloDopoArresto(false);
+      }
       setAvvisoPianificazione({
         title: tipoArresto === 'deposito' ? 'Bus fermati e fuori servizio' : 'Corsa sospesa',
         message: tipoArresto === 'deposito'
@@ -607,6 +633,10 @@ function AppContent() {
       });
     } catch (error) {
       setErroreSimulatore(error.message || 'Impossibile arrestare i bus selezionati.');
+      if (riapriPannelloDopoArresto) {
+        setPannelloOperativoAperto(true);
+        setRiapriPannelloDopoArresto(false);
+      }
     } finally {
       setIsProcessing(false);
     }
@@ -634,6 +664,8 @@ function AppContent() {
   const riprendiBusDaTabella = async (idsBus) => {
     const idsValidi = (Array.isArray(idsBus) ? idsBus : [idsBus]).map(Number).filter(Number.isFinite);
     if (idsValidi.length === 0) return;
+    setRiapriTabellaDopoOperazione(modalCorse);
+    setModalCorse(false);
     setIsProcessing(true);
     try {
       const token = localStorage.getItem('jwt_token');
@@ -884,8 +916,8 @@ function AppContent() {
   };
 
   const handleApriPannello = () => {
-    if (localStorage.getItem('user_role') !== 'ROLE_ADMIN') {
-      setAvvisoPianificazione({ title: 'Accesso riservato', message: 'La Control Room è disponibile solo agli operatori amministratori.' });
+    if (!isAuthenticated) {
+      setAvvisoPianificazione({ title: 'Accesso riservato', message: 'Verifica il tuo account ed effettua l’accesso per aprire la Control Room.' });
       return;
     }
     clearSelectedBus();
@@ -1043,8 +1075,9 @@ function AppContent() {
         </div>
 
         {/* CONTROL ROOM BUTTON */}
-        {isAuthenticated && localStorage.getItem('user_role') === 'ROLE_ADMIN' && sezioneAttiva === 'mappa' && !pannelloOperativoAperto && (
+        {isAuthenticated && sezioneAttiva === 'mappa' && !pannelloOperativoAperto && (
             <Button
+                className="urbantrack-control-room-button"
                 onClick={() => {
                   clearSelectedBus();
                   setPannelloOperativoAperto(true);
@@ -1072,6 +1105,28 @@ function AppContent() {
             </Button>
         )}
 
+        <style>{`
+          @media (max-width: 48em) {
+            .urbantrack-control-room-button {
+              top: auto !important;
+              right: 12px !important;
+              bottom: 16px !important;
+              transform: none !important;
+              width: auto !important;
+              height: 44px !important;
+              border-radius: 22px !important;
+              padding: 0 14px !important;
+            }
+            .urbantrack-control-room-button > div {
+              flex-direction: row !important;
+            }
+            .urbantrack-control-room-button span {
+              writing-mode: horizontal-tb !important;
+              transform: none !important;
+            }
+          }
+        `}</style>
+
         {sezioneAttiva === 'flotta' && (
             <Suspense fallback={<Loader style={{ position: 'absolute', inset: 0, margin: 'auto' }} />}>
                 <FleetGallery />
@@ -1081,6 +1136,7 @@ function AppContent() {
             <HomeSimulatore
                 onVaiAllaMappa={() => setSezioneAttiva('mappa')}
                 isLoggedIn={isAuthenticated}
+                isAdmin={isAuthenticated}
                 userName={userName}
                 onApriPannello={handleApriPannello}
             />
@@ -1133,7 +1189,10 @@ function AppContent() {
 
         <Modal
             opened={Boolean(avvisoPianificazione)}
-            onClose={() => setAvvisoPianificazione(null)}
+            onClose={() => {
+              setAvvisoPianificazione(null);
+              riapriTabellaQuandoPossibile();
+            }}
             centered
             withCloseButton={false}
             zIndex={100000}
@@ -1153,7 +1212,10 @@ function AppContent() {
                   <><strong>{avvisoPianificazione.messageBold}</strong>{avvisoPianificazione.message ? ` ${avvisoPianificazione.message}` : ''}</>
                 ) : avvisoPianificazione?.message}
               </Text>
-              <Button fullWidth size="xs" radius="sm" style={{ backgroundColor: '#002147', marginTop: '8px' }} onClick={() => setAvvisoPianificazione(null)}>
+              <Button fullWidth size="xs" radius="sm" style={{ backgroundColor: '#002147', marginTop: '8px' }} onClick={() => {
+                setAvvisoPianificazione(null);
+                riapriTabellaQuandoPossibile();
+              }}>
                 Ho capito
               </Button>
             </Stack>
@@ -1162,7 +1224,10 @@ function AppContent() {
 
         <Modal
             opened={Boolean(erroreSimulatore)}
-            onClose={() => setErroreSimulatore('')}
+            onClose={() => {
+              setErroreSimulatore('');
+              riapriTabellaQuandoPossibile();
+            }}
             centered
             withCloseButton={false}
             zIndex={100001}
@@ -1178,7 +1243,10 @@ function AppContent() {
               <div style={{ width: '44px', height: '44px', borderRadius: '50%', backgroundColor: '#fee2e2', color: '#b91c1c', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', fontWeight: 800 }}>!</div>
               <Title order={4} c="#8f1d1d">Operazione non riuscita</Title>
               <Text size="sm" c="dimmed" ta="center" maw={320}>{erroreSimulatore}</Text>
-              <Button fullWidth radius="sm" color="red" onClick={() => setErroreSimulatore('')}>Chiudi</Button>
+              <Button fullWidth radius="sm" color="red" onClick={() => {
+                setErroreSimulatore('');
+                riapriTabellaQuandoPossibile();
+              }}>Chiudi</Button>
             </Stack>
           </Paper>
         </Modal>
@@ -1268,6 +1336,7 @@ function AppContent() {
             overlayProps={{ backgroundOpacity: 0.2, blur: 2 }}
             size="md"
             zIndex={1000}
+            keepMounted={false}
         >
           <Stack spacing="xl" mt="md">
 
@@ -1637,34 +1706,59 @@ function AppContent() {
           </Paper>
         </Modal>
 
-        <Modal
-            opened={modalArrestoBus}
-            onClose={() => setModalArrestoBus(false)}
-            centered
-            size="md"
-            zIndex={100010}
-            overlayProps={{ backgroundOpacity: 0.7, blur: 5 }}
-        >
-          <Stack gap="md">
-            <Title order={4} c="#002147">Modalità di arresto</Title>
-            <Text size="sm" c="dimmed">Scegli cosa fare con i bus selezionati.</Text>
-            <Paper p="md" withBorder radius="md" style={{ cursor: 'pointer', border: tipoArresto === 'deposito' ? '2px solid #002147' : '1px solid #ced4da' }} onClick={() => setTipoArresto('deposito')}>
-              <Title order={5} c="#002147">Rientro definitivo in deposito</Title>
-              <Text size="xs" c="dimmed">La corsa viene annullata e il bus torna fuori servizio.</Text>
-            </Paper>
-            <Paper p="md" withBorder radius="md" style={{ cursor: 'pointer', border: tipoArresto === 'pausa' ? '2px solid #002147' : '1px solid #ced4da' }} onClick={() => setTipoArresto('pausa')}>
-              <Title order={5} c="#002147">Sospendi corsa temporaneamente</Title>
-              <Text size="xs" c="dimmed">Il bus resta all’ultima posizione per massimo 10 minuti, quindi viene riportato fuori servizio.</Text>
-            </Paper>
-            <Group grow>
-              <Button variant="default" onClick={() => {
-                setModalArrestoBus(false);
-                setBusArrestoTarget([]);
-              }}>Annulla</Button>
-              <Button color="red" onClick={arrestaBusConfermati} loading={isProcessing} disabled={isProcessing}>Procedi</Button>
-            </Group>
-          </Stack>
-        </Modal>
+        {modalArrestoBus && createPortal(
+          <div
+            role="presentation"
+            style={{
+              position: 'fixed',
+              inset: 0,
+              zIndex: 2147483646,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: 16,
+              background: 'rgba(15, 23, 42, 0.82)',
+              backdropFilter: 'blur(6px)'
+            }}
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="modalita-arresto-title"
+              style={{
+                width: 'min(520px, calc(100vw - 32px))',
+                maxHeight: 'calc(100dvh - 32px)',
+                overflowY: 'auto',
+                borderRadius: 18,
+                background: '#ffffff',
+                boxShadow: '0 28px 90px rgba(0, 0, 0, 0.45)',
+                padding: 24,
+                boxSizing: 'border-box'
+              }}
+            >
+              <Stack gap="md">
+                <Title id="modalita-arresto-title" order={4} c="#002147">Modalità di arresto</Title>
+                <Text size="sm" c="dimmed">Scegli cosa fare con i bus selezionati.</Text>
+                <Paper p="md" withBorder radius="md" style={{ cursor: 'pointer', border: tipoArresto === 'deposito' ? '2px solid #002147' : '1px solid #ced4da' }} onClick={() => setTipoArresto('deposito')}>
+                  <Title order={5} c="#002147">Rientro definitivo in deposito</Title>
+                  <Text size="xs" c="dimmed">La corsa viene annullata e il bus torna fuori servizio.</Text>
+                </Paper>
+                <Paper p="md" withBorder radius="md" style={{ cursor: 'pointer', border: tipoArresto === 'pausa' ? '2px solid #002147' : '1px solid #ced4da' }} onClick={() => setTipoArresto('pausa')}>
+                  <Title order={5} c="#002147">Sospendi corsa temporaneamente</Title>
+                  <Text size="xs" c="dimmed">Il bus resta all’ultima posizione per massimo 10 minuti, quindi viene riportato fuori servizio.</Text>
+                </Paper>
+                <Group grow>
+                  <Button variant="default" onClick={() => {
+                    setBusArrestoTarget([]);
+                    chiudiModalArresto();
+                  }}>Annulla</Button>
+                  <Button color="red" onClick={arrestaBusConfermati} loading={isProcessing} disabled={isProcessing}>Procedi</Button>
+                </Group>
+              </Stack>
+            </div>
+          </div>,
+          document.body
+        )}
 
         <Modal
             opened={modalModificaTurno}
@@ -1672,6 +1766,7 @@ function AppContent() {
             centered
             size="lg"
             zIndex={100002}
+            withinPortal
             overlayProps={{ backgroundOpacity: 0.7, blur: 5 }}
             title={<Text fw={700} c="#002147">Modifica corsa programmata</Text>}
         >
@@ -1745,11 +1840,13 @@ function AppContent() {
 
         <Modal
             opened={modalCorse}
+            keepMounted={false}
             onClose={() => setModalCorse(false)}
             centered
             size="760"
             radius="lg"
             zIndex={100002}
+            withinPortal
             overlayProps={{ backgroundOpacity: 0.72, blur: 5 }}
             styles={{
               content: { background: '#f8fafc', border: '1px solid #e9eef5', boxShadow: '0 24px 80px rgba(0,33,71,.28)' },
@@ -1850,6 +1947,7 @@ function AppContent() {
             withCloseButton={false}
             size="md"
             zIndex={100011}
+            withinPortal
             overlayProps={{ backgroundOpacity: 0.7, color: '#000000', blur: 5 }}
             styles={{ content: { backgroundColor: '#ffffff' }, body: { backgroundColor: '#ffffff' } }}
         >

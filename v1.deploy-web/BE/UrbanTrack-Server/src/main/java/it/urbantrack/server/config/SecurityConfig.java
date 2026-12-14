@@ -73,7 +73,7 @@ public class SecurityConfig {
                     "/api/bus/*", "/api/comuni/*", "/api/comuni/*/depositi/*",
                     "/api/fermate/*", "/api/linee/*"
                 ).hasRole("ADMIN")
-                .requestMatchers("/api/simulatore/**", "/api/turni/**").hasRole("ADMIN")
+                .requestMatchers("/api/simulatore/**", "/api/turni/**").authenticated()
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

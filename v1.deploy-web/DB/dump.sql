@@ -228,3 +228,10 @@ INSERT INTO "percorso_linea" ("id_fermata", "id_linea", "id_percorso_linea", "or
 
 INSERT INTO "turni_servizio" ( "id_bus", "id_linea", "data_turno", "ora_fine", "ora_inizio") VALUES (1, 2, '2026-06-21', '2026-06-21 16:00:00', '2026-06-21 14:00:00');
 INSERT INTO "turni_servizio" ( "id_bus", "id_linea", "data_turno", "ora_fine", "ora_inizio") VALUES (3, 1, '2026-06-21', '2026-06-21 21:00:00', '2026-06-21 18:00:00');
+
+SELECT setval(pg_get_serial_sequence('anagrafica_bus', 'id_bus'), COALESCE(MAX(id_bus), 1), MAX(id_bus) IS NOT NULL) FROM anagrafica_bus;
+SELECT setval(pg_get_serial_sequence('fermata', 'id_fermata'), COALESCE(MAX(id_fermata), 1), MAX(id_fermata) IS NOT NULL) FROM fermata;
+SELECT setval(pg_get_serial_sequence('linea', 'id_linea'), COALESCE(MAX(id_linea), 1), MAX(id_linea) IS NOT NULL) FROM linea;
+SELECT setval(pg_get_serial_sequence('percorso_linea', 'id_percorso_linea'), COALESCE(MAX(id_percorso_linea), 1), MAX(id_percorso_linea) IS NOT NULL) FROM percorso_linea;
+SELECT setval(pg_get_serial_sequence('posizione_bus_logger', 'id_log'), COALESCE(MAX(id_log), 1), MAX(id_log) IS NOT NULL) FROM posizione_bus_logger;
+SELECT setval(pg_get_serial_sequence('turni_servizio', 'id_turno'), COALESCE(MAX(id_turno), 1), MAX(id_turno) IS NOT NULL) FROM turni_servizio;

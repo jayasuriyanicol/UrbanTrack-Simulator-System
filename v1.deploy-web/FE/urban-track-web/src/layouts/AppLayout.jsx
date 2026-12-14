@@ -17,18 +17,56 @@ export function AppLayout({ sezioneAttiva, onCambiaSezione, navbarContent, mainC
             }}
             padding={0}
         >
+            <style>{`
+                .urbantrack-header-logo { height: 36px; }
+                .urbantrack-header-actions .mantine-Button-root {
+                    min-height: 36px;
+                }
+                @media (max-width: 48em) {
+                    .urbantrack-header {
+                        padding-inline: 8px;
+                    }
+                    .urbantrack-header-logo {
+                        height: 28px;
+                    }
+                    .urbantrack-header-actions {
+                        gap: 2px !important;
+                        max-width: calc(100vw - 116px);
+                        justify-content: flex-end;
+                    }
+                    .urbantrack-header-actions .mantine-Button-root {
+                        min-width: 42px;
+                        min-height: 40px;
+                        padding-inline: 8px;
+                        font-size: 12px;
+                    }
+                    .urbantrack-header-separator,
+                    .urbantrack-profile-logout {
+                        display: none !important;
+                    }
+                }
+                @media (max-width: 420px) {
+                    .urbantrack-header-actions .mantine-Button-root {
+                        min-width: 38px;
+                        padding-inline: 6px;
+                    }
+                    .urbantrack-header-nav-label {
+                        display: none;
+                    }
+                }
+            `}</style>
             <AppShell.Header>
-                <Group h="100%" px="md" justify="space-between">
+                <Group className="urbantrack-header" h="100%" px="md" justify="space-between" wrap="nowrap">
                     <Group gap="xs" align="center">
                         {sezioneAttiva === 'mappa' && (
                             <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" />
                         )}
 
                         <img 
+                            className="urbantrack-header-logo"
                             src={logoNavy} 
                             alt="UrbanTrack" 
                             style={{ 
-                                height: '36px', 
                                 width: 'auto', 
                                 objectFit: 'contain',
                                 cursor: 'pointer',
@@ -38,20 +76,20 @@ export function AppLayout({ sezioneAttiva, onCambiaSezione, navbarContent, mainC
                         />
                     </Group>
 
-                    <Group gap="xs">
+                    <Group className="urbantrack-header-actions" gap="xs" wrap="nowrap">
                         <Button 
                             variant={sezioneAttiva === 'simulatore' ? 'filled' : 'subtle'} 
                             color="#003366"
                             onClick={() => onCambiaSezione('simulatore')}
                         >
-                            Home
+                            <span className="urbantrack-header-nav-label">Home</span>
                         </Button>
                         <Button 
                             variant={sezioneAttiva === 'mappa' ? 'filled' : 'subtle'} 
                             color="#003366"
                             onClick={() => onCambiaSezione('mappa')}
                         >
-                            Mappa
+                            <span className="urbantrack-header-nav-label">Mappa</span>
                         </Button>
                         <Button 
                             variant={sezioneAttiva === 'flotta' ? 'filled' : 'subtle'} 
@@ -61,10 +99,10 @@ export function AppLayout({ sezioneAttiva, onCambiaSezione, navbarContent, mainC
                                 window.dispatchEvent(new Event('reset-flotta'));
                             }}
                         >
-                            Flotta
+                            <span className="urbantrack-header-nav-label">Flotta</span>
                         </Button>
 
-                        <div style={{ width: '1px', height: '24px', backgroundColor: '#e0e0e0', margin: '0 4px' }} />
+                        <div className="urbantrack-header-separator" style={{ width: '1px', height: '24px', backgroundColor: '#e0e0e0', margin: '0 4px' }} />
 
                         {!isAuthenticated ? (
                             <Button 
@@ -89,7 +127,7 @@ export function AppLayout({ sezioneAttiva, onCambiaSezione, navbarContent, mainC
                                 <Button variant="subtle" color="#003366" size="sm" onClick={onOpenProfile} aria-label="Apri profilo">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
                                 </Button>
-                                <Button variant="subtle" color="red" size="sm" onClick={onLogout} leftSection={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>}>
+                                <Button className="urbantrack-profile-logout" variant="subtle" color="red" size="sm" onClick={onLogout} leftSection={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>}>
                                     Esci
                                 </Button>
                             </Group>

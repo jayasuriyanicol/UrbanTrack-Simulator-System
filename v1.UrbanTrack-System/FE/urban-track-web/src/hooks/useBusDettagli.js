@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useBus } from '../context/BusContext';
 import { useLines } from '../context/LinesContext';
 import { fetchDettagliServizioBus } from '../services/FetchDettagliServizioBus';
-import { coordinateValue, getCurrentTrip, getOrderedStops, isGpsFresh, projectPositionOnRoute } from '../utils/realtime';
+import { coordinateValue, getCurrentTrip, getOrderedStops, isGpsFresh, projectPositionOnRoute, receivedTime } from '../utils/realtime';
 
 import crosswayCursorImg from '../assets/image-bus/iveco-crossway-cursor.png';
 import skylinerImg from '../assets/image-bus/neoplan-skyliner.png';
@@ -62,7 +62,7 @@ export function useBusDettagli(idBus) {
   const liveBus = buses.find(bus => bus.idBus === idBus);
   const posizione = liveBus?.posizione || infoBus.posizione || null;
   const stato = posizione?.statoServizio?.toUpperCase() || '';
-  const ricevutoAlle = posizione?.received ? new Date(posizione.received).getTime() : NaN;
+  const ricevutoAlle = receivedTime(posizione?.received);
   const appenaAlCapolinea = stato === 'CAPOLINEA'
     && Number.isFinite(ricevutoAlle)
     && now - ricevutoAlle >= 0
