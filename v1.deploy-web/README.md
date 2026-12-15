@@ -11,6 +11,9 @@ The release uses Docker Compose, Caddy, Nginx, PostgreSQL, Spring Boot, React,
 and the C++ GPS simulator. Caddy terminates HTTPS automatically and routes the
 public traffic to the internal services.
 
+The `v1.deploy-web` directory is the production counterpart of
+`v1.UrbanTrack-System`, which remains the reference for local development.
+
 ## Architecture
 
 ```text
@@ -38,6 +41,7 @@ available exclusively on the internal Docker network.
 - `FE/` — React/Vite frontend;
 - `UrbanTrack-Engine/` — C++ GPS simulator and route files;
 - `DB/` — PostgreSQL schema/data scripts;
+- `Launch-Script/` — local operational and launch references;
 - `DOCS/` — technical documentation;
 - `Dockerfile.backend` — Java 17 backend and simulator image;
 - `Dockerfile.frontend` — Node build and Nginx image;
@@ -171,6 +175,14 @@ the Vite proxy.
 - WebSocket, STOMP and SockJS endpoint compatibility;
 - C++ GPS simulator;
 - Nginx, Caddy and Docker Compose.
+
+## Version
+
+Current production release: **UrbanTrack v1.1.x**.
+
+## Last Modified
+
+`December 15, 2026 at 11:45 am`
 
 ## Authors
 
